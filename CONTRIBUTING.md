@@ -34,31 +34,30 @@ correctness and completeness of the record are welcome, in particular:
 ## Continuous integration
 
 The workflows in `.github/workflows/` run on the researcher's **self-hosted runner**, a
-machine named Ithaka, which they select by the runner labels `self-hosted` and `ithaka`.
-The runner must run Linux or macOS; on Windows, install the runner inside WSL 2 (Linux).
-Pull requests from forks are never run on it: the jobs are skipped for them, so outside
-code cannot execute on the researcher's machine. The maintainer verifies such
-contributions locally with `scripts/verify` before merging.
+Linux machine named Ithaka, which they select by the runner labels `self-hosted`,
+`Linux` and `home`. Pull requests from forks are never run on it: the jobs are skipped
+for them, so outside code cannot execute on the researcher's machine. The maintainer
+verifies such contributions locally with `scripts/verify` before merging.
 
 Setting up the runner (once, on Ithaka):
 
-1. On GitHub open **Settings → Actions → Runners → New self-hosted runner** of
-   `tgergo1/research`, choose the operating system and architecture of Ithaka, and run
-   the download commands shown there. Then configure the runner with the label
-   `ithaka`, using the token shown on that page (it expires after an hour):
-   `./config.sh --url https://github.com/tgergo1/research --token … --name ithaka --labels ithaka`.
-   Without the `ithaka` label the jobs will not be assigned to the runner.
-2. Install it as a service so that it starts automatically: `sudo ./svc.sh install` and
-   `sudo ./svc.sh start` on Linux (`./svc.sh install` and `./svc.sh start` on macOS),
-   in the runner directory.
+1. Register a runner for `tgergo1/research` with the additional label `home`. On
+   GitHub open **Settings → Actions → Runners → New self-hosted runner**, choose
+   **Linux** and the machine's architecture, and run the download commands shown there,
+   then
+   `./config.sh --url https://github.com/tgergo1/research --token … --labels home`
+   (the token is shown on that page and expires after an hour). Without the `home`
+   label the jobs are not assigned to the runner. A runner registered for another
+   repository does not serve this one; each repository needs its own registration.
+2. Install it as a service so that it starts automatically: `sudo ./svc.sh install`
+   and `sudo ./svc.sh start` in the runner directory.
 3. Prerequisites on the machine: `git`, `curl`, `make` and Python 3.9 or later with the
-   `venv` module (on Debian/Ubuntu: `sudo apt install git curl make python3-venv`; on
-   macOS: `xcode-select --install`), and for the papers workflow a TeX distribution (on
-   Linux the workflow installs TeX Live if it is missing, which needs passwordless
+   `venv` module (on Debian/Ubuntu: `sudo apt install git curl make python3-venv`).
+   The papers workflow installs TeX Live if it is missing, which needs passwordless
    `sudo` for the runner user; otherwise install `texlive-latex-extra`,
-   `texlive-fonts-recommended`, `lmodern` and `latexmk` beforehand; on macOS:
-   `brew install --cask mactex-no-gui`). elan, the Lean toolchain, Mathlib and the
-   Python packages are installed by the workflows themselves.
+   `texlive-fonts-recommended`, `lmodern` and `latexmk` beforehand. elan, the Lean
+   toolchain, Mathlib and the Python packages are installed by the workflows
+   themselves.
 4. Under **Settings → Actions → General → Fork pull request workflows**, require
    approval for all external contributors (a second safeguard).
 
