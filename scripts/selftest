@@ -133,8 +133,9 @@ def copy_repo(dst: Path) -> None:
     os.symlink(R.REPO / ".lake" / "packages", dst / ".lake" / "packages")
 
 
-def verify_in(root: Path, *extra: str) -> subprocess.CompletedProcess:
-    return R.run([sys.executable, str(root / "scripts" / "verify"), "--no-replay", *extra],
+def verify_in(root: Path, *extra: str, replay: bool = False) -> subprocess.CompletedProcess:
+    flags = [] if replay else ["--no-replay"]
+    return R.run([sys.executable, str(root / "scripts" / "verify"), *flags, *extra],
                  cwd=root, capture=True)
 
 
@@ -146,9 +147,14 @@ def e2e_tests() -> None:
     with tempfile.TemporaryDirectory(prefix="research-selftest-") as tmp:
         root = Path(tmp)
         copy_repo(root)
+        # Use the default `import Mathlib` when the whole of Mathlib is built (e.g. from
+        # the Mathlib cache); otherwise import only what the test needs.
+        full = (R.REPO / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean").exists()
+        imports = [] if full else ["--import", "Mathlib.Tactic.Ring"]
+        print(f"  (new project imports {'Mathlib' if full else 'Mathlib.Tactic.Ring'})")
         proc = R.run([sys.executable, str(root / "scripts" / "new-project"), "selftest-demo",
                       "--title", "Self-test demonstration project", "--date", "2026-01-01",
-                      "--import", "Mathlib.Tactic.Ring"], cwd=root, capture=True)
+                      *imports], cwd=root, capture=True)
         check("new-project succeeds", proc.returncode == 0, proc.stdout)
         if proc.returncode != 0:
             return
@@ -175,8 +181,9 @@ def e2e_tests() -> None:
             "/-- Self-test statement. -/\n"
             "theorem demo (a b : ℤ) : (a - b) * (a + b) = a ^ 2 - b ^ 2 := by ring\n")
         lean.write_text(good)
-        proc = verify_in(root)
-        check("verify passes on a clean project", proc.returncode == 0, proc.stdout[-3000:])
+        proc = verify_in(root, replay=True)
+        check("verify (with kernel replay) passes on a clean project", proc.returncode == 0,
+              proc.stdout[-3000:])
 
         exp = root / "Exploratory/SelftestDemo.lean"
         exp.write_text(exp.read_text().replace(
