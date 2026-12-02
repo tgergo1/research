@@ -105,8 +105,7 @@ Other commands:
 | `scripts/new-project <id> --title "<title>"` | Create a new research project |
 
 Continuous integration ([`.github/workflows/`](.github/workflows/)) runs the same
-commands on the researcher's self-hosted runner, Ithaka, for pushes to `main` and for pull
-requests from this repository; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+commands on every push and pull request.
 
 ## AI disclosure
 

@@ -20,8 +20,7 @@ the results it contains and their statuses. Versions follow the scheme in
 - Citation metadata (`CITATION.cff`) and Zenodo metadata (`.zenodo.json`); Zenodo
   integration is not yet enabled.
 - Continuous integration for verification, exploratory builds, metadata and the paper
-  template, on the researcher's self-hosted runner Ithaka (fork pull requests excluded;
-  `CI_RUNS_ON` selects GitHub-hosted runners instead).
+  template.
 - Infrastructure smoke test `Research.Common.InfrastructureCheck` (not a mathematical
   contribution).
 

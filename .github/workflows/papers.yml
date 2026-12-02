@@ -1,16 +1,10 @@
 # Compiles the LaTeX paper template, and any manuscript under papers/ that has a
-# Makefile, and checks the arXiv source package.
-#
-# Runs on the researcher's self-hosted runner Ithaka (see verify.yml for the runner selection
-# and the fork policy). TeX must be installed on the runner: on macOS MacTeX
-# (`brew install --cask mactex-no-gui`); on Linux it is installed from the distribution
-# archive if missing.
+# Makefile, with TeX Live from the Ubuntu archive, and checks the arXiv source package.
 
 name: Papers
 
 on:
   push:
-    branches: [main]
     paths: ["papers/**", ".github/workflows/papers.yml"]
   pull_request:
     paths: ["papers/**", ".github/workflows/papers.yml"]
@@ -22,28 +16,18 @@ permissions:
 jobs:
   latex:
     name: Compile manuscripts
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "Linux", "home"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check for a TeX installation
+      - name: Install TeX Live
         run: |
-          export PATH="/Library/TeX/texbin:$PATH"
-          if ! command -v latexmk >/dev/null; then
-            if [ "$RUNNER_OS" = "Linux" ] && command -v apt-get >/dev/null; then
-              sudo apt-get update
-              sudo apt-get install -y --no-install-recommends \
-                texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-                texlive-fonts-recommended lmodern latexmk
-            else
-              echo "::error::latexmk not found. Install TeX Live (Linux) or MacTeX (macOS: brew install --cask mactex-no-gui); see CONTRIBUTING.md"
-              exit 1
-            fi
-          fi
-          echo "/Library/TeX/texbin" >> "$GITHUB_PATH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended lmodern latexmk
       - name: Compile and package
         run: |
           for dir in papers/*/; do
@@ -51,7 +35,6 @@ jobs:
               echo "::group::$dir"
               make -C "$dir"
               make -C "$dir" arxiv
-              make -C "$dir" clean
               echo "::endgroup::"
             fi
           done

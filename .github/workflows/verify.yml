@@ -7,14 +7,6 @@
 #   findings but never blocks verification of completed results.
 # * `metadata` validates project metadata and citation files without Lean (fast).
 #
-# Runner: the researcher's self-hosted Linux machine Ithaka, selected by the labels
-# `self-hosted`, `Linux` and `home` (see CONTRIBUTING.md, "Continuous integration"). The repository variable CI_RUNS_ON overrides the runner labels as a
-# JSON value, e.g. "ubuntu-latest" to fall back to GitHub-hosted runners.
-#
-# Security: this repository is public. Pull requests from forks never run on the
-# self-hosted runner (job-level `if` below), so code from outside contributors cannot
-# execute on the researcher's machine.
-#
 # External actions are pinned to full commit SHAs (tag in the trailing comment). No
 # secrets or paid infrastructure are used.
 
@@ -22,7 +14,6 @@ name: Verification
 
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -36,22 +27,15 @@ concurrency:
 jobs:
   verify:
     name: Verify Research library
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "Linux", "home"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      # `clean: false` keeps the ignored .lake/ build directory between runs on the
-      # self-hosted runner; untracked, non-ignored files are removed explicitly below
-      # so that a deleted Lean module cannot survive in the working tree.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          clean: false
-      - name: Remove untracked files (keeping ignored build outputs)
-        run: git clean -ffd
 
-      # Installs elan and the toolchain from lean-toolchain and downloads precompiled
-      # Mathlib (`lake exe cache get`, cached by Mathlib in ~/.cache/mathlib). Building
+      # Installs elan and the toolchain from lean-toolchain, restores .lake from the
+      # GitHub cache and downloads precompiled Mathlib (`lake exe cache get`). Building
       # and checking are done by scripts/verify below.
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
@@ -60,24 +44,15 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-          use-github-cache: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      # Per-run virtual environments, so nothing is installed into the runner's Python.
-      # cffconvert pins an old jsonschema and therefore gets its own environment.
       - name: Install Python dependencies
         run: |
-          python -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/python" -m pip install -q -r scripts/requirements.txt
-          python -m venv "$RUNNER_TEMP/cff"
-          "$RUNNER_TEMP/cff/bin/python" -m pip install -q cffconvert==2.0.0
-          mkdir -p "$RUNNER_TEMP/tools"
-          ln -sf "$RUNNER_TEMP/cff/bin/cffconvert" "$RUNNER_TEMP/tools/cffconvert"
-          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          python -m pip install -r scripts/requirements.txt
+          pipx install cffconvert==2.0.0
 
       - name: Verify (build, source scan, axiom audit, kernel replay, metadata)
         run: scripts/verify --report verification-report.json
@@ -95,17 +70,13 @@ jobs:
 
   exploratory:
     name: Build exploratory work (non-blocking)
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "Linux", "home"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          clean: false
-      - name: Remove untracked files (keeping ignored build outputs)
-        run: git clean -ffd
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
@@ -113,42 +84,28 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-          use-github-cache: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Install Python dependencies
-        run: |
-          python -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/python" -m pip install -q -r scripts/requirements.txt
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+        run: python -m pip install -r scripts/requirements.txt
       - name: Build and report on Exploratory (informational)
         run: scripts/audit --library Exploratory --quiet
 
   metadata:
     name: Validate metadata and citation files
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "Linux", "home"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          clean: false
-      - name: Remove untracked files (keeping ignored build outputs)
-        run: git clean -ffd
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Install Python dependencies
         run: |
-          python -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/python" -m pip install -q -r scripts/requirements.txt
-          python -m venv "$RUNNER_TEMP/cff"
-          "$RUNNER_TEMP/cff/bin/python" -m pip install -q cffconvert==2.0.0
-          mkdir -p "$RUNNER_TEMP/tools"
-          ln -sf "$RUNNER_TEMP/cff/bin/cffconvert" "$RUNNER_TEMP/tools/cffconvert"
-          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          python -m pip install -r scripts/requirements.txt
+          pipx install cffconvert==2.0.0
       - name: Validate
         run: scripts/verify --metadata-only --verbose
