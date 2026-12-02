@@ -7,9 +7,10 @@
 #   findings but never blocks verification of completed results.
 # * `metadata` validates project metadata and citation files without Lean (fast).
 #
-# Runner: the researcher's self-hosted runner (macOS or Linux, see CONTRIBUTING.md,
-# "Continuous integration"). The repository variable CI_RUNS_ON overrides the runner
-# labels as a JSON value, e.g. "ubuntu-latest" to fall back to GitHub-hosted runners.
+# Runner: the researcher's self-hosted runner "Ithaka", selected by the labels
+# `self-hosted` and `ithaka` (Linux or macOS; see CONTRIBUTING.md, "Continuous
+# integration"). The repository variable CI_RUNS_ON overrides the runner labels as a
+# JSON value, e.g. "ubuntu-latest" to fall back to GitHub-hosted runners.
 #
 # Security: this repository is public. Pull requests from forks never run on the
 # self-hosted runner (job-level `if` below), so code from outside contributors cannot
@@ -37,7 +38,7 @@ jobs:
   verify:
     name: Verify Research library
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted"]') }}
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "ithaka"]') }}
     timeout-minutes: 120
     steps:
       # `clean: false` keeps the ignored .lake/ build directory between runs on the
@@ -96,7 +97,7 @@ jobs:
   exploratory:
     name: Build exploratory work (non-blocking)
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted"]') }}
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "ithaka"]') }}
     timeout-minutes: 120
     continue-on-error: true
     steps:
@@ -128,7 +129,7 @@ jobs:
   metadata:
     name: Validate metadata and citation files
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted"]') }}
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted", "ithaka"]') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
