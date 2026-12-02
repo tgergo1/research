@@ -31,6 +31,36 @@ correctness and completeness of the record are welcome, in particular:
 - Changes to the verification infrastructure are made in separate commits with a stated
   reason and must not be motivated by making a failing result pass.
 
+## Continuous integration
+
+The workflows in `.github/workflows/` run on the researcher's **self-hosted runner**
+(macOS on Apple silicon, or Linux). Pull requests from forks are never run on it: the
+jobs are skipped for them, so outside code cannot execute on the researcher's machine.
+The maintainer verifies such contributions locally with `scripts/verify` before merging.
+
+Setting up the runner (once, on the machine that will run CI):
+
+1. On GitHub open **Settings → Actions → Runners → New self-hosted runner** of
+   `tgergo1/research`, choose the operating system and architecture, and run the
+   download and `./config.sh --url https://github.com/tgergo1/research --token …`
+   commands shown there (the token is shown on that page and expires after an hour).
+   Accept the default labels.
+2. Install it as a service so that it starts automatically: `./svc.sh install` and
+   `./svc.sh start` in the runner directory.
+3. Prerequisites on the machine: `git`, `curl` and `make` (on macOS:
+   `xcode-select --install`), and for the papers workflow a TeX distribution (on macOS:
+   `brew install --cask mactex-no-gui`; on Linux the workflow installs TeX Live if it
+   is missing, which needs passwordless `sudo`). elan, the Lean toolchain, Mathlib and
+   the Python packages are installed by the workflows themselves.
+4. Under **Settings → Actions → General → Fork pull request workflows**, require
+   approval for all external contributors (a second safeguard).
+
+Lean build outputs are kept in the runner's working copy (`.lake/`) and the Mathlib
+cache in `~/.cache/mathlib`, so repeated runs are fast. To run CI on GitHub-hosted
+runners instead, set the repository variable `CI_RUNS_ON` (Settings → Secrets and
+variables → Actions → Variables) to `"ubuntu-latest"`, including the quotes. While no
+runner is online, jobs wait in the queue (and GitHub cancels them after 24 hours).
+
 ## Attribution
 
 Contributors are acknowledged in the relevant project documentation and, where
