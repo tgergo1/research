@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tgergo1/research/schemas/project-metadata.schema.json",
+  "title": "Research project metadata",
+  "description": "Schema for projects/<project-id>/metadata.yaml. Structural rules only; the consistency rules between fields (for example, that FORMALLY_VERIFIED requires audited declarations and a statement review) are enforced by scripts/verify and documented in VERIFICATION.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "lean_namespace",
+    "created",
+    "researchers",
+    "field",
+    "msc2020",
+    "keywords",
+    "research_question",
+    "origin",
+    "status",
+    "ai_involvement",
+    "results",
+    "open_questions",
+    "known_limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lean_namespace": {
+      "type": "string",
+      "pattern": "^Research\\.Projects\\.[A-Z][A-Za-z0-9]*$"
+    },
+    "created": {
+      "$ref": "#/$defs/date"
+    },
+    "researchers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "orcid": {
+            "$ref": "#/$defs/orcid"
+          },
+          "affiliation": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "string"
+    },
+    "msc2020": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary"
+      ],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/msc"
+          }
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/msc"
+          }
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "research_question": {
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "original-question",
+        "established-open-problem",
+        "formalization-of-known-result",
+        "other"
+      ]
+    },
+    "status": {
+      "$ref": "#/$defs/projectStatus"
+    },
+    "ai_involvement": {
+      "enum": [
+        "none",
+        "minor",
+        "material"
+      ]
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identifier",
+          "relation"
+        ],
+        "properties": {
+          "identifier": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "orcid": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+    },
+    "msc": {
+      "type": "string",
+      "pattern": "^[0-9]{2}([A-Z]([0-9]{2}|xx)|-XX|-xx)$"
+    },
+    "projectStatus": {
+      "enum": [
+        "PROPOSED",
+        "ACTIVE",
+        "PAUSED",
+        "CONCLUDED",
+        "ABANDONED"
+      ]
+    },
+    "resultStatus": {
+      "enum": [
+        "PROPOSED",
+        "EXPLORATORY",
+        "PROOF_CANDIDATE",
+        "FORMALIZATION_IN_PROGRESS",
+        "FORMALLY_VERIFIED",
+        "INDEPENDENTLY_REVIEWED",
+        "PREPRINT",
+        "PUBLISHED",
+        "DISPROVED",
+        "ABANDONED"
+      ]
+    },
+    "declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_'.]*$"
+        },
+        "role": {
+          "enum": [
+            "main",
+            "auxiliary",
+            "definition",
+            "counterexample"
+          ]
+        },
+        "statement_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "statement_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reviewer",
+            "date",
+            "correspondence"
+          ],
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "correspondence": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How the formal statement corresponds to the informal claim, including any deliberate differences."
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "status",
+        "statement_ref",
+        "formalization",
+        "novelty",
+        "review",
+        "publication"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "theorem",
+            "lemma",
+            "proposition",
+            "corollary",
+            "conjecture",
+            "definition",
+            "counterexample",
+            "computation"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/resultStatus"
+        },
+        "statement_ref": {
+          "type": "string",
+          "description": "Location of the informal statement, e.g. results.md#r1."
+        },
+        "proof_ref": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "formalization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "NOT_STARTED",
+                "IN_PROGRESS",
+                "VERIFIED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "declarations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/declaration"
+              }
+            },
+            "additional_axioms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "justification"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "justification": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "novelty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "enum": [
+                "UNASSESSED",
+                "KNOWN",
+                "PARTIALLY_KNOWN",
+                "NO_PRIOR_RESULT_FOUND"
+              ]
+            },
+            "literature_search": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "sources"
+              ],
+              "properties": {
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            },
+            "prior_work": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "NOT_REVIEWED",
+                "INDEPENDENTLY_REVIEWED"
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reviewer",
+                  "date",
+                  "scope",
+                  "evidence"
+                ],
+                "properties": {
+                  "reviewer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "affiliation": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "publication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "UNPUBLISHED",
+                "ARCHIVED",
+                "PREPRINT",
+                "PUBLISHED"
+              ]
+            },
+            "archive_doi": {
+              "$ref": "#/$defs/doi"
+            },
+            "arxiv_id": {
+              "type": "string",
+              "pattern": "^([0-9]{4}\\.[0-9]{4,5}|[a-z-]+(\\.[A-Z]{2})?/[0-9]{7})(v[0-9]+)?$"
+            },
+            "venue": {
+              "type": "string"
+            },
+            "doi": {
+              "$ref": "#/$defs/doi"
+            },
+            "citation": {
+              "type": "string"
+            }
+          }
+        },
+        "disproof_ref": {
+          "type": "string"
+        },
+        "ai_contribution_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "doi": {
+      "type": "string",
+      "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+    }
+  }
+}

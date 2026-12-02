@@ -1,0 +1,25 @@
+name: Prior work or attribution
+description: Point out prior work relevant to a result's novelty or attribution.
+labels: ["prior-work"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Affected result
+      description: Project identifier and result identifier.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: Complete reference (authors, title, venue, year, DOI or arXiv identifier), and where in it the relevant result appears.
+    validations:
+      required: true
+  - type: textarea
+    id: relation
+    attributes:
+      label: Relation to the result
+      description: Is the result known, partially known, or does the reference contain a related technique?
+    validations:
+      required: true

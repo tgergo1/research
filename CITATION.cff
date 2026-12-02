@@ -1,0 +1,35 @@
+# Citation metadata for this repository (Citation File Format 1.2.0).
+# No version or release date is recorded until an archival release exists; see
+# PUBLISHING.md. Do not add a DOI here before Zenodo has actually assigned one.
+cff-version: 1.2.0
+message: >-
+  If you use material from this repository, please cite the specific version
+  (release) that you used. Where a result has been published as a preprint or
+  journal article, please cite that publication as well.
+type: software
+title: "Independent Mathematical Research"
+abstract: >-
+  An open repository for independent mathematical research, AI-assisted
+  mathematical discovery, and formal proof verification using Lean 4 and
+  Mathlib. It contains research projects with human-readable proofs, formal
+  Lean 4 developments, computational experiments, documentation of
+  unsuccessful approaches, and the verification infrastructure used to audit
+  the formal results.
+authors:
+  - family-names: "Várhelyi-Tóth"
+    given-names: "Gergely"
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    orcid: "https://orcid.org/0009-0008-5899-6484"
+repository-code: "https://github.com/tgergo1/research"
+url: "https://github.com/tgergo1/research"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - mathematics
+  - formal verification
+  - Lean 4
+  - Mathlib
+  - interactive theorem proving
+  - AI-assisted mathematics
+  - reproducible research

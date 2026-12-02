@@ -1,0 +1,7 @@
+# Python dependencies of scripts/verify, scripts/audit, scripts/new-project and
+# scripts/selftest (Python 3.9 or later). Install with:
+#   python3 -m pip install -r scripts/requirements.txt
+PyYAML>=6.0
+jsonschema>=4.0
+# CITATION.cff is fully validated with cffconvert when it is on PATH. cffconvert pins
+# an old jsonschema, so install it in isolation, e.g. `pipx install cffconvert==2.0.0`.

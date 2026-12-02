@@ -1,0 +1,26 @@
+# Research projects
+
+Each subdirectory is one research project, created with
+
+```sh
+scripts/new-project <project-id> --title "Title of the project"
+```
+
+from the template in [`templates/project/`](../templates/project/). The authoritative
+status of a project and of each of its results is its `metadata.yaml`; the meaning of
+each status is defined in [`METHODOLOGY.md`](../METHODOLOGY.md) and the requirements for
+formal verification in [`VERIFICATION.md`](../VERIFICATION.md).
+
+Formal Lean developments do not live in this directory. They are part of the Lake
+package: verified material in `Research/Projects/<Name>.lean` (namespace
+`Research.Projects.<Name>`) and incomplete work in `Exploratory/<Name>.lean`. A
+project's `verification.md` links its documentation to those modules.
+
+## Index
+
+<!-- project-index:start -->
+| Project | Title | Status |
+|---|---|---|
+<!-- project-index:end -->
+
+There are no research projects yet.

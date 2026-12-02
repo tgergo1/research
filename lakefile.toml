@@ -1,0 +1,48 @@
+# Lake configuration for the `research` repository.
+#
+# Two Lean libraries are defined:
+#
+# * `Research`    -- the verified library. Every module under `Research/` is built
+#                    (via the glob below, so no module can escape the build by not
+#                    being imported), warnings are errors, and every declaration is
+#                    subject to the axiom audit in `scripts/verify`.
+# * `Exploratory` -- incomplete or experimental formal work. It may contain `sorry`.
+#                    It is not a default target and must never be imported by
+#                    `Research`.
+#
+# A third library, `VerificationTests`, holds deliberately defective fixtures that
+# are used only to test that the audit detects them. It is never part of a release
+# claim.
+#
+# Toolchain and Mathlib versions must be changed together; see VERIFICATION.md.
+
+name = "research"
+version = "0.1.0"
+defaultTargets = ["Research"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib is required directly from its Git repository at a release tag (rather than
+# through the Reservoir index) so that dependency resolution does not depend on any
+# service other than the Git host. The resolved commit is pinned in lake-manifest.json.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Research"
+globs = ["Research.*"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Exploratory"
+globs = ["Exploratory.*"]
+
+[[lean_lib]]
+name = "VerificationTests"
+srcDir = "tests/lean"
+globs = ["VerificationTests.*"]

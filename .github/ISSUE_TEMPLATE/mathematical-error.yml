@@ -1,0 +1,35 @@
+name: Mathematical error or counterexample
+description: Report an error in a statement, proof or formalization, or a counterexample.
+labels: ["mathematical-error"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Affected result
+      description: Project identifier and result identifier (e.g. `project-id`, `R1`), or file and line.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Error in an informal proof
+        - Counterexample to a statement or conjecture
+        - Formal statement does not match the informal statement
+        - Error in a definition
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Explain the problem precisely. For a counterexample, give it explicitly and show the verification.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Any references, computations or code supporting the report.

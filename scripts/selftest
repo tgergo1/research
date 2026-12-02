@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Gergely Várhelyi-Tóth.
+# Released under Apache 2.0 license as described in the file LICENSE.
+"""Test the verification infrastructure itself.
+
+The checks in scripts/verify are only meaningful if they reject defective input. This
+script confirms that they do:
+
+  unit      comment/string stripping of the source scan; import-closure policy;
+            metadata status rules (on synthetic input).
+  fixtures  builds the deliberately defective library VerificationTests
+            (tests/lean/) and checks that the axiom audit reports exactly the
+            expected violations, including an unresolved proof hidden behind a
+            lemma in another module and behind a tactic macro, which a textual
+            search does not find.
+  e2e       in a temporary copy of the repository: creates a project with
+            scripts/new-project, adds a theorem, and checks that scripts/verify
+            passes; then that it fails when a `sorry` is introduced, when
+            metadata claims verification without a statement review, and when
+            a reviewed statement is changed afterwards.
+
+Usage: scripts/selftest [--quick]     (--quick runs only `unit` and `fixtures`)
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _research as R  # noqa: E402
+
+PASSED = []
+FAILED = []
+
+
+def check(name: str, condition: bool, detail: str = "") -> None:
+    (PASSED if condition else FAILED).append(name)
+    print(f"  [{'pass' if condition else 'FAIL'}] {name}" + (f" -- {detail}" if detail and not condition else ""))
+
+
+# --------------------------------------------------------------------------------------
+
+def unit_tests() -> None:
+    R.heading("unit")
+    src = 'theorem t : True := trivial -- sorry\n/- sorry /- nested -/ sorry -/\ndef s := "sorry"\n'
+    stripped = R.strip_comments_and_strings(src)
+    check("source scan ignores comments, nested comments and strings", "sorry" not in stripped)
+    check("source scan keeps line structure", stripped.count("\n") == src.count("\n"))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "X.lean"
+        p.write_text("theorem a : 1 = 1 := by\n  sorry\naxiom b : False\nimport Exploratory.Foo\n", encoding="utf-8")
+        f = R.scan_sources([p], root=Path(tmp))
+        errs = " ".join(x.message for x in f.errors)
+        warns = " ".join(x.message for x in f.warnings)
+        check("source scan reports sorry and Exploratory imports as errors, axiom as warning",
+              "`sorry`" in errs and "Exploratory import" in errs and "`axiom`" in warns, errs + warns)
+
+    audit = {"import_closure": ["Init", "Research", "Exploratory.Foo"], "declarations": []}
+    f = R.apply_axiom_policy(audit, "Research", {})
+    check("verified library must not import Exploratory", any(x.check == "imports" for x in f.errors))
+
+    decl = {"name": "Research.Projects.Demo.t", "module": "Research.Projects.Demo", "kind": "theorem",
+            "internal": False, "unsafe": False, "partial": False, "implemented_by": None,
+            "extern": False, "axioms": ["Demo.extra", "propext"]}
+    audit = {"import_closure": ["Init"], "declarations": [decl]}
+    check("undeclared extra axiom is rejected",
+          bool(R.apply_axiom_policy(audit, "Research", {}).errors))
+    check("extra axiom declared for the project is accepted",
+          not R.apply_axiom_policy(audit, "Research", {"Research.Projects.Demo": {"Demo.extra"}}).errors)
+    check("extra axiom declared for another project is rejected",
+          bool(R.apply_axiom_policy(audit, "Research", {"Research.Projects.Other": {"Demo.extra"}}).errors))
+
+
+# --------------------------------------------------------------------------------------
+
+EXPECTED_FIXTURE_ERRORS = {
+    ("sorry", "VerificationTests.DirectSorry.unproved_lemma"),
+    ("sorry", "VerificationTests.TransitiveSorry.uses_unproved_lemma"),
+    ("sorry", "VerificationTests.TransitiveSorry.proved_by_macro"),
+    ("axioms", "VerificationTests.CustomAxiom.uses_bogus"),
+    ("axioms", "VerificationTests.CustomAxiom.bogus"),
+    ("axioms", "VerificationTests.NativeDecide.by_native_decide"),
+}
+
+
+def fixture_tests() -> dict:
+    R.heading("fixtures (tests/lean/VerificationTests)")
+    ok = R.lake_build(["VerificationTests"])
+    check("fixture library builds", ok)
+    if not ok:
+        return {}
+    modules = [m for m, _ in R.library_modules("VerificationTests")]
+    audit = R.run_axiom_audit(modules, "selftest-fixtures")
+    findings = R.apply_axiom_policy(audit, "VerificationTests", {})
+    found = set()
+    for f in findings.errors:
+        for check_name, decl in EXPECTED_FIXTURE_ERRORS:
+            if f.check == check_name and f.message.startswith(decl + " "):
+                found.add((check_name, decl))
+    for item in sorted(EXPECTED_FIXTURE_ERRORS):
+        check(f"audit rejects {item[1]} ({item[0]})", item in found)
+    clean = [f for f in findings.errors if ".Clean." in f.message]
+    check("audit accepts VerificationTests.Clean", not clean, "; ".join(str(c) for c in clean))
+    idx = R.declaration_index(audit)
+    check("standard axioms are reported for Classical.em",
+          set(idx["VerificationTests.Clean.standard_axioms"]["axioms"]) == set(R.STANDARD_AXIOMS))
+    transitive = R.REPO / "tests/lean/VerificationTests/TransitiveSorry.lean"
+    check("a textual scan alone misses the transitive sorry (the audit is required)",
+          not [f for f in R.scan_sources([transitive]).errors if "`sorry`" in f.message])
+    return audit
+
+
+# --------------------------------------------------------------------------------------
+
+def copy_repo(dst: Path) -> None:
+    """Copy tracked and untracked (non-ignored) files, and link the Lake packages."""
+    proc = R.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], capture=True, check=True)
+    for rel in filter(None, proc.stdout.split("\0")):
+        src = R.REPO / rel
+        if src.is_file():
+            target = dst / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target)
+    (dst / ".lake").mkdir(exist_ok=True)
+    os.symlink(R.REPO / ".lake" / "packages", dst / ".lake" / "packages")
+
+
+def verify_in(root: Path, *extra: str) -> subprocess.CompletedProcess:
+    return R.run([sys.executable, str(root / "scripts" / "verify"), "--no-replay", *extra],
+                 cwd=root, capture=True)
+
+
+def e2e_tests() -> None:
+    R.heading("e2e (temporary copy of the repository)")
+    if not (R.REPO / ".lake" / "packages" / "mathlib").exists():
+        check("Mathlib is available for the e2e test", False, "run `lake exe cache get` first")
+        return
+    with tempfile.TemporaryDirectory(prefix="research-selftest-") as tmp:
+        root = Path(tmp)
+        copy_repo(root)
+        proc = R.run([sys.executable, str(root / "scripts" / "new-project"), "selftest-demo",
+                      "--title", "Self-test demonstration project", "--date", "2026-01-01",
+                      "--import", "Mathlib.Tactic.Ring"], cwd=root, capture=True)
+        check("new-project succeeds", proc.returncode == 0, proc.stdout)
+        if proc.returncode != 0:
+            return
+        meta_path = root / "projects/selftest-demo/metadata.yaml"
+        lean = root / "Research/Projects/SelftestDemo.lean"
+        for rel in ("projects/selftest-demo/problem.md", "projects/selftest-demo/attempts/README.md",
+                    "Exploratory/SelftestDemo.lean"):
+            check(f"new-project created {rel}", (root / rel).exists())
+        check("new-project registered the module in Research.lean",
+              "import Research.Projects.SelftestDemo" in (root / "Research.lean").read_text())
+        check("new-project indexed the project", "selftest-demo" in (root / "projects/README.md").read_text())
+        check("no template placeholders remain",
+              not any("{{" in p.read_text(encoding="utf-8")
+                      for p in (root / "projects/selftest-demo").rglob("*") if p.is_file()))
+        meta = R.load_yaml(meta_path)
+        check("generated metadata is schema-valid", not R.schema_findings(meta, "metadata.yaml", root).errors)
+        proc = R.run([sys.executable, str(root / "scripts" / "new-project"), "selftest-demo",
+                      "--title", "x"], cwd=root, capture=True)
+        check("new-project refuses to overwrite", proc.returncode != 0)
+
+        good = lean.read_text().replace(
+            "namespace Research.Projects.SelftestDemo\n",
+            "namespace Research.Projects.SelftestDemo\n\n"
+            "/-- Self-test statement. -/\n"
+            "theorem demo (a b : ℤ) : (a - b) * (a + b) = a ^ 2 - b ^ 2 := by ring\n")
+        lean.write_text(good)
+        proc = verify_in(root)
+        check("verify passes on a clean project", proc.returncode == 0, proc.stdout[-3000:])
+
+        exp = root / "Exploratory/SelftestDemo.lean"
+        exp.write_text(exp.read_text().replace(
+            "namespace Exploratory.SelftestDemo\n",
+            "namespace Exploratory.SelftestDemo\n\ntheorem draft : (2 : ℤ) ^ 2 = 4 := sorry\n"))
+        check("the Exploratory library builds although it contains sorry",
+              R.lake_build(["Exploratory"], root=root))
+        proc = verify_in(root)
+        check("sorry in Exploratory does not affect verification of Research", proc.returncode == 0,
+              proc.stdout[-2000:])
+
+        lean.write_text(good.replace("theorem demo", "theorem gap : (1 : ℤ) = 1 := sorry\n\ntheorem demo"))
+        proc = verify_in(root)
+        check("verify fails when the verified library contains sorry", proc.returncode != 0)
+        lean.write_text(good)
+
+        import yaml  # type: ignore
+        result = {
+            "id": "R1", "title": "Demo", "kind": "theorem", "status": "FORMALLY_VERIFIED",
+            "statement_ref": "results.md#r1", "proof_ref": "proof.md#proof-of-r1",
+            "formalization": {"state": "VERIFIED", "declarations": [
+                {"name": "Research.Projects.SelftestDemo.demo", "role": "main"}]},
+            "novelty": {"assessment": "UNASSESSED"}, "review": {"state": "NOT_REVIEWED"},
+            "publication": {"state": "UNPUBLISHED"},
+        }
+        meta["results"] = [result]
+        meta_path.write_text(yaml.safe_dump(meta, allow_unicode=True, sort_keys=False))
+        proc = verify_in(root)
+        check("verify fails for FORMALLY_VERIFIED without statement review",
+              proc.returncode != 0 and "statement_review" in proc.stdout, proc.stdout[-2000:])
+
+        audit = R.run_axiom_audit(["Research.Projects.SelftestDemo"], "selftest-e2e", root=root)
+        fp = R.fingerprint(R.declaration_index(audit)["Research.Projects.SelftestDemo.demo"])
+        reviewed = copy.deepcopy(meta)
+        reviewed["results"][0]["formalization"]["declarations"][0].update({
+            "statement_fingerprint": fp,
+            "statement_review": {"reviewer": "selftest", "date": "2026-01-01",
+                                 "correspondence": "Synthetic self-test entry."}})
+        meta_path.write_text(yaml.safe_dump(reviewed, allow_unicode=True, sort_keys=False))
+        proc = verify_in(root, "--no-build")
+        check("verify passes for FORMALLY_VERIFIED with reviewed fingerprint", proc.returncode == 0,
+              proc.stdout[-3000:])
+
+        lean.write_text(good.replace("(a - b) * (a + b) = a ^ 2 - b ^ 2", "(a + b) * (a + b) = (a + b) ^ 2"))
+        proc = verify_in(root)
+        check("verify fails when a reviewed statement is changed",
+              proc.returncode != 0 and "changed after its review" in proc.stdout, proc.stdout[-2000:])
+
+        bogus = copy.deepcopy(reviewed)
+        bogus["results"][0]["status"] = "PUBLISHED"
+        meta_path.write_text(yaml.safe_dump(bogus, allow_unicode=True, sort_keys=False))
+        lean.write_text(good)
+        proc = verify_in(root)
+        check("verify fails for PUBLISHED without publication evidence",
+              proc.returncode != 0 and "PUBLISHED requires" in proc.stdout)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--quick", action="store_true", help="skip the end-to-end test")
+    args = ap.parse_args()
+    unit_tests()
+    fixture_tests()
+    if not args.quick:
+        e2e_tests()
+    R.heading("summary")
+    print(f"  {len(PASSED)} passed, {len(FAILED)} failed")
+    for name in FAILED:
+        print(f"  FAILED: {name}")
+    return 1 if FAILED else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

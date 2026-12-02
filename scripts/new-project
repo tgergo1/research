@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Gergely Várhelyi-Tóth.
+# Released under Apache 2.0 license as described in the file LICENSE.
+"""Create a new research project from templates/project.
+
+Usage:
+
+  scripts/new-project <project-id> --title "Human-readable title"
+
+<project-id> is a lowercase kebab-case slug, for example `sums-of-unit-fractions`.
+The command creates
+
+  projects/<project-id>/                   documentation and metadata (from templates/project)
+  Research/Projects/<Name>.lean            verified Lean module (namespace Research.Projects.<Name>)
+  Exploratory/<Name>.lean                  exploratory Lean module (may contain `sorry`)
+
+where <Name> is the UpperCamelCase form of the identifier, adds the two modules to the
+library roots (Research.lean, Exploratory.lean), and adds the project to the index in
+projects/README.md. It never overwrites existing files.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import re
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _research as R  # noqa: E402
+
+SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+INDEX_START = "<!-- project-index:start -->"
+INDEX_END = "<!-- project-index:end -->"
+
+LEAN_HEADER = """/-
+Copyright (c) {year} Gergely Várhelyi-Tóth.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Gergely Várhelyi-Tóth
+-/
+"""
+
+
+def camel(slug: str) -> str:
+    name = "".join(part[:1].upper() + part[1:] for part in slug.split("-"))
+    return name if name[0].isalpha() else "P" + name
+
+
+def add_import(root_file: Path, module: str) -> None:
+    lines = root_file.read_text(encoding="utf-8").splitlines(keepends=True)
+    is_module = any(l.strip() == "module" for l in lines)
+    line = f"{'public ' if is_module else ''}import {module}\n"
+    if line in lines:
+        return
+    import_rx = re.compile(r"^(public\s+|meta\s+|private\s+)*import\s")
+    anchors = [i for i, l in enumerate(lines) if import_rx.match(l) or l.strip() == "module"]
+    if not anchors:
+        R.fail(f"{root_file.name}: no `module` line or import found; add the import manually")
+    insert_at = anchors[-1] + 1
+    if lines[anchors[-1]].strip() == "module":
+        lines.insert(insert_at, "\n")
+        insert_at += 1
+    lines.insert(insert_at, line)
+    root_file.write_text("".join(lines), encoding="utf-8")
+
+
+def add_to_index(readme: Path, slug: str, title: str) -> None:
+    text = readme.read_text(encoding="utf-8")
+    if INDEX_START not in text or INDEX_END not in text:
+        print(f"note: {readme} has no project index markers; index not updated")
+        return
+    before, rest = text.split(INDEX_START, 1)
+    body, after = rest.split(INDEX_END, 1)
+    rows = [l for l in body.strip("\n").splitlines() if l.startswith("| [")]
+    rows.append(f"| [`{slug}`]({slug}/) | {title} | see [`metadata.yaml`]({slug}/metadata.yaml) |")
+    rows.sort()
+    table = "| Project | Title | Status |\n|---|---|---|\n" + "\n".join(rows)
+    readme.write_text(f"{before}{INDEX_START}\n{table}\n{INDEX_END}{after}", encoding="utf-8")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("project_id")
+    ap.add_argument("--title", required=True)
+    ap.add_argument("--import", dest="imports", action="append", metavar="MODULE",
+                    help="module to import in the new Lean files (repeatable; default: Mathlib)")
+    ap.add_argument("--date", default=dt.date.today().isoformat(), help="creation date, YYYY-MM-DD")
+    ap.add_argument("--root", type=Path, default=R.REPO, help=argparse.SUPPRESS)
+    args = ap.parse_args()
+
+    root: Path = args.root.resolve()
+    slug = args.project_id
+    if not SLUG.match(slug):
+        R.fail("the project identifier must be lowercase kebab-case, e.g. `sums-of-unit-fractions`")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
+        R.fail("--date must have the form YYYY-MM-DD")
+    if '"' in args.title or "\n" in args.title:
+        R.fail("the title must not contain double quotes or newlines")
+
+    name = camel(slug)
+    namespace = f"Research.Projects.{name}"
+    exp_namespace = f"Exploratory.{name}"
+    project_dir = root / "projects" / slug
+    verified_file = root / "Research" / "Projects" / f"{name}.lean"
+    exploratory_file = root / "Exploratory" / f"{name}.lean"
+
+    for p in (project_dir, verified_file, exploratory_file):
+        if p.exists():
+            R.fail(f"{p.relative_to(root)} already exists; choose another identifier")
+    for p in root.glob("Research/Projects/*.lean"):
+        if p.stem.lower() == name.lower():
+            R.fail(f"{p.relative_to(root)} differs only in case from {name}")
+
+    subst = {
+        "{{PROJECT_ID}}": slug,
+        "{{TITLE}}": args.title,
+        "{{NAMESPACE}}": namespace,
+        "{{EXPLORATORY_NAMESPACE}}": exp_namespace,
+        "{{DATE}}": args.date,
+        "{{LEAN_VERIFIED_FILE}}": f"Research/Projects/{name}.lean",
+        "{{LEAN_EXPLORATORY_FILE}}": f"Exploratory/{name}.lean",
+    }
+
+    template = root / "templates" / "project"
+    shutil.copytree(template, project_dir)
+    for f in project_dir.rglob("*"):
+        if f.is_file():
+            text = f.read_text(encoding="utf-8")
+            for k, v in subst.items():
+                text = text.replace(k, v)
+            f.write_text(text, encoding="utf-8")
+
+    year = args.date[:4]
+    imports = "module\n\n" + "".join(f"public import {m}\n" for m in (args.imports or ["Mathlib"]))
+    verified_file.parent.mkdir(parents=True, exist_ok=True)
+    verified_file.write_text(LEAN_HEADER.format(year=year) + imports + f"""
+/-!
+# {args.title}
+
+Verified results of the research project `{slug}` (see `projects/{slug}/`).
+
+Only material that meets the requirements of `VERIFICATION.md` belongs in this module or
+its submodules: no `sorry`, no new axioms, no imports from `Exploratory`. Work in
+progress belongs in `{exp_namespace}`.
+
+Narrower imports than `import Mathlib` shorten builds once the dependencies are known.
+-/
+
+public section
+
+namespace {namespace}
+
+end {namespace}
+
+end
+""", encoding="utf-8")
+
+    exploratory_file.parent.mkdir(parents=True, exist_ok=True)
+    exploratory_file.write_text(LEAN_HEADER.format(year=year) + imports + f"public import {namespace}\n" + f"""
+/-!
+# {args.title} (exploratory)
+
+Exploratory formal work for the research project `{slug}`. Declarations here may use
+`sorry` and are not verified results. Once a declaration is complete, move it to
+`{namespace}` (file `Research/Projects/{name}.lean` or its submodules), run
+`scripts/verify`, and record it in `projects/{slug}/metadata.yaml`.
+-/
+
+public section
+
+namespace {exp_namespace}
+
+end {exp_namespace}
+
+end
+""", encoding="utf-8")
+
+    add_import(root / "Research.lean", namespace)
+    add_import(root / "Exploratory.lean", exp_namespace)
+    add_to_index(root / "projects" / "README.md", slug, args.title)
+
+    print(f"""Created project `{slug}`:
+  projects/{slug}/
+  Research/Projects/{name}.lean      (namespace {namespace})
+  Exploratory/{name}.lean            (namespace {exp_namespace})
+
+Next steps:
+  1. Record the original problem statement verbatim in projects/{slug}/problem.md.
+  2. Fill in projects/{slug}/metadata.yaml (field, MSC 2020 codes, research question).
+  3. Build:   lake build Research Exploratory
+  4. Verify:  scripts/verify
+""")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
