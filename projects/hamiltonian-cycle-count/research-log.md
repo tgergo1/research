@@ -84,3 +84,22 @@ approaches.
 - **Statement changes:** none.
 - **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
 - **Next steps:** the researcher's check of `proof.md`.
+
+## 2026-12-03 — Statement review of R1 to R4 set aside
+
+- **Goal:** make the record of formal verification match what the review of the same day
+  established.
+- **Work done:** the record of the review (`verification.md`) does not show that the definitions
+  used by the statements were read, which `VERIFICATION.md`, section 3, requires; the reply was
+  given fifteen seconds after the instructions. Asked how to proceed, the researcher chose to set
+  the review aside and review again later. The `statement_review` entries were removed from
+  `metadata.yaml` (they remain in commit `82a0756`); `formalization.state` of R1 to R4 returns to
+  `IN_PROGRESS`, and their status to `EXPLORATORY` (no proof candidate, see the previous entry).
+  The definitions to read are listed with their Lean source in `verification.md`. The README
+  files, the manuscript's section on formal verification and `CHANGELOG.md` were updated.
+- **Results:** R1 to R4 are no longer recorded as formally verified. Their Lean proofs and
+  fingerprints are unchanged and still pass `scripts/verify`.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** the researcher's review, reading the definitions in `verification.md`; then
+  `statement_review` entries in the researcher's own words and R1 to R4 back to `VERIFIED`.

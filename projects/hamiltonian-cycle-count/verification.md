@@ -3,12 +3,14 @@
 Formal verification record for this project, following
 [`VERIFICATION.md`](../../VERIFICATION.md).
 
-**State on 2026-12-03, after the statement review of that day.** R1 to R4 are recorded as
-`FORMALLY_VERIFIED`: their Lean proofs are in this repository and pass `scripts/verify`, and the
-researcher's review of the statement correspondence (`VERIFICATION.md`, section 3) is recorded
-for each of their declarations in `metadata.yaml`. The review was given on the correspondence at
-the end of this file, which the AI system that ported the code wrote; see "Statement review of
-2026-12-03" for its exact form. R5 and R6 are not raised: their Lean proofs exist only in an
+**State on 2026-12-03, after the statement review of that day was set aside.** No result is
+formally verified. R1 to R4 have complete Lean proofs in this repository that pass
+`scripts/verify`. A review of their statement correspondence was recorded on 2026-12-03 and set
+aside the same day at the researcher's request: its record does not show that the definitions
+were read, which `VERIFICATION.md`, section 3, requires (see "Statement review of 2026-12-03").
+The definitions to read are listed with their Lean source in "Definitions to read for the
+review of R1 to R4". R1 to R4 return to `VERIFIED` when a new review is recorded. R5 and R6 are
+not raised: their Lean proofs exist only in an
 external repository, on another Lean version, on top of an unreviewed development (section
 "R5 and R6" below), and have no declaration here that could be audited.
 
@@ -166,6 +168,11 @@ recorded separately.
 
 **Not covered.** R5 and R6 (no declaration in this repository), and the proofs in `proof.md`
 (the researcher's line-by-line check of them is not recorded).
+
+**Set aside (2026-12-03).** On the same day the researcher chose to set this review aside and
+to review again after reading the definitions: the `statement_review` entries were removed
+from `metadata.yaml` (they remain in the history of the repository, commit `82a0756`), and R1
+to R4 returned to `formalization.state: IN_PROGRESS`. The recorded fingerprints are unchanged.
 
 ## Definitions to read for the review of R1 to R4
 

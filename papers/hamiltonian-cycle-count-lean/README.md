@@ -13,8 +13,9 @@ repository (`count_machine`) removes that assumption; the paper mentions it in a
 
 **Where the proofs are.**
 
-- In this repository (Lean 4.36.0, pass `scripts/verify`, formally verified since the statement
-  review of 2026-12-03): the cancellation, the split of the
+- In this repository (Lean 4.36.0, pass `scripts/verify`; not formally verified, because the
+  statement review of 2026-12-03 was set aside pending a review that reads the definitions):
+  the cancellation, the split of the
   sign, the network and its value, and the arithmetic, in
   `Research/Projects/HamiltonianCycleCount/` (results R1 to R4 of the project).
 - Only in [tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time),
