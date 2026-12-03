@@ -2,38 +2,41 @@
 
 Paper (draft, December 2026): source [main.tex](main.tex), bibliography
 [references.bib](references.bib). Build with `make` (latexmk); the PDF is not committed.
-
-**Status in this repository (2026-12-03).** This draft was written before the repository had
-its present structure and has only been moved here. It does **not** yet meet the
-requirements of [`papers/README.md`](../README.md):
-
-- it has no project under `projects/`, and its Lean development is not in this repository
-  (it is in the repository named below, for Lean 4.33.1, and depends on a package of
-  `anthropics/formal-math`), so nothing in it is formally verified in the sense of
-  [`VERIFICATION.md`](../../VERIFICATION.md);
-- its bibliography has not been checked entry by entry against the sources under the rules
-  of this repository;
-- it uses the plain article class, and has no verification statement and no declaration on
-  the use of artificial intelligence in the form of the template. The work was done with an
-  AI system (Claude, Anthropic), which also drafted the paper.
-
-The only changes made in the move are the file name (`paper.tex` became `main.tex`) and the
-Makefile of the template.
+Project: [`projects/hamiltonian-cycle-count`](../../projects/hamiltonian-cycle-count/).
 
 **Result.** A Lean 4 proof, without `sorry` and with only the axioms `propext`,
 `Classical.choice`, `Quot.sound`, that one deterministic query machine counts the directed
 Hamiltonian cycles of every digraph on n vertices with degrees at most Δ within
-2^(C Δ n/√log n) · τ operations, τ being the cost of one query to the tables of a network.
-The proof composes Lemma 8 and the clique recursion of Anthropic's formalised ETH paper
-([anthropics/formal-math](https://github.com/anthropics/formal-math), `eth/`, commit 487d559)
-with a cancellation over cycle covers, a lemma that splits the sign of a permutation between
-clusters, and a network whose value is the count.
+2^(C Δ n/√log n) · τ operations, **in a cost model where each query to the tables of a network
+costs τ and computing the tables costs nothing**. A later Lean proof in the same external
+repository (`count_machine`) removes that assumption; the paper mentions it in a remark only.
 
-**Where the proofs are.** [tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time),
-folder `lean/rounds` (`Rounds/CycleCount.lean`, `NetworkLevel.lean`, `HamNetwork.lean`,
-`Rounds/CountArith.lean`, `TheoremF.lean`; main theorem `Rounds.TheoremF.count_ham_cycles`).
-The research notes behind it are `papers/hamiltonian-cycle-count.md` there.
+**Where the proofs are.**
 
-**Not new, and caveats.** The statement was published first by Wu and Wang (arXiv 2611.02548)
-from a different, unverified hypothesis. The ETH paper's mathematics has not been reviewed by a
-person; the table lookups are an oracle; the bound is galactic. All four are stated in the paper.
+- In this repository (Lean 4.36.0, pass `scripts/verify`, formally verified since the statement
+  review of 2026-12-03): the cancellation, the split of the
+  sign, the network and its value, and the arithmetic, in
+  `Research/Projects/HamiltonianCycleCount/` (results R1 to R4 of the project).
+- Only in [tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time),
+  `lean/rounds` (Lean 4.33.1): the composition with the ETH development and the main theorem
+  `Rounds.TheoremF.count_ham_cycles` (R5), and `Rounds.CountMachine.count_machine` (R6). They
+  import about 1,050 modules of `eth/` of [anthropics/formal-math](https://github.com/anthropics/formal-math)
+  (commit 487d559), which is built with another Lean and Mathlib and cannot be a dependency of
+  this repository. See the project's `verification.md` for the rebuild of 2026-12-03.
+
+**Caveats, all stated in the paper.**
+
+- The foundation is unreviewed: the ETH paper ("A 2^o(n) Time Algorithm for 3-SAT", Claude,
+  Anthropic, 2026) claims to refute ETH, and neither it nor the definitions of its Lean
+  development have been reviewed by a person. The paper does not use the ETH claim, but the
+  main theorem is stated in the development's definitions.
+- Not new: the running-time statement is Corollary 1 of M. Wu and M. Wang, arXiv:2611.02548,
+  from a different, unverified hypothesis.
+- The claim that no such bound had been machine-checked before is now backed only by a short,
+  recorded search (project `background.md`) and is phrased as "we did not find one".
+- The bound is galactic.
+
+**Still missing before submission** (requirements of [`papers/README.md`](../README.md)):
+the template's `amsart` class, author block with ORCID, MSC codes and keywords; the
+researcher's line-by-line check of the proofs; an archived version. The bibliography entries were checked on 2026-12-03 only for Wu–Wang, IsaGraphLib and
+the formal-math repository; the classical references were not re-checked at the source.

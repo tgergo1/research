@@ -7,6 +7,7 @@ module
 
 public import Research
 public import Exploratory.HamiltonianCyclesMod4
+public import Exploratory.HamiltonianCycleCount
 
 /-!
 # Exploratory library

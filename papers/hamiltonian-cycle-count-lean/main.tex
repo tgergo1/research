@@ -61,21 +61,27 @@
 \maketitle
 
 \begin{abstract}
-We give a Lean~4 proof, with no gaps, that one deterministic algorithm computes the number of
-Hamiltonian cycles of every directed graph on $n$ vertices with in- and out-degrees at most
-$\Delta$ within $2^{C\Delta n/\sqrt{\log n}}\cdot\tau$ operations. Here $\tau$ is the cost of one
-lookup in the tables of a network that the algorithm queries. The proof rests on the Lean
-development that accompanies the paper ``A $2^{o(n)}$ time algorithm for 3-SAT'' (Claude,
-Anthropic, 2026). From that development we use only two theorems: its grouping lemma for tensor
-networks with integer tables, and its recursive algorithm for cliques. We add three things.
+We give a Lean~4 proof, without \lean{sorry} and with the standard axioms only, that one
+deterministic algorithm computes the number of Hamiltonian cycles of every directed graph on $n$
+vertices with in- and out-degrees at most $\Delta$ within $2^{C\Delta n/\sqrt{\log n}}\cdot\tau$
+operations. This bound is in a cost model in which every lookup in the tables of a network that
+the algorithm queries costs $\tau$ operations; the cost of computing those tables is not part of
+the theorem. (A later formal proof, on one Turing machine that counts every step, removes this
+assumption; see Remark~\ref{rem:machine}.) The proof rests on the Lean development that
+accompanies the paper ``A $2^{o(n)}$ time algorithm for 3-SAT'' (Claude, Anthropic, 2026). That
+paper claims to refute the Exponential Time Hypothesis; to our knowledge neither the paper nor the
+definitions of its development have been reviewed by a person, and our result is only as
+meaningful as those definitions. We do not use the claim about ETH. From the development we use
+only two theorems: its grouping lemma for tensor networks with integer tables, and its recursive
+algorithm for cliques. We add three things.
 The first is a cancellation over cycle covers that leaves exactly the covers by a single cycle.
 The second is an elementary lemma that splits the sign of a permutation into one factor per
 cluster of vertices and one factor per pair of clusters, each pair needing only $g$ parity bits
 from each side. The third is a network built from these whose value is the number of
-Hamiltonian cycles. The statement itself is not new: Wu and Wang derived it, for sparse graphs,
-from a theorem of a different preprint. What is new is the derivation from a formalised
-foundation, and the fact that the whole chain, from the cancellation to the final operation
-bound, is checked by Lean's kernel. The development uses only the axioms \lean{propext},
+Hamiltonian cycles. The statement itself is not new: Wu and Wang derived it, in a degree-free form, from a
+theorem of a different preprint that they assume. What we add is the derivation from a
+formalised foundation, with the whole chain, from the cancellation to the final operation bound,
+checked by Lean's kernel relative to the definitions of that foundation. The development uses only the axioms \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. In the same development we also formalise
 Ryjáček's local completion for claw-free graphs, a sign-refined form of Smith's theorem for
 cubic graphs, and several consequences of the two Anthropic papers for Hamiltonian cycles.
@@ -92,8 +98,11 @@ no $2^{o(n)}$ algorithm would exist for Hamiltonicity of sparse graphs.
 
 In 2026 Anthropic published a paper by Claude, ``A $2^{o(n)}$ time algorithm for 3-SAT''~\cite{claude-eth},
 together with a Lean~4 development that proves its main theorem on Mathlib's Turing machines.
-The main theorem is a deterministic algorithm that counts the satisfying assignments of
-$k$-CNF formulas, and it refutes ETH. The core of the paper is not about formulas. It is a
+Its main theorem is a deterministic algorithm that counts the satisfying assignments of
+$k$-CNF formulas, and the paper claims that this refutes ETH. To our knowledge, neither the paper
+nor the definitions of its Lean development (in particular its machine model and cost model) have
+been reviewed by a person, so we do not treat that claim as established, and nothing in this paper
+depends on it. The core of the paper is not about formulas. It is a
 \emph{grouping lemma} that evaluates tensor networks with integer tables, together with a
 recursive algorithm for \emph{cliques}. A network on $g$ nodes is a sum over all choices of one
 setting per node of a product of node tables and pairwise tables.
@@ -114,18 +123,31 @@ It does so within
   T \;\le\; 2^{\,C\Delta n/\sqrt{\log_2 n}}\cdot \tau
 \]
 operations, where every query to the tables of the network of Section~\ref{sec:network} costs
-$\tau$ operations.
+$\tau$ operations. ``Query machine'', ``polynomial-time'' and ``operations'' are in the sense of
+the definitions of the ETH development (Section~\ref{sec:eth}).
 \end{theorem}
+
+\begin{remark}[Without the oracle]\label{rem:machine}
+Theorem~\ref{thm:main} does not count the cost of computing the table entries. After this paper
+was drafted, the same project proved in Lean a version without that assumption,
+\lean{Rounds.CountMachine.count\_machine}~\cite{hamrepo}: one Turing machine (Mathlib's
+\lean{Turing.TM2ComputableAux}, finite alphabets) that, started on the word $1^n0\,1^\Delta0$
+followed by the adjacency matrix, halts within $\lfloor 2^{C\Delta n/\sqrt{\log_2 n}}\rfloor$
+steps with the number of directed Hamiltonian cycles in binary, for all $n\ge n_0$. There every
+step is counted, including reading the input and computing every table entry. It rests on the same
+ETH development, and it is not described further in this paper.
+\end{remark}
 
 The permutations counted are exactly the directed Hamiltonian cycles. An undirected graph is
 read as having both arcs for every edge, and then the count is twice the number of Hamiltonian
 cycles when $n\ge3$. That last identity is not formalised.
 
 \paragraph{What is and is not new.}
-The statement is not new. Wu and Wang~\cite{wu-wang} count the directed Hamilton cycles of a
-graph with $n$ vertices and $m$ arcs in time $2^{O(s/\sqrt{\log s})}$, where
-$s=n(1+\log(1+m/n))$. They assume Theorem~D.1 of OpenAI's preprint ``The Exponential Time
-Hypothesis is False''~\cite{openai-eth}, a theorem on tensor networks with ring entries. Their
+The statement is not new. Wu and Wang~\cite[Corollary~1]{wu-wang} count the directed Hamilton
+cycles of a graph with $n$ vertices and $m$ arcs in time
+$\mathrm{poly}(n+m)\,2^{O(s/\sqrt{\log(s+2)})}$, where $s=n(1+\log_2(1+m/n))$. They assume
+Theorem~D.1 of OpenAI's preprint ``The Exponential Time Hypothesis is False''~\cite{openai-eth}, a
+theorem on Boolean tensor networks with ring entries. Their
 encoding uses the same cancellation as our Lemma~\ref{lem:cancel}, which they attribute to
 Staples~\cite{staples}. Our contributions are these:
 \begin{enumerate}
@@ -133,29 +155,40 @@ Staples~\cite{staples}. Our contributions are these:
   machine-checked, instead of from an unverified hypothesis.
 \item Lemma~\ref{lem:split}, an elementary identity for the number of inversions of a
   permutation over interval clusters. It is what makes the cancellation fit the interface of
-  the grouping lemma: each pair of clusters needs only $g$ parity bits from each side. We did
-  not find it stated in this form. It is close in spirit to the parity bookkeeping of fermionic
-  tensor networks.
-\item A complete Lean proof. It covers the cancellation, the split, the network and its value,
-  the size parameters, the composition with the grouping lemma and the clique algorithm, the
-  choice of level, and the arithmetic that turns the explicit bound into
-  $2^{C\Delta n/\sqrt{\log n}}$.
+  the grouping lemma: each pair of clusters needs only $g$ parity bits from each side. We have
+  not searched the literature for it; it is elementary and may well be known. It is close in
+  spirit to the parity bookkeeping of fermionic tensor networks.
+\item A Lean proof without \lean{sorry}. It covers the cancellation, the split, the network
+  and its value, the size parameters, the composition with the grouping lemma and the clique
+  algorithm, the choice of level, and the arithmetic that turns the explicit bound into
+  $2^{C\Delta n/\sqrt{\log n}}$. It is complete relative to the ETH development and to the cost
+  model of Theorem~\ref{thm:main}.
 \end{enumerate}
-As far as we know, no running-time bound below $2^{n}$ for exactly counting Hamiltonian cycles
-has been machine-checked before.
+A short literature search (web searches on machine-checked running-time bounds for Hamiltonian
+cycle and travelling-salesman algorithms in Lean, Isabelle and Coq, the abstract of a recent
+library of verified graph algorithms~\cite{isagraphlib}, and the contents of the formal-math
+repository; recorded with dates and queries in the project file \texttt{background.md}
+of~\cite{researchrepo}) found no earlier machine-checked running-time bound below $2^n$ for
+exactly counting Hamiltonian cycles. The search was not systematic, and we do not claim priority.
 
 \paragraph{Caveats.}
 We state these up front because they bound what the theorem says.
 \begin{itemize}
-\item \emph{The foundation is unreviewed mathematics.} The Anthropic development builds, and on
-  our side passes two independent kernels (Lean's and \texttt{nanoda}) with the three standard
-  axioms. The mathematics of the ETH paper has, to our knowledge, not been checked by a person.
-  We use its theorems as Lean statements, and we read those statements against the paper. A
-  reader has to do the same for the statements we import (Section~\ref{sec:trust}).
+\item \emph{The foundation is unreviewed.} The ETH paper claims to refute ETH. To our
+  knowledge, neither that paper nor its Lean development has been reviewed by a person. The
+  development builds, and on our side its two headline theorems passed two independent kernels
+  (Lean's and \texttt{nanoda}) with the three standard axioms. Kernel checking shows that the
+  Lean statements follow from the Lean definitions; it does not show that the definitions of
+  machines, costs and networks mean what the paper says. Our Theorem~\ref{thm:main} is stated in
+  those definitions, so it inherits this gap. We read the statements we import against the paper,
+  and a reader has to do the same (Section~\ref{sec:trust}). We do not use, and do not endorse,
+  the claim that ETH is false.
 \item \emph{The tables are an oracle.} The bound counts the machine's own steps plus $\tau$ for
-  each table lookup. This is exactly how the development states its grouping lemma. Each entry
-  of our tables is computable in time polynomial in $n$, which makes the true running time
-  $2^{O(\Delta n/\sqrt{\log n})}$. That computability is not formalised.
+  each table lookup, and nothing for computing the tables. This is exactly how the development
+  states its grouping lemma. Each entry of our tables is computable in time polynomial in $n$,
+  which makes the true running time $2^{O(\Delta n/\sqrt{\log n})}$; within
+  Theorem~\ref{thm:main} that computability is not formalised. Remark~\ref{rem:machine} gives a
+  later formal version in which it is.
 \item \emph{The bound is galactic.} The constant $C$ is explicit in terms of the development's
   constants, which are not explicit. Like every bound derived from the ETH paper, this one beats
   brute force only for inputs far larger than anything that can be written down. The result is
@@ -176,7 +209,9 @@ project.
 \section{What is used from the Anthropic development}\label{sec:eth}
 
 All references are to the folder \texttt{eth/} of \url{https://github.com/anthropics/formal-math}
-at commit \texttt{487d559}, built with Lean~4.33.1 and Mathlib \texttt{0df444a3}.
+at commit \texttt{487d559}, built with Lean~4.33.1 and Mathlib \texttt{0df444a3}. The statements
+below are theorems of that development, checked by Lean's kernel; the informal versions in its
+paper have, to our knowledge, not been reviewed by a person.
 
 \begin{definition}[Network; \lean{Eight.SecNetworks.Net}, \lean{Net.Is}]\label{def:net}
 A network on the node set $\{0,\dots,g-1\}$ consists of the following data.
@@ -407,12 +442,28 @@ proof.
 
 \section{The formal development}\label{sec:formal}
 
-The code is in the repository~\cite{hamrepo}, folders \texttt{lean/rounds} (Lean~4.33.1,
-Mathlib \texttt{0df444a3}, requiring \texttt{eth/} of formal-math at \texttt{487d559}) and
-\texttt{lean/rounds-vp} (the same, requiring \texttt{vp-vnp/}). The two formal-math packages
-cannot share a Lake workspace, because both define modules named \lean{Solution},
+The code is in two places.
+\begin{itemize}
+\item The parts that do not depend on the ETH development are in the research
+  repository~\cite{researchrepo}, project \texttt{hamiltonian-cycle-count}, Lean modules
+  \lean{Research.Projects.HamiltonianCycleCount.*} on Lean~4.36.0 and Mathlib~v4.36.0: the
+  cancellation and the split (\lean{CycleCount}), the network and its value (\lean{HamNetwork},
+  stated with a copy of Definition~\ref{def:net} in \lean{Network}), and the arithmetic
+  (\lean{CountArith}). They pass that repository's verification gate (build with warnings as
+  errors, source scan, axiom audit, kernel replay with \lean{leanchecker}).
+\item The composition with the ETH development and Theorem~\ref{thm:main} itself
+  (\lean{NetworkLevel.lean}, \lean{TheoremF.lean}) are only in the repository~\cite{hamrepo},
+  folder \texttt{lean/rounds} (Lean~4.33.1, Mathlib \texttt{0df444a3}, requiring \texttt{eth/} of
+  formal-math at \texttt{487d559}), and so is the machine of Remark~\ref{rem:machine}. They cannot
+  be moved into the research repository: they import about 1{,}050 modules of the ETH
+  development, which is built with another Lean and Mathlib and is not a dependency of that
+  repository's Lake package.
+\end{itemize}
+The folder \texttt{lean/rounds-vp} of~\cite{hamrepo} (requiring \texttt{vp-vnp/}) holds the
+results of Section~\ref{sec:other} that use the VP\,$\ne$\,VNP paper. The two formal-math
+packages cannot share a Lake workspace, because both define modules named \lean{Solution},
 \lean{Challenge} and \lean{Paper.*}. Table~\ref{tab:files} lists the files of the Hamiltonian
-count.
+count in~\cite{hamrepo}.
 
 \begin{table}[ht]
 \centering
@@ -434,7 +485,8 @@ File & Lines & Content \\
 
 \paragraph{Axioms.}
 Every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, as
-\lean{\#print axioms} reports. No file contains \lean{sorry}.
+\lean{\#print axioms} reports. No file contains \lean{sorry}. Both developments were rebuilt from
+the published sources on 3~December 2026 (Section~\ref{sec:repro}).
 
 \paragraph{Building.}
 \lean{lake build NetworkLevel} compiles the needed part of the ETH development, about
@@ -475,8 +527,9 @@ The same Lean projects formalise, without \lean{sorry} and with the standard axi
   (\lean{even\_card\_left\_even}, \lean{even\_card\_left\_odd}, \lean{smith\_of\_regular}).
 \item \textbf{Parity of Hamiltonian cycles as a CNF.} A 3-CNF with $O(n)$ variables whose number
   of models is congruent modulo 2 to the number of Hamiltonian cycles through prescribed edges.
-  With the main theorem of~\cite{claude-eth}, one machine finds a second Hamiltonian cycle of a
-  cubic graph with $\lceil\log_2(n-2)\rceil+n$ such counts (\lean{Unconditional.theoremA}).
+  With the main theorem of~\cite{claude-eth} in its formalised (kernel-checked, unreviewed) form,
+  one machine finds a second Hamiltonian cycle of a cubic graph with $\lceil\log_2(n-2)\rceil+n$
+  such counts (\lean{Unconditional.theoremA}).
 \item \textbf{A projection to the Hamiltonian cycle polynomial.} From the circuit lower bound
   of~\cite{claude-vpvnp}, the polynomial counting Hamiltonian cycles of $K_{4m}$ through one edge
   needs more than $m^{c(\log m)^{1/3}}$ gates over every field
@@ -485,7 +538,9 @@ The same Lean projects formalise, without \lean{sorry} and with the standard axi
 
 \section{Limitations and further work}
 
-Four items remain unformalised.
+When this paper was drafted, four items remained unformalised. The first three have since been
+formalised in~\cite{hamrepo} (Remark~\ref{rem:machine} for the first), on the same foundation; they
+are not described in this paper.
 \begin{itemize}
 \item Procedures that compute the tables of $\mathcal N$ in polynomial time, in the
   development's machine model. With them the bound would hold with $\tau$ polynomial in $n$.
@@ -496,12 +551,32 @@ Four items remain unformalised.
   connected to Mathlib's \lean{SimpleGraph.Walk.IsHamiltonianCycle}.
 \item The running time of the second-cycle search as one composed machine.
 \end{itemize}
-Dense graphs remain open by this route, as they do in~\cite{wu-wang}.
+Dense graphs remain open by this route, as they do in~\cite{wu-wang}. The foundation itself
+needs review by people: until the ETH paper and the definitions of its development have been
+checked, Theorem~\ref{thm:main} is a theorem about those definitions, not an established fact
+about the complexity of counting Hamiltonian cycles.
 
-\section*{Acknowledgements}
-The mathematics and the Lean proofs were developed in collaboration with Claude (Anthropic),
-which also drafted this paper. The ETH development by Claude (Anthropic) is the foundation of
-the result.
+\section*{Formal verification and reproducibility}
+Formally verified in the sense of the research repository~\cite{researchrepo} (Lean~4.36.0;
+kernel-checked Lean proofs that pass its verification gate, and a recorded review of the
+statements by the author): Lemmas~\ref{lem:cancel}
+and~\ref{lem:split} (\lean{CycleCount.signed\_sum}, \lean{inv\_split},
+\lean{signed\_sum\_clusters}), Lemma~\ref{lem:network} (\lean{HamNetwork.hamNet\_value},
+\lean{hamNet\_is}, \lean{hamNet\_U}, \lean{hamNet\_is\_deg}, with a copy of
+Definition~\ref{def:net}) and the arithmetic (\lean{CountArith.arith}), all in the namespace
+\lean{Research.Projects.HamiltonianCycleCount}. The author's review of the correspondence between these formal statements and the informal ones
+was recorded on 3~December 2026; it accepted a correspondence drafted by an AI system, as the
+repository's file \texttt{verification.md} states. Theorem~\ref{thm:main} and
+Remark~\ref{rem:machine} are proved in Lean only in~\cite{hamrepo}, on top of the unreviewed ETH
+development. No archived version exists yet.
+
+\section*{Use of artificial intelligence}
+The mathematics, the Lean proofs and the first draft of this paper were produced by Claude
+(Anthropic), an AI system, at the author's request; the author chose the direction. The written
+proofs have not yet been checked line by line by the author. The ETH development on which the
+result rests was also produced by Claude (Anthropic). The contributions are recorded in the
+project file \texttt{ai-contributions.md} of~\cite{researchrepo}. AI systems are not authors of
+this paper.
 
 \bibliographystyle{plain}
 \bibliography{references}
@@ -529,14 +604,23 @@ theorem count_ham_cycles :
         (T : ℝ) ≤ 2 ^ ((C : ℝ) * ((Δ : ℝ) * n) / √(Real.logb 2 n)) * τ
 \end{Verbatim}
 
-\section{Reproducing the build}
+\section{Reproducing the build}\label{sec:repro}
+The parts in the research repository (Lean~4.36.0):
+\begin{Verbatim}[fontsize=\small]
+git clone https://github.com/tgergo1/research
+cd research
+lake exe cache get
+scripts/verify              # build, source scan, axiom audit, replay
+\end{Verbatim}
+Theorem~\ref{thm:main} and Remark~\ref{rem:machine} (Lean~4.33.1):
 \begin{Verbatim}[fontsize=\small]
 git clone https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time
 cd hamiltonian-cycle-in-polynomial-time/lean/rounds
 lake exe cache get          # Mathlib 0df444a3
 lake build                  # Rounds: Lemmas 4, 5, the arithmetic, ...
-lake env lean Axioms.lean   # axioms of the main results
 lake build NetworkLevel     # Lemma 6 and Theorem 1 (builds parts of eth/)
+lake build CountMachine     # Remark 2
+lake env lean Axioms.lean   # axioms of the main results
 \end{Verbatim}
 
 \end{document}

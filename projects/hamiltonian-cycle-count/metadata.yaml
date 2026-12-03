@@ -1,0 +1,267 @@
+# Authoritative metadata for this project. Validated by scripts/verify against
+# schemas/project-metadata.schema.json. Status values and the evidence they require
+# are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
+# evidence does not support.
+#
+# Note on the statuses below (2026-12-03). R1 to R4 have complete Lean proofs in this
+# repository that pass scripts/verify, and the researcher's review of their statement
+# correspondence is recorded (statement_review); they are FORMALLY_VERIFIED. The review was
+# given on a correspondence prepared by an AI system in verification.md (see its section
+# "Statement review of 2026-12-03"). R5 and R6 have complete Lean proofs only in the external
+# repository tgergo1/hamiltonian-cycle-in-polynomial-time, on top of the unreviewed eth/
+# development of anthropics/formal-math; they have no declaration in this repository and stay
+# FORMALIZATION_IN_PROGRESS. No result is PROOF_CANDIDATE on the strength of proof.md: the
+# researcher's line-by-line check of the written proofs is not recorded.
+schema_version: 1
+id: hamiltonian-cycle-count
+title: "Counting Hamiltonian cycles through the grouping lemma of a formalised ETH development"
+lean_namespace: Research.Projects.HamiltonianCycleCount
+created: 2026-12-03
+researchers:
+  - name: "Gergely Várhelyi-Tóth"
+    orcid: 0009-0008-5899-6484
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    role: "principal investigator"
+field: "graph algorithms"
+msc2020:                        # Mathematics Subject Classification 2020 codes
+  primary: ["68R10"]
+  secondary: ["05C45", "05C30", "68Q25", "68V15"]
+keywords:
+  - "Hamiltonian cycle"
+  - "exact counting"
+  - "exponential time hypothesis"
+  - "tensor network"
+  - "formal verification"
+  - "Lean 4"
+research_question: "Can the number of Hamiltonian cycles of a sparse directed graph be computed in time 2^O(n/sqrt(log n)) from the grouping lemma and clique recursion of the formalised ETH development of anthropics/formal-math, with the whole derivation checked in Lean?"
+origin: original-question
+status: ACTIVE
+ai_involvement: material
+results:
+  - id: R1
+    title: "Cancellation over cycle covers: a signed sum over cycle covers and invariant vertex sets counts the single-cycle covers"
+    kind: lemma
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r1
+    proof_ref: proof.md#proof-of-r1
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum
+          role: main
+          statement_fingerprint: sha256:318afd0c149872d55b3196096162e3389b88e1b985d03099543732b8c4efd3a5
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R1: for V finite, linearly ordered, with decidable equality, any relation Adj and root r, the sum over permutations σ with Adj v (σ v) for all v, and over U in invSets σ r (r ∉ U, σ maps U into U), of wt σ U = (-1)^(|U| + |invU σ U|) equals the number of such σ with σ.SameCycle r v for all v. invU σ U is the set of inversions of σ restricted to U. No hypotheses beyond the types. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+        - name: Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_weighted
+          role: auxiliary
+          statement_fingerprint: sha256:daf87ae1effd059d50bc70c4160ff003e17c7a425659d7ec7166c1c1754de7c9
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The weighted form of R1: with a factor w σ for any w : Perm V → ℤ, the same sum equals the sum of w σ over the single-cycle covers. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+        - name: Research.Projects.HamiltonianCycleCount.CycleCount.sign_eq_inv
+          role: auxiliary
+          statement_fingerprint: sha256:d797b147a63117750ec7a14688978ee032a1f10d988c62c5d62a0717d4f9c58a
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "On a finite linear order, sign σ = (-1)^|invs σ|, invs σ the pairs i < j with σ j < σ i: the classical fact used in R1. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence was recorded on 2026-12-03 (statement_review); it was given on a correspondence prepared by an AI system, see verification.md."
+    novelty:
+      assessment: KNOWN
+      literature_search:
+        date: 2026-12-03
+        sources:
+          - "arXiv:2611.02548v1 (M. Wu, M. Wang), HTML version, Section 8 and Appendix E.1, read on 2026-12-03"
+        notes: "Not a search: the identity was found in the prior work on the same problem. Staples (2017) was not seen."
+      prior_work:
+        - "The cancellation over cycle covers with signed cycles is used by M. Wu and M. Wang, arXiv:2611.02548v1, Appendix E.1, who attribute it to G. S. Staples, Int. J. Theor. Phys. 56 (2017) 3923-3934 (Staples not seen); the identity sign = (-1)^(number of inversions) is classical"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+  - id: R2
+    title: "The number of inversions splits into local terms and pairwise products over interval clusters"
+    kind: lemma
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r2
+    proof_ref: proof.md#proof-of-r2
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.HamiltonianCycleCount.CycleCount.inv_split
+          role: main
+          statement_fingerprint: sha256:46471d5ea995b7c3d0dc33bcec2677e030a950f54b3764bf5e4ccde66e195216
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R2: for cl : V → Fin g monotone (clusters are intervals) and a finite arc set A, |invA A| = Σ_a loc cl A a + Σ_{a<b} Σ_{c>d} N cl A a c · N cl A b d, with invA, N and loc as in results.md. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+        - name: Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_clusters
+          role: auxiliary
+          statement_fingerprint: sha256:9b42c6fab7a8385ddf4472f1fbf1cc7b6cc9cc961733d8c01c43a0e20edfab24
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R1 with the exponent rewritten by R2 for D = arcs σ U = {(v, σ v) : v ∈ U}; the combined identity of results.md, R2. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence was recorded on 2026-12-03 (statement_review); it was given on a correspondence prepared by an AI system, see verification.md."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+  - id: R3
+    title: "The Hamiltonian network: a network in the sense of Definition 2 of the ETH paper whose value is the number of directed Hamiltonian cycles"
+    kind: lemma
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r3
+    proof_ref: proof.md#proof-of-r3
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_value
+          role: main
+          statement_fingerprint: sha256:992da871a519a84dec55dcf63ecfd7a0efa4873f219739ba18f14d31c3b0c6ec
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States the value part of R3: for cl : Fin n → Fin g monotone, A : Finset (Fin n × Fin n) and r : Fin n, the value of hamNet cl A r (the copy of the ETH paper's Z, module Network) equals the number of σ : Perm (Fin n) with (v, σ v) ∈ A and σ.SameCycle r v for all v, i.e. the directed Hamiltonian cycles of A for n ≥ 2. The network is defined in HamNetwork.lean as in Section 5 of the manuscript; it is stated with the copy of Definition 2, not with the original. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+        - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is
+          role: auxiliary
+          statement_fingerprint: sha256:806a7e2a1ba81a5d38dafaa24a8fdde1a9628c45825a8fba0132aea503f5c10f
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R3: hamNet cl A r is a network with parameters hamP cl A and B = 1 in the sense of the copy of Definition 2 (Net.Is, all but the procedures (iii)). Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+        - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_U
+          role: auxiliary
+          statement_fingerprint: sha256:a2d4a5b985d253979aaaca62addc9ba8ee186ff43250862ddd34e034e7a2bc3a
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R3: the total U of hamNet cl A r is at most 4|A| + g³. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+        - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is_deg
+          role: auxiliary
+          statement_fingerprint: sha256:0b334db767d3a739352dd0ecd65bd0b93953deaf9a46ef9f909087012322e0a0
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R3: under in- and out-degrees at most Δ and clusters of at most s vertices, hamNet cl A r is a network with P = (6Δ+1)s + g² + 1 and B = 1. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence was recorded on 2026-12-03 (statement_review); it was given on a correspondence prepared by an AI system, see verification.md. R3 is stated with a copy of Definition 2 of the ETH development (module Network), not with the original definition."
+    novelty:
+      assessment: UNASSESSED
+      prior_work:
+        - "M. Wu and M. Wang, arXiv:2611.02548v1, Section 4 and Appendix E.1, encode Hamilton cycles in scalar tensor networks with a different encoding (selected-port compression); not compared in detail"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+  - id: R4
+    title: "The arithmetic of the running-time bound"
+    kind: lemma
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r4
+    proof_ref: proof.md#proof-of-r4
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.HamiltonianCycleCount.CountArith.arith
+          role: main
+          statement_fingerprint: sha256:efa49bc2a1e2bc2bac17d0ab51f4980e06facdae3de353ac4e4a4600db7461f1
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R4: the real inequality bounding the explicit cost of the grouping lemma at the chosen level by 2^(cst C₀ C₁ E · Δn/√(log₂ n)) τ, under the hypotheses established in TheoremF.lean of the external repository (2 ≤ K, K^25 ≤ n ≤ K^(25 C₀), g = 3K⁸, gP ≤ 29Δn, U ≤ 18Δn, the bounds on L, B', e). Lean conventions: Real.logb 2, √, ⌈·⌉₊. Basis of the review: the correspondence prepared by an AI system in verification.md, accepted by the researcher on 2026-12-03 (see verification.md, 'Statement review of 2026-12-03', for its form)."
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence was recorded on 2026-12-03 (statement_review); it was given on a correspondence prepared by an AI system, see verification.md."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+  - id: R5
+    title: "Theorem F: one query machine counts the directed Hamiltonian cycles of digraphs with degrees at most Delta within 2^(C Delta n / sqrt(log2 n)) tau operations, tau the cost of one table query"
+    kind: theorem
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r5
+    proof_ref: proof.md#proof-of-r5
+    assumptions: 
+      - "Cost model of the formal statement: every query to the tables of the network costs tau operations (oracle model); the cost of computing the tables is not counted. A version without this assumption is R6."
+      - "The proof uses two theorems of the eth/ development of anthropics/formal-math (ExplicitCost.groupingExplicit and CountedInstance.theRecursionMeetsTheHypothesis). They are kernel-checked, but the definitions they are stated with (QueryMachine, Within, netOracle, groupingData, groupingInput, PolyTimeSteps) and the paper they formalise have not been reviewed by a person."
+    formalization:
+      state: IN_PROGRESS
+      declarations: []
+      additional_axioms: []
+      notes: "The formal proof of the final theorem is NOT in this repository. It is Rounds.TheoremF.count_ham_cycles in tgergo1/hamiltonian-cycle-in-polynomial-time (lean/rounds, library NetworkLevel), on Lean 4.33.1 and Mathlib 0df444a3, and it imports the eth/ development of anthropics/formal-math (commit 487d559, about 1,050 modules). It cannot be built in this Lake package (other Lean and Mathlib versions; formal-math is not a dependency here, and adding it would change the verification infrastructure). Only its graph-theoretic and arithmetic parts (R1 to R4) are ported. See verification.md for the build of the external proof."
+    novelty:
+      assessment: KNOWN
+      literature_search:
+        date: 2026-12-03
+        sources:
+          - "Web search, 2026-12-03: formally verified Held-Karp / Hamiltonian cycle running time in Isabelle, Coq or Lean; machine-checked running time of exponential algorithms for counting Hamiltonian cycles; Isabelle AFP dynamic programming for the travelling salesman problem; Lean formalisation of exact exponential algorithms"
+          - "arXiv:2611.20039 (Abdulaziz, Ammer, Lammich, Rimpapa, IsaGraphLib), abstract read: no Hamiltonian cycle or TSP algorithm"
+          - "github.com/anthropics/formal-math at 6bb031d (2026-12-02): file names and README searched for Hamiltonian; only vp-vnp/ (circuit lower bound for the Hamiltonian cycle polynomial) mentions it"
+        notes: "The running-time statement is known (prior_work). The search concerned only the question whether such a bound had been machine-checked before; it found none, but it was a short web search, not a systematic review, so no priority is claimed."
+      prior_work:
+        - "M. Wu and M. Wang, Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally, arXiv:2611.02548v1 (2 November 2026), Corollary 1 (Section 8): directed Hamilton cycles counted in poly(n+m) 2^O(s/sqrt(log(s+2))), s = n(1+log2(1+m/n)), assuming their Hypothesis 1 (Theorem D.1 of OpenAI's preprint 'The Exponential Time Hypothesis is False')"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+  - id: R6
+    title: "Theorem F on one Turing machine: all steps counted, including reading the input and computing every table entry"
+    kind: theorem
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r6
+    proof_ref: proof.md#proof-of-r6
+    assumptions: 
+      - "The proof uses the eth/ development of anthropics/formal-math, as in R5; its machine model (Mathlib Turing machines with the development's step counting) has not been reviewed by a person."
+    formalization:
+      state: IN_PROGRESS
+      declarations: []
+      additional_axioms: []
+      notes: "Not in this repository. Rounds.CountMachine.count_machine in tgergo1/hamiltonian-cycle-in-polynomial-time (lean/rounds, library CountMachine, Lean 4.33.1), proved after the manuscript papers/hamiltonian-cycle-count-lean was drafted. It needs the eth/ development, like R5, and cannot be built in this Lake package. See verification.md for the build."
+    novelty:
+      assessment: KNOWN
+      literature_search:
+        date: 2026-12-03
+        sources:
+          - "Web search, 2026-12-03: formally verified Held-Karp / Hamiltonian cycle running time in Isabelle, Coq or Lean; machine-checked running time of exponential algorithms for counting Hamiltonian cycles; Isabelle AFP dynamic programming for the travelling salesman problem; Lean formalisation of exact exponential algorithms"
+          - "arXiv:2611.20039 (Abdulaziz, Ammer, Lammich, Rimpapa, IsaGraphLib), abstract read: no Hamiltonian cycle or TSP algorithm"
+          - "github.com/anthropics/formal-math at 6bb031d (2026-12-02): file names and README searched for Hamiltonian; only vp-vnp/ (circuit lower bound for the Hamiltonian cycle polynomial) mentions it"
+        notes: "The running-time statement is known (prior_work). The search concerned only the question whether such a bound had been machine-checked before; it found none, but it was a short web search, not a systematic review, so no priority is claimed."
+      prior_work:
+        - "M. Wu and M. Wang, Counting Feedback Vertex Sets of All Sizes in Subexponential Time, Conditionally, arXiv:2611.02548v1 (2 November 2026), Corollary 1 (Section 8): directed Hamilton cycles counted in poly(n+m) 2^O(s/sqrt(log(s+2))), s = n(1+log2(1+m/n)), assuming their Hypothesis 1 (Theorem D.1 of OpenAI's preprint 'The Exponential Time Hypothesis is False')"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+open_questions:
+  - "A version of R5 and R6 for dense graphs (named open also by Wu and Wang)."
+known_limitations:
+  - "R5 and R6 are formalised only outside this repository, on Lean 4.33.1, on top of the eth/ development of anthropics/formal-math, whose paper ('A 2^o(n) Time Algorithm for 3-SAT') claims to refute the Exponential Time Hypothesis. That claim and the development's definitions have not been reviewed by a person."
+  - "R5 counts table queries at cost tau each (oracle model); R6 removes this but is likewise external."
+  - "The constants are not explicit and the bound beats brute force only for astronomically large inputs."
+  - "R3 is stated with a copy of Definition 2 of the ETH development, not with the original definition."

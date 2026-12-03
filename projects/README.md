@@ -21,6 +21,7 @@ project's `verification.md` links its documentation to those modules.
 <!-- project-index:start -->
 | Project | Title | Status |
 |---|---|---|
+| [`hamiltonian-cycle-count`](hamiltonian-cycle-count/) | Counting Hamiltonian cycles through the grouping lemma of a formalised ETH development | see [`metadata.yaml`](hamiltonian-cycle-count/metadata.yaml) |
 | [`hamiltonian-cycles-mod4`](hamiltonian-cycles-mod4/) | The number of Hamiltonian cycles of a cubic bipartite graph modulo 4 | see [`metadata.yaml`](hamiltonian-cycles-mod4/metadata.yaml) |
 <!-- project-index:end -->
 

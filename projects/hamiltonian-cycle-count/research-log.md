@@ -1,0 +1,68 @@
+# Research log
+
+Dated, append-only record of the work on this project, including unsuccessful
+approaches.
+
+## 2026-12-02 — Theorem F on paper and in Lean (recorded retrospectively)
+
+- **Goal:** count Hamiltonian cycles with the grouping lemma of the ETH development.
+- **Work done:** in tgergo1/hamiltonian-cycle-in-polynomial-time: round 10 notes
+  (`papers/hamiltonian-cycle-count.md`), numerical checks (`experiments/cycle_network.py`,
+  7,310 networks; `lean_arithmetic_check.py`, 69,120 cases), and the Lean development
+  `lean/rounds` (Lean 4.33.1): `Rounds/CycleCount.lean`, `HamNetwork.lean`,
+  `NetworkLevel.lean`, `Rounds/CountArith.lean`, `TheoremF.lean`.
+- **Results:** R1 to R5 proved and formalised (external repository).
+- **Problems and failed approaches:** dense graphs remain open by this route (every split
+  among `g` nodes costs `log g` shared bits per vertex). Recorded in the external notes.
+- **Statement changes:** see `problem.md`, refinements.
+- **AI involvement:** `ai-contributions.md#ai-1`, `#ai-2`.
+- **Next steps:** the oracle-free version (R6), done later the same day in the external
+  repository.
+
+## 2026-12-02 — Prior work found (recorded retrospectively)
+
+- **Results:** the running-time statement of R5 is Corollary 1 of Wu and Wang,
+  arXiv:2611.02548, from a different, unverified hypothesis. The novelty of R5 is therefore
+  `KNOWN`; what remains is the derivation from the formalised development and its formal proof.
+
+## 2026-12-03 — Project entered in this repository; manuscript corrected
+
+- **Goal:** bring the formal proofs of the manuscript `papers/hamiltonian-cycle-count-lean`
+  into this repository and correct the manuscript before anyone else reads it. The
+  researcher's request: the Lean proofs were not in this repository; they build on an ETH
+  claim that no person has reviewed; the introduction called that claim a settled refutation of
+  ETH; the abstract said "no gaps" without the cost-model assumption; the claim that no such
+  bound had been machine-checked before had no recorded search; Wu and Wang's first names were
+  missing.
+- **Work done:**
+  - Project created with `scripts/new-project`.
+  - R1 to R4 ported from Lean 4.33.1 to Lean 4.36.0 (`Research/Projects/HamiltonianCycleCount/`).
+    Changes: namespaces; module system; `if_pos`/`if_neg` replaced by `ite_eq_left`/`ite_eq_right`
+    (deprecated in this Mathlib); `#print axioms` lines removed. Definition 2 of the ETH
+    development copied (module `Network`) because the development cannot be a dependency.
+  - R5 and R6 not ported: they need the `eth/` development (about 1,050 modules, Lean 4.33.1,
+    another Mathlib). The external build was rerun instead (`verification.md`).
+  - Literature search for "first machine-checked" recorded in `background.md`; nothing found.
+    The manuscript's claim was softened accordingly.
+  - Wu and Wang's names and the corollary number checked on arXiv.
+- **Results:** R1 to R4 pass `scripts/verify` (see `verification.md`).
+- **Statement changes:** none to the mathematics. The ported statements differ from the
+  originals only in namespaces, and R3 refers to the copy of Definition 2.
+- **AI involvement:** `ai-contributions.md#ai-3`.
+- **Next steps:** the researcher's check of the proofs and review of the statement
+  correspondence; an independent review of the parts of the ETH development that R5 and R6
+  use.
+
+## 2026-12-03 — Statement review of R1 to R4
+
+- **Goal:** record the researcher's review of the statement correspondence.
+- **Work done:** the researcher replied "I agree" to the correspondence in `verification.md`
+  (form and timing recorded there). `statement_review` entries added for the ten declarations of
+  R1 to R4; R1 to R4 raised to `FORMALLY_VERIFIED`, `formalization.state: VERIFIED`. R5 and R6
+  unchanged (no declaration in this repository).
+- **Results:** R1 to R4 formally verified in the sense of `VERIFICATION.md`, with the caveat on
+  the form of the review recorded in `verification.md`.
+- **Statement changes:** none.
+- **AI involvement:** `ai-contributions.md#ai-3` (the correspondence and this record).
+- **Next steps:** the researcher's check of `proof.md`; a review of the parts of the ETH
+  development that R5 and R6 use.
