@@ -24,10 +24,11 @@ The numbers are those of the PDF built from the present source.
 
 - The section "Formal verification and reproducibility" names the Lean declarations
   (`Research.Projects.HamiltonianCyclesMod4.*`, Lean 4.36.0, Mathlib v4.36.0) and says what
-  they do not cover. It states that the correspondence between the formal statements and
-  the statements of the paper has **not yet been reviewed by the author**; under
-  [`VERIFICATION.md`](../../VERIFICATION.md) the results are therefore not described as
-  formally verified. No archived version (DOI) exists yet.
+  they do not cover. It states that the author reviewed the correspondence between the
+  formal statements and the statements of the paper on 2026-12-03, on a comparison prepared
+  with an AI system, and which statements are recorded as formally verified under
+  [`VERIFICATION.md`](../../VERIFICATION.md) (Theorems 1.1 to 1.3, Lemma 2.1, Corollaries
+  4.1 and 4.2, Lemmas 6.2 and 7.1) and which are not. No archived version (DOI) exists yet.
 - The declaration on the use of artificial intelligence describes the present state: the
   statements, proofs, Lean code, computations, literature search and this draft were produced
   with an AI system, and the author's own check is not complete. It must be brought up to

@@ -33,8 +33,10 @@ common template. The index and the status of each project are in
 There is currently one research project,
 [`hamiltonian-cycles-mod4`](projects/hamiltonian-cycles-mod4/) (the number of Hamiltonian
 cycles of a cubic bipartite graph modulo 4). Its Lean development passes the automated
-verification; none of its results is recorded as formally verified yet, because the review
-of statement correspondence by the researcher is pending. The repository also contains an
+verification, and eight of its sixteen results, among them its three main theorems, are
+recorded as formally verified after the researcher's review of statement correspondence on
+2026-12-03; the others are not, for the reasons given in the project. The repository also
+contains an
 infrastructure smoke test
 ([`Research/Common/InfrastructureCheck.lean`](Research/Common/InfrastructureCheck.lean)),
 which is not a mathematical contribution.

@@ -3,13 +3,16 @@
 # are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
 # evidence does not support.
 #
-# Note on the statuses below (2026-12-03). Every theorem-like result has a written proof
-# (proof.md), and most have a complete Lean proof that passes scripts/verify. They are
-# nevertheless recorded as FORMALIZATION_IN_PROGRESS with formalization.state IN_PROGRESS:
-# PROOF_CANDIDATE requires that the researcher has checked the written proof, and VERIFIED
-# requires the researcher's recorded review of the statement correspondence
-# (statement_review). Neither is recorded yet. The statement fingerprints are recorded so
-# that the review can refer to fixed statements.
+# Note on the statuses below (2026-12-03, after the statement review of that day).
+# R1 to R6, R11 and R15 are FORMALLY_VERIFIED: scripts/verify passes and the researcher's
+# review of the statement correspondence is recorded for each of their declarations
+# (statement_review). The review was made on the correspondence prepared by an AI system in
+# verification.md, which the researcher read and accepted. The other theorem-like results
+# stay at FORMALIZATION_IN_PROGRESS because their Lean statements cover less than the
+# statement of results.md (R7, R9, R10, R14, R16) or because they have no Lean statement of
+# their own (R8, R12, R13); the reason is given in the notes of each. No result is recorded
+# as PROOF_CANDIDATE on the strength of the written proofs: the researcher's line-by-line
+# check of proof.md is not recorded.
 schema_version: 1
 id: hamiltonian-cycles-mod4
 title: "The number of Hamiltonian cycles of a cubic bipartite graph modulo 4"
@@ -41,27 +44,57 @@ results:
   - id: R1
     title: "All three-edge paths of a connected cubic bipartite graph lie on the same number of Hamiltonian cycles modulo 2"
     kind: theorem
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r1
     proof_ref: proof.md#proof-of-r1
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.three_path_parity
           role: main
           statement_fingerprint: sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States the claim of R1 that h(Π) has the same parity for all three-edge paths Π. Hypotheses: G cubic (`∀ v, G.degree v = 3`), bipartite (`G.Colorable 2`), connected; two three-edge paths (`IsThreePath`: three adjacencies, s0 ≠ s2, s1 ≠ s3). Conclusion: `hcount G s0 s1 s2 s3 ≡ hcount G t0 t1 t2 t3 [MOD 2]`, where `hcount` counts the bijections `Fin n ≃ V` that are Hamiltonian cycles of G and begin with the four vertices, so each Hamiltonian cycle through the path is counted once. π(G) is not a Lean object: that the common parity is the parity of HC(G − u − v) (part 2 as worded in results.md) is the combination of this statement with `PathParity.prefix_lemma` and with part 1, by transitivity of the congruence. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
+        - name: Research.Projects.HamiltonianCyclesMod4.edges_parity
+          role: main
+          statement_fingerprint: sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States part 1 of R1: for G connected, cubic, with a proper 2-colouring `col : G.Coloring Bool`, and two edges uv and xy, HC(G − u − v) ≡ HC(G − x − y) (mod 2). HC(G − u − v) is `hc G ((univ.erase u).erase v)`: the Hamiltonian cycles of the induced graph, counted as lists from a root vertex and halved (definition `hc`). Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.del_parity
           role: auxiliary
           statement_fingerprint: sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 1 of R1 in the encoding by bijections: `hdel` of two three-edge paths are congruent modulo 2, where `hdel G s0 s1 s2 s3` is the number of Hamiltonian cycles of G − s0 − s1 through s2 s3. That this number is HC(G − s0 − s1) for a three-edge path is by inspection (s2 has degree two in G − s0 − s1) and is not a Lean theorem. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.del_parity
           role: auxiliary
           statement_fingerprint: sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3
-        - name: Research.Projects.HamiltonianCyclesMod4.edges_parity
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 1 of R1 on a vertex subset B: under `CB H B col` (H[B] cubic and properly 2-coloured by col) and `Conn H B` (H[B] connected), HC(H[B] − u − v) ≡ HC(H[B] − x − y) (mod 2) for two edges uv, xy inside B. `edges_parity` is the case B = univ. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
+        - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
           role: auxiliary
-          statement_fingerprint: sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89
+          statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Listed for part 2 of R1: it identifies the parity of h(s0 s1 s2 s3) with that of the number of Hamiltonian cycles of G − s0 − s1 through s2 s3. Reviewed as the main declaration of R4. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
+        - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
+          role: auxiliary
+          statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Listed for part 2 of R1 in the list encoding: h(s0 s1 s2 s3) ≡ HC(G − s0 − s1) (mod 2); with `edges_parity` this gives h(Π) ≡ HC(G − u − v) for every edge uv. Reviewed as a main declaration of R4. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -83,30 +116,47 @@ results:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R2
     title: "The number of Hamiltonian cycles of a connected cubic bipartite graph modulo 4"
     kind: theorem
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r2
     proof_ref: proof.md#proof-of-r2
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4
           role: main
           statement_fingerprint: sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R2 with the natural number HC(G − u − v), for an arbitrary edge uv, in place of π(G): `hc G univ ≡ hc G ((univ.erase u).erase v) * (m ^ 2 + m + 2) [MOD 4]`, for G connected, cubic, with `col : G.Coloring Bool` and `Fintype.card V = 2 * m`. As m² + m + 2 is even, the right-hand side modulo 4 depends only on the parity of HC(G − u − v), which is π(G) by R1; this arithmetic step is not a Lean statement. No subtraction on ℕ occurs; the only division is the one inside `hc`. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_dvd
           role: auxiliary
           statement_fingerprint: sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The first case of the equivalent form of R2: if m ≡ 1 or 2 (mod 4), that is n ≡ 2 or 4 (mod 8), then 4 divides HC(G). Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_two
           role: auxiliary
           statement_fingerprint: sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The second case of the equivalent form of R2: if m ≡ 0 or 3 (mod 4), that is n ≡ 0 or 6 (mod 8), then HC(G) ≡ 2 HC(G − u − v) (mod 4) for every edge uv; modulo 4 this is 2 π(G). Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.mod4_aux
           role: auxiliary
           statement_fingerprint: sha256:eca6596a96caf1bf2cd41478b8987281ed326940952d06592bc8585e31b3ab6e
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The induction behind `ham_mod4`, on a vertex subset B with `CB H B col`, `Conn H B` and |B| = 2m (the parameter n = |B| carries the induction). `ham_mod4` is the case B = univ. It contains the arguments of R12 and R13, which have no statement of their own. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -124,24 +174,33 @@ results:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R3
     title: "Deleting two vertices of different colours leaves a number of Hamiltonian cycles of the same parity"
     kind: theorem
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r3
     proof_ref: proof.md#proof-of-r3
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity
           role: main
           statement_fingerprint: sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R3 with HC(G − u − v), for an arbitrary edge uv, in place of π(G): for G connected, cubic, with `col : G.Coloring Bool`, and vertices x, y with `col x ≠ col y`, HC(G − x − y) ≡ HC(G − u − v) (mod 2). `col x ≠ col y` is 'x and y lie in different colour classes'; it is symmetric in x and y, as is the statement. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity_aux
           role: auxiliary
           statement_fingerprint: sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The induction behind `pairs_parity`, on a vertex subset B with `CB H B col` and `Conn H B`; `pairs_parity` is the case B = univ. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -159,24 +218,33 @@ results:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R4
     title: "Prefix lemma"
     kind: lemma
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r4
     proof_ref: proof.md#proof-of-r4
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
           role: main
           statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R4 in the encoding by bijections: for G cubic with `G.Colorable 2` and s0 s1, s1 s2 adjacent, `hcount G s0 s1 s2 s3 ≡ hdel G s0 s1 s2 s3 [MOD 2]`, where `hdel` is the number of Hamiltonian cycles of G − s0 − s1 through the edge s2 s3. For a three-edge path this number is HC(G − s0 − s1), because s2 has degree two in G − s0 − s1; this identification is by inspection and is not a Lean theorem. The Lean statement assumes less than R4 (only the two adjacencies). Connectivity is not assumed. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
-          role: auxiliary
+          role: main
           statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R4 on a vertex subset B: under `CB H B col` and `Path3 H B s0 s1 s2 s3` (four vertices of B, three adjacencies, s0 ≠ s2, s1 ≠ s3), the number of Hamiltonian paths of H[B] − s1 − s2 from s3 to s0, which is h(s0 s1 s2 s3), is congruent modulo 2 to HC(H[B] − s0 − s1). R4 is the case B = univ (`CB_univ`). Connectivity is not assumed. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -198,33 +266,54 @@ results:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R5
     title: "Consequences of odd parity"
     kind: corollary
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r5
     proof_ref: proof.md#proof-of-r5
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_three_path
           role: main
           statement_fingerprint: sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 1 of R5. The hypothesis π(G) = 1 is `Odd (hc G ((univ.erase u).erase v))` for one edge uv. Conclusion: for every three-edge path s0 s1 s2 s3 (three adjacencies, s0 ≠ s2, s1 ≠ s3), `0 < P G ((univ.erase s1).erase s2) s3 s0`: there is a Hamiltonian path of G − s1 − s2 from s3 to s0, that is, a Hamiltonian cycle of G through the path. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.odd_del
           role: main
           statement_fingerprint: sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 2 of R5: if HC(G − u − v) is odd for one edge uv, then `0 < hc G ((univ.erase x).erase y)` for every edge xy. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.odd_six
           role: main
           statement_fingerprint: sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 3 of R5: if HC(G − u − v) is odd for one edge uv, then `6 ≤ hc G univ`. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.odd_edge
           role: main
           statement_fingerprint: sha256:1473b3273539304f6868582ef12d859581272691bec9698fe3ffd71f86d1df76
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 4 of R5, first bound. For a vertex a with neighbours b, c, d, where c and d are the two neighbours other than b (the statement assumes b ≠ c and b ≠ d), the Hamiltonian cycles through the edge ab are those through the two-edge path b a c and those through b a d, and their number is `P G (univ.erase a) b c + P G (univ.erase a) b d` (Hamiltonian paths of G − a between two neighbours of a). The statement gives 4 ≤ this sum. The identification of the sum with the number of cycles through ab is by inspection, not a Lean theorem. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.odd_two_path
           role: main
           statement_fingerprint: sha256:625f1e5cd68464371cee6347f318ed804dfc5e95a7a881d1147f44315001cfa6
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "Part 4 of R5, second bound. For a vertex a with neighbours c ≠ d, `2 ≤ P G (univ.erase a) c d`: at least two Hamiltonian cycles pass through the two-edge path c a d; these are the Hamiltonian cycles that avoid the third edge at a. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -246,30 +335,47 @@ results:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R6
     title: "Edge cuts of two or three edges force even parity"
     kind: corollary
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r6
     proof_ref: proof.md#proof-of-r6
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.cut2_even
           role: main
           statement_fingerprint: sha256:8ca23253c1fe073bfda1b387efed2498882e3e7ed683cb9fa475fe19d1a7519e
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R6 for two edges. The cut is a vertex set S with a, c ∈ S and b, d ∉ S, the edge ab, the condition a ≠ c ∨ b ≠ d, and the hypothesis that every edge from S to its complement is ab or cd. Both sides are nonempty because a ∈ S and b ∉ S. The adjacency of c and d is not assumed, so the statement also covers a set S left by fewer than two edges. Conclusion: `Even (hc G ((univ.erase u).erase v))` for every edge uv, that is π(G) = 0. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.cut3_even
           role: main
           statement_fingerprint: sha256:cb88404f2ac790cf7cfc5488944d03b432981d80d20901f658f7970f6a58332f
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R6 for three edges. The cut is a vertex set S with three edges a_i b_i from S to its complement, pairwise different as edges, that are the only edges leaving S, with `1 < S.card` and `1 < Sᶜ.card` (more than one vertex on each side). Conclusion: HC(G − u − v) is even for every edge uv. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.cut_two
           role: auxiliary
           statement_fingerprint: sha256:ed30e697bc6369952f39cd54feda637bdaa357d4bc49b266b953024b95a01c7a
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "`cut2_even` on a vertex subset B (`CB H B col`, `Conn H B`, S ⊆ B, cut edges inside B); `cut2_even` is the case B = univ. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.cut_three
           role: auxiliary
           statement_fingerprint: sha256:07d279ff4dbf740fc53e329d46fe32921332b9f29183cde6d253aff74870f662
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "`cut3_even` on a vertex subset B, with `1 < (B \\ S).card` for the second side; `cut3_even` is the case B = univ. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -291,6 +397,7 @@ results:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R7
     title: "Even parity when every three-edge path lies on a Hamiltonian cycle"
     kind: corollary
@@ -309,7 +416,7 @@ results:
           role: main
           statement_fingerprint: sha256:1743babc50b2b6fc69fda35b574eae11a4110480ec152909e74ef31d7b7153ac
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Not raised by the statement review of 2026-12-03. The listed declarations state two of the four claims: HC(G) ≥ 12 (even_twelve) and at least four Hamiltonian cycles through every path of two edges (even_two_path). The claims 'at least two through every three-edge path' and 'at least 8 through every edge' are consequences of these and of R1 that are not Lean declarations. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -384,7 +491,7 @@ results:
           role: main
           statement_fingerprint: sha256:e7519fe36d8853d4e8694f3ee57dcea9536cfb6056275b703b447c5be9ec05fe
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Not raised by the statement review of 2026-12-03. In prop6_even and prop6_odd, F_≠ and F_= are the definitions Fne and Feq, in which 'the three matchings have the same sign' is expressed by the signs of the alternating permutations of pairs of matchings. Their identification with the signs ε(M) of results.md is the sign rule R8, which is not formalized. prop6_Q states part 2 as HC(G) ≡ 2 Q(c) (mod 4). The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
     novelty:
       assessment: UNASSESSED
       literature_search:
@@ -419,7 +526,7 @@ results:
           role: auxiliary
           statement_fingerprint: sha256:bfe02f12e150d0864e1fa905f06bc9f4d0d5692f367267dd9b506f70457cf065
       additional_axioms: []
-      notes: "The Lean statement is the case S = ∅ on every induced subgraph that contains the six vertices of the configuration; the statement with a general edge set S is not formalized. The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Not raised by the statement review of 2026-12-03, because the Lean statement is a special case: S = ∅, on every induced subgraph that contains the six vertices of the configuration. The statement with a general edge set S is not formalized. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -440,30 +547,50 @@ results:
   - id: R11
     title: "Matchings whose complement is two cycles"
     kind: lemma
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r11
     proof_ref: proof.md#proof-of-r11
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_pi
           role: main
           statement_fingerprint: sha256:d28fe119b5c19cbbd606b0513ff73eb85d14b68870191118a1f85b8cbe6e5bb2
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R11 for D, on a vertex subset B with `CB H B col`, `Conn H B`, |B| = 2m and the configuration `Cfg H B u v x1 x2 y1 y2` (uv an edge, y1, y2 the other neighbours of u and x1, x2 those of v, as in results.md). D = R_= is `Cv H ((B.erase u).erase v) x1 x2 y1 y2`: ordered pairs of disjoint paths, from x1 to x2 and from y1 to y2, that cover W = H[B] − u − v. Conclusion: D ≡ (m + 1) · HC(W) (mod 2), with HC(W) in place of π(G). R11 for G is the case B = univ (`CB_univ`, `conn_univ`). Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R1
           role: main
           statement_fingerprint: sha256:486fb948886f60822fd7c2e40ac7a04c271361200bd08ddd238dab23bc1c8cb5
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R11 for R_1, in the same setting as `lemma9_pi`: `Cv H ((B.erase u).erase v) y1 x1 x2 y2` (pairs of paths from y1 to x1 and from x2 to y2 covering W) is congruent to m · HC(W) modulo 2. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R2
           role: main
           statement_fingerprint: sha256:649a56131e8b6261841e1ee1aa6753678785b4199e3facd74e5b767d94ac5e35
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R11 for R_2, in the same setting as `lemma9_pi`: `Cv H ((B.erase u).erase v) y1 x2 x1 y2` (pairs of paths from y1 to x2 and from x1 to y2 covering W) is congruent to m · HC(W) modulo 2. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9
           role: auxiliary
           statement_fingerprint: sha256:19c95b9feddd5a2953348d4528b1b7a660d44fa789890130dabe3d95c38c5d07
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The form of `lemma9_pi` without connectivity: D ≡ m · P(x2, y2) + P(x1, y1) (mod 2), with P the numbers of Hamiltonian paths of W between the given vertices. Auxiliary. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9b
           role: auxiliary
           statement_fingerprint: sha256:87c4219bf5bf8726321a411fe20b4b4a9eb0193dfee5db155ac68929c6a10410
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The form of `lemma9_R1` without connectivity: R_1 ≡ (m + 1) · P(x2, y2) + P(x1, y1) (mod 2). Auxiliary. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -481,6 +608,7 @@ results:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R12
     title: "Degenerate reductions"
     kind: lemma
@@ -580,7 +708,7 @@ results:
           role: main
           statement_fingerprint: sha256:8722d00d1d4469d6a4a1abdc74e14f40187191ed4917f47c81d5578690e86ebd
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Not raised by the statement review of 2026-12-03. Stated by the listed declarations: HC(G) ≡ 2 (mod 4) implies π(G) = 1 (odd_of_mod4_two); a cut of the two kinds implies that 4 divides HC(G) (cut2_four_dvd, cut3_four_dvd); part 3 (odd_eight); part 4 (Q_parity, Q_even); the second claim of part 5 (odd_avoid). Not stated as Lean declarations: part 1 as an equivalence (its other direction and the residues of n are ham_mod4_two and ham_mod4_dvd of R2), the first claim of part 2 (odd_of_mod4_two combined with odd_three_path of R5), and the first claim of part 5 (the case m even of lemma9_pi of R11). The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -601,21 +729,29 @@ results:
   - id: R15
     title: "The two ends of a three-edge path"
     kind: lemma
-    status: FORMALIZATION_IN_PROGRESS
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r15
     proof_ref: proof.md#proof-of-r15
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCyclesMod4.ends_parity
           role: main
           statement_fingerprint: sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R15 with HC(G − s0 − s1) in place of π(G) (s0 s1 is an edge): for G cubic with `col : G.Coloring Bool` and a three-edge path s0 s1 s2 s3 (three adjacencies, s0 ≠ s2, s1 ≠ s3), HC(G − s0 − s3) ≡ HC(G − s0 − s1) (mod 2). Connectivity is not assumed; it is needed only for π(G) to be defined. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
         - name: Research.Projects.HamiltonianCyclesMod4.ends_lemma
           role: auxiliary
           statement_fingerprint: sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "`ends_parity` on a vertex subset B with `CB H B col` and `Path3 H B s0 s1 s2 s3`; `ends_parity` is the case B = univ. Basis of the review: the correspondence prepared by an AI system in verification.md, read and accepted by the researcher on 2026-12-03."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Formally verified in the sense of VERIFICATION.md since 2026-12-03: scripts/verify passes and the researcher's review of the statement correspondence is recorded for every listed declaration. The review was made on the correspondence prepared by an AI system in verification.md, which the researcher read and accepted. Limits of this verification are stated in the verification report of the result and under 'What is not covered' in verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -633,6 +769,7 @@ results:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
       - "ai-contributions.md#ai-4"
+      - "ai-contributions.md#ai-6"
   - id: R16
     title: "Pairs of vertices of different colours"
     kind: corollary
@@ -647,7 +784,7 @@ results:
           role: main
           statement_fingerprint: sha256:d7eac30e6e3a3a1cf7817f3a263fd2c62d4fc014ad5a2f2984afc62681b000bf
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+      notes: "Not raised by the statement review of 2026-12-03. The first claim is pairs_exists. The second claim has no declaration of its own: it is pairs_parity (R3) read with π(G) = 0. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -689,7 +826,9 @@ open_questions:
   - "Is there a refinement modulo higher powers of 2 in terms of an invariant finer than π(G)? In terms of π(G) and n alone there is none (computed, n ≤ 18)."
 known_limitations:
   - "The written proofs (proof.md) were produced with an AI system and have not yet been checked line by line by the researcher."
-  - "The researcher's review of the correspondence between the Lean statements and the statements of results.md is not recorded; no result is formally verified in the sense of VERIFICATION.md."
+  - "The statement review of 2026-12-03 was made by the researcher on a correspondence prepared by the AI system that wrote the Lean code, not on notes of the researcher's own; whether the definitions were also read in the Lean source is not recorded."
+  - "The statement fingerprints do not cover the bodies of the definitions that a statement names (hc, P, Cv, Cfg, CB, Conn); a later change to one of them is not detected by scripts/verify and requires a new review by hand (verification.md)."
+  - "R7, R9, R10, R14 and R16 are not formally verified: their Lean statements cover less than the statements of results.md."
   - "R12 and R13 have no Lean statement of their own; R8 is formalized only in the form used; R10 is formalized for S = ∅ on induced subgraphs, not for a general edge set."
   - "The literature search is not a systematic review; several classical references were seen only in reference lists of other papers (background.md). Novelty has not been assessed by a specialist."
   - "Corollary R7 depends on a hypothesis that is claimed for Barnette graphs in an unreviewed manuscript; that manuscript was not verified here."

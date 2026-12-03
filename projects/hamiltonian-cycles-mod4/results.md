@@ -11,9 +11,10 @@ file a statement is labelled in three ways:
 - **quoted**: taken from the literature, with the citation and a note on whether the source
   was seen;
 - **Lean**: a Lean proof of the named declarations is in `Research/Projects/HamiltonianCyclesMod4`
-  and passes `scripts/verify`. The researcher's review of the correspondence between these
-  formal statements and the statements below is not recorded yet (see
-  [`verification.md`](verification.md)), so no result is recorded as formally verified.
+  and passes `scripts/verify`. Since the researcher's statement review of 2026-12-03, R1 to
+  R6, R11 and R15 are recorded as formally verified; for the other results the Lean
+  statements cover less than the statements below, as said in each entry and in
+  [`verification.md`](verification.md).
 
 All Lean names below are relative to the namespace `Research.Projects.HamiltonianCyclesMod4`.
 

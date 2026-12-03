@@ -194,7 +194,7 @@ argument.
 proved in Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, without
 \lean{sorry} and with no axioms beyond the three standard ones of Lean. \Cref{sec:formal}
 says which statement is which Lean theorem, how the objects are encoded, what is not
-formalised, and what has not yet been reviewed.
+formalised, and which statements the author has compared with their formal versions.
 
 \subsection*{What is not claimed}
 The statements are about parities and residues; they give no algorithm. We do not know
@@ -778,13 +778,21 @@ source scan, axiom audit of every declaration, and a replay of the compiled decl
 the kernel) passes; its output is recorded in the project file \texttt{verification.md}.
 No version of the repository has been archived yet, so no DOI is given.
 
-\emph{The correspondence between the formal statements and the statements of this paper has
-not yet been reviewed by the author.} A kernel check establishes that the formal statements
-are proved, not that they say what is intended. In the terminology of the repository the
-results are therefore machine-checked but not yet recorded as formally verified. The points
-to review are listed in \texttt{verification.md}; the most important ones are given under
-``Encoding'' and ``What the formal proofs do not cover'' below, and the three main formal
-statements are printed in \cref{app:statements}.
+A kernel check establishes that the formal statements are proved, not that they say what is
+intended. \emph{The correspondence between the formal statements and the statements of this
+paper was reviewed by the author on 3 December 2026}, on the basis of a written comparison
+prepared with the AI system that wrote the Lean code (project file
+\texttt{verification.md}). In the terminology of the repository,
+\cref{thm:path,thm:mod4,thm:pairs}, \cref{lem:prefix}, \cref{cor:odd,cor:cuts},
+\cref{lem:two-cycles} and \cref{lem:ends} are recorded as formally verified. The other
+statements of the table are machine-checked as far as the table and the list below say, but
+are not recorded as formally verified, because their Lean statements cover less than the
+statements of this paper: \cref{cor:twelve,cor:mod4,cor:pairs} contain claims that are
+consequences of the Lean theorems without being Lean theorems themselves,
+\cref{prop:colourings} is stated in Lean with the signs of alternating permutations, and
+\cref{lem:reduction} is formalised in a special case. The most important points of the
+comparison are given under ``Encoding'' and ``What the formal proofs do not cover'' below,
+and the three main formal statements are printed in \cref{app:statements}.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{lX}
@@ -945,8 +953,9 @@ it proposed the statements after a computation, wrote the proofs, wrote the Lean
 formalisation, wrote and ran the programs of \cref{sec:comp}, carried out the literature
 search, and wrote the first draft of this manuscript. The record of these contributions is
 the project file \texttt{ai-contributions.md}. The Lean proofs pass the automated
-verification of the repository. The author's own line-by-line check of the written proofs,
-of the correspondence between the formal and the informal statements, and of the literature
+verification of the repository. The author reviewed the correspondence between the formal
+and the informal statements on 3 December 2026, on a written comparison prepared by the AI
+system. The author's own line-by-line check of the written proofs and of the literature
 summary has not been completed for this draft. The author is responsible for the content of
 this paper and for every claim made in it. AI systems are not authors of this work.
 

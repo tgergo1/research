@@ -24,4 +24,9 @@ the results it contains and their statuses. Versions follow the scheme in
 - Infrastructure smoke test `Research.Common.InfrastructureCheck` (not a mathematical
   contribution).
 
-No research results have been recorded yet.
+- Research project `hamiltonian-cycles-mod4` (the number of Hamiltonian cycles of a cubic
+  bipartite graph modulo 4): Lean development in `Research/Projects/HamiltonianCyclesMod4`,
+  project record, experiments and manuscript draft. After the researcher's statement review
+  of 2026-12-03 the results R1 to R6, R11 and R15 are `FORMALLY_VERIFIED`; R7 to R10, R12 to
+  R14 and R16 are `FORMALIZATION_IN_PROGRESS`; K1 is a conjecture (`PROPOSED`). No result is
+  independently reviewed or published.

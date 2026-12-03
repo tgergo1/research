@@ -5,14 +5,19 @@ Formal verification record for this project, following
 `VERIFIED`, add a report using
 [`templates/verification-report.md`](../../templates/verification-report.md).
 
-**State on 2026-12-03.** No result of this project is recorded as `VERIFIED`. The Lean
-development is complete for the declarations listed below and passes `scripts/verify`, but
-the review of statement correspondence that `VERIFICATION.md`, section 3, requires has not
-been made by the researcher. This file therefore contains no verification report in the sense
-of the template. It contains (1) the list of modules, (2) the declarations and their
-statement fingerprints, (3) the output of the automated gate, and (4) a **draft** of the
-statement correspondence, written by the AI system that wrote the Lean code, for the
-researcher to check. The draft is not a recorded review.
+**State on 2026-12-03, after the statement review of that day.** The results R1 to R6, R11
+and R15 are recorded as `VERIFIED` (status `FORMALLY_VERIFIED`): `scripts/verify` passes and
+the researcher's review of the statement correspondence is recorded for each of their
+declarations in `metadata.yaml`. The review was made on the written correspondence at the end
+of this file, which was prepared by the AI system that wrote the Lean code and which the
+researcher read and accepted; see "Statement review of 2026-12-03" for what exactly was
+reviewed and in which form. The results R7, R8, R9, R10, R12, R13, R14 and R16 are not raised;
+the reasons are given in the same section.
+
+This file contains (1) the list of modules, (2) the declarations and their statement
+fingerprints, (3) the output of the automated gate, (4) the record of the statement review,
+(5) one verification report for each verified result, and (6) the statement correspondence
+on which the review rests.
 
 ## Lean modules
 
@@ -64,9 +69,11 @@ axioms `propext`, `Classical.choice` and `Quot.sound` (same run).
 | Result | Declaration | Role | Statement fingerprint |
 |---|---|---|---|
 | R1 | `PathParity.three_path_parity` | main | `sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2` |
+| R1 | `edges_parity` | main | `sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89` |
 | R1 | `PathParity.del_parity` | auxiliary | `sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371` |
 | R1 | `del_parity` | auxiliary | `sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3` |
-| R1 | `edges_parity` | auxiliary | `sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89` |
+| R1 | `PathParity.prefix_lemma` | auxiliary | `sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723` |
+| R1 | `prefix_lemma` | auxiliary | `sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa` |
 | R2 | `ham_mod4` | main | `sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196` |
 | R2 | `ham_mod4_dvd` | auxiliary | `sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22` |
 | R2 | `ham_mod4_two` | auxiliary | `sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91` |
@@ -74,7 +81,7 @@ axioms `propext`, `Classical.choice` and `Quot.sound` (same run).
 | R3 | `pairs_parity` | main | `sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821` |
 | R3 | `pairs_parity_aux` | auxiliary | `sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e` |
 | R4 | `PathParity.prefix_lemma` | main | `sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723` |
-| R4 | `prefix_lemma` | auxiliary | `sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa` |
+| R4 | `prefix_lemma` | main | `sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa` |
 | R5 | `odd_three_path` | main | `sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86` |
 | R5 | `odd_del` | main | `sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114` |
 | R5 | `odd_six` | main | `sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88` |
@@ -110,6 +117,9 @@ axioms `propext`, `Classical.choice` and `Quot.sound` (same run).
 | R15 | `ends_parity` | main | `sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39` |
 | R15 | `ends_lemma` | auxiliary | `sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2` |
 | R16 | `pairs_exists` | main | `sha256:d7eac30e6e3a3a1cf7817f3a263fd2c62d4fc014ad5a2f2984afc62681b000bf` |
+
+The table has 49 rows for 47 declarations: `PathParity.prefix_lemma` and `prefix_lemma` are
+listed for R4 and, as auxiliary declarations, for R1.
 
 ## Automated checks
 
@@ -158,11 +168,284 @@ of the table above, the axioms `propext`, `Classical.choice` and `Quot.sound` an
 The count of 916 declarations includes the auxiliary lemmas of the project and the
 declarations of `Research.Common`.
 
-## Draft of the statement correspondence (for the researcher's review)
+**Run of 2026-12-03 with the recorded statement review.** Revision `b30b412` with a clean
+working tree (the revision that records the review; the revision that added this paragraph
+differs from it in this file only). Same versions of Lean and Mathlib. Command:
+`scripts/verify`, exit status 0. For the eight results marked `VERIFIED`, the metadata check
+of this run compares each reviewed fingerprint with the compiled statement and checks the
+axioms of each listed declaration. Output from the first check on:
 
-This section is a draft prepared by the AI system that wrote the Lean code. It is **not** the
-review required by `VERIFICATION.md`, section 3, and nothing in `metadata.yaml` is derived
-from it. Its purpose is to tell the reviewer where to look.
+```text
+== 1. toolchain
+  [INFO   ] toolchain: lean-toolchain matches Mathlib: leanprover/lean4:v4.36.0
+  [INFO   ] toolchain: Mathlib v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== 2. build: lake build Research
+Build completed successfully (18282 jobs).
+  ok
+
+== 3. source scan of Research/
+  0 error(s), 0 warning(s)
+
+== 4. axiom audit of the Research library
+  audited 916 declarations (504 non-internal) in 16 modules; 0 error(s)
+
+== 5. kernel replay (leanchecker)
+  ok (13 module(s) with declarations replayed)
+
+== 6. project metadata
+  1 project(s) checked
+
+== 7. CITATION.cff and .zenodo.json
+
+== summary
+  revision: b30b412
+  errors: 0, warnings: 0, skipped: none, time: 631s
+  all checks passed
+```
+
+## Statement review of 2026-12-03
+
+**Reviewer.** Gergely Várhelyi-Tóth (the researcher), 2026-12-03.
+
+**What was reviewed.** The section "Statement correspondence" at the end of this file, as it
+stood at revision `b612b96`: the hypotheses of the main theorems, the table of the
+definitions of the project with their intended meaning, the twelve points for the reviewer
+(the division in `hc`, π(G) not being a Lean object, counts through paths, the two encodings,
+the generality of R10, R12 and R13, R8, proof routes, cuts, non-vacuity, Lean conventions,
+circularity) and the list of what is not covered.
+
+**Form of the review.** The correspondence was written by the AI system that wrote the Lean
+code ([`ai-contributions.md`](ai-contributions.md#ai-5)). The researcher read it and accepted
+it. On 2026-12-03 the researcher wrote "I agree" in the working session, in answer to the
+request to read the comparison and, in case of agreement, to have the review recorded; and to
+the question "Record your review of the Lean statements and mark the results formally
+verified?" the researcher answered "Yes, I read it and agree". The entries `statement_review`
+in `metadata.yaml` and the reports below were then written out by an AI system on the
+researcher's instruction ([`ai-contributions.md`](ai-contributions.md#ai-6)); their wording
+is taken from the accepted correspondence and from `results.md`. There are no separate notes
+of the reviewer. Whether the definitions were also read in the Lean source, as the
+correspondence recommends, is not recorded.
+
+**Non-vacuity.** The correspondence offers no witness theorem and names K_{3,3} as a graph
+that satisfies the hypotheses of the main theorems; the review accepted this without asking
+for a witness.
+
+**Outcome.** A result is raised to `VERIFIED` when every claim of its statement in
+`results.md` is the statement of a listed declaration under the reading conventions of the
+correspondence (π(G) read as HC(G − u − v) for an edge uv; counts through a path read as
+numbers of Hamiltonian paths of the rest; statements on a vertex subset B read for B = the
+whole vertex set). Two steps that are not Lean statements are accepted within this rule and
+named in the reports: in R1, the common parity of the numbers h(Π) is identified with π(G) by
+combining two listed congruences; in R2, HC(G − u − v) may be replaced by its parity because
+m² + m + 2 is even. When in doubt the weaker status was kept.
+
+| Result | Outcome | Reason |
+|---|---|---|
+| R1, R2, R3, R4, R5, R6, R11, R15 | raised to `VERIFIED` | Every claim is stated by a listed declaration; see the reports. |
+| R7 | not raised | Two of its four claims (at least two Hamiltonian cycles through every three-edge path; at least 8 through every edge) are consequences that are not Lean declarations. |
+| R9 | not raised | `Fne` and `Feq` express "the same sign" by alternating permutations; their identification with F_≠ and F_= of `results.md` is the sign rule R8, which is not formalized. |
+| R10 | not raised | The Lean statement is the special case S = ∅ on induced subgraphs. |
+| R14 | not raised | Part 1 as an equivalence, the first claim of part 2 and the first claim of part 5 are not Lean declarations (they follow from declarations of R2, R5 and R11). |
+| R16 | not raised | Its second claim has no declaration of its own (it is `pairs_parity` of R3 read with π(G) = 0). |
+| R8, R12, R13 | unchanged | No Lean declaration has the statement. |
+
+The declarations of the results that are not raised were covered by the same review; no
+`statement_review` is recorded for them, because the result is not raised. Short Lean
+corollaries for the missing claims of R7, R14 and R16 would allow these three to be raised
+after a review of the new statements.
+
+## Verification reports
+
+The following holds for all eight reports.
+
+**Environment.** Lean 4.36.0 (`lean-toolchain`), Mathlib v4.36.0 at commit
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`lake-manifest.json`). Command: `scripts/verify`.
+Repository revision and output: the run recorded under "Automated checks" for the revision
+that contains the statement review.
+
+**Axioms.** For every declaration listed in the reports, `scripts/audit` reports the axioms
+`propext`, `Classical.choice` and `Quot.sound` and no other. No additional axiom is declared.
+
+**Reviewer.** Gergely Várhelyi-Tóth, 2026-12-03, in the form described above.
+
+**Limitations common to all reports.**
+
+- The kernel checks proofs, not the meaning of definitions. The meaning of `hc`, `P`, `Cv`,
+  `CB`, `Conn`, `Cfg`, `Path3` and of the definitions of `PathParity.lean` is part of the
+  trusted base; see the table of definitions and points 1 to 4 of the correspondence. In
+  particular `hc` is defined with a division by 2 on ℕ, and that it equals the number of
+  Hamiltonian cycles is supported by the lemmas named in point 1, not by one general theorem.
+- π(G) is not a Lean object.
+- No non-vacuity witness is formalized.
+- The statement fingerprints do not cover the bodies of the definitions (see "What is not
+  covered"). The definitions were those of revision `b612b96`.
+- The review was made on a correspondence written by the AI system that wrote the Lean code.
+
+### Verification report: R1 — 2026-12-03
+
+**Result.** R1, "All three-edge paths of a connected cubic bipartite graph lie on the same number of Hamiltonian cycles modulo 2". Let G be a connected cubic bipartite graph. (1) The parity of HC(G − u − v) is the same for all edges uv; call it π(G). (2) For every three-edge path Π, h(Π) ≡ π(G) (mod 2).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.PathParity.three_path_parity` | main | `sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2` |
+| `Research.Projects.HamiltonianCyclesMod4.edges_parity` | main | `sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89` |
+| `Research.Projects.HamiltonianCyclesMod4.PathParity.del_parity` | auxiliary | `sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371` |
+| `Research.Projects.HamiltonianCyclesMod4.del_parity` | auxiliary | `sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3` |
+| `Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma` | auxiliary | `sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723` |
+| `Research.Projects.HamiltonianCyclesMod4.prefix_lemma` | auxiliary | `sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: `edges_parity` states part 1. `PathParity.three_path_parity` states that h(Π) has the same parity for all three-edge paths. That this parity is π(G) is the combination of `prefix_lemma` (h(s0 s1 s2 s3) ≡ HC(G − s0 − s1)) with `edges_parity`, by transitivity of the congruence; this combination is not a Lean declaration. The two encodings (bijections in `PathParity.lean`, lists elsewhere) are not connected by a Lean theorem; each proves the result independently.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R2 — 2026-12-03
+
+**Result.** R2, "The number of Hamiltonian cycles of a connected cubic bipartite graph modulo 4". Let G be a connected cubic bipartite graph with n = 2m vertices. Then HC(G) ≡ π(G)(m² + m + 2) (mod 4).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.ham_mod4` | main | `sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196` |
+| `Research.Projects.HamiltonianCyclesMod4.ham_mod4_dvd` | auxiliary | `sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22` |
+| `Research.Projects.HamiltonianCyclesMod4.ham_mod4_two` | auxiliary | `sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91` |
+| `Research.Projects.HamiltonianCyclesMod4.mod4_aux` | auxiliary | `sha256:eca6596a96caf1bf2cd41478b8987281ed326940952d06592bc8585e31b3ab6e` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: `ham_mod4` has the natural number HC(G − u − v), for an arbitrary edge uv, in place of π(G). Because m² + m + 2 is even, this is the statement of R2; that step is not a Lean declaration. R12 and R13, on which the written proof rests, have no Lean statement; their arguments are inside the proof of `mod4_aux`.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R3 — 2026-12-03
+
+**Result.** R3, "Deleting two vertices of different colours leaves a number of Hamiltonian cycles of the same parity". Let G be a connected cubic bipartite graph. For all vertices x, y of different colours, HC(G − x − y) ≡ π(G) (mod 2).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.pairs_parity` | main | `sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821` |
+| `Research.Projects.HamiltonianCyclesMod4.pairs_parity_aux` | auxiliary | `sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: `pairs_parity` has HC(G − u − v), for an arbitrary edge uv, in place of π(G), and `col x ≠ col y` for 'different colours'.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R4 — 2026-12-03
+
+**Result.** R4, "Prefix lemma". Let G be a cubic bipartite graph and s0 s1 s2 s3 a three-edge path. Then h(s0 s1 s2 s3) ≡ HC(G − s0 − s1) (mod 2).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma` | main | `sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723` |
+| `Research.Projects.HamiltonianCyclesMod4.prefix_lemma` | main | `sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: `prefix_lemma` states R4 on a vertex subset. In `PathParity.prefix_lemma` the right-hand side is the number of Hamiltonian cycles of G − s0 − s1 through s2 s3, which is HC(G − s0 − s1) for a three-edge path by inspection, not by a Lean theorem. The general form in the remarks to R4 (odd degrees in one colour class) is not formalized.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R5 — 2026-12-03
+
+**Result.** R5, "Consequences of odd parity". Let G be connected, cubic and bipartite with π(G) = 1. Then (1) every three-edge path lies on a Hamiltonian cycle; (2) G − u − v has a Hamiltonian cycle for every edge uv; (3) HC(G) ≥ 6; (4) every edge lies on at least four Hamiltonian cycles and is avoided by at least two.
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.odd_three_path` | main | `sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86` |
+| `Research.Projects.HamiltonianCyclesMod4.odd_del` | main | `sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114` |
+| `Research.Projects.HamiltonianCyclesMod4.odd_six` | main | `sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88` |
+| `Research.Projects.HamiltonianCyclesMod4.odd_edge` | main | `sha256:1473b3273539304f6868582ef12d859581272691bec9698fe3ffd71f86d1df76` |
+| `Research.Projects.HamiltonianCyclesMod4.odd_two_path` | main | `sha256:625f1e5cd68464371cee6347f318ed804dfc5e95a7a881d1147f44315001cfa6` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: π(G) = 1 is the hypothesis that HC(G − u − v) is odd for one edge uv. In part 4 the Hamiltonian cycles through an edge ab are counted as P(b, c) + P(b, d) in G − a, and those avoiding the third edge at a as P(c, d) in G − a; these identifications are by inspection. The identity (3) of `results.md` is not a Lean theorem; the bounds are proved directly.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R6 — 2026-12-03
+
+**Result.** R6, "Edge cuts of two or three edges force even parity". Let G be connected, cubic and bipartite. If G has an edge cut of two edges, or an edge cut of three edges with more than one vertex on each side, then π(G) = 0.
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.cut2_even` | main | `sha256:8ca23253c1fe073bfda1b387efed2498882e3e7ed683cb9fa475fe19d1a7519e` |
+| `Research.Projects.HamiltonianCyclesMod4.cut3_even` | main | `sha256:cb88404f2ac790cf7cfc5488944d03b432981d80d20901f658f7970f6a58332f` |
+| `Research.Projects.HamiltonianCyclesMod4.cut_two` | auxiliary | `sha256:ed30e697bc6369952f39cd54feda637bdaa357d4bc49b266b953024b95a01c7a` |
+| `Research.Projects.HamiltonianCyclesMod4.cut_three` | auxiliary | `sha256:07d279ff4dbf740fc53e329d46fe32921332b9f29183cde6d253aff74870f662` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: A cut is a vertex set S with named edges to its complement that are the only edges leaving S. The conclusion is that HC(G − u − v) is even for every edge uv. `cut2_even` does not assume that c d is an edge and so covers a little more than the statement.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R11 — 2026-12-03
+
+**Result.** R11, "Matchings whose complement is two cycles". Let G be a connected cubic bipartite graph with n = 2m vertices. For every edge uv, D ≡ (m + 1) π(G) and R_1 ≡ R_2 ≡ m π(G) (mod 2), with D, R_1, R_2 taken for S = ∅.
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.lemma9_pi` | main | `sha256:d28fe119b5c19cbbd606b0513ff73eb85d14b68870191118a1f85b8cbe6e5bb2` |
+| `Research.Projects.HamiltonianCyclesMod4.lemma9_R1` | main | `sha256:486fb948886f60822fd7c2e40ac7a04c271361200bd08ddd238dab23bc1c8cb5` |
+| `Research.Projects.HamiltonianCyclesMod4.lemma9_R2` | main | `sha256:649a56131e8b6261841e1ee1aa6753678785b4199e3facd74e5b767d94ac5e35` |
+| `Research.Projects.HamiltonianCyclesMod4.lemma9` | auxiliary | `sha256:19c95b9feddd5a2953348d4528b1b7a660d44fa789890130dabe3d95c38c5d07` |
+| `Research.Projects.HamiltonianCyclesMod4.lemma9b` | auxiliary | `sha256:87c4219bf5bf8726321a411fe20b4b4a9eb0193dfee5db155ac68929c6a10410` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: The three main declarations are stated on a vertex subset B with the configuration `Cfg`; the result for G is the case B = the whole vertex set (`CB_univ`, `conn_univ`), which is not a separate declaration. D, R_1, R_2 are numbers `Cv` of ordered pairs of paths covering W = G − u − v, and π(G) is replaced by HC(W). The written proof uses the sign rule R8; the Lean proof uses `sign_triple` and Kempe swaps, and R8 itself is not formalized. This does not affect the statement.
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R15 — 2026-12-03
+
+**Result.** R15, "The two ends of a three-edge path". Let G be a connected cubic bipartite graph and s0 s1 s2 s3 a three-edge path. Then HC(G − s0 − s3) ≡ π(G) (mod 2).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint |
+|---|---|---|
+| `Research.Projects.HamiltonianCyclesMod4.ends_parity` | main | `sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39` |
+| `Research.Projects.HamiltonianCyclesMod4.ends_lemma` | auxiliary | `sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2` |
+
+**Environment, automated checks, axioms, reviewer.** As stated at the head of this section.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`). In summary: `ends_parity` has HC(G − s0 − s1) in place of π(G) (s0 s1 is an edge) and does not assume connectivity.
+
+**Limitations.** Those common to all reports.
+
+## Statement correspondence
+
+This section was prepared by the AI system that wrote the Lean code, as a draft for the
+researcher's review. The researcher read it and accepted it on 2026-12-03 (see "Statement
+review of 2026-12-03"); it is the correspondence on which the recorded review rests. Below
+this paragraph its text is unchanged since the review.
 
 ### What has to be read
 

@@ -50,9 +50,12 @@ line by line by the researcher):
 **Lean.** Complete Lean proofs exist for R1 to R7, R9, R11 and R14 to R16, and for R10 in a
 form that differs in generality from the written statement; R8, R12 and R13 are covered only
 in part. `scripts/verify` passes (build, source scan, axiom audit, kernel replay; report in
-`verification.md`). **No result is recorded as formally verified**, because the review of the
-correspondence between the formal and the informal statements has to be made by the
-researcher and is not recorded yet.
+`verification.md`). **Formally verified** in the sense of `VERIFICATION.md`, since the
+researcher's statement review of 2026-12-03: R1 to R6, R11 and R15. The review was made on a
+written correspondence prepared by the AI system that wrote the Lean code, which the
+researcher read and accepted. R7, R9, R10, R14 and R16 are not raised, because their Lean
+statements cover less than the written statements; `verification.md` gives the reason for
+each.
 
 **Quoted from the literature.** The sign rule R8 and the facts named in `background.md`. Some
 classical references were seen only in reference lists of other papers; this is stated where
