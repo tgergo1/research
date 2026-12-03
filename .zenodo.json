@@ -1,0 +1,24 @@
+{
+  "title": "Independent Mathematical Research",
+  "upload_type": "software",
+  "description": "<p>An open repository for independent mathematical research, AI-assisted mathematical discovery, and formal proof verification using Lean 4 and Mathlib.</p><p>The repository contains research projects with human-readable proofs, formal Lean 4 developments, computational experiments, documentation of unsuccessful approaches, and the infrastructure used to verify and audit formal results. Each archived version records the exact state of the repository at that release; the verification status of each result is recorded in the project metadata of that version and is defined in VERIFICATION.md.</p><p>Licensing: software and Lean source code are licensed under the Apache License 2.0; original research documentation and manuscripts are licensed under the Creative Commons Attribution 4.0 International licence. See LICENSING.md in the archive for the exact scope.</p>",
+  "creators": [
+    {
+      "name": "Várhelyi-Tóth, Gergely",
+      "affiliation": "Independent Researcher, Budapest, Hungary",
+      "orcid": "0009-0008-5899-6484"
+    }
+  ],
+  "keywords": [
+    "mathematics",
+    "formal verification",
+    "Lean 4",
+    "Mathlib",
+    "interactive theorem proving",
+    "AI-assisted mathematics",
+    "reproducible research"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "language": "eng"
+}

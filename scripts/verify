@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Gergely Várhelyi-Tóth.
+# Released under Apache 2.0 license as described in the file LICENSE.
+"""Verify the `Research` library and the claims recorded in project metadata.
+
+This is the gate described in VERIFICATION.md. It fails (exit status 1) if any of the
+following checks reports an error:
+
+  1. toolchain   lean-toolchain agrees with the pinned Mathlib revision.
+  2. build       `lake build Research` succeeds (warnings are errors in this library,
+                 so a `sorry` anywhere in it fails the build).
+  3. source      supplementary scan of Research/ for sorry, admit, axiom,
+                 native_decide, debug.skipKernelTC, unsafe and imports of
+                 non-verified libraries (comments and strings are ignored).
+  4. axioms      every declaration of every module under Research/ is audited with
+                 Lean.collectAxioms: only propext, Classical.choice and Quot.sound
+                 are permitted, unless a project's metadata declares and justifies
+                 an additional axiom; sorryAx is never permitted; the import
+                 closure must not contain Exploratory or VerificationTests modules.
+  5. replay      every module under Research/ is re-checked by the kernel with
+                 `leanchecker` (replays the declarations of the compiled .olean).
+  6. metadata    projects/*/metadata.yaml validate against the schema and their
+                 status claims are supported by evidence; results marked
+                 formally verified are checked against the audit (existence,
+                 kind, axioms, and the reviewed statement fingerprint).
+  7. citation    CITATION.cff and .zenodo.json are well formed.
+
+Passing this script is necessary but not sufficient for a result to be FORMALLY_VERIFIED:
+the human review of statement correspondence (VERIFICATION.md, section 3) is also
+required and is recorded in project metadata.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _research as R  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--no-build", action="store_true", help="assume `lake build Research` is up to date")
+    ap.add_argument("--no-replay", action="store_true", help="skip the leanchecker kernel replay")
+    ap.add_argument("--metadata-only", action="store_true",
+                    help="only validate metadata and citation files (no Lean; formal claims unchecked)")
+    ap.add_argument("--report", metavar="FILE", help="write a JSON report of all findings and audited declarations")
+    ap.add_argument("-v", "--verbose", action="store_true", help="also print informational findings")
+    args = ap.parse_args()
+
+    started = time.time()
+    findings = R.Findings()
+    skipped = []
+
+    if args.metadata_only:
+        projects = R.load_projects()
+        R.heading("project metadata (schema and status rules; formal claims not checked)")
+        for path, meta in projects:
+            where = str(path.relative_to(R.REPO) / "metadata.yaml")
+            mf = R.schema_findings(meta, where)
+            if not mf.errors:
+                mf.extend(R.consistency_findings(path, meta, None))
+            mf.print(show_info=args.verbose)
+            findings.extend(mf)
+        print(f"  {len(projects)} project(s) checked")
+        R.heading("CITATION.cff and .zenodo.json")
+        cf = R.citation_and_zenodo_findings()
+        cf.print(show_info=args.verbose)
+        findings.extend(cf)
+        print(f"\n  errors: {len(findings.errors)}, warnings: {len(findings.warnings)}")
+        print("  METADATA CHECK FAILED" if findings.errors else "  metadata checks passed (not a verification)")
+        return 1 if findings.errors else 0
+
+    R.heading("1. toolchain")
+    tf = R.toolchain_findings()
+    tf.print(show_info=True)
+    findings.extend(tf)
+
+    R.heading("2. build: lake build Research")
+    built = True
+    if args.no_build:
+        skipped.append("build")
+        print("  skipped (--no-build)")
+    else:
+        built = R.lake_build(["Research"])
+        if not built:
+            findings.error("build", "`lake build Research` failed")
+    print(f"  {'ok' if built else 'FAILED'}")
+
+    R.heading("3. source scan of Research/")
+    sf = R.scan_sources(R.verified_source_files())
+    sf.print()
+    findings.extend(sf)
+    print(f"  {len(sf.errors)} error(s), {len(sf.warnings)} warning(s)")
+
+    projects = R.load_projects()
+    decls = None
+    audit = None
+    R.heading("4. axiom audit of the Research library")
+    if built:
+        modules = [m for m, _ in R.library_modules("Research")]
+        audit = R.run_axiom_audit(modules, "verify-Research")
+        af = R.apply_axiom_policy(audit, "Research", R.extra_allowed_axioms(projects))
+        af.print(show_info=args.verbose)
+        findings.extend(af)
+        decls = R.declaration_index(audit)
+        public = [d for d in audit["declarations"] if not d["internal"]]
+        print(f"  audited {len(audit['declarations'])} declarations "
+              f"({len(public)} non-internal) in {len(modules)} modules; "
+              f"{len(af.errors)} error(s)")
+    else:
+        skipped.append("axioms")
+        print("  skipped (build failed)")
+
+    R.heading("5. kernel replay (leanchecker)")
+    if args.no_replay or not built:
+        skipped.append("replay")
+        print("  skipped" + (" (--no-replay)" if args.no_replay else " (build failed)"))
+    else:
+        # Only modules that declare constants are replayed: a module without
+        # declarations has nothing to re-check, and leanchecker 4.36.0 crashes
+        # (SIGSEGV) on such modules (observed for Mathlib aggregator modules too).
+        # leanchecker matches module-name prefixes, so a crash on an empty submodule
+        # is reported as a failure here (a false alarm, never a false pass).
+        modules = sorted({d["module"] for d in audit["declarations"]})
+        failed = []
+        for m in modules:
+            proc = R.run([R.lake_executable(), "env", "leanchecker", m], capture=True)
+            if proc.returncode != 0:
+                print(proc.stdout)
+                failed.append(m)
+                findings.error("replay", f"leanchecker did not accept {m} (exit status {proc.returncode})")
+        print(f"  {'ok' if not failed else 'FAILED'} ({len(modules)} module(s) with declarations replayed)")
+
+    R.heading("6. project metadata")
+    for path, meta in projects:
+        where = str(path.relative_to(R.REPO) / "metadata.yaml")
+        mf = R.schema_findings(meta, where)
+        if not mf.errors:
+            mf.extend(R.consistency_findings(path, meta, decls))
+        mf.print(show_info=args.verbose)
+        findings.extend(mf)
+    print(f"  {len(projects)} project(s) checked")
+
+    R.heading("7. CITATION.cff and .zenodo.json")
+    cf = R.citation_and_zenodo_findings()
+    cf.print(show_info=args.verbose)
+    findings.extend(cf)
+
+    if args.report:
+        report = {
+            "repository_revision": R.git_short_rev(),
+            "skipped": skipped,
+            "findings": [f.__dict__ for f in findings.items],
+            "audit": audit,
+        }
+        Path(args.report).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    R.heading("summary")
+    print(f"  revision: {R.git_short_rev()}")
+    print(f"  errors: {len(findings.errors)}, warnings: {len(findings.warnings)}, "
+          f"skipped: {', '.join(skipped) or 'none'}, time: {time.time() - started:.0f}s")
+    if findings.errors:
+        print("  VERIFICATION FAILED")
+        return 1
+    if skipped:
+        print("  passed the checks that ran; skipped checks mean this is NOT a full verification")
+        return 0
+    print("  all checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

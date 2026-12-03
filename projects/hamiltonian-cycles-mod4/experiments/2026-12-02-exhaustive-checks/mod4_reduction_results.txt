@@ -1,0 +1,10 @@
+n =  6:     1 graphs   I: 0 failures
+n =  8:     1 graphs   I: 0 failures   II: 12 edges checked, 0 failures;  graphs by (pi, Q(c) mod 2): {(1, 1): 1}
+n = 10:     2 graphs   I: 0 failures
+n = 12:     5 graphs   I: 0 failures   II: 90 edges checked, 0 failures;  graphs by (pi, Q(c) mod 2): {(0, 0): 3, (1, 0): 2}
+n = 14:    13 graphs   I: 0 failures
+n = 16:    38 graphs   I: 0 failures   II: 912 edges checked, 0 failures;  graphs by (pi, Q(c) mod 2): {(0, 0): 26, (1, 1): 12}
+n = 18:   149 graphs   I: 0 failures
+n = 20:   703 graphs   I: 0 failures   II: 21090 edges checked, 0 failures;  graphs by (pi, Q(c) mod 2): {(0, 0): 504, (1, 0): 199}
+n = 22:  4132 graphs   I: 0 failures
+failures of the proved statements (I, II): 0

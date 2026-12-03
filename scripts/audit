@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Gergely Várhelyi-Tóth.
+# Released under Apache 2.0 license as described in the file LICENSE.
+"""Report the axiom dependencies and statements of Lean declarations.
+
+Examples:
+
+  scripts/audit                          # audit the Research library (policy applied)
+  scripts/audit --library Exploratory    # report on exploratory work (never fails)
+  scripts/audit --decl Research.Projects.Foo.main_theorem
+                                         # one declaration, with its statement and the
+                                         # fingerprint to record in metadata.yaml
+  scripts/audit --json audit.json        # machine-readable output
+
+For each declaration the report lists the axioms on which it transitively depends, as
+computed by Lean.collectAxioms (equivalent to `#print axioms`). For the Research
+library the repository policy is applied and the exit status is 1 on violations. For
+Exploratory the report is informational and the exit status is 0.
+
+`--as-verified` applies the verified-library policy to another library; it is used by
+scripts/selftest to confirm that defective fixtures are rejected.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _research as R  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--library", choices=sorted(R.LIBRARIES), default="Research")
+    ap.add_argument("--module", action="append", default=[], help="audit only these modules")
+    ap.add_argument("--decl", action="append", default=[], help="show only these declarations")
+    ap.add_argument("--internal", action="store_true", help="include compiler-generated declarations")
+    ap.add_argument("--no-build", action="store_true", help="do not run `lake build` first")
+    ap.add_argument("--as-verified", action="store_true", help="apply the verified-library policy")
+    ap.add_argument("--json", metavar="FILE", help="write the raw audit and findings as JSON")
+    ap.add_argument("--quiet", action="store_true", help="print findings only, not the declaration table")
+    args = ap.parse_args()
+
+    modules = args.module or [m for m, _ in R.library_modules(args.library)]
+    if not modules:
+        R.fail(f"no modules found for library {args.library}")
+    if not args.no_build:
+        if not R.lake_build(args.module or [args.library]):
+            print(f"\n`lake build` failed for {args.library}; nothing to audit.", file=sys.stderr)
+            return 1
+
+    audit = R.run_axiom_audit(modules, f"audit-{args.library}")
+    names = set(args.decl) if args.decl else None
+    if names:
+        missing = names - set(R.declaration_index(audit))
+        for n in sorted(missing):
+            print(f"warning: declaration {n} not found in the audited modules", file=sys.stderr)
+
+    if not args.quiet:
+        print(f"Lean {audit['lean_version']} ({audit['lean_githash'][:12]}); "
+              f"{len(modules)} module(s) of {args.library}; "
+              f"import closure of {len(audit['import_closure'])} modules\n")
+        print(R.format_audit_table(audit, include_internal=args.internal, names=names))
+
+    enforce = args.as_verified or args.library == "Research"
+    findings = R.Findings()
+    if enforce:
+        projects = R.load_projects()
+        findings = R.apply_axiom_policy(audit, args.library, R.extra_allowed_axioms(projects))
+    else:
+        nonstd = [d for d in audit["declarations"]
+                  if set(d["axioms"]) - set(R.STANDARD_AXIOMS)]
+        for d in nonstd:
+            extra = sorted(set(d["axioms"]) - set(R.STANDARD_AXIOMS))
+            findings.info("exploratory", f"{d['name']} depends on {', '.join(extra)}")
+
+    print("\nFindings:" if findings.items else "\nFindings: none")
+    findings.print(show_info=True)
+
+    if args.json:
+        Path(args.json).write_text(json.dumps(
+            {"audit": audit, "findings": [f.__dict__ for f in findings.items]},
+            indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if enforce and findings.errors:
+        print(f"\nAUDIT FAILED: {len(findings.errors)} error(s)")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

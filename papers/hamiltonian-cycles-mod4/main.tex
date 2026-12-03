@@ -1,0 +1,997 @@
+% !TEX program = pdflatex
+\pdfoutput=1 % instructs arXiv to use pdfLaTeX; keep within the first five lines
+%
+% The number of Hamiltonian cycles of a cubic bipartite graph modulo 4 (draft).
+% Copyright (c) 2026 Gergely Várhelyi-Tóth. Licensed under CC BY 4.0 (see LICENSING.md).
+%
+% Written from papers/template/main.tex. Project: projects/hamiltonian-cycles-mod4.
+% Cite only references that have been checked against the original source.
+%
+% Build:        make              (latexmk, pdfLaTeX + BibTeX)
+% arXiv source: make arxiv        (see papers/README.md)
+
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyvrb}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{conjecture}{Conjecture}{Conjectures}
+
+% ---------------------------------------------------------------------------
+% Notation (add project-specific macros here)
+% ---------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HC}{\operatorname{HC}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\adj}{\sim}
+\newcommand{\nadj}{\nsim}
+% Unicode used in the Lean excerpts of the appendix
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{→}{\ensuremath{\to}}
+\setlength{\emergencystretch}{3em}
+% Lean declaration names; allows line breaks at dots.
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+
+% ---------------------------------------------------------------------------
+% Front matter
+% ---------------------------------------------------------------------------
+\title[Hamiltonian cycles of cubic bipartite graphs modulo 4]{The number of Hamiltonian
+cycles of a cubic bipartite graph modulo 4}
+
+\author{Gergely V\'arhelyi-T\'oth}
+\address{Independent Researcher, Budapest, Hungary}
+\urladdr{\href{https://orcid.org/0009-0008-5899-6484}{https://orcid.org/0009-0008-5899-6484}} % ORCID iD
+
+\subjclass[2020]{Primary 05C45; Secondary 05C30, 05C70, 05C15, 68V20}
+\keywords{Hamiltonian cycle, cubic bipartite graph, parity, lollipop argument, perfect
+matching, edge colouring, formal verification, Lean}
+
+\date{Draft of 3 December 2026. Not submitted; not reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a connected cubic bipartite graph with $2m$ vertices. We prove three statements.
+First, all paths with three edges lie on the same number of Hamiltonian cycles modulo~2, and
+this parity $\pi(G)$ is also the parity of the number of Hamiltonian cycles of $G-u-v$ for
+every edge $uv$. Second, the number of Hamiltonian cycles of $G$ is congruent to
+$\pi(G)\,(m^2+m+2)$ modulo~4. So it is divisible by 4 when the number of vertices is
+congruent to 2 or 4 modulo~8, and otherwise it is congruent to $2\pi(G)$. Third, $G-x-y$ has
+$\pi(G)$ Hamiltonian cycles modulo~2 for all vertices $x$, $y$ of different colours, adjacent
+or not. If $\pi(G)=1$, it follows that every path with three edges lies on a Hamiltonian
+cycle, that $G-x-y$ is Hamiltonian for all $x$, $y$ of different colours, and that $G$ has at
+least six Hamiltonian cycles; no planarity is assumed. The proofs are elementary: a lollipop
+argument with a fixed beginning of three edges, the signs of perfect matchings, and an
+induction that deletes an edge with its two ends. All results are proved in the paper; one
+corollary is conditional on a hypothesis that is stated with it. The three theorems and most
+of their corollaries also have machine-checked proofs in Lean~4 with Mathlib, described in
+\cref{sec:formal}, and all statements were tested on the connected cubic bipartite graphs
+with at most 22 vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, a \emph{graph} is finite and simple unless we say \emph{multigraph}, and $G$ is a
+cubic bipartite graph with $n=2m$ vertices and colour classes $X$ and $Y$. We write
+$\HC(H)$ for the number of Hamiltonian cycles of a graph $H$. A \emph{three-edge path} is a
+path $s_0s_1s_2s_3$ on four vertices, and $h(\Pi)$ is the number of Hamiltonian cycles of $G$
+that contain every edge of the path $\Pi$. For vertices $u$, $v$ the graph $G-u-v$ is $G$
+without $u$ and $v$.
+
+Two classical facts are the starting point. Smith's theorem, first published by Tutte in
+1946, says that every edge of a cubic graph lies on an even number of Hamiltonian cycles;
+Thomason's proof by lollipops (1978) uses the Hamiltonian paths that begin with that edge
+(for parity arguments of this kind see~\cite{CameronEdmonds1999}). And the number of
+Hamiltonian cycles of a cubic bipartite graph is even, a theorem usually attributed to
+Bos\'ak (1967) and Kotzig. The bibliographic status of these classical sources is described
+in \cref{sec:related}. It follows that two edges at a common vertex lie
+together on an even number of Hamiltonian cycles, and hence that the four three-edge paths
+with the same middle edge lie on numbers of Hamiltonian cycles of the same parity. Our first
+theorem says that this parity does not depend on the middle edge, and what it is.
+
+\begin{theorem}\label{thm:path}
+Let $G$ be a connected cubic bipartite graph. Then
+\begin{enumerate}
+\item the parity of $\HC(G-u-v)$ is the same for all edges $uv$ of $G$, and
+\item every three-edge path of $G$ lies on a number of Hamiltonian cycles of this parity.
+\end{enumerate}
+\end{theorem}
+
+We call this parity $\pi(G)\in\{0,1\}$. It determines the number of Hamiltonian cycles
+modulo~4.
+
+\begin{theorem}\label{thm:mod4}
+Let $G$ be a connected cubic bipartite graph with $n=2m$ vertices. Then
+\[
+  \HC(G)\equiv \pi(G)\,(m^2+m+2) \pmod 4 .
+\]
+That is: if $n\equiv 2$ or $4 \pmod 8$, then $\HC(G)$ is divisible by $4$; if
+$n\equiv 0$ or $6\pmod 8$, then $\HC(G)\equiv 2\pi(G)\pmod 4$.
+\end{theorem}
+
+The first part of \cref{thm:path} extends from the two ends of an edge to any two vertices
+of different colours.
+
+\begin{theorem}\label{thm:pairs}
+Let $G$ be a connected cubic bipartite graph. Then for every $x\in X$ and every $y\in Y$,
+\[
+  \HC(G-x-y)\equiv\pi(G)\pmod 2 .
+\]
+\end{theorem}
+
+\subsection*{Consequences}
+If $\pi(G)=1$, then every three-edge path lies on a Hamiltonian cycle, $G-x-y$ has a
+Hamiltonian cycle for all $x\in X$ and $y\in Y$, $G$ has at least six Hamiltonian cycles,
+every edge lies on at least four of them and is avoided by at least two
+(\cref{cor:odd,cor:pairs}). The graphs $K_{3,3}$, the cube and the M\"obius--Kantor graph
+have $\pi=1$ and exactly six Hamiltonian cycles, so the bounds are attained, and none of
+these statements needs planarity. Among the $34{,}623$ connected cubic bipartite graphs
+with at most 24 vertices, $10{,}375$ have $\pi=1$. On the other side, a graph with a 2-edge
+cut, or with a 3-edge cut that has more than one vertex on each side, has $\pi=0$
+(\cref{cor:cuts}); so $\pi(G)=1$ forces $G$ to be cyclically 4-edge-connected, and by
+\cref{thm:mod4} a graph with such a cut has a number of Hamiltonian cycles divisible by~4.
+
+For cubic bipartite graphs in which every three-edge path is known to lie on a Hamiltonian
+cycle, \cref{thm:path} doubles the count when $\pi(G)=0$: then every three-edge path lies on
+at least two Hamiltonian cycles and $G$ has at least twelve (\cref{cor:twelve}). A recent
+manuscript (see \cref{rem:hypothesis}) states that this hypothesis holds for every Barnette
+graph, that is, for every cubic 3-connected planar bipartite graph. We have not verified that
+manuscript and use its statement only as a hypothesis of \cref{cor:twelve}.
+
+\subsection*{Method}
+\Cref{thm:path} comes from one lemma, proved by a lollipop argument on the Hamiltonian
+paths that begin with a fixed three-edge path (\cref{lem:prefix}). When three edges are
+fixed instead of one, the count is no longer always even, and the lemma says what its parity
+is. \Cref{thm:mod4} is proved by induction on the number of vertices. We delete an edge $uv$
+with its two ends and join the four other neighbours in the two possible ways. An exact
+identity relates the numbers of Hamiltonian cycles of $G$, of the two smaller graphs and of
+$G-u-v$ (\cref{lem:reduction}); its error term counts the perfect matchings through $uv$
+whose complement consists of two cycles that separate $u$ from $v$, and the parity of that
+number is found with the signs of the three perfect matchings of an edge colouring
+(\cref{lem:two-cycles}). \Cref{thm:pairs} uses the same reduction and a second lollipop
+argument.
+
+\subsection*{Formal proof}
+\Cref{thm:path,thm:mod4,thm:pairs}, the lemmas they rest on and most of the corollaries are
+proved in Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, without
+\lean{sorry} and with no axioms beyond the three standard ones of Lean. \Cref{sec:formal}
+says which statement is which Lean theorem, how the objects are encoded, what is not
+formalised, and what has not yet been reviewed.
+
+\subsection*{What is not claimed}
+The statements are about parities and residues; they give no algorithm. We do not know
+whether $\pi(G)$ can be computed in polynomial time (\cref{sec:open}). We make no claim of
+novelty: we did not find the three theorems in the literature we could consult
+(\cref{sec:related}), but the proofs are short and elementary, and we could not read all of
+the classical sources.
+
+\section{The prefix lemma}\label{sec:prefix}
+
+\begin{lemma}[Prefix lemma]\label{lem:prefix}
+Let $G$ be a cubic bipartite graph and $s_0s_1s_2s_3$ a three-edge path. Then
+\[
+  h(s_0s_1s_2s_3)\equiv \HC(G-s_0-s_1)\pmod 2 .
+\]
+\end{lemma}
+
+\begin{proof}
+A cubic bipartite graph has an even number $n\ge 6$ of vertices. Let $\cP$ be the set of
+Hamiltonian paths $Q=u_0u_1\dots u_{n-1}$ of $G$ with $u_0u_1u_2u_3=s_0s_1s_2s_3$, and write
+$y=u_{n-1}$ for the end of $Q$.
+
+\emph{The exchange graph.} The vertices $u_1,u_3,\dots,u_{n-1}$ form one colour class, so
+$y$ is in the class of $s_1$ and all neighbours of $y$ have even index. One of them is the
+predecessor $u_{n-2}$, where $n-2\ge 4$. Let $z=u_j$ be one of the other two. If $j\ge 4$,
+the path
+\[
+  Q'=u_0\dots u_j\,y\,u_{n-2}\dots u_{j+1}
+\]
+is again in $\cP$; call $Q$ and $Q'$ \emph{adjacent}. If $j=0$ or $j=2$, that is $z=s_0$ or
+$z=s_2$, the same exchange would destroy the beginning of the path, and it is not allowed.
+Adjacency is symmetric (exchanging $Q'$ at its end $u_{j+1}$ through the same vertex $u_j$
+gives $Q$ back), $Q'\ne Q$, and the two possible exchanges at $Q$ lead to paths with
+different ends. So this defines a simple graph on $\cP$ in which
+\[
+  \deg(Q)=2-[\,y\adj s_0\,]-[\,y\adj s_2\,].
+\]
+
+\emph{The vertices of odd degree} are the paths whose end is adjacent to exactly one of
+$s_0$, $s_2$. A graph has an even number of vertices of odd degree, so
+\begin{equation}\label{eq:handshake}
+  \#\{Q : y\adj s_0,\ y\nadj s_2\}+\#\{Q : y\adj s_2,\ y\nadj s_0\}\quad\text{is even.}
+\end{equation}
+
+\emph{Paths with $y\adj s_0$.} Adding the edge $ys_0$ turns such a path into a Hamiltonian
+cycle through $s_0s_1s_2s_3$, and every such cycle arises exactly once (delete its edge at
+$s_0$ other than $s_0s_1$). There are $h(s_0s_1s_2s_3)$ of them.
+
+\emph{Paths with $y\adj s_2$.} The neighbours of $s_2$ are $s_1$, $s_3$ and a third vertex
+$t$, and $y\ne s_1,s_3$, so $y=t$. Then $u_2\dots u_{n-1}$ together with the edge $ts_2$ is a
+Hamiltonian cycle of $G-s_0-s_1$. Conversely, $s_2$ has only the neighbours $s_3$ and $t$ in
+$G-s_0-s_1$, so every Hamiltonian cycle of $G-s_0-s_1$ passes through $s_3s_2t$ and arises
+exactly once. There are $\HC(G-s_0-s_1)$ such paths.
+
+Let $c$ be the number of paths in $\cP$ whose end is adjacent to both $s_0$ and $s_2$. Then
+\eqref{eq:handshake} reads
+$\bigl(h(s_0s_1s_2s_3)-c\bigr)+\bigl(\HC(G-s_0-s_1)-c\bigr)\equiv 0\pmod 2$.
+\end{proof}
+
+\begin{remark}\label{rem:general}
+The proof uses the degree three only at $y$ and at $s_2$. The same argument gives: if $G$ is
+bipartite and every vertex in the colour class of $s_1$ has odd degree, then
+$h(s_0s_1s_2s_3)$ has the parity of the number of Hamiltonian cycles of $G-s_0-s_1$ that
+contain the edge $s_2s_3$.
+\end{remark}
+
+\section{The parity \texorpdfstring{$\pi(G)$}{pi(G)}}\label{sec:parity}
+
+\begin{proof}[Proof of \cref{thm:path}]
+Write $\kappa(uv)$ for the parity of $\HC(G-u-v)$. By \cref{lem:prefix}, applied to a
+three-edge path and to the same path read backwards,
+\begin{equation}\label{eq:kappa}
+  \kappa(s_0s_1)\equiv h(s_0s_1s_2s_3)\equiv\kappa(s_3s_2).
+\end{equation}
+So the first and the last edge of any three-edge path have the same $\kappa$. Let $wa$ and
+$wb$ be two edges at a vertex $w$, let $c$ be the third neighbour of $w$ and $e$ a neighbour
+of $c$ other than $w$. Then $e\,c\,w\,a$ and $e\,c\,w\,b$ are three-edge paths ($e\ne a,b$
+because $e$ is in the colour class of $w$), both begin with the edge $ec$, and they end with
+$wa$ and $wb$. By \eqref{eq:kappa}, $\kappa(wa)=\kappa(ec)=\kappa(wb)$. So adjacent edges
+have the same $\kappa$, and since $G$ is connected, $\kappa$ is constant. Part~2 is
+\eqref{eq:kappa} again.
+\end{proof}
+
+\section{Consequences of the first theorem}\label{sec:cons}
+
+Each Hamiltonian cycle contains $n$ three-edge paths, and $G$ has $6n$ of them ($3n/2$
+middle edges, four paths each). So
+\begin{equation}\label{eq:sum}
+  \sum_{\Pi} h(\Pi)=n\cdot\HC(G),
+\end{equation}
+where the sum is over all three-edge paths. The number of Hamiltonian cycles through an edge
+$e$ is the sum of $h$ over the four paths with middle edge $e$. The number of those avoiding
+$e=uv$ is the sum of $h$ over the two paths $a\,u\,b\,x$, where $a$, $b$ are the other two
+neighbours of $u$ and $x\neq u$ is a neighbour of $b$.
+
+\begin{corollary}[Odd parity]\label{cor:odd}
+Let $G$ be a connected cubic bipartite graph with $\pi(G)=1$. Then every three-edge path
+lies on a Hamiltonian cycle, $G-u-v$ has a Hamiltonian cycle for every edge $uv$,
+$\HC(G)\ge 6$, every edge lies on at least four Hamiltonian cycles and is avoided by at least
+two.
+\end{corollary}
+
+\begin{proof}
+An odd number is at least one; then use \eqref{eq:sum} and the two sums after it.
+\end{proof}
+
+\begin{corollary}[Cuts]\label{cor:cuts}
+Let $G$ be a connected cubic bipartite graph. If $G$ has an edge cut of two edges, or an
+edge cut of three edges with more than one vertex on each side, then $\pi(G)=0$.
+\end{corollary}
+
+\begin{proof}
+A Hamiltonian cycle crosses an edge cut an even number of times and at least twice.
+
+\emph{Two edges.} Every Hamiltonian cycle contains both cut edges. Let $ab$ be one of them
+and $a'$, $a''$ the other neighbours of $a$. No Hamiltonian cycle contains $a'aa''$, so a
+three-edge path through it lies on none, and $\pi(G)=0$.
+
+\emph{Three edges $c_1,c_2,c_3$ with sides $S_1$ and $S_2$.} If two of the cut edges share an
+end $x$, then the third edge at $x$ and the third cut edge form a 2-edge cut, and we are in
+the first case. Otherwise the ends are distinct on both sides. Counting the edge ends in
+$S_1$ by colour, three times the difference of the numbers of vertices of the two colours in
+$S_1$ equals the number of cut edges whose end in $S_1$ has the first colour minus the number
+of those whose end has the second colour. This number is $\pm1$ or $\pm3$ and divisible
+by~$3$, so the three ends in $S_1$ have the same colour. Hence contracting $S_2$ to one vertex
+gives a simple connected cubic bipartite graph $G_1$, and likewise $G_2$ from contracting
+$S_1$. A Hamiltonian cycle of $G$ uses exactly two cut edges, $c_i$ and $c_j$, and consists
+of a Hamiltonian path of each side between their ends; these pairs of paths correspond to
+the Hamiltonian cycles of $G_1$ and of $G_2$ through $c_i$ and $c_j$. Take a three-edge path
+$a\,c_1\,b$ of $G$ whose first edge $a$ lies in $S_1$ and whose last edge $b$ lies in $S_2$.
+Then
+\[
+  h_G(a\,c_1\,b)=\sum_{j=2,3}h_{G_1}(a\,c_1\,c_j)\cdot h_{G_2}(c_j\,c_1\,b)
+  \equiv 2\,\pi(G_1)\,\pi(G_2)\equiv 0\pmod 2,
+\]
+because $a\,c_1\,c_j$ and $c_j\,c_1\,b$ are three-edge paths of $G_1$ and $G_2$ and
+\cref{thm:path} applies to both.
+\end{proof}
+
+The converse fails: the Heawood graph is cyclically 4-edge-connected and has $\pi=0$.
+
+\begin{corollary}[When every three-edge path lies on a Hamiltonian cycle]\label{cor:twelve}
+Let $G$ be a connected cubic bipartite graph in which every three-edge path lies on a
+Hamiltonian cycle. If $\pi(G)=0$, then every three-edge path lies on at least two Hamiltonian
+cycles, $\HC(G)\ge 12$, every edge lies on at least eight Hamiltonian cycles and is avoided
+by at least four.
+\end{corollary}
+
+\begin{proof}
+A positive even number is at least two; then use \eqref{eq:sum} and the two sums after it.
+\end{proof}
+
+\begin{remark}\label{rem:hypothesis}
+The hypothesis of \cref{cor:twelve} is claimed for every cubic 3-connected Pfaffian bipartite
+graph, in particular for every Barnette graph, in Corollary~7.2 of the manuscript ``Paired
+states and Hamiltonian cycles in cubic bipartite planar graphs'', which is dated 24 September
+2026 and is available in the public repository \texttt{openai/math} (result family 180). To
+our knowledge it has not been published in a peer-reviewed venue, and we have not verified
+it. By a theorem of Gorsky, Steiner and Wiederrecht~\cite{GorskySteinerWiederrecht2022}, the
+statement for these graphs is equivalent to Barnette's conjecture.
+\end{remark}
+
+Granting the hypothesis for Barnette graphs, these graphs fall into two kinds. In the odd
+kind, Hamiltonicity and the prescribed three-edge paths follow from \cref{thm:path} alone,
+and \cref{cor:odd} gives the bounds 6, 4 and 2. In the even kind the bounds are 12, 8 and 4.
+The Barnette graph on 14 vertices has $\pi=0$, exactly 12 Hamiltonian cycles and every
+three-edge path on exactly two, so the three bounds of \cref{cor:twelve} are attained. The
+bound ``at least six Hamiltonian cycles, if there is one'' for cubic bipartite Pfaffian
+graphs is due to Bj\"orklund, Kaski and Nederlof~\cite{BjorklundKaskiNederlof2023} and is not
+ours.
+
+\section{Signs of perfect matchings}\label{sec:signs}
+
+Fix an order on each of the colour classes $X$ and $Y$, which have $m$ vertices each. A
+perfect matching $M$ is then a permutation of $\{1,\dots,m\}$ and has a sign $\eps(M)$.
+Write $E$ for the edge set of $G$ and $c(M)$ for the number of cycles of the 2-factor
+$E\setminus M$. So $c(M)=1$ exactly when $E\setminus M$ is a Hamiltonian cycle, and every
+Hamiltonian cycle is $E\setminus M$ for exactly one $M$.
+
+\begin{lemma}[Sign rule]\label{lem:sign}
+If $M_1$ and $M_2$ are disjoint perfect matchings whose union has $k$ cycles, then
+$\eps(M_1)\,\eps(M_2)=(-1)^{m-k}$.
+\end{lemma}
+
+\begin{proof}
+Regard $M_1$ and $M_2$ as bijections from $X$ to $Y$. The permutation $M_2^{-1}M_1$ of $X$
+has one cycle for every cycle of $M_1\cup M_2$ (a cycle with $2\ell$ edges gives a cycle of
+length $\ell$), so it has $k$ cycles on $m$ points and its sign is $(-1)^{m-k}$; and this
+sign is $\eps(M_1)\,\eps(M_2)$.
+\end{proof}
+
+This rule is classical. We quote it from the survey of Labbate and
+Romaniello~\cite[Lemma~2.1]{LabbateRomaniello2024}, where it is attributed to the book
+\emph{Matching Theory} of Lov\'asz and Plummer (1986), and where its use for the parity of the
+number of cycles of 2-factors of regular bipartite graphs, by Abreu, Diwan, Jackson, Labbate
+and Sheehan (2008), is described. The proof above is included for completeness.
+
+An \emph{edge colouring} is a partition of $E$ into three perfect matchings; the names of the
+colours do not matter. Let $F_{=}$ be the number of edge colourings whose three matchings
+have the same sign, and $F_{\ne}$ the number of the others.
+
+\begin{proposition}\label{prop:colourings}
+Let $G$ be a connected cubic bipartite graph with $n=2m$ vertices.
+\begin{enumerate}
+\item If $m$ is even, then $\HC(G)\equiv 2F_{\ne}\pmod 4$. If $m$ is odd, then
+  $\HC(G)\equiv 3F_{=}+F_{\ne}\pmod 4$.
+\item If $m$ is even, then for every edge $c$ the number $\HC(G)/2$ has the parity of
+  $Q(c)$, the number of perfect matchings $M$ through $c$ for which $E\setminus M$ consists
+  of exactly two cycles, both of length divisible by~$4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1.} Count the ordered pairs $(M_1,M_2)$ of disjoint perfect matchings. The rest
+of the edges is a perfect matching $M_3$, and a given $M_3$ arises from $2^{c(M_3)}$ ordered
+pairs; an edge colouring gives six ordered pairs. So
+\[
+  \sum_M 2^{c(M)}=6\,(F_{=}+F_{\ne}).
+\]
+Now give the pair $(M_1,M_2)$ the weight $\eps(M_1)\eps(M_2)=(-1)^{m-c(M_3)}$
+(\cref{lem:sign}). In an edge colouring with signs $\eps_1,\eps_2,\eps_3$, the number
+$\eps_1\eps_2+\eps_1\eps_3+\eps_2\eps_3$ is $3$ if the three signs agree and $-1$ otherwise,
+so
+\[
+  (-1)^m\sum_M(-2)^{c(M)}=2\,(3F_{=}-F_{\ne}).
+\]
+The difference $\sum_M\bigl(2^{c(M)}-(-2)^{c(M)}\bigr)$ has only the terms with $c(M)$ odd,
+and equals $4\,\HC(G)$ plus a multiple of $16$. For $m$ even the two displays give
+$8F_{\ne}$ for it, for $m$ odd $12F_{=}+4F_{\ne}$. Divide by $4$.
+
+\emph{Part 2.} Let $m$ be even, $r$ an end of $c$, and $a$, $b$ the other edges at $r$. In
+an edge colouring call the matchings $M_a$, $M_b$, $M_c$ after their edge at $r$, and group
+the colourings by $M_c$. The group of a perfect matching $M$ through $c$ has $2^{c(M)-1}$
+members: the cycle of $E\setminus M$ through $r$ is coloured in the one way that puts $a$
+into $M_a$, every other cycle in two ways. Exchanging the two colours on a cycle with
+$2\ell$ edges multiplies $\eps(M_a)$ and $\eps(M_b)$ by $(-1)^{\ell-1}$ and does not change
+$\eps(M_c)$. Count the members of each group that belong to $F_{\ne}$, modulo~2.
+\begin{itemize}
+\item $c(M)=1$: one colouring, and $\eps(M_a)\eps(M_b)=(-1)^{m-1}=-1$, so it counts. There
+  are $\HC(G)-\HC(c)$ such $M$, where $\HC(c)$ is the number of Hamiltonian cycles through
+  $c$; this is even by part~1 and Smith's theorem.
+\item $c(M)=2$: two colourings, both with $\eps(M_a)=\eps(M_b)$. If the cycle away from $r$
+  has $2\ell$ edges with $\ell$ odd, both colourings have the same signs and count twice or
+  not at all. If $\ell$ is even, the exchange changes $\eps(M_a)$ and $\eps(M_b)$ together,
+  so exactly one of the two colourings has three equal signs. Then the other cycle has
+  $2(m-\ell)$ edges, also a multiple of~$4$.
+\item $c(M)\ge 3$: the group has at least four members. If $\eps(M_a)\eps(M_b)=-1$, all of
+  them count. If not, a member counts when $\eps(M_a)\ne\eps(M_c)$, and $\eps(M_a)$ is either
+  the same on the whole group or takes each value on half of it. In every case an even number
+  counts.
+\end{itemize}
+So $F_{\ne}\equiv Q(c)\pmod 2$, and part~1 finishes the proof.
+\end{proof}
+
+For $m$ even, part~1 contains the theorem that $\HC(G)$ is even; for $m$ odd it says that
+$\HC(G)$ and the number of edge colourings have the same parity.
+
+\section{The two reductions at an edge}\label{sec:reduction}
+
+Let $uv$ be an edge with $u\in X$ and $v\in Y$, let $y_1$, $y_2$ be the other neighbours of
+$u$ and $x_1$, $x_2$ the other neighbours of $v$, and put $W=G-u-v$. Let $G_1$ be $W$ with
+two new edges $x_1y_1$ and $x_2y_2$, and $G_2$ be $W$ with two new edges $x_1y_2$ and
+$x_2y_1$. Both are cubic and bipartite with $n-2$ vertices. A new edge is added also when its
+ends are adjacent in $W$; it is then \emph{parallel} to that edge of $W$ and the two form a
+\emph{double edge} (there are no triple edges). So $G_1$ and $G_2$ are multigraphs, and they
+can be disconnected. A Hamiltonian cycle of a multigraph is a set of edges that forms a cycle
+through all vertices, so the two edges of a double edge give different cycles.
+
+For a set $S$ of edges of $W$ and $H$ one of $G$, $W$, $G_1$, $G_2$, let $h_H(S)$ be the
+number of Hamiltonian cycles of $H$ that contain $S$; so $h_H(\emptyset)=\HC(H)$. Let $D(S)$
+be the number of perfect matchings $M$ of $G$ with $uv\in M$ and $M\cap S=\emptyset$ for
+which $E\setminus M$ consists of exactly two cycles, one through $u$ and the other through
+$v$, and put $D=D(\emptyset)$.
+
+\begin{lemma}[Reduction formula]\label{lem:reduction}
+For every set $S$ of edges of $W$,
+\[
+  h_G(S)=h_{G_1}(S)+h_{G_2}(S)-2\,h_W(S)-2\,D(S).
+\]
+In particular $\HC(G)=\HC(G_1)+\HC(G_2)-2\,\HC(G-u-v)-2D$.
+\end{lemma}
+
+\begin{proof}
+Count inside $W$, and only objects that contain $S$. Let $P_{ij}$ be the number of
+Hamiltonian paths of $W$ from $x_i$ to $y_j$, and let $R_1$, $R_2$, $R_{=}$ be the numbers of
+pairs of disjoint paths that together cover $W$ and join, respectively, $x_1$ to $y_1$ and
+$x_2$ to $y_2$; $x_1$ to $y_2$ and $x_2$ to $y_1$; $x_1$ to $x_2$ and $y_1$ to $y_2$.
+
+A Hamiltonian cycle of $G$ through $uv$ contains $y_juvx_i$ for exactly one pair $i,j$, and
+the rest of it is a path counted by $P_{ij}$. A Hamiltonian cycle of $G$ that avoids $uv$
+contains $y_1uy_2$ and $x_1vx_2$; without $u$ and $v$ it is two paths, each from one of
+$y_1,y_2$ to one of $x_1,x_2$, so a pair counted by $R_1$ or by $R_2$. All these steps can be
+reversed, so
+\[
+  h_G(S)=P_{11}+P_{12}+P_{21}+P_{22}+R_1+R_2 .
+\]
+A Hamiltonian cycle of $G_1$ contains none of the two new edges ($h_W(S)$ cycles), only
+$x_1y_1$ ($P_{11}$), only $x_2y_2$ ($P_{22}$), or both. In the last case, removing them
+leaves two paths that cover $W$ and have the ends $x_1,y_1,x_2,y_2$. They do not join $x_1$
+to $y_1$ and $x_2$ to $y_2$, because then the new edges would close two cycles. So the pair
+is counted by $R_2$ or by $R_{=}$, and every such pair gives one Hamiltonian cycle of $G_1$.
+Hence $h_{G_1}(S)=h_W(S)+P_{11}+P_{22}+R_2+R_{=}$, and in the same way
+$h_{G_2}(S)=h_W(S)+P_{12}+P_{21}+R_1+R_{=}$. Adding the two,
+\[
+  h_{G_1}(S)+h_{G_2}(S)=h_G(S)+2\,h_W(S)+2\,R_{=}.
+\]
+Finally, a pair counted by $R_{=}$ together with $x_1vx_2$ and $y_1uy_2$ is a 2-factor of $G$
+with exactly two cycles, one through $v$ and one through $u$, and its complement is a
+perfect matching through $uv$; so $R_{=}=D(S)$.
+\end{proof}
+
+\begin{lemma}[Matchings whose complement is two cycles]\label{lem:two-cycles}
+Let $G$ be connected. For every edge $uv$,
+\[
+  D\equiv(m+1)\,\pi(G)\qquad\text{and}\qquad R_1\equiv R_2\equiv m\,\pi(G)\pmod 2,
+\]
+where $R_1$ and $R_2$ are taken with $S=\emptyset$: they count the two kinds of Hamiltonian
+cycles that avoid $uv$ (walking from $u$ through $y_1$, the cycle reaches $x_1$ first, or
+$x_2$ first).
+\end{lemma}
+
+\begin{proof}
+In an edge colouring call the three perfect matchings $M_a$, $M_b$, $M_c$ after their edge
+at $u$: $uy_1\in M_a$, $uy_2\in M_b$, $uv\in M_c$, and let $c_a$, $c_b$, $c_c$ be the numbers
+of cycles of $E\setminus M_a$, $E\setminus M_b$, $E\setminus M_c$. \Cref{lem:sign} gives
+$\eps(M_b)\eps(M_c)=(-1)^{m-c_a}$ and the two similar equations. Their product is
+\begin{equation}\label{eq:three}
+  c_a+c_b+c_c\equiv m\pmod 2\qquad\text{for every edge colouring.}
+\end{equation}
+Let $\cN$ be the set of edge colourings with $vx_1\in M_a$; then $vx_2\in M_b$.
+
+\emph{Grouping by $M_a$.} A perfect matching $M$ that contains $uy_1$ and $vx_1$ is $M_a$ for
+exactly $2^{c(M)-1}$ members of $\cN$: the cycle of $E\setminus M$ that contains the edge
+$uv$ is coloured in one way, every other cycle in two ways. This number is odd only if
+$c(M)=1$, and then $E\setminus M$ is a Hamiltonian cycle through $y_2uvx_2$. By
+\cref{thm:path} there are $h(y_2uvx_2)\equiv\pi(G)$ such $M$. So $|\cN|\equiv\pi(G)$, and the
+number of members of $\cN$ with $c_a$ odd is $\equiv\pi(G)$ as well.
+
+\emph{Grouping by $M_b$.} In the same way the number of members of $\cN$ with $c_b$ odd is
+$\equiv h(y_1uvx_1)\equiv\pi(G)$.
+
+\emph{Grouping by $M_c$.} Let $M$ be a perfect matching through $uv$. If $u$ and $v$ lie on
+different cycles of $E\setminus M$, then $M$ is $M_c$ for $2^{c(M)-2}$ members of $\cN$; if
+they lie on the same cycle, for $2^{c(M)-1}$ members or for none. So the number of members
+of $\cN$ with $c_c$ even is $\equiv D$. The number with $c_c$ odd is, modulo~2, the number of
+$M$ with $c(M)=1$ for which the colouring of the Hamiltonian cycle $E\setminus M$ that puts
+$uy_1$ into $M_a$ also puts $vx_1$ into $M_a$. Walk along this cycle from $u$ through $y_1$
+until the first of $x_1$, $x_2$. The path from $y_1$ to that vertex has an odd number of
+edges, so the next edge, which leads to $v$, has the colour of $uy_1$. The condition is
+therefore that $x_1$ comes first, that is, that the cycle is of the kind counted by $R_1$.
+So the number of members with $c_c$ odd is $\equiv R_1$.
+
+Summing \eqref{eq:three} over $\cN$ gives $\pi(G)+\pi(G)+R_1\equiv m\,|\cN|\equiv m\,\pi(G)$,
+so $R_1\equiv m\,\pi(G)$. And $|\cN|$ is the number with $c_c$ odd plus the number with $c_c$
+even, so $D\equiv\pi(G)+R_1\equiv(m+1)\,\pi(G)$. Exchanging the names of $x_1$ and $x_2$
+gives the statement for $R_2$.
+\end{proof}
+
+\begin{lemma}[Degenerate reductions]\label{lem:degenerate}
+Let $G$ be connected and let $G_i$ be disconnected or have a double edge. Then
+\begin{enumerate}
+\item $\HC(G_i)\equiv 0\pmod 4$, and
+\item $h_{G_i}(S)$ is even for every set $S$ of edges of $W$ that contains no edge parallel
+  to a new edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $G_i$ is disconnected, both numbers are $0$. Let $G_i$ be connected with a double edge at
+a vertex $x_a$. This vertex has three edges, the two parallel ones and one more, so a
+Hamiltonian cycle of $G_i$ contains exactly one of the two parallel edges ($G_i$ has
+$n-2\ge 4$ vertices). Exchanging them is an involution without fixed points on the
+Hamiltonian cycles of $G_i$, and it preserves ``contains $S$'' if $S$ does not contain the
+edge of $W$ in the pair. This is part~2. If both new edges are parallel to edges of $W$, the
+two exchanges act independently and $\HC(G_i)$ is a multiple of~$4$. If only one is, and the
+other new edge is $x_cy_d$, then $\HC(G_i)=2\,\HC(W+x_cy_d)$ and
+\[
+  \HC(W+x_cy_d)=\HC(W)+P_{cd}=\HC(G-u-v)+h_G(y_duvx_c).
+\]
+Both terms are $\equiv\pi(G)$ by \cref{thm:path}, so the sum is even.
+\end{proof}
+
+\begin{lemma}[The parity of the reductions]\label{lem:parity-red}
+Let $G$ be connected with $n\ge 8$. Put $\pi^*(G_i)=\pi(G_i)$ if $G_i$ is simple and
+connected, and $\pi^*(G_i)=0$ otherwise. Then for every edge $uv$,
+\[
+  \pi(G)\equiv\pi^*(G_1)+\pi^*(G_2)\pmod 2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $C=\{u,v,x_1,x_2,y_1,y_2\}$. As $n\ge 8$ there is a vertex $t$ outside $C$. It is not
+adjacent to $u$ or $v$, and at most two of its three neighbours are in $C$ (if $t\in X$ they
+can only be $y_1$ and $y_2$), so $t$ has a neighbour $t'$ outside $C$. Choose a neighbour
+$a\ne t'$ of $t$ and a neighbour $d\ne t$ of $t'$. Then $S=a\,t\,t'\,d$ is a three-edge path
+of $W$, and each of its edges has an end outside $C$, so none of them is parallel to a new
+edge. \Cref{lem:reduction} modulo~2 says $h_G(S)\equiv h_{G_1}(S)+h_{G_2}(S)$. The left side
+is $\equiv\pi(G)$ by \cref{thm:path}. If $G_i$ is simple and connected, it is a cubic
+bipartite graph in which $S$ is a three-edge path, and $h_{G_i}(S)\equiv\pi(G_i)$ by
+\cref{thm:path}. Otherwise $h_{G_i}(S)$ is even by \cref{lem:degenerate}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mod4}]
+Induction on $m$. For $m=3$ the graph is $K_{3,3}$, with $\HC=6$, $\pi=1$
+($K_{3,3}-u-v$ is a 4-cycle) and $m^2+m+2=14\equiv 6\pmod 4$. Let $m\ge 4$ and take any edge
+$uv$. By \cref{lem:reduction} with $S=\emptyset$, \cref{thm:path}
+($\HC(G-u-v)\equiv\pi(G)$) and \cref{lem:two-cycles},
+\begin{align*}
+  \HC(G)&\equiv\HC(G_1)+\HC(G_2)-2\,\pi(G)-2\,(m+1)\,\pi(G)\\
+  &\equiv\HC(G_1)+\HC(G_2)+2m\,\pi(G)\pmod 4 .
+\end{align*}
+If $G_i$ is simple and connected, it is a connected cubic bipartite graph with $2(m-1)$
+vertices, and $\HC(G_i)\equiv\pi(G_i)\,(m^2-m+2)\pmod 4$ by induction. Otherwise
+$\HC(G_i)\equiv 0\pmod 4$ by \cref{lem:degenerate}. So
+$\HC(G_i)\equiv\pi^*(G_i)\,(m^2-m+2)$ in every case. The number $m^2-m+2$ is even, so
+$(\pi^*(G_1)+\pi^*(G_2))\,(m^2-m+2)$ modulo~4 depends only on the parity of
+$\pi^*(G_1)+\pi^*(G_2)$, which is $\pi(G)$ by \cref{lem:parity-red}. Hence
+\[
+  \HC(G)\equiv\pi(G)\,(m^2-m+2)+2m\,\pi(G)=\pi(G)\,(m^2+m+2)\pmod 4 . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:mod4}
+Let $G$ be a connected cubic bipartite graph with $n=2m$ vertices.
+\begin{enumerate}
+\item $\HC(G)\equiv 2\pmod 4$ exactly when $\pi(G)=1$ and $n\equiv 0$ or $6\pmod 8$. So a
+  cubic bipartite graph with $n\equiv 2$ or $4\pmod 8$ vertices, connected or not, has a
+  number of Hamiltonian cycles divisible by~$4$; and for $n\equiv 0$ or $6\pmod 8$,
+  $\pi(G)$ is the parity of $\HC(G)/2$.
+\item If $\HC(G)\equiv 2\pmod 4$, then every three-edge path lies on a Hamiltonian cycle,
+  and $G$ has no 2-edge cut and no 3-edge cut with more than one vertex on each side. Read
+  the other way: a graph with such a cut has $\HC(G)$ divisible by~$4$.
+\item If $\pi(G)=1$ and $n\equiv 2$ or $4\pmod 8$, then $\HC(G)\ge 8$.
+\item Let $n$ be divisible by $4$ and $c$ any edge. The number $Q(c)$ of
+  \cref{prop:colourings} has the parity $\pi(G)$ if $n\equiv 0\pmod 8$, and is even if
+  $n\equiv 4\pmod 8$.
+\item If $\pi(G)=1$ and $m$ is even, then for every edge $uv$ there is a 2-factor with
+  exactly two cycles that avoids $uv$ and has $u$ and $v$ on different cycles. If
+  $\pi(G)=1$ and $m$ is odd, every edge is avoided by Hamiltonian cycles of both kinds of
+  \cref{lem:two-cycles}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~1 is \cref{thm:mod4}. Part~2 follows from part~1 and \cref{cor:odd,cor:cuts}. For
+part~3, \cref{cor:odd} gives $\HC(G)\ge 6$ and \cref{thm:mod4} makes it a multiple of~$4$.
+Part~4 is part~1 with \cref{prop:colourings}. Part~5 is \cref{lem:two-cycles}: $D$ is odd in
+the first case, and $R_1$, $R_2$ are odd in the second.
+\end{proof}
+
+Part~3 is sharp for $n=10$ and $n=12$; the prism over the hexagon has eight Hamiltonian
+cycles.
+
+\section{Deleting two vertices of different colours}\label{sec:pairs}
+
+\begin{lemma}[The two ends of a three-edge path]\label{lem:ends}
+Let $G$ be connected and $s_0s_1s_2s_3$ a three-edge path. Then
+$\HC(G-s_0-s_3)\equiv\pi(G)\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+Let $t$ be the third neighbour of $s_2$. In $G-s_3$ the colour class of $s_0$ has one vertex
+more than the other, so a Hamiltonian path that begins at $s_0$ ends in the class of $s_0$.
+Take the Hamiltonian paths of $G-s_3$ that begin with $s_0s_1s_2$; they continue with $t$.
+Let $f$ be the end of such a path. As in \cref{lem:prefix}, a neighbour $z$ of $f$ on the
+path, other than the vertex before $f$, gives an exchange that keeps the beginning
+$s_0s_1s_2$, except when $z=s_1$; and $f$ is not adjacent to $s_0$. So the path has
+$3-[\,f\adj s_3\,]-1-[\,f\adj s_1\,]$ neighbours in the exchange graph, and the number of
+paths with $f\adj s_1$ plus the number of paths with $f\adj s_3$ is even.
+
+If $f\adj s_1$, delete $s_0$ and add the edge $fs_1$: this is a Hamiltonian cycle of
+$G-s_0-s_3$. Every Hamiltonian cycle of $G-s_0-s_3$ arises once, because $s_1$ and $s_2$
+have only two neighbours there. So the first number is $\HC(G-s_0-s_3)$.
+
+If $f\adj s_3$, add $s_3$ at the end: this is a Hamiltonian path of $G$ that begins with
+$s_0s_1s_2t$ and ends at $s_3$. These are exactly the paths in the proof of
+\cref{lem:prefix}, for the three-edge path $s_0s_1s_2t$, whose end is adjacent to $s_2$, and
+that proof counts them: there are $\HC(G-s_0-s_1)\equiv\pi(G)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:pairs}]
+Induction on $m$. If $x$ and $y$ are adjacent, this is \cref{thm:path}; if they are the ends
+of a three-edge path, it is \cref{lem:ends}. Let them be neither. The neighbours of the
+neighbours of $x$, other than $x$, are at least two vertices (six edges lead to them and a
+vertex takes at most three), none of them is a neighbour of $y$, and so $X$ contains $x$,
+the three neighbours of $y$ and two more vertices: $m\ge 6$.
+
+\emph{An edge away from $x$ and $y$.} The set $X$ without $x$ and the neighbours of $y$ has
+$m-4\ge 2$ vertices. At most one vertex other than $x$ has the same three neighbours as $x$
+(two such vertices would form a $K_{3,3}$ with $x$ and its neighbours, and $G$ is connected
+and larger). So there is $u\in X$ with $u\ne x$, $u$ not adjacent to $y$, and a neighbour
+$v$ of $u$ that is not adjacent to $x$; and $v\ne y$.
+
+\emph{The reduction.} Reduce at $uv$ as in \cref{sec:reduction}. The vertices $x$ and $y$
+are not among $u,v,x_1,x_2,y_1,y_2$, so they are vertices of $W$, and $u$ and $v$ keep their
+three neighbours in $G-x-y$. The count in the proof of \cref{lem:reduction} uses only the
+edges at $u$ and $v$, so it holds for $G-x-y$ in place of $G$, with the reductions
+$G_1-x-y$ and $G_2-x-y$:
+\[
+  \HC(G-x-y)\equiv\HC(G_1-x-y)+\HC(G_2-x-y)\pmod 2 .
+\]
+If $G_i$ is simple and connected, then $\HC(G_i-x-y)\equiv\pi(G_i)$ by induction. If $G_i$ is
+disconnected, each of its components has at least four vertices, so $G_i-x-y$ is
+disconnected and has no Hamiltonian cycle. If $G_i$ has a double edge, its ends are still
+there in $G_i-x-y$; either one of them has no other edge left, and there is no Hamiltonian
+cycle, or exchanging the two parallel edges is an involution without fixed points on the
+Hamiltonian cycles. So $\HC(G_i-x-y)\equiv\pi^*(G_i)$ in every case, and
+\cref{lem:parity-red} gives $\HC(G-x-y)\equiv\pi^*(G_1)+\pi^*(G_2)\equiv\pi(G)$.
+\end{proof}
+
+\begin{corollary}\label{cor:pairs}
+If $\pi(G)=1$, then $G-x-y$ has a Hamiltonian cycle for all vertices $x$, $y$ of different
+colours. If $\pi(G)=0$, the number of Hamiltonian cycles of $G-x-y$ is even for all of them.
+\end{corollary}
+
+\section{Computations}\label{sec:comp}
+
+The statements were tested by programs that list Hamiltonian cycles and perfect matchings by
+plain search and use none of the arguments above. The connected cubic bipartite graphs were
+generated with \texttt{geng} of nauty~\cite{McKayPiperno2014}. The programs
+(\texttt{three\_path\_parity.py}, \texttt{mod4\_induction.py}, \texttt{mod4\_reduction.py})
+and their outputs are in the repository named in \cref{sec:formal}, in the directory
+\path{projects/hamiltonian-cycles-mod4/experiments/2026-12-02-exhaustive-checks}; its
+\texttt{README.md} gives the commands. The computations are evidence, not part of any proof.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & graphs & three-edge paths & graphs with $\pi=1$ \\
+\midrule
+6 & 1 & 36 & 1 \\
+8 & 1 & 48 & 1 \\
+10 & 2 & 120 & 1 \\
+12 & 5 & 360 & 2 \\
+14 & 13 & 1{,}092 & 4 \\
+16 & 38 & 3{,}648 & 12 \\
+18 & 149 & 16{,}092 & 40 \\
+20 & 703 & 84{,}360 & 199 \\
+22 & 4{,}132 & 545{,}424 & 1{,}187 \\
+24 & 29{,}579 & 4{,}259{,}376 & 8{,}928 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \Cref{thm:path} and \cref{thm:mod4} hold on all $34{,}623$ connected cubic bipartite
+  graphs with $6\le n\le 24$; no graph has three-edge paths of both parities.
+  \Cref{lem:prefix} was checked on all $9{,}821{,}112$ pairs of a three-edge path and a
+  direction.
+\item For $6\le n\le 22$ ($5{,}044$ graphs, $162{,}795$ edges): \cref{lem:reduction} with
+  $S=\emptyset$ and with $S$ any three-edge path of $W$ ($15{,}332{,}048$ pairs of an edge
+  and a path), both statements of \cref{lem:two-cycles}, both parts of
+  \cref{lem:degenerate} ($99{,}788$ reductions with a double edge and $120$ simple
+  disconnected ones), \cref{lem:parity-red}, \cref{lem:ends} on all $651{,}180$ three-edge
+  paths and \cref{thm:pairs} on all $585{,}665$ pairs of vertices. No statement fails.
+\item \Cref{prop:colourings}: part~1 on all graphs with $n\le 22$, part~2 on all $22{,}104$
+  edges of the $747$ graphs with $n=8,12,16,20$.
+\item \Cref{cor:cuts} for $6\le n\le 20$: none of the $260$ graphs with $\pi=1$ has a cut of
+  the two kinds.
+\end{itemize}
+
+Named graphs: $K_{3,3}$, the cube and the M\"obius--Kantor graph have $\pi=1$ and six
+Hamiltonian cycles, each three-edge path on exactly one. The prism over an even cycle $C_k$
+has $k+2$ Hamiltonian cycles and $\pi=1$. The Heawood graph (24 Hamiltonian cycles, every
+three-edge path on 4), the Pappus graph (36, every path on 6) and the Desargues graph (24,
+every path on 4) have $\pi=0$. Among the 55 Barnette graphs with at most 24 vertices, 25
+have $\pi=1$ and 30 have $\pi=0$; all 18 planar connected cubic bipartite graphs with
+$n\equiv 2\pmod 4$ and $n\le 22$ have $\pi=0$ (see \cref{sec:open}).
+
+\section{Formal verification and reproducibility}\label{sec:formal}
+
+\subsection*{What is machine-checked, and what the label means}
+Lean~4 proofs of the statements in the table below are in the repository
+\url{https://github.com/tgergo1/research}, in the directory
+\path{Research/Projects/HamiltonianCyclesMod4}, under the namespace
+\lean{Research.Projects.HamiltonianCyclesMod4}. They were checked with Lean~4.36.0 and
+Mathlib v4.36.0 (commit \texttt{fc4f59e}). They contain no \lean{sorry}, and every theorem
+named below depends only on the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. The repository's verification script (build with warnings as errors,
+source scan, axiom audit of every declaration, and a replay of the compiled declarations by
+the kernel) passes; its output is recorded in the project file \texttt{verification.md}.
+No version of the repository has been archived yet, so no DOI is given.
+
+\emph{The correspondence between the formal statements and the statements of this paper has
+not yet been reviewed by the author.} A kernel check establishes that the formal statements
+are proved, not that they say what is intended. In the terminology of the repository the
+results are therefore machine-checked but not yet recorded as formally verified. The points
+to review are listed in \texttt{verification.md}; the most important ones are given under
+``Encoding'' and ``What the formal proofs do not cover'' below, and the three main formal
+statements are printed in \cref{app:statements}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Statement & Lean theorems (file) \\
+\midrule
+\Cref{lem:prefix} & \lean{PathParity.prefix_lemma} (\texttt{PathParity.lean});
+  \lean{prefix_lemma} (\texttt{CubicBip.lean}) \\
+\Cref{thm:path} & \lean{PathParity.three_path_parity}, \lean{PathParity.del_parity};
+  \lean{del_parity}, \lean{edges_parity} \\
+\Cref{cor:odd} & \lean{odd_three_path}, \lean{odd_del}, \lean{odd_six},
+  \lean{odd_edge}, \lean{odd_two_path} (\texttt{Consequences.lean}) \\
+\Cref{cor:cuts} & \lean{cut2_even}, \lean{cut3_even}, from \lean{cut_two},
+  \lean{cut_three} (\texttt{Cuts.lean}) \\
+\Cref{cor:twelve} & \lean{even_twelve}, \lean{even_two_path}
+  (\texttt{Consequences.lean}), with the hypothesis as a premise \\
+\Cref{prop:colourings} & \lean{prop6_even}, \lean{prop6_odd}
+  (\texttt{Prop6.lean}), \lean{prop6_Q} (\texttt{Prop6b.lean}) \\
+\Cref{lem:reduction} & \lean{reduction} (\texttt{Reduction.lean}), for $S=\emptyset$
+  on induced subgraphs; see below \\
+\Cref{lem:two-cycles} & \lean{lemma9_pi} (\texttt{Consequences.lean}),
+  \lean{lemma9_R1}, \lean{lemma9_R2} (\texttt{Lemma9b.lean}) \\
+\Cref{thm:mod4} & \lean{ham_mod4}, with \lean{ham_mod4_dvd} and
+  \lean{ham_mod4_two} for the two cases (\texttt{Mod4.lean}) \\
+\Cref{cor:mod4} & \lean{odd_of_mod4_two}, \lean{cut2_four_dvd},
+  \lean{cut3_four_dvd}, \lean{odd_eight}, \lean{Q_parity}, \lean{Q_even},
+  \lean{odd_avoid} \\
+\Cref{lem:ends} & \lean{ends_parity} (\texttt{Reduction.lean}) \\
+\Cref{thm:pairs}, \cref{cor:pairs} & \lean{pairs_parity},
+  \lean{pairs_exists} (\texttt{Reduction.lean}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Encoding}
+In \texttt{PathParity.lean} the graph is a \lean{SimpleGraph} on a finite type with all
+degrees~3 that is 2-colourable, and a directed Hamiltonian cycle is a bijection from
+\lean{Fin n} to the vertices with consecutive entries adjacent; its first entries are fixed,
+so the two counts are those of \cref{lem:prefix}. The lollipop step is carried out as an
+involution without fixed points instead of the handshake lemma.
+
+In the other files a graph is a \lean{SimpleGraph} $H$ together with a finite set $B$ of
+active vertices, and paths and cycles are lists of vertices of $B$. This makes $G-u-v$ the
+same graph with a smaller $B$. The number \lean{hc H B} of Hamiltonian cycles is the number
+of lists that start at a fixed vertex and close up, divided by~2. The two reductions are
+never built as multigraphs: the Hamiltonian cycles of $G_1$ and $G_2$ are counted inside
+$W$ by the paths and pairs of paths of the proof of \cref{lem:reduction}, so parallel edges
+need no special treatment. An edge colouring is a triple of functions
+that send each vertex to its partner in the three perfect matchings, and the sign rule is used
+through the permutation that alternates between two of them, whose sign is $(-1)^k$ for $k$
+cycles. \Cref{prop:colourings,lem:two-cycles} are proved with explicit involutions that
+exchange two colours on a cycle, not with the sums of powers of~2 used above. In
+\texttt{Cuts.lean} the conclusion $\pi(G)=0$ is stated as: $\HC(G-u-v)$ is even for every
+edge $uv$. The number $\pi(G)$ is not a Lean definition; every formal statement compares
+two counts.
+
+\subsection*{What the formal proofs do not cover}
+\begin{itemize}
+\item \Cref{thm:mod4} is stated in Lean for an edge $uv$ as
+  $\HC(G)\equiv\HC(G-u-v)\,(m^2+m+2)\pmod 4$. This is the statement of the theorem because
+  $m^2+m+2$ is even; that last step is not a Lean theorem.
+\item \Cref{lem:reduction} is formalised for $S=\emptyset$, for every induced subgraph of $G$
+  that contains $u$, $v$ and their neighbours, and not for a general set $S$ of edges. Where
+  the proofs above prescribe a three-edge path away from the configuration, the formal proofs
+  delete its two middle vertices instead.
+\item \Cref{lem:degenerate,lem:parity-red} are not separate Lean theorems; their content is
+  inside the induction step of \lean{mod4_aux}, from which \lean{ham_mod4} follows.
+\item \Cref{lem:sign} is not stated in Lean in the form given here. What is proved is its
+  consequence \eqref{eq:three} (\lean{sign_triple}), and ``the three matchings have the same
+  sign'' is expressed through the signs of the alternating permutations.
+\item \Cref{cor:twelve} has its hypothesis as a hypothesis in Lean too; the manuscript of
+  \cref{rem:hypothesis} is not formalised. The bound ``at least eight through every edge'' is
+  not a separate Lean theorem.
+\item The identity \eqref{eq:sum}, \cref{rem:general}, the sharpness examples and the
+  computations of \cref{sec:comp} are not formalised. The two encodings (bijections and
+  lists) are not connected by a Lean theorem.
+\end{itemize}
+The remaining statements of this paper are proved in the conventional way.
+
+\subsection*{Computations}
+The computations of \cref{sec:comp} use Python~3 and nauty. Their code, the recorded outputs
+and the commands that reproduce them are in the repository directory named in
+\cref{sec:comp}. No computation is used inside a proof.
+
+\section{Related work}\label{sec:related}
+
+\subsection*{Known, and not claimed here}
+Smith's theorem, with Tutte's proof of it (1946); Thomason's lollipop argument (1978), of
+which the exchange step of \cref{lem:prefix} is a variant with a longer fixed beginning; the
+evenness of the number of Hamiltonian cycles of a cubic bipartite graph (Bos\'ak, 1967; also
+attributed to Kotzig); the sign rule of \cref{lem:sign} (Lov\'asz and Plummer, 1986) and its
+use for 2-factors of regular bipartite graphs (Abreu, Diwan, Jackson, Labbate and Sheehan,
+2008), for which we refer to the survey~\cite{LabbateRomaniello2024}. Bj\"orklund, Kaski and
+Nederlof~\cite{BjorklundKaskiNederlof2023} prove that a cubic bipartite Pfaffian graph has
+either no Hamiltonian cycle or at least six, and with minimum degree three none or at least
+four through any edge. Gorsky, Steiner and
+Wiederrecht~\cite{GorskySteinerWiederrecht2022} show that Barnette's conjecture is
+equivalent to the statement that every three-edge path of a cubic 3-connected Pfaffian
+bipartite graph lies on a Hamiltonian cycle. Parity arguments of the lollipop kind are the
+subject of Cameron and Edmonds~\cite{CameronEdmonds1999}; algorithms for a second
+Hamiltonian cycle are treated in~\cite{DeligkasMertziosSpirakisZamaraev2020}.
+
+\subsection*{A note on the bibliography of this draft}
+The bibliography contains only entries that were checked against the publisher's page or the
+arXiv page. The classical sources named above by author and year (Tutte 1946, Thomason 1978,
+Bos\'ak 1967, Lov\'asz and Plummer 1986, Abreu et al.\ 2008) were seen only in the reference
+lists of other papers; no reference for Kotzig's contribution could be verified. Their
+entries have to be checked against the originals and added before this draft is submitted
+anywhere.
+
+\subsection*{What we did not find in the literature}
+\Cref{thm:path}, \cref{lem:prefix} with \cref{rem:general},
+\cref{cor:odd,cor:cuts,cor:twelve}; \cref{thm:mod4} with
+\cref{lem:reduction,lem:two-cycles,lem:degenerate,lem:parity-red} and \cref{cor:mod4};
+\cref{lem:ends} with \cref{thm:pairs}. In the sources above and in several searches we found
+no parity statement for a prescribed path of more than one edge, no relation between
+Hamiltonian cycles through a path and Hamiltonian cycles of $G-u-v$, no statement on the
+number of Hamiltonian cycles of cubic bipartite graphs modulo~4, and no use of the reduction
+at an edge for this purpose; the survey~\cite{LabbateRomaniello2024} works with the star
+product and the reduction at a 3-edge cut. For \cref{prop:colourings} we searched only
+briefly and make no statement. This was a search and not a systematic review: no review
+database was consulted, and the classical papers were not available to us in full. Since all
+proofs here are elementary, some or all of the statements may be known to specialists. We
+therefore make no claim of novelty; the search is recorded in the project file
+\texttt{background.md}.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Planar graphs.} Every planar connected cubic bipartite graph with
+  $n\equiv 2\pmod 4$ and $n\le 22$ has $\pi=0$ (18 graphs; for $n\equiv 0\pmod 4$ both
+  values occur). Is this true for all $n$? By \cref{thm:mod4}, for $n\equiv 6\pmod 8$ it
+  says that $\HC(G)$ is divisible by~$4$ for these graphs. In the reduction at an edge of a
+  planar graph, one of $G_1$, $G_2$ can be drawn in the plane and the other with one
+  crossing, so \cref{lem:parity-red} alone does not give an induction inside the planar
+  graphs.
+\item \emph{Complexity.} Can $\pi(G)$ be computed in polynomial time? If so, $\pi(G)=1$
+  would be a fast certificate that every three-edge path of $G$ lies on a Hamiltonian cycle
+  and that $G-x-y$ is Hamiltonian for all $x$, $y$ of different colours. For
+  $n\equiv 0$ or $6\pmod 8$ this is the question whether $\HC(G)$ modulo~4 can be computed
+  in polynomial time.
+\item \emph{A direct proof for Barnette graphs.} Is there a proof that every three-edge path
+  of a Barnette graph with $\pi(G)=0$ lies on at least two Hamiltonian cycles that does not
+  go through the manuscript of \cref{rem:hypothesis}?
+\item \emph{Higher powers of 2.} There is no formula for $\HC(G)$ modulo~8 in terms of
+  $\pi(G)$ and $n$ alone: for $n=16$ and $n=18$ both residues occur for the same $\pi(G)$,
+  and the number of Hamiltonian cycles through an edge takes both even residues modulo~4.
+  \Cref{lem:reduction} is an exact identity, so a finer invariant than $\pi(G)$ may still
+  give one.
+\end{enumerate}
+
+\section*{Declaration on the use of artificial intelligence}
+
+This is the declaration for the present draft; it has to be brought up to date by the author
+before any submission. An AI system, Claude (Anthropic), used through the coding agent Claude
+Code on 2 and 3 December 2026, contributed to this work materially. At the author's request
+it proposed the statements after a computation, wrote the proofs, wrote the Lean
+formalisation, wrote and ran the programs of \cref{sec:comp}, carried out the literature
+search, and wrote the first draft of this manuscript. The record of these contributions is
+the project file \texttt{ai-contributions.md}. The Lean proofs pass the automated
+verification of the repository. The author's own line-by-line check of the written proofs,
+of the correspondence between the formal and the informal statements, and of the literature
+summary has not been completed for this draft. The author is responsible for the content of
+this paper and for every claim made in it. AI systems are not authors of this work.
+
+\appendix
+\section{The formal statements}\label{app:statements}
+
+The three main theorems as they are stated in Lean (namespace
+\lean{Research.Projects.HamiltonianCyclesMod4}; the first one in its sub-namespace
+\lean{PathParity}). In the first, \lean{hcount G s0 s1 s2 s3}
+is the number of directed Hamiltonian cycles that begin with $s_0s_1s_2s_3$, which is
+$h(s_0s_1s_2s_3)$, and \lean{IsThreePath} says that the four vertices form a three-edge path.
+In the other two, \lean{hc G B} is the number of Hamiltonian cycles of the subgraph induced
+on the vertex set $B$.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem three_path_parity (hcub : ∀ v, G.degree v = 3) (hbip : G.Colorable 2)
+    (hconn : G.Connected) {s0 s1 s2 s3 t0 t1 t2 t3 : V}
+    (hs : IsThreePath G s0 s1 s2 s3) (ht : IsThreePath G t0 t1 t2 t3) :
+    hcount G s0 s1 s2 s3 ≡ hcount G t0 t1 t2 t3 [MOD 2]
+
+theorem ham_mod4 {G : SimpleGraph V} [DecidableRel G.Adj] (hconn : G.Connected)
+    (hcub : ∀ v, G.degree v = 3) (col : G.Coloring Bool) {m : ℕ}
+    (hm : Fintype.card V = 2 * m) {u v : V} (huv : G.Adj u v) :
+    hc G Finset.univ ≡
+      hc G ((Finset.univ.erase u).erase v) * (m ^ 2 + m + 2) [MOD 4]
+
+theorem pairs_parity {G : SimpleGraph V} [DecidableRel G.Adj] (hconn : G.Connected)
+    (hcub : ∀ v, G.degree v = 3) (col : G.Coloring Bool) {x y u v : V}
+    (hxy : col x ≠ col y) (huv : G.Adj u v) :
+    hc G ((Finset.univ.erase x).erase y) ≡
+      hc G ((Finset.univ.erase u).erase v) [MOD 2]
+\end{Verbatim}
+
+\section{Reproducing the build}
+
+In the repository named in \cref{sec:formal}: \texttt{lake exe cache get} downloads the
+compiled Mathlib, \texttt{lake build Research} compiles all files named in
+\cref{sec:formal}, \texttt{scripts/verify} runs the whole verification (build, source scan,
+axiom audit, kernel replay, metadata), and
+\texttt{scripts/audit -{}-decl <name>} prints the statement and the axioms of one theorem. The
+computations of \cref{sec:comp} are reproduced by the three programs named there; they need
+Python~3 and nauty.
+
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

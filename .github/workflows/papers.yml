@@ -1,0 +1,40 @@
+# Compiles the LaTeX paper template, and any manuscript under papers/ that has a
+# Makefile, with TeX Live from the Ubuntu archive, and checks the arXiv source package.
+
+name: Papers
+
+on:
+  push:
+    paths: ["papers/**", ".github/workflows/papers.yml"]
+  pull_request:
+    paths: ["papers/**", ".github/workflows/papers.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  latex:
+    name: Compile manuscripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended lmodern latexmk
+      - name: Compile and package
+        run: |
+          for dir in papers/*/; do
+            if [ -f "$dir/Makefile" ]; then
+              echo "::group::$dir"
+              make -C "$dir"
+              make -C "$dir" arxiv
+              echo "::endgroup::"
+            fi
+          done

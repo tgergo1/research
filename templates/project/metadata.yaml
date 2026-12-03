@@ -1,0 +1,58 @@
+# Authoritative metadata for this project. Validated by scripts/verify against
+# schemas/project-metadata.schema.json. Status values and the evidence they require
+# are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
+# evidence does not support.
+schema_version: 1
+id: {{PROJECT_ID}}
+title: "{{TITLE}}"
+lean_namespace: {{NAMESPACE}}
+created: {{DATE}}
+researchers:
+  - name: "Gergely Várhelyi-Tóth"
+    orcid: 0009-0008-5899-6484
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    role: "principal investigator"
+field: ""                       # e.g. "number theory"
+msc2020:                        # Mathematics Subject Classification 2020 codes
+  primary: []                   # e.g. ["11A41"]
+  secondary: []
+keywords: []
+research_question: ""           # one or two sentences; the full statement is in problem.md
+origin: original-question       # original-question | established-open-problem |
+                                # formalization-of-known-result | other
+status: PROPOSED                # PROPOSED | ACTIVE | PAUSED | CONCLUDED | ABANDONED
+ai_involvement: none            # none | minor | material (details in ai-contributions.md)
+results: []
+# A result entry has the following shape (copy, uncomment and fill in):
+#
+#  - id: R1
+#    title: ""
+#    kind: theorem               # theorem | lemma | proposition | corollary | conjecture |
+#                                # definition | counterexample | computation
+#    status: PROPOSED            # see METHODOLOGY.md, "Result status"
+#    statement_ref: results.md#r1
+#    proof_ref: proof.md#proof-of-r1     # required from PROOF_CANDIDATE onwards
+#    assumptions: []
+#    formalization:
+#      state: NOT_STARTED        # NOT_STARTED | IN_PROGRESS | VERIFIED | NOT_APPLICABLE
+#      declarations: []
+#      # - name: {{NAMESPACE}}.main_theorem
+#      #   role: main            # main | auxiliary | definition | counterexample
+#      #   statement_fingerprint: sha256:...   # from `scripts/audit --decl <name>`
+#      #   statement_review:
+#      #     reviewer: "Gergely Várhelyi-Tóth"
+#      #     date: YYYY-MM-DD
+#      #     correspondence: "How the formal statement matches the informal one."
+#      additional_axioms: []     # each: {name: ..., justification: ...}
+#    novelty:
+#      assessment: UNASSESSED    # UNASSESSED | KNOWN | PARTIALLY_KNOWN | NO_PRIOR_RESULT_FOUND
+#      # literature_search: {date: YYYY-MM-DD, sources: [...], notes: ""}
+#      # prior_work: []
+#    review:
+#      state: NOT_REVIEWED       # NOT_REVIEWED | INDEPENDENTLY_REVIEWED
+#      reviews: []
+#    publication:
+#      state: UNPUBLISHED        # UNPUBLISHED | ARCHIVED | PREPRINT | PUBLISHED
+#    ai_contribution_refs: []    # e.g. ["ai-contributions.md#ai-1"]
+open_questions: []
+known_limitations: []

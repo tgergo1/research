@@ -1,0 +1,185 @@
+% !TEX program = pdflatex
+\pdfoutput=1 % instructs arXiv to use pdfLaTeX; keep within the first five lines
+%
+% Template for a mathematical research article.
+% Copyright (c) 2026 Gergely Várhelyi-Tóth. Licensed under CC BY 4.0 (see LICENSING.md).
+%
+% Replace every text in angle brackets or marked "Placeholder". Do not leave
+% placeholder statements in a submitted manuscript. Cite only references that have been
+% checked against the original source.
+%
+% Build:        make              (latexmk, pdfLaTeX + BibTeX)
+% arXiv source: make arxiv        (see papers/README.md)
+
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{conjecture}{Conjecture}{Conjectures}
+
+% ---------------------------------------------------------------------------
+% Notation (add project-specific macros here)
+% ---------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+% Lean declaration names; allows line breaks at dots.
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+
+% ---------------------------------------------------------------------------
+% Front matter
+% ---------------------------------------------------------------------------
+\title{<Title of the article>}
+
+\author{Gergely V\'arhelyi-T\'oth}
+\address{Independent Researcher, Budapest, Hungary}
+\urladdr{\href{https://orcid.org/0009-0008-5899-6484}{https://orcid.org/0009-0008-5899-6484}} % ORCID iD
+% \email{<address>}   % add a contact address if desired
+
+\subjclass[2020]{Primary <code>; Secondary <codes>}
+\keywords{<keyword>, <keyword>, <keyword>}
+
+\date{<date>}
+
+% In amsart the abstract precedes \maketitle inside the document environment.
+\begin{document}
+
+\begin{abstract}
+Placeholder. State the problem, the main results, and the methods in a few sentences.
+State explicitly which results are proved, which are conditional, and which are
+formally verified.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Introduction}\label{sec:introduction}
+
+Placeholder. Motivate the problem, state the main results informally, and outline the
+paper.
+
+\begin{theorem}\label{thm:main}
+Placeholder for the statement of the main theorem.
+\end{theorem}
+
+% ---------------------------------------------------------------------------
+\section{Background and related work}\label{sec:background}
+
+Placeholder. Summarize known results with precise attribution, and explain how the
+present results relate to them. Claims of novelty must be supported by the literature
+search recorded in the project.
+
+% ---------------------------------------------------------------------------
+\section{Definitions and preliminaries}\label{sec:preliminaries}
+
+\begin{definition}\label{def:example}
+Placeholder for a definition.
+\end{definition}
+
+\begin{lemma}\label{lem:example}
+Placeholder for a lemma.
+\end{lemma}
+
+\begin{proof}
+Placeholder for a proof.
+\end{proof}
+
+\begin{remark}\label{rem:example}
+Placeholder for a remark.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\section{Main results}\label{sec:results}
+
+\begin{proposition}\label{prop:example}
+Placeholder for a proposition.
+\end{proposition}
+
+\begin{proof}
+Placeholder for a proof, using \cref{lem:example}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Placeholder for the proof of the main theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:example}
+Placeholder for a corollary.
+\end{corollary}
+
+\begin{conjecture}\label{conj:example}
+Placeholder for a conjecture. Conjectures are clearly distinguished from proved
+statements.
+\end{conjecture}
+
+% ---------------------------------------------------------------------------
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+% State exactly which results are formally verified, and which are not. Use the
+% project's verification.md. Delete the paragraphs that do not apply.
+
+The following results are formally verified in the Lean~4 theorem
+prover~\cite{deMouraUllrich2021} using the Mathlib library~\cite{mathlib2020}:
+<list, e.g. \cref{thm:main} (declaration \lean{Research.Projects.<Name>.<theorem>})>.
+The formal proofs depend only on the axioms \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound} <or: additionally on the following
+explicitly stated assumptions>. They were checked with Lean <version> and Mathlib
+<commit>, and are archived at <version DOI>.
+
+The correspondence between the formal statements and the statements in this paper was
+checked by the author; <describe any differences, e.g. in generality or conventions>.
+Formal verification concerns the formal statements only; the remaining results of this
+paper are proved in the conventional way.
+
+<Computations: describe any computation used, where its code is archived, and how it can
+be reproduced.>
+
+% ---------------------------------------------------------------------------
+\section*{Declaration on the use of artificial intelligence}
+
+% Summarize the project's ai-contributions.md for the results of this paper, in the form
+% required by the venue. Example structure; replace or delete as appropriate.
+
+<No artificial intelligence system was used in the research or the preparation of this
+manuscript.>
+<or: The following AI systems were used: <system, provider, identifier>, for <purpose>,
+on <dates>. They contributed <nature of contribution>. All such contributions were
+verified by the author by <method>. The author takes full responsibility for the content
+of this paper. AI systems are not authors of this work.>
+
+% ---------------------------------------------------------------------------
+\section*{Acknowledgments}
+
+Placeholder.
+
+% ---------------------------------------------------------------------------
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

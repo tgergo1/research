@@ -1,5 +1,37 @@
+# Lake build outputs and fetched dependencies (dependencies are pinned in
+# lake-manifest.json and restored with `lake exe cache get` / `lake build`).
+/.lake/
+
+# LaTeX build artifacts
 *.aux
 *.bbl
+*.bcf
 *.blg
+*.fdb_latexmk
+*.fls
 *.log
 *.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+papers/**/build/
+papers/**/*.pdf
+!papers/**/figures/*.pdf
+papers/**/arxiv-submission.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and operating systems
+.DS_Store
+*.swp
+.idea/
+
+# Experiment outputs are kept only when they are recorded as results;
+# large or regenerable outputs go here.
+experiments/**/output/
+projects/**/experiments/**/output/
+.vscode/

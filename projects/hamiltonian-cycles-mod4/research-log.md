@@ -1,0 +1,93 @@
+# Research log
+
+Dated, append-only record of the work on this project, including unsuccessful
+approaches. Use the entry format in
+[`templates/research-log.md`](../../templates/research-log.md). Corrections are made
+by adding a new entry that references the earlier one, not by rewriting history.
+
+The work of 2026-12-02 was done in the repository
+[tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time)
+before this project existed here. The two entries for that day were written on 2026-12-03
+from that repository's research note (`papers/three-path-parity.md`, commit `27c0831`) and its
+commit history; they are a reconstruction, not a record written on the day.
+
+## 2026-12-02 — Three-edge paths: one parity per graph (reconstructed entry)
+
+- **Goal:** Find a new statement about Hamiltonian cycles, starting from recent public
+  repositories of formal and AI-assisted mathematics (the researcher's question is quoted in
+  `problem.md`).
+- **Work done:** The numbers h(Π) of Hamiltonian cycles through a three-edge path were
+  computed for all connected cubic bipartite graphs with at most 24 vertices
+  (`experiments/2026-12-02-exhaustive-checks/three_path_parity.py`). The prefix lemma and the
+  theorem were proved, and both were formalized in Lean 4 (`PathParity.lean`; commit `860f48a`
+  of the other repository). A literature search was made (`background.md`).
+- **Results:** Proved: Lemma R4, Theorem R1, Corollaries R5 and R6, and Corollary R7 under its
+  hypothesis; Proposition R9. Lean proofs: R4 and R1. Computational evidence: no exception on
+  34,623 graphs and 4,910,556 three-edge paths (n ≤ 24); R4 on 9,821,112 (path, end edge)
+  pairs; R6 for n ≤ 20; R9 part 1 for n ≤ 22 and part 2 for n ≤ 20. Observed and not proved at
+  this point: the formula modulo 4 (later Theorem R2) and the pattern for planar graphs
+  (Conjecture K1).
+- **Problems and failed approaches:** An attempt to prove the planar pattern K1 through
+  Kasteleyn signs did not lead to a proof. No written record of the attempt was kept, so it is
+  not in `attempts/`.
+- **Statement changes:** none (first formulation).
+- **AI involvement:** [`ai-contributions.md#ai-1`](ai-contributions.md#ai-1),
+  [`#ai-3`](ai-contributions.md#ai-3), [`#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** Prove the formula modulo 4.
+
+## 2026-12-02 — The formula modulo 4 and pairs of vertices (reconstructed entry)
+
+- **Goal:** Prove HC(G) ≡ π(G)(m² + m + 2) (mod 4) and formalize it (the researcher's request
+  is quoted in `problem.md`).
+- **Work done:** The reduction at an edge was introduced; Lemmas R10 to R13 and Theorem R2
+  were proved by induction on m; Lemma R15 and Theorem R3 came out of the same method. Every
+  step of the two inductions was checked by computer
+  (`experiments/2026-12-02-exhaustive-checks/mod4_induction.py`; commits `ee09545`, `562d57c`
+  of the other repository). The results were then formalized in Lean 4.33.1 with Mathlib
+  (twelve files; pull request 2 of the other repository, merged as `27c0831` on 2026-12-03).
+- **Results:** Proved: R2, R3, R10 to R16. Lean proofs: R2, R3, R5, R6, R7 (with its
+  hypothesis), R9, R10 (in the form described in `results.md`), R11, R14, R15, R16.
+  Computational evidence: all statements on the 5,044 graphs with n ≤ 22 (R3 on 585,665 pairs;
+  the steps of its proof for n ≤ 18).
+- **Problems and failed approaches:** No refinement modulo 8 in terms of π(G) and n exists:
+  both residues occur for n = 16 and n = 18 (computed). In Lean, R12 and R13 were not stated
+  as separate theorems; their content is inside the induction.
+- **Statement changes:** The round 11 form of the formula, HC ≡ 2π(1 + T(m)) with
+  T(m) = m(m+1)/2, was rewritten as π(m² + m + 2); the two expressions are congruent modulo 4,
+  so this is not a change of the statement.
+- **AI involvement:** [`ai-contributions.md#ai-2`](ai-contributions.md#ai-2),
+  [`#ai-3`](ai-contributions.md#ai-3), [`#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** Write the results up; enter the project into the research repository.
+
+## 2026-12-03 — Entry into this repository; port to Lean 4.36
+
+- **Goal:** Record the project in this repository according to its methodology: Lean
+  development in the verified library, project documentation, references checked at the
+  source, programs with their outputs, manuscript in `papers/`.
+- **Work done:** The twelve Lean files were ported from Lean 4.33.1 to Lean 4.36.0 with
+  Mathlib v4.36.0 and to the module system, under the namespace
+  `Research.Projects.HamiltonianCyclesMod4`. The changes were mechanical: module headers,
+  renamed Mathlib lemmas that had become deprecated (`dif_pos`, `if_pos` and their relatives),
+  three places where a set had to be given explicitly for elaboration, and one removed `try`.
+  No statement was changed. The results were numbered R1 to R16 (the map from the numbering of
+  the research note is in `verification.md`). Every reference was checked against a source
+  page where one could be reached (`background.md`). The programs were copied to
+  `experiments/2026-12-02-exhaustive-checks/` and run again. A manuscript draft was moved to
+  `papers/hamiltonian-cycles-mod4/`.
+- **Results:** `scripts/verify` passes on the Lean development (report in `verification.md`).
+  The re-runs of the programs reproduce the recorded outputs (details in the experiment's
+  README).
+- **Problems and failed approaches:** The reference check showed that the title of Thomason's
+  1978 paper differs between two reference lists, that no reference for Kotzig could be
+  verified, and that two venue claims in the first manuscript draft (for the preprints of
+  Björklund, Kaski and Nederlof, and of Deligkas, Mertzios, Spirakis and Zamaraev) could not
+  be confirmed on the arXiv pages; they were removed.
+- **Statement changes:** none. Corollary R14, part 5, and the remark to Lemma R11 are stated
+  as in the research note (its Corollary 12).
+- **AI involvement:** [`ai-contributions.md#ai-3`](ai-contributions.md#ai-3),
+  [`#ai-4`](ai-contributions.md#ai-4), [`#ai-5`](ai-contributions.md#ai-5).
+- **Next steps:** (1) The researcher's line-by-line check of the proofs in `proof.md`.
+  (2) The researcher's review of the statement correspondence (draft in `verification.md`),
+  after which the formalization states can be set to `VERIFIED`. (3) Lean statements for R12,
+  R13 and the pairwise form of R8, and for R10 with a general edge set S. (4) An assessment of
+  novelty by a specialist. (5) Conjecture K1.
