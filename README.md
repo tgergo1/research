@@ -30,20 +30,22 @@ Research is organized in projects under [`projects/`](projects/), each created f
 common template. The index and the status of each project are in
 [`projects/README.md`](projects/README.md).
 
-There is currently one research project,
+There are currently two research projects:
 [`hamiltonian-cycles-mod4`](projects/hamiltonian-cycles-mod4/) (the number of Hamiltonian
-cycles of a cubic bipartite graph modulo 4). Its Lean development passes the automated
-verification, and eight of its sixteen results, among them its three main theorems, are
+cycles of a cubic bipartite graph modulo 4), whose Lean development passes the automated
+verification and eight of whose sixteen results, among them its three main theorems, are
 recorded as formally verified after the researcher's review of statement correspondence on
-2026-12-03; the others are not, for the reasons given in the project. The repository also
+2026-12-03; and [`hamiltonian-cycle-count`](projects/hamiltonian-cycle-count/) (counting
+Hamiltonian cycles through the grouping lemma of a formalised ETH development), whose four
+Lean results in this repository pass the automated verification but are not formally
+verified, pending the researcher's review. The other results are not formally verified, for
+the reasons given in each project. The repository also
 contains an
 infrastructure smoke test
 ([`Research/Common/InfrastructureCheck.lean`](Research/Common/InfrastructureCheck.lean)),
 which is not a mathematical contribution.
 
-Manuscript drafts are in [`papers/`](papers/): one for the project above, and one earlier
-draft ([`papers/hamiltonian-cycle-count-lean`](papers/hamiltonian-cycle-count-lean/)) whose
-project has not been entered into this repository.
+Manuscript drafts are in [`papers/`](papers/), one for each project.
 
 ## Methodology and status of results
 

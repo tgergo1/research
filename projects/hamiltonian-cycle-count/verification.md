@@ -3,12 +3,14 @@
 Formal verification record for this project, following
 [`VERIFICATION.md`](../../VERIFICATION.md).
 
-**State on 2026-12-03, after the statement review of that day.** R1 to R4 are recorded as
-`FORMALLY_VERIFIED`: their Lean proofs are in this repository and pass `scripts/verify`, and the
-researcher's review of the statement correspondence (`VERIFICATION.md`, section 3) is recorded
-for each of their declarations in `metadata.yaml`. The review was given on the correspondence at
-the end of this file, which the AI system that ported the code wrote; see "Statement review of
-2026-12-03" for its exact form. R5 and R6 are not raised: their Lean proofs exist only in an
+**State on 2026-12-03, after the statement review of that day was set aside.** No result is
+formally verified. R1 to R4 have complete Lean proofs in this repository that pass
+`scripts/verify`. A review of their statement correspondence was recorded on 2026-12-03 and set
+aside the same day at the researcher's request: its record does not show that the definitions
+were read, which `VERIFICATION.md`, section 3, requires (see "Statement review of 2026-12-03").
+The definitions to read are listed with their Lean source in "Definitions to read for the
+review of R1 to R4". R1 to R4 return to `VERIFIED` when a new review is recorded. R5 and R6 are
+not raised: their Lean proofs exist only in an
 external repository, on another Lean version, on top of an unreviewed development (section
 "R5 and R6" below), and have no declaration here that could be audited.
 
@@ -166,6 +168,202 @@ recorded separately.
 
 **Not covered.** R5 and R6 (no declaration in this repository), and the proofs in `proof.md`
 (the researcher's line-by-line check of them is not recorded).
+
+**Set aside (2026-12-03).** On the same day the researcher chose to set this review aside and
+to review again after reading the definitions: the `statement_review` entries were removed
+from `metadata.yaml` (they remain in the history of the repository, commit `82a0756`), and R1
+to R4 returned to `formalization.state: IN_PROGRESS`. The recorded fingerprints are unchanged.
+
+## Definitions to read for the review of R1 to R4
+
+Added on 2026-12-03 as an aid to the researcher's review (see "Statement review of
+2026-12-03" above). It lists every project definition that the statements of R1 to R4 use,
+with its Lean source copied from the files at the time of writing; the source files remain
+authoritative. The statement fingerprints do not cover these definitions, so they have to be
+read on their own. For each one, check that it means what the reading next to it says.
+
+| Definition | Used in | Intended reading |
+|---|---|---|
+| `invs σ` | R1 (`sign_eq_inv`) | inversions of σ: pairs i < j with σ(j) < σ(i) |
+| `Inv σ U` | R1 | U is σ-invariant |
+| `invU σ U` | R1, R2 | inversions of σ restricted to U |
+| `wt σ U` | R1, R2 | (-1) to the power (size of U + number of inversions of σ restricted to U) |
+| `invSets σ r` | R1, R2 | the σ-invariant sets that do not contain the root r |
+| `invA A` | R2 | inversions of an arc set: tails i < j, heads in the opposite order |
+| `N cl A a c` | R2 | number of arcs from cluster a to cluster c |
+| `loc cl A a` | R2 | the local term of cluster a (both formulas of `results.md`) |
+| `arcs σ U` | R2 | the arcs (v, σ v) with v ∈ U |
+| `pairs`, `toWord`, `words` | R3 | the pairs a < b; the ℓ-bit word of y; all ℓ-bit words |
+| `Net`, `Net.value` | R3 | Definition 2 of the ETH paper, and its value Z |
+| `Net.U`, `Net.Is` | R3 | the total number of shared bits; Definition 2 without (iii) |
+| `cst` | R4 | the constant of Theorem F |
+
+Two remarks that limit what needs reading:
+
+- The claim of `hamNet_value` is that the value of `hamNet cl A r` equals the number of
+  Hamiltonian cycles. That claim is correct whatever the construction `hamNet` is, so for R3's
+  value statement only `Net.value` and the right-hand side need to be read. The internals of
+  `hamNet` (`arcL`, `Tl`, `Vl`, `enc`, `W`, `Ψ`, `fct`, ... in `HamNetwork.lean`) matter only
+  for whether the network is the one described in Section 5 of the manuscript, and for the
+  meaning of the size parameter `hamP` in `hamNet_is`.
+- `Net`, `Net.value`, `Net.U` and `Net.Is` are a copy of the ETH development's definitions
+  (`Network.lean`); R3 is a statement about this copy.
+
+### `invs` (CycleCount.lean:54)
+
+```lean
+/-- The inversions of `σ`: pairs `i < j` with `σ j < σ i`. -/
+def invs (σ : Perm α) : Finset (α × α) := univ.filter fun p => p.1 < p.2 ∧ σ p.2 < σ p.1
+```
+
+### `Inv` (CycleCount.lean:95)
+
+```lean
+/-- `U` is invariant under `σ`. -/
+def Inv (σ : Perm V) (U : Finset V) : Prop := ∀ v ∈ U, σ v ∈ U
+```
+
+### `invU` (CycleCount.lean:205)
+
+```lean
+/-- The inversions of `σ` inside `U`: pairs `i < j` of `U` with `σ j < σ i`. -/
+def invU (σ : Perm V) (U : Finset V) : Finset (V × V) :=
+  (U ×ˢ U).filter fun p => p.1 < p.2 ∧ σ p.2 < σ p.1
+```
+
+### `wt` (CycleCount.lean:229)
+
+```lean
+/-- The term of `(σ, U)` in Lemma 4: `(-1)^(|U| + inv(σ|U))`. -/
+def wt (σ : Perm V) (U : Finset V) : ℤ := (-1) ^ (U.card + (invU σ U).card)
+```
+
+### `invSets` (CycleCount.lean:266)
+
+```lean
+/-- The `σ`-invariant sets that avoid the root. -/
+noncomputable def invSets (σ : Perm V) (r : V) : Finset (Finset V) :=
+  univ.filter fun U => r ∉ U ∧ Inv σ U
+```
+
+### `invA` (CycleCount.lean:363)
+
+```lean
+/-- The inversions of a set of arcs `(tail, head)`: pairs with tails `i < j` and heads in the
+opposite order. -/
+def invA : Finset ((V × V) × (V × V)) := (A ×ˢ A).filter fun pq => pq.1.1 < pq.2.1 ∧ pq.2.2 < pq.1.2
+```
+
+### `N` (CycleCount.lean:366)
+
+```lean
+/-- `N(a, c)`: the arcs with tail in cluster `a` and head in cluster `c`. -/
+def N (a c : Fin g) : ℕ := (A.filter fun p => cl p.1 = a ∧ cl p.2 = c).card
+```
+
+### `loc` (CycleCount.lean:370)
+
+```lean
+/-- The local term of cluster `a`: inversions with both heads in `a`, and pairs with tails `i < j`
+both in `a` whose heads lie in clusters in the opposite order. -/
+def loc (a : Fin g) : ℕ :=
+  ((invA A).filter fun pq => cl pq.1.2 = a ∧ cl pq.2.2 = a).card +
+    ((A ×ˢ A).filter fun pq => pq.1.1 < pq.2.1 ∧ cl pq.1.1 = a ∧ cl pq.2.1 = a ∧
+      cl pq.2.2 < cl pq.1.2).card
+```
+
+### `arcs` (CycleCount.lean:454)
+
+```lean
+/-- The arcs `(v, σ v)` of `σ` with tail in `U`. -/
+def arcs (σ : Perm V) (U : Finset V) : Finset (V × V) := U.image fun v => (v, σ v)
+```
+
+### `pairs` (Network.lean:49)
+
+```lean
+/-- The pairs a < b. -/
+def pairs (J : Type*) [Fintype J] [LinearOrder J] : Finset (J × J) :=
+  univ.filter fun p => p.1 < p.2
+```
+
+### `toWord` (Network.lean:53)
+
+```lean
+/-- The ℓ-bit word of y, lowest bit first. -/
+def toWord : ℕ → ℕ → List Bool
+  | 0, _ => []
+  | ℓ + 1, y => decide (y % 2 = 1) :: toWord ℓ (y / 2)
+```
+
+### `words` (Network.lean:86)
+
+```lean
+/-- All words of length ℓ. -/
+def words (ℓ : ℕ) : Finset (List Bool) := (range (2 ^ ℓ)).image (toWord ℓ)
+```
+
+### `Net` (Network.lean:98)
+
+```lean
+/-- The data of a network on the node set [g] (Definition 2): for each node a the length P_a of its
+settings, the set S_a of its settings and the function W_a; for each pair of nodes the function
+Ψ_{a,b}, the number c_{a,b} of shared bits, and the functions f_{a,b}, f_{b,a} of a factorization.
+Settings and indices θ are bit strings, written as lists. -/
+structure Net (g : ℕ) where
+  len : Fin g → ℕ
+  S : Fin g → Finset (List Bool)
+  W : Fin g → List Bool → ℤ
+  Ψ : Fin g → Fin g → List Bool → List Bool → ℤ
+  c : Fin g → Fin g → ℕ
+  f : Fin g → Fin g → List Bool → List Bool → ℤ
+```
+
+### `value` (Network.lean:112)
+
+```lean
+/-- The value Z = Σ_z ∏_a W_a(z_a) ∏_{{a,b}} Ψ_{a,b}(z_a, z_b); z runs through all choices of one
+setting z_a ∈ S_a for each node, the second product through the pairs a < b. -/
+def value : ℤ := ∑ z ∈ Fintype.piFinset N.S, (∏ a, N.W a (z a)) * ∏ p ∈ pairs (Fin g), N.Ψ p.1 p.2 (z p.1) (z p.2)
+```
+
+### `U` (Network.lean:115)
+
+```lean
+/-- The total U = Σ_{(a,b) : a ≠ b} c_{a,b}, a sum over ordered pairs. -/
+def U : ℕ := ∑ a, ∑ b ∈ univ.erase a, N.c a b
+```
+
+### `Is` (Network.lean:118)
+
+```lean
+/-- **Definition 2**, all but (iii): N is a network on [g] with parameters P, B. -/
+structure Is (P B : ℕ) : Prop where
+  P_pos : 1 ≤ P
+  B_pos : 1 ≤ B
+  /-- the settings of a are bit strings of one fixed length P_a ≤ P -/
+  len_S : ∀ a, ∀ z ∈ N.S a, z.length = N.len a
+  len_le : ∀ a, N.len a ≤ P
+  /-- Ψ_{b,a}(z_b, z_a) = Ψ_{a,b}(z_a, z_b) -/
+  Ψ_symm : ∀ a b, a ≠ b → ∀ z ∈ N.S a, ∀ z' ∈ N.S b, N.Ψ b a z' z = N.Ψ a b z z'
+  c_symm : ∀ a b, N.c a b = N.c b a
+  /-- (f_{a,b}, f_{b,a}) is a factorization of Ψ_{a,b} through c_{a,b} bits -/
+  fact : ∀ a b, a ≠ b → ∀ z ∈ N.S a, ∀ z' ∈ N.S b, N.Ψ a b z z' = ∑ θ ∈ words (N.c a b), N.f a b z θ * N.f b a z' θ
+  /-- (i) -/
+  i : ∀ a, ∑ b ∈ univ.erase a, N.c a b ≤ P
+  /-- (ii) -/
+  ii_W : ∀ a, ∀ z ∈ N.S a, |N.W a z| < 2 ^ B
+  ii_Ψ : ∀ a b, a ≠ b → ∀ z ∈ N.S a, ∀ z' ∈ N.S b, |N.Ψ a b z z'| < 2 ^ B
+  ii_f : ∀ a b, a ≠ b → ∀ z ∈ N.S a, ∀ θ ∈ words (N.c a b), |N.f a b z θ| < 2 ^ B
+```
+
+### `cst` (CountArith.lean:25)
+
+```lean
+/-- The constant of Theorem F. -/
+def cst (C₀ C₁ E : ℕ) : ℕ :=
+  75 * C₀ + 240 * E * C₀ + 25 * C₀ ^ 2 * (9 + 50 * C₀) + 1450 * C₀ + 25 * C₀ * C₁ * (6 + 25 * C₀) + 2
+```
 
 ## Statement correspondence (reviewed 2026-12-03, see above)
 

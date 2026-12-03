@@ -118,3 +118,19 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | `scripts/verify` passes with the recorded reviews and fingerprints (output in `verification.md`). The researcher confirmed the review before the record was written and the change was proposed in a pull request. |
 | Known limitations | The review itself is the researcher's, but its written form is not: the correspondence and the wording of every `statement_review` entry were written by the AI system that also wrote the Lean code. The researcher has not edited these entries. The choice of which results to raise was made by the AI system under the rule "when in doubt, the weaker status" and can be revised by the researcher. |
+
+## AI-7: status correction
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R7, R9, R10, R12, R13, R14, R16 (lowered to `EXPLORATORY`) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-03 |
+| Purpose | Review of the repository's new content, and correction of statuses that claimed more than the recorded evidence. |
+| Nature of contribution | review; metadata correction |
+| Prompts or workflow | The system reviewed the project against `METHODOLOGY.md` and reported that `FORMALIZATION_IN_PROGRESS` presupposes a proof candidate, which requires the researcher's check of the written proof. The researcher asked for the reported points to be fixed ("Fix these"); the system lowered the statuses, updated the comment at the top of `metadata.yaml` and wrote the research-log entry. |
+| Human modifications | None recorded. |
+| Verification performed | Not run locally (no Mathlib build in the session); `scripts/verify` runs in the pull request's CI. No statement, Lean file or fingerprint changed. |
+| Known limitations | None beyond those of the earlier entries. |

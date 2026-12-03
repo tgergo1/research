@@ -122,3 +122,22 @@ commit history; they are a reconstruction, not a record written on the day.
   researcher's line-by-line check of `proof.md`. (4) A separate proposal to let the
   fingerprints cover the definitions that a statement names. (5) An assessment of novelty by
   a specialist. (6) Conjecture K1.
+
+## 2026-12-03 — Statuses of the results without a checked written proof
+
+- **Goal:** bring the statuses in line with `METHODOLOGY.md`, section 3.2.
+- **Work done:** R7, R9, R10, R12, R13, R14 and R16 were recorded as
+  `FORMALIZATION_IN_PROGRESS`. That status presupposes a proof candidate, i.e. a written proof
+  checked by the researcher, and the researcher's check of `proof.md` is not recorded; for these
+  results the Lean development does not cover the whole statement, so the written proof is their
+  only complete evidence. They are lowered to `EXPLORATORY`; `formalization.state` stays
+  `IN_PROGRESS`. R8 keeps `FORMALIZATION_IN_PROGRESS` under the rule of section 3.2 for
+  formalizations of known results. The formally verified results R1 to R6, R11 and R15 are
+  not affected, since their Lean proofs do not depend on the written proofs.
+- **Results:** none new; status correction only (regression under section 3.3, rule 3).
+- **Statement changes:** none.
+- **AI involvement:** the inconsistency was found and the change made by an AI system (Claude,
+  Anthropic) at the researcher's request; see [`ai-contributions.md#ai-7`](ai-contributions.md#ai-7).
+- **Next steps:** the researcher's check of `proof.md`; R7, R9, R10, R12, R13, R14 and R16 can
+  then return to `FORMALIZATION_IN_PROGRESS` (or `PROOF_CANDIDATE` where no formalization is
+  intended).
