@@ -30,10 +30,18 @@ Research is organized in projects under [`projects/`](projects/), each created f
 common template. The index and the status of each project are in
 [`projects/README.md`](projects/README.md).
 
-There are currently no research projects. The repository contains only the research
-infrastructure and an infrastructure smoke test
+There is currently one research project,
+[`hamiltonian-cycles-mod4`](projects/hamiltonian-cycles-mod4/) (the number of Hamiltonian
+cycles of a cubic bipartite graph modulo 4). Its Lean development passes the automated
+verification; none of its results is recorded as formally verified yet, because the review
+of statement correspondence by the researcher is pending. The repository also contains an
+infrastructure smoke test
 ([`Research/Common/InfrastructureCheck.lean`](Research/Common/InfrastructureCheck.lean)),
 which is not a mathematical contribution.
+
+Manuscript drafts are in [`papers/`](papers/): one for the project above, and one earlier
+draft ([`papers/hamiltonian-cycle-count-lean`](papers/hamiltonian-cycle-count-lean/)) whose
+project has not been entered into this repository.
 
 ## Methodology and status of results
 

@@ -24,4 +24,3 @@ project's `verification.md` links its documentation to those modules.
 | [`hamiltonian-cycles-mod4`](hamiltonian-cycles-mod4/) | The number of Hamiltonian cycles of a cubic bipartite graph modulo 4 | see [`metadata.yaml`](hamiltonian-cycles-mod4/metadata.yaml) |
 <!-- project-index:end -->
 
-There are no research projects yet.
