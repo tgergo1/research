@@ -1,0 +1,84 @@
+# python3 experiments/three_path_parity.py 6 24 24 20
+n = 6: 1 graphs, 36 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 1 graphs, pi = 0: 0 graphs)
+   L  prefix lemma: 72 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 1, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 0, of them with pi = 1: 0
+   B  no Barnette graph
+n = 8: 1 graphs, 48 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 1 graphs, pi = 0: 0 graphs)
+   L  prefix lemma: 96 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 1, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 1, of them with pi = 1: 1
+   B  Barnette graphs with pi = 1: 1; Hamiltonian cycles 6 to 6; fewest cycles through a three-edge path: 1
+n = 10: 2 graphs, 120 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 1 graphs, pi = 0: 1 graphs)
+   L  prefix lemma: 240 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 1, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 0, of them with pi = 1: 0
+   B  no Barnette graph
+n = 12: 5 graphs, 360 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 2 graphs, pi = 0: 3 graphs)
+   L  prefix lemma: 720 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 2, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 1, of them with pi = 1: 1
+   B  Barnette graphs with pi = 1: 1; Hamiltonian cycles 8 to 8; fewest cycles through a three-edge path: 1
+n = 14: 13 graphs, 1092 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 4 graphs, pi = 0: 9 graphs)
+   L  prefix lemma: 2184 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 4, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 1, of them with pi = 1: 0
+   B  Barnette graphs with pi = 0: 1; Hamiltonian cycles 12 to 12; fewest cycles through a three-edge path: 2
+n = 16: 38 graphs, 3648 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 12 graphs, pi = 0: 26 graphs)
+   L  prefix lemma: 7296 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 12, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 3, of them with pi = 1: 2
+   B  Barnette graphs with pi = 1: 2; Hamiltonian cycles 10 to 14; fewest cycles through a three-edge path: 1
+n = 18: 149 graphs, 16092 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 40 graphs, pi = 0: 109 graphs)
+   L  prefix lemma: 32184 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 40, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 3, of them with pi = 1: 0
+   B  Barnette graphs with pi = 0: 2; Hamiltonian cycles 16 to 20; fewest cycles through a three-edge path: 2
+n = 20: 703 graphs, 84360 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 199 graphs, pi = 0: 504 graphs)
+   L  prefix lemma: 168720 (path, end edge) pairs checked, 0 failures
+   C  graphs with pi = 1 checked for small cuts: 199, with such a cut: 0
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 11, of them with pi = 1: 5
+   B  Barnette graphs with pi = 1: 5; Hamiltonian cycles 12 to 24; fewest cycles through a three-edge path: 1
+   B  Barnette graphs with pi = 0: 3; Hamiltonian cycles 24 to 24; fewest cycles through a three-edge path: 4
+n = 22: 4132 graphs, 545424 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 1187 graphs, pi = 0: 2945 graphs)
+   L  prefix lemma: 1090848 (path, end edge) pairs checked, 0 failures
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 14, of them with pi = 1: 0
+   B  Barnette graphs with pi = 0: 8; Hamiltonian cycles 20 to 32; fewest cycles through a three-edge path: 2
+n = 24: 29579 graphs, 4259376 three-edge paths
+   T  graphs with paths of both parities: 0   (pi = 1: 8928 graphs, pi = 0: 20651 graphs)
+   L  prefix lemma: 8518752 (path, end edge) pairs checked, 0 failures
+   M  graphs where H mod 4 differs from 2 pi (1 + T(n/2)): 0
+   P  planar graphs: 53, of them with pi = 1: 16
+   B  Barnette graphs with pi = 1: 16; Hamiltonian cycles 14 to 42; fewest cycles through a three-edge path: 1
+   B  Barnette graphs with pi = 0: 16; Hamiltonian cycles 32 to 48; fewest cycles through a three-edge path: 4
+named graphs: name, vertices, Hamiltonian cycles, pi, counts through three-edge paths
+   K33              n =  6  H =   6  pi = 1  counts {1: 36}
+   cube             n =  8  H =   6  pi = 1  counts {1: 48}
+   prism over C6    n = 12  H =   8  pi = 1  counts {1: 60, 3: 12}
+   prism over C8    n = 16  H =  10  pi = 1  counts {1: 80, 5: 16}
+   prism over C10   n = 20  H =  12  pi = 1  counts {1: 100, 7: 20}
+   prism over C12   n = 24  H =  14  pi = 1  counts {1: 120, 9: 24}
+   prism over C14   n = 28  H =  16  pi = 1  counts {1: 140, 11: 28}
+   Heawood          n = 14  H =  24  pi = 0  counts {4: 84}
+   Moebius-Kantor   n = 16  H =   6  pi = 1  counts {1: 96}
+   Pappus           n = 18  H =  36  pi = 0  counts {6: 108}
+   Desargues        n = 20  H =  24  pi = 0  counts {4: 120}
+failures of the proved statements (T, L, C): 0

@@ -5,11 +5,228 @@ Formal verification record for this project, following
 `VERIFIED`, add a report using
 [`templates/verification-report.md`](../../templates/verification-report.md).
 
+**State on 2026-12-03.** No result of this project is recorded as `VERIFIED`. The Lean
+development is complete for the declarations listed below and passes `scripts/verify`, but
+the review of statement correspondence that `VERIFICATION.md`, section 3, requires has not
+been made by the researcher. This file therefore contains no verification report in the sense
+of the template. It contains (1) the list of modules, (2) the declarations and their
+statement fingerprints, (3) the output of the automated gate, and (4) a **draft** of the
+statement correspondence, written by the AI system that wrote the Lean code, for the
+researcher to check. The draft is not a recorded review.
+
 ## Lean modules
 
 | Purpose | Module | File |
 |---|---|---|
-| Verified results | `Research.Projects.HamiltonianCyclesMod4` | `Research/Projects/HamiltonianCyclesMod4.lean` |
-| Exploratory work (may contain `sorry`) | `Exploratory.HamiltonianCyclesMod4` | `Exploratory/HamiltonianCyclesMod4.lean` |
+| Verified library, root of the project | `Research.Projects.HamiltonianCyclesMod4` | `Research/Projects/HamiltonianCyclesMod4.lean` |
+| R4 and R1 with cycles as bijections `Fin n ≃ V` (self-contained) | `….PathParity` | `Research/Projects/HamiltonianCyclesMod4/PathParity.lean` |
+| Hamiltonian paths, cycles and two-path covers as lists on a vertex subset; the lollipop lemma | `….ListHam` | `…/ListHam.lean` |
+| R4, R15 and R1 (part 1) on a vertex subset | `….CubicBip` | `…/CubicBip.lean` |
+| R10 (reduction), R3, R15, R16 | `….Reduction` | `…/Reduction.lean` |
+| Edge colourings as triples of matching functions, Kempe swaps, `sign_triple` (for R8, R11) | `….Kempe` | `…/Kempe.lean` |
+| From colourings to Hamiltonian paths and two-path covers; `lemma9` (R11) | `….Bridge` | `…/Bridge.lean` |
+| R2 (`mod4_aux`, `ham_mod4`), containing the arguments of R12 and R13 | `….Mod4` | `…/Mod4.lean` |
+| R5, R7, R11 (`lemma9_pi`), part of R14 | `….Consequences` | `…/Consequences.lean` |
+| R11, second statement (`lemma9_R1`, `lemma9_R2`); R14 part 5 | `….Lemma9b` | `…/Lemma9b.lean` |
+| R6 and R14 part 2 | `….Cuts` | `…/Cuts.lean` |
+| R9 part 1 | `….Prop6` | `…/Prop6.lean` |
+| R9 part 2 and R14 part 4 | `….Prop6b` | `…/Prop6b.lean` |
+| Exploratory work (may contain `sorry`) | `Exploratory.HamiltonianCyclesMod4` | `Exploratory/HamiltonianCyclesMod4.lean` (empty) |
 
-## Reports
+The modules import one another in the order ListHam, CubicBip, Reduction, Kempe, Bridge, Mod4,
+Consequences, Lemma9b, Cuts, Prop6, Prop6b; PathParity is independent of the others. All of
+them import Mathlib as a whole (`public import Mathlib`); the imports were not minimized.
+
+## Numbering
+
+The Lean development was first written against the numbering of the research note
+`papers/three-path-parity.md` of the repository `tgergo1/hamiltonian-cycle-in-polynomial-time`;
+some declaration names still carry it (`lemma9`, `prop6_even`).
+
+| This project | Research note | | This project | Research note |
+|---|---|---|---|---|
+| R1 | Theorem 2 | | R9 | Proposition 6 |
+| R2 | Theorem 7 | | R10 | Lemma 8 |
+| R3 | Theorem 14 | | R11 | Lemma 9 |
+| R4 | Lemma 1 | | R12 | Lemma 10 |
+| R5 | Corollary 3 | | R13 | Lemma 11 |
+| R6 | Corollary 4 | | R14 | Corollary 12 |
+| R7 | Corollary 5 | | R15 | Lemma 13 |
+| R8 | sign rule (section 6, unnumbered) | | R16 | Corollary 15 |
+
+## Declarations and statement fingerprints
+
+Names are relative to `Research.Projects.HamiltonianCyclesMod4`. The fingerprints were
+computed by `scripts/audit` on 2026-12-03 with the environment given in the next section; they
+are the values recorded in `metadata.yaml`. Every declaration listed depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound` (same run).
+
+| Result | Declaration | Role | Statement fingerprint |
+|---|---|---|---|
+| R1 | `PathParity.three_path_parity` | main | `sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2` |
+| R1 | `PathParity.del_parity` | auxiliary | `sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371` |
+| R1 | `del_parity` | auxiliary | `sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3` |
+| R1 | `edges_parity` | auxiliary | `sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89` |
+| R2 | `ham_mod4` | main | `sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196` |
+| R2 | `ham_mod4_dvd` | auxiliary | `sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22` |
+| R2 | `ham_mod4_two` | auxiliary | `sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91` |
+| R2 | `mod4_aux` | auxiliary | `sha256:eca6596a96caf1bf2cd41478b8987281ed326940952d06592bc8585e31b3ab6e` |
+| R3 | `pairs_parity` | main | `sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821` |
+| R3 | `pairs_parity_aux` | auxiliary | `sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e` |
+| R4 | `PathParity.prefix_lemma` | main | `sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723` |
+| R4 | `prefix_lemma` | auxiliary | `sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa` |
+| R5 | `odd_three_path` | main | `sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86` |
+| R5 | `odd_del` | main | `sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114` |
+| R5 | `odd_six` | main | `sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88` |
+| R5 | `odd_edge` | main | `sha256:1473b3273539304f6868582ef12d859581272691bec9698fe3ffd71f86d1df76` |
+| R5 | `odd_two_path` | main | `sha256:625f1e5cd68464371cee6347f318ed804dfc5e95a7a881d1147f44315001cfa6` |
+| R6 | `cut2_even` | main | `sha256:8ca23253c1fe073bfda1b387efed2498882e3e7ed683cb9fa475fe19d1a7519e` |
+| R6 | `cut3_even` | main | `sha256:cb88404f2ac790cf7cfc5488944d03b432981d80d20901f658f7970f6a58332f` |
+| R6 | `cut_two` | auxiliary | `sha256:ed30e697bc6369952f39cd54feda637bdaa357d4bc49b266b953024b95a01c7a` |
+| R6 | `cut_three` | auxiliary | `sha256:07d279ff4dbf740fc53e329d46fe32921332b9f29183cde6d253aff74870f662` |
+| R7 | `even_twelve` | main | `sha256:1f6a14c9490f47ff272ae2bee4ca2dff8036f9925d70e537460b01651772a3cf` |
+| R7 | `even_two_path` | main | `sha256:1743babc50b2b6fc69fda35b574eae11a4110480ec152909e74ef31d7b7153ac` |
+| R8 | `sign_triple` | auxiliary | `sha256:112c03fad8f87fc403e48329cd9b066c5f7e6845d12f8aa26b82dab1487bdf73` |
+| R9 | `prop6_even` | main | `sha256:bc9711594e64bc81847ec734538d241b2d2a8e782d75350f897e1f74fe6562d4` |
+| R9 | `prop6_odd` | main | `sha256:c28af6132885a39eed0971835edb7283d74a6d261d9c46f38d79adc07517bcd2` |
+| R9 | `prop6_Q` | main | `sha256:e7519fe36d8853d4e8694f3ee57dcea9536cfb6056275b703b447c5be9ec05fe` |
+| R10 | `reduction` | main | `sha256:1185cb2351186e1ba7e372556605e43668e5adc414eb7013dd20e2f2a708a4a6` |
+| R10 | `Mred_simple` | auxiliary | `sha256:bfe02f12e150d0864e1fa905f06bc9f4d0d5692f367267dd9b506f70457cf065` |
+| R11 | `lemma9_pi` | main | `sha256:d28fe119b5c19cbbd606b0513ff73eb85d14b68870191118a1f85b8cbe6e5bb2` |
+| R11 | `lemma9_R1` | main | `sha256:486fb948886f60822fd7c2e40ac7a04c271361200bd08ddd238dab23bc1c8cb5` |
+| R11 | `lemma9_R2` | main | `sha256:649a56131e8b6261841e1ee1aa6753678785b4199e3facd74e5b767d94ac5e35` |
+| R11 | `lemma9` | auxiliary | `sha256:19c95b9feddd5a2953348d4528b1b7a660d44fa789890130dabe3d95c38c5d07` |
+| R11 | `lemma9b` | auxiliary | `sha256:87c4219bf5bf8726321a411fe20b4b4a9eb0193dfee5db155ac68929c6a10410` |
+| R12 | `Mred_deg` | auxiliary | `sha256:3e5bcaf7cfa514bb129253cc2df39256de342144828c0b368de4e7c1ff63325d` |
+| R12 | `hc_eq_zero_of_not_conn` | auxiliary | `sha256:3c726f9d6f34cc78444bbc98f84808baa1c8c32da4033caa5e77cb11390c01cb` |
+| R13 | `exists_far_edge` | auxiliary | `sha256:b24a121cd51bedec3a076d1e35c3cda1554299c73b820a5601d2d786371eed51` |
+| R14 | `odd_of_mod4_two` | main | `sha256:24b7519df95ccdf2785acce5237b76b32daec7c283320c543908630f6eda5c21` |
+| R14 | `cut2_four_dvd` | main | `sha256:105d3bc4d5ff6a7ebd283d614e98448adac3772cc1d8b9a91a62be53909b591f` |
+| R14 | `cut3_four_dvd` | main | `sha256:262f3f116ddc10af3689616b2aaf0d206fc2165c4c91755db30837a38c9b94ac` |
+| R14 | `odd_eight` | main | `sha256:4f90587dd7a8cdfd8dc6348735f4ec4feb52933abb03c8f55f4de2e93d92b9db` |
+| R14 | `Q_parity` | main | `sha256:9f9a8458f9ad1d920540b92319b04f75904ed18a495344b7e17168b984eb2aba` |
+| R14 | `Q_even` | main | `sha256:61e907edf1cbad138288825245a8bd60be2ae749de967e83bedc8f3af296ad32` |
+| R14 | `odd_avoid` | main | `sha256:8722d00d1d4469d6a4a1abdc74e14f40187191ed4917f47c81d5578690e86ebd` |
+| R15 | `ends_parity` | main | `sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39` |
+| R15 | `ends_lemma` | auxiliary | `sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2` |
+| R16 | `pairs_exists` | main | `sha256:d7eac30e6e3a3a1cf7817f3a263fd2c62d4fc014ad5a2f2984afc62681b000bf` |
+
+## Automated checks
+
+The gate is `scripts/verify` (see `VERIFICATION.md`, section 2): toolchain check, build of the
+library `Research`, source scan, axiom audit of every declaration of the library, kernel
+replay with `leanchecker`, and validation of the project metadata, including the comparison
+of each recorded statement fingerprint with the compiled statement. The axioms of a single
+declaration are printed by `scripts/audit --decl <name>`.
+
+## Draft of the statement correspondence (for the researcher's review)
+
+This section is a draft prepared by the AI system that wrote the Lean code. It is **not** the
+review required by `VERIFICATION.md`, section 3, and nothing in `metadata.yaml` is derived
+from it. Its purpose is to tell the reviewer where to look.
+
+### What has to be read
+
+The main theorems are stated for a Mathlib simple graph `G : SimpleGraph V` on a finite type
+`V`, with the hypotheses
+
+- `∀ v, G.degree v = 3` (cubic),
+- `G.Connected` (connected, where assumed),
+- `col : G.Coloring Bool`, a given proper 2-colouring (bipartite); in `PathParity.lean` the
+  hypothesis is `G.Colorable 2` instead,
+- `Fintype.card V = 2 * m` (this defines m).
+
+Besides these Mathlib notions, the statements use the following definitions of the project.
+They are the part of the development on which the meaning of the theorems depends, and the
+reviewer should read them in the source.
+
+| Definition | File | Intended meaning |
+|---|---|---|
+| `IsPath H B l` | `ListHam.lean` | The list `l` has no repeated entry, its set of entries is exactly `B`, and consecutive entries are adjacent in `H`: a Hamiltonian path of the induced graph `H[B]`. |
+| `P H B a b` | `ListHam.lean` | The number of such lists from `a` to `b`: Hamiltonian paths of `H[B]` from `a` to `b`. |
+| `HCr H B r`, `hc H B` | `ListHam.lean` | `HCr` is the number of Hamiltonian paths of `H[B]` that start at `r` and whose last vertex is adjacent to `r`; `hc H B = HCr H B r / 2` for a chosen `r ∈ B` (and 0 if `B` is empty). Intended meaning: HC(`H[B]`). |
+| `Cv H D a b c d` | `ListHam.lean` | The number of ordered pairs of lists, the first a path from `a` to `b`, the second from `c` to `d`, that are disjoint and together cover `D`: the quantities R_1, R_2, R_= of `results.md`. |
+| `nb H B a` | `ListHam.lean` | The neighbours of `a` inside `B`. |
+| `CB H B col`, `Conn H B` | `CubicBip.lean` | `H[B]` is cubic and properly 2-coloured by `col`; `H[B]` is connected (the only nonempty subset of `B` closed under adjacency in `B` is `B`). For `B = univ` these follow from the Mathlib hypotheses (`CB_univ`, `conn_univ`). |
+| `Cfg H B u v x1 x2 y1 y2`, `Act B A …` | `Reduction.lean` | The configuration at an edge uv (neighbours and distinctness); `A ⊆ B` contains the six vertices. |
+| `Mred H W x1 x2 y1 y2` | `Reduction.lean` | `hc W + P W x1 y1 + P W x2 y2 + Cv W x1 y2 x2 y1 + Cv W x1 x2 y1 y2`: the number of Hamiltonian cycles of the multigraph W + x1y1 + x2y2, counted by the new edges used. |
+| `MF H B p`, `gamP col p q` | `Kempe.lean` | A perfect matching of `H[B]` as an involution; the permutation that alternates two matchings, whose cycles are the cycles of their union. |
+| `Fne`, `Feq` | `Prop6.lean` | F_≠ and F_=, with each colouring counted once in normal form at a vertex u, and "same sign" expressed by the signs of the three alternating permutations. |
+| `Qc` | `Prop6b.lean` | Q(c) for the edge c = u a1. |
+| `PathParity.hcount`, `PathParity.hdel`, `PathParity.IsThreePath` | `PathParity.lean` | h(s0 s1 s2 s3) and the number of Hamiltonian cycles of G − s0 − s1 through s2 s3, with cycles as bijections `Fin n ≃ V` with prescribed first entries. |
+
+### Points that need the reviewer's attention
+
+1. **`hc` uses division by 2 on ℕ.** Every Hamiltonian cycle on at least three vertices
+   corresponds to exactly two lists counted by `HCr` (its two directions from `r`), so the
+   division is exact in the intended cases. This is not stated as one general lemma. What is
+   proved: `HCr_rot` (independence of `r`), `hc_vertex` and `hc_at_vertex` (at a vertex with
+   three neighbours b, c, d in `B`, `hc` equals `P(b,c) + P(b,d) + P(c,d)` in `B − a`), and
+   `hc_two` (the same at a vertex with two neighbours left). For `|B| = 2` with an edge,
+   `HCr = 1` and `hc = 0`; for `|B| ≤ 1`, `hc = 0`. So `hc` agrees with HC on all graphs that
+   occur (G and G − x − y have at least four vertices), provided these lemmas are accepted as
+   the characterization of HC.
+2. **π(G) is not a Lean object.** Where `results.md` says "≡ π(G)", the Lean statement says
+   "≡ `hc G ((univ.erase u).erase v)`" for an arbitrary edge uv, modulo 2; and "π(G) = 1" is
+   "`Odd (hc G ((univ.erase u).erase v))` for some edge uv". The two readings agree by R1
+   (`edges_parity`). In `ham_mod4` the right-hand side is
+   `hc G (…) * (m ^ 2 + m + 2)` modulo 4, which equals π(G)(m² + m + 2) modulo 4 because
+   m² + m + 2 is even; this last step is not a Lean theorem.
+3. **Counts through paths.** "Hamiltonian cycles through s0 s1 s2 s3" is
+   `P G ((univ.erase s1).erase s2) s3 s0`, and "through the two-edge path c a d" is
+   `P G (univ.erase a) c d`. These identifications are by inspection (a cycle through the
+   path, with the inner vertices removed, is a Hamiltonian path of the rest between the ends);
+   they are not stated as theorems relating `P` to a set of cycles.
+4. **Two encodings.** `PathParity.lean` (bijections `Fin n ≃ V`) and the other modules (lists)
+   are independent. No theorem identifies `PathParity.hdel` with `hc` or `PathParity.hcount`
+   with `P`. R1 and R4 are proved in both encodings; the rest uses only the list encoding.
+5. **R10 is formalized in a different generality** from `results.md`: for S = ∅, on every
+   induced subgraph `H[A]` with `A` containing the six vertices, and as an identity in ℕ
+   without subtraction, `hc A + 2 hc (A − u − v) + 2 Cv … = Mred … + Mred …`. The multigraphs
+   G1 and G2 do not exist as Lean objects; `Mred` stands for their numbers of Hamiltonian
+   cycles, and `Mred_simple` proves that it equals `hc` of the graph with the two edges added
+   when neither new edge is parallel to an old one. The statement of R10 for a general edge
+   set S is not formalized.
+6. **R12 and R13 have no Lean statement.** Their content is inside `mod4_aux` and
+   `pairs_parity_aux`. Where `proof.md` prescribes a three-edge path through an edge t t′ far
+   from the configuration, the Lean proof deletes t and t′ and uses `reduction` on the
+   remaining vertex set.
+7. **R8.** The signs ε(M) of perfect matchings do not occur in Lean. `sign_triple` is the
+   product formula for the three alternating permutations of a colouring. That "the three
+   matchings have the same sign" is equivalent to "the three alternating permutations have
+   the same sign" (definition `SS`, used in `Fne` and `Feq`) is the content of R8 and is an
+   informal step.
+8. **Routes that differ from `proof.md`.** The lollipop step is an involution without fixed
+   points instead of the handshake lemma (`PathParity.lean`) or a parity count over ends
+   (`lollipop`). R9 part 1 and R11 are proved with Kempe swaps (colourings with at least three
+   cycles for a pair come in fours) instead of sums of powers of 2. In R6 the case of three
+   disjoint cut edges uses the prefix lemma in the two contracted graphs. These differences
+   concern proofs, not statements.
+9. **Cuts (R6, R14).** A cut is a vertex set `S` with named edges `a b`, `c d` (or three
+   edges) from `S` to its complement, the hypothesis that these are different edges
+   (`a ≠ c ∨ b ≠ d`), and the hypothesis that every edge leaving `S` is one of them. For three
+   edges, `1 < S.card` and `1 < Sᶜ.card`.
+10. **Non-vacuity.** The hypotheses of the main theorems are satisfied by K_{3,3} and by every
+    other connected cubic bipartite graph. No Lean theorem exhibits such an instance, so no
+    non-vacuity witness is listed. The reviewer may regard this as obvious or ask for a
+    witness theorem.
+11. **Lean conventions.** No subtraction on ℕ occurs in the main statements (the reduction
+    formula is written additively). Congruences are `Nat.ModEq`. The only division is the one
+    in `hc` (point 1). Cardinalities of sets are `Set.ncard`, which is 0 for an infinite set;
+    all sets counted are sets of lists without repetition over a finite type, or of functions
+    on a finite type, hence finite. `m` is an implicit natural number fixed by
+    `Fintype.card V = 2 * m`. The theorems are universe polymorphic in `V`. Decidability
+    instances (`DecidableRel G.Adj`) are arguments of the statements and do not restrict them
+    classically.
+12. **Circularity.** No main theorem has a hypothesis that implies its conclusion, with one
+    deliberate exception to check: R7 (`even_two_path`, `even_twelve`) has the hypothesis
+    `hpath` that every three-edge path lies on a Hamiltonian cycle, which is the stated
+    hypothesis of Corollary R7.
+
+### What is not covered
+
+- The identity (3) of `results.md` is not a Lean theorem; the bounds of R5 and R7 are proved
+  directly from `hc_at_vertex` and the path counts.
+- The general form of R4 (odd degrees in one colour class) is not formalized.
+- The computations in `experiments/` are independent of the Lean development and are not
+  formally verified.

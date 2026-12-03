@@ -1,0 +1,45 @@
+# python3 experiments/mod4_induction.py 22 22 18
+n = 6: 1 graphs, 9 edges, 36 three-edge paths; reductions with a double edge: 18, simple and disconnected: 0
+   (edge, three-edge path of W) pairs checked for Q: 36
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 9 pairs of vertices of different colours, 0 failures
+   S: 0 (edge, pair) steps, 0 failures
+n = 8: 1 graphs, 12 edges, 48 three-edge paths; reductions with a double edge: 12, simple and disconnected: 0
+   (edge, three-edge path of W) pairs checked for Q: 168
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 16 pairs of vertices of different colours, 0 failures
+   S: 0 (edge, pair) steps, 0 failures
+n = 10: 2 graphs, 30 edges, 120 three-edge paths; reductions with a double edge: 39, simple and disconnected: 0
+   (edge, three-edge path of W) pairs checked for Q: 764
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 50 pairs of vertices of different colours, 0 failures
+   S: 0 (edge, pair) steps, 0 failures
+n = 12: 5 graphs, 90 edges, 360 three-edge paths; reductions with a double edge: 97, simple and disconnected: 0
+   (edge, three-edge path of W) pairs checked for Q: 3356
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 180 pairs of vertices of different colours, 0 failures
+   S: 244 (edge, pair) steps, 0 failures
+n = 14: 13 graphs, 273 edges, 1092 three-edge paths; reductions with a double edge: 238, simple and disconnected: 1
+   (edge, three-edge path of W) pairs checked for Q: 13380
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 637 pairs of vertices of different colours, 0 failures
+   S: 1908 (edge, pair) steps, 0 failures
+n = 16: 38 graphs, 912 edges, 3648 three-edge paths; reductions with a double edge: 738, simple and disconnected: 1
+   (edge, three-edge path of W) pairs checked for Q: 55556
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 2432 pairs of vertices of different colours, 0 failures
+   S: 11932 (edge, pair) steps, 0 failures
+n = 18: 149 graphs, 4023 edges, 16092 three-edge paths; reductions with a double edge: 2988, simple and disconnected: 5
+   (edge, three-edge path of W) pairs checked for Q: 292992
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 12069 pairs of vertices of different colours, 0 failures
+   S: 85170 (edge, pair) steps, 0 failures
+n = 20: 703 graphs, 21090 edges, 84360 three-edge paths; reductions with a double edge: 13996, simple and disconnected: 19
+   (edge, three-edge path of W) pairs checked for Q: 1786944
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 70300 pairs of vertices of different colours, 0 failures
+n = 22: 4132 graphs, 136356 edges, 545424 three-edge paths; reductions with a double edge: 81662, simple and disconnected: 94
+   (edge, three-edge path of W) pairs checked for Q: 13178852
+   failures  R: 0  D: 0  Z: 0  P: 0  Q: 0  E: 0  M: 0
+   A: 499972 pairs of vertices of different colours, 0 failures
+failures in total: 0
