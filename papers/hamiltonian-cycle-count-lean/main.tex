@@ -557,14 +557,15 @@ checked, Theorem~\ref{thm:main} is a theorem about those definitions, not an est
 about the complexity of counting Hamiltonian cycles.
 
 \section*{Formal verification and reproducibility}
-Formally verified in the research repository~\cite{researchrepo} (Lean~4.36.0): Lemmas~\ref{lem:cancel}
+Kernel-checked Lean proofs in the research repository~\cite{researchrepo} (Lean~4.36.0), not yet
+formally verified in the sense of that repository, which also requires a recorded human review of
+the statements: Lemmas~\ref{lem:cancel}
 and~\ref{lem:split} (\lean{CycleCount.signed\_sum}, \lean{inv\_split},
 \lean{signed\_sum\_clusters}), Lemma~\ref{lem:network} (\lean{HamNetwork.hamNet\_value},
 \lean{hamNet\_is}, \lean{hamNet\_U}, \lean{hamNet\_is\_deg}, with a copy of
 Definition~\ref{def:net}) and the arithmetic (\lean{CountArith.arith}), all in the namespace
-\lean{Research.Projects.HamiltonianCycleCount}. The researcher's review of the correspondence
-between these formal statements and the informal ones has not yet been recorded, so the
-repository lists them as ``formalisation in progress''. Theorem~\ref{thm:main} and
+\lean{Research.Projects.HamiltonianCycleCount}. That review of the correspondence between these formal statements and the informal ones has not
+yet been made, so the repository lists them as ``formalisation in progress''. Theorem~\ref{thm:main} and
 Remark~\ref{rem:machine} are proved in Lean only in~\cite{hamrepo}, on top of the unreviewed ETH
 development. No archived version exists yet.
 
