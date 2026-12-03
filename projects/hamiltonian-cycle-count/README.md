@@ -35,12 +35,16 @@ derivation checked in Lean? The original prompts are in [`problem.md`](problem.m
 
 As of 2026-12-03 (statuses in [`metadata.yaml`](metadata.yaml)):
 
-- **Complete Lean proofs in this repository, not formally verified** (they pass
-  `scripts/verify`; the statement review of 2026-12-03 was set aside the same day at the
-  researcher's request, pending a review that reads the definitions, see
+- **Formally verified in this repository** (Lean proofs that pass `scripts/verify`, and the
+  researcher's second statement review of 2026-12-03, which covers the definitions; the review
+  was given on a correspondence prepared by an AI system and has no notes per item, see
   [`verification.md`](verification.md)): R1 (cancellation over cycle covers),
   R2 (split of the inversions between clusters), R3 (the Hamiltonian network, stated with a
   copy of Definition 2 of the ETH development), R4 (the arithmetic of the bound).
+- **Written proofs:** the researcher reported on 2026-12-03 that they had read `proof.md` and
+  found no issues. R5 and R6 remain `EXPLORATORY`, because `proof.md` has no human-readable
+  proof of R6 and the proof of R5 uses two theorems of the unreviewed `eth/` development as
+  black boxes.
 - **Formal proofs outside this repository**: R5 (Theorem F with table queries at cost `τ`)
   and R6 (the same as one Turing machine, all steps counted) are proved in Lean only in
   [tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time),

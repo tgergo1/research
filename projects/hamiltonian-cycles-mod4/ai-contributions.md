@@ -9,8 +9,9 @@ AI involvement in this project is **material**: the statements, the proofs, the 
 the Lean development and the first drafts of all texts were produced by an AI system at the
 researcher's request. The researcher posed the questions, chose the direction and decided
 what to keep. On 2026-12-03 the researcher reviewed the statement correspondence in the form
-recorded in [`verification.md`](verification.md) and under AI-6 below. The researcher's own
-line-by-line check of the written proofs is not recorded. Each entry describes the state at
+recorded in [`verification.md`](verification.md) and under AI-6 below. On the same day the
+researcher reported that they had checked the written proofs and found no issues, without
+notes per proof (`verification.md`, AI-8). Each entry describes the state at
 its date.
 
 The entries below were written by the AI system itself on 2026-12-03. The model identifier is
@@ -134,3 +135,19 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | Not run locally (no Mathlib build in the session); `scripts/verify` runs in the pull request's CI. No statement, Lean file or fingerprint changed. |
 | Known limitations | None beyond those of the earlier entries. |
+
+## AI-8: record of the check of the written proofs; definitions fingerprints
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R7, R9, R10, R12, R13, R14, R16 (raised to `FORMALIZATION_IN_PROGRESS`); R1 to R6, R11, R15 (definitions fingerprints added) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-03 |
+| Purpose | Write out the researcher's check of `proof.md`, raise the statuses it allows, and record the definitions fingerprints of the reviewed declarations. |
+| Nature of contribution | exposition; metadata update |
+| Prompts or workflow | The researcher reported in the project chat that they had checked the written proofs and had no notes (quoted verbatim in `verification.md`, "Check of the written proofs, 2026-12-03"); the project's coordinator relayed these messages and asked for the check to be recorded and for the definitions fingerprints to be added. The system raised the seven results, copied the definitions fingerprints from the output of the audit, and checked with `git diff` that the Lean files had not changed since the statement review. |
+| Human modifications | None recorded. |
+| Verification performed | `scripts/verify` (output in the counting project's `verification.md`, "Verification reports", same run). |
+| Known limitations | The researcher gave no notes per proof. The definitions fingerprints add no review of the definitions; they only detect later changes. |

@@ -141,3 +141,25 @@ commit history; they are a reconstruction, not a record written on the day.
 - **Next steps:** the researcher's check of `proof.md`; R7, R9, R10, R12, R13, R14 and R16 can
   then return to `FORMALIZATION_IN_PROGRESS` (or `PROOF_CANDIDATE` where no formalization is
   intended).
+
+## 2026-12-03 — Check of the written proofs; definitions fingerprints
+
+- **Goal:** record the researcher's check of `proof.md`, and pin the definitions of the
+  formally verified results.
+- **Work done:** the researcher reported in the project chat that they had checked the written
+  proofs, with no notes; their messages are quoted verbatim in `verification.md`, "Check of the
+  written proofs, 2026-12-03". With that check a proof candidate exists for R7, R9, R10, R12,
+  R13, R14 and R16, which return to `FORMALIZATION_IN_PROGRESS` (as anticipated in the previous
+  entry). The definitions fingerprints printed by `scripts/audit` were added to the 30
+  reviewed declarations of R1 to R6, R11 and R15; the Lean files are unchanged since the
+  statement review (`verification.md`, "Definitions fingerprints"). This removes the 30
+  warnings of `scripts/verify` and the limitation "The statement fingerprints do not cover the
+  definitions".
+- **Results:** R7, R9, R10, R12, R13, R14 and R16 are `FORMALIZATION_IN_PROGRESS`. No other
+  status changed.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-8`](ai-contributions.md#ai-8).
+- **Next steps:** (1) Short Lean corollaries for the claims of R7, R14 and R16 that have no
+  declaration, followed by a review of the new statements. (2) A formal statement of R8, or a
+  definition of F_≠ and F_= in `results.md` by alternating permutations, for R9. (3) An
+  assessment of novelty by a specialist. (4) Conjecture K1.

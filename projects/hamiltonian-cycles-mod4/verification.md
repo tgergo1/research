@@ -5,18 +5,21 @@ Formal verification record for this project, following
 `VERIFIED`, add a report using
 [`templates/verification-report.md`](../../templates/verification-report.md).
 
-**State on 2026-12-03, after the statement review of that day.** The results R1 to R6, R11
-and R15 are recorded as `VERIFIED` (status `FORMALLY_VERIFIED`): `scripts/verify` passes and
-the researcher's review of the statement correspondence is recorded for each of their
-declarations in `metadata.yaml`. The review was made on the written correspondence at the end
-of this file, which was prepared by the AI system that wrote the Lean code and which the
-researcher read and accepted; see "Statement review of 2026-12-03" for what exactly was
-reviewed and in which form. The results R7, R8, R9, R10, R12, R13, R14 and R16 are not raised;
-the reasons are given in the same section.
+**State on 2026-12-03, after the statement review and the check of the written proofs of that
+day.** The results R1 to R6, R11 and R15 are recorded as `VERIFIED` (status
+`FORMALLY_VERIFIED`): `scripts/verify` passes and the researcher's review of the statement
+correspondence is recorded for each of their declarations in `metadata.yaml`, now with
+definitions fingerprints. The review was made on the written correspondence at the end of this
+file, which was prepared by the AI system that wrote the Lean code and which the researcher
+read and accepted; see "Statement review of 2026-12-03" for what exactly was reviewed and in
+which form. The results R7, R8, R9, R10, R12, R13, R14 and R16 are not formally verified; the
+reasons are given in the same section. After the researcher reported that they had checked
+the written proofs in `proof.md`, R7, R9, R10, R12, R13, R14 and R16 have the status
+`FORMALIZATION_IN_PROGRESS`, as R8 already had (see "Check of the written proofs, 2026-12-03").
 
 This file contains (1) the list of modules, (2) the declarations and their statement
 fingerprints, (3) the output of the automated gate, (4) the record of the statement review,
-(5) one verification report for each verified result, and (6) the statement correspondence
+the definitions fingerprints and the check of the written proofs, (5) one verification report for each verified result, and (6) the statement correspondence
 on which the review rests.
 
 ## Lean modules
@@ -255,6 +258,65 @@ The declarations of the results that are not raised were covered by the same rev
 corollaries for the missing claims of R7, R14 and R16 would allow these three to be raised
 after a review of the new statements.
 
+## Definitions fingerprints
+
+Added on 2026-12-03, after `scripts/verify` began to fingerprint the definitions of this
+repository that a reviewed statement uses (`VERIFICATION.md`, section 3). Each declaration with
+a `statement_review` in `metadata.yaml` now also records its `definitions_fingerprint`, the
+value printed by `scripts/audit --decl` at revision `REV_PLACEHOLDER`.
+
+The fingerprints pin the definitions as they were reviewed: the Lean files of this project
+(`Research/Projects/HamiltonianCyclesMod4.lean` and `Research/Projects/HamiltonianCyclesMod4/`)
+have not changed since commit `c9bbaef`, which precedes revision `b612b96` at which the
+statement review was made (`git diff b612b96 -- Research/Projects/HamiltonianCyclesMod4*` is
+empty). Recording them adds no review; it makes `scripts/verify` fail if one of these
+definitions changes later. In the same messages that are quoted in "Check of the written proofs,
+2026-12-03", the researcher wrote that they had "also inspected the entire project"; they did
+not say separately that they read the table of definitions of this file against the Lean
+source, so the remark in the statement review that this is not recorded still stands.
+
+## Check of the written proofs, 2026-12-03
+
+**Reviewer.** Gergely Várhelyi-Tóth (the researcher), 2026-12-03.
+
+**What was to be checked.** At 14:07:00 UTC an AI system (a thread of this project) sent the
+researcher a guide that asked them to read each proof in `proof.md` next to `results.md`, to
+check every step, to start with R9, R12 and R13 (whose written proof is their only complete
+evidence), then R7, R10, R14 and R16, and to write a note per result ("checked, no gaps" or the
+gap found). A shorter version was posted by the project's coordinator (an AI system) in the
+project chat at 14:07:06 UTC.
+
+**What the researcher reported.** The researcher's messages in the project chat, verbatim:
+
+- 14:07:21 UTC: "Okay I did review, no notes"
+- 14:08:05 UTC, after the coordinator had replied that it would not record a bare "no notes"
+  sent seconds after the guide, and had asked for a line per item: "I did read for like an
+  hour now, I just didn't know you were waiting for it"
+- 14:09:22 UTC, in answer to the coordinator's question whether the hour covered both reviews
+  (the 17 definitions and statements for the counting project's R1 to R4, and `proof.md` in
+  both projects): "Yes, all of them, I also inspected the entire project as well, not that I
+  didnt want to review, but its just a really good job"
+
+**Form of the check.** The record consists of these messages: the researcher read the written
+proofs during about an hour before the guide was sent and found no gap. There are no notes per
+proof. `proof.md` of this project did not change on `main` during that hour (last changed by
+commit `fc998c6`, 09:24 UTC). The entries in `metadata.yaml` and `research-log.md` were written
+out by an AI system from the researcher's messages as relayed by the coordinator
+([`ai-contributions.md`](ai-contributions.md#ai-8)).
+
+**Outcome.** A proof candidate in the sense of `METHODOLOGY.md`, section 3.2, exists for the
+results below, and since their formalization has begun (`formalization.state: IN_PROGRESS`)
+their status is `FORMALIZATION_IN_PROGRESS`.
+
+| Result | Before | After |
+|---|---|---|
+| R7, R9, R10, R12, R13, R14, R16 | `EXPLORATORY` | `FORMALIZATION_IN_PROGRESS` |
+| R8 | `FORMALIZATION_IN_PROGRESS` | unchanged (a known lemma) |
+| R1 to R6, R11, R15 | `FORMALLY_VERIFIED` | unchanged |
+
+None of them is formally verified by this check; the reasons why their Lean statements do not
+cover the statements of `results.md` are in "Statement review of 2026-12-03".
+
 ## Verification reports
 
 The following holds for all eight reports.
@@ -279,7 +341,9 @@ that contains the statement review.
 - π(G) is not a Lean object.
 - No non-vacuity witness is formalized.
 - The statement fingerprints do not cover the bodies of the definitions (see "What is not
-  covered"). The definitions were those of revision `b612b96`.
+  covered"). The definitions were those of revision `b612b96`; since 2026-12-03 the
+  definitions fingerprints in `metadata.yaml` detect a later change of them (see
+  "Definitions fingerprints").
 - The review was made on a correspondence written by the AI system that wrote the Lean code.
 
 ### Verification report: R1 — 2026-12-03
@@ -564,3 +628,6 @@ reviewer should read them in the source.
   to the body of one of them has to be followed by a new review by hand. (Observed on
   2026-12-03 by reading the script, after an automated review comment on the pull request
   that added this project; not tested by changing a definition.)
+  **Resolved on 2026-12-03** by the definitions fingerprints (pull request #9 and
+  "Definitions fingerprints" above); the self-test of `scripts/selftest` now checks that a
+  changed definition fails the gate.

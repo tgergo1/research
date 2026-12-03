@@ -37,8 +37,8 @@ kept verbatim in [`problem.md`](problem.md).
 Written 2026-12-03. G is a connected cubic bipartite graph with n = 2m vertices and HC(G)
 Hamiltonian cycles.
 
-**Proved here** (written proofs in `proof.md`, produced with an AI system and not yet checked
-line by line by the researcher):
+**Proved here** (written proofs in `proof.md`, produced with an AI system; on 2026-12-03 the
+researcher reported that they had checked them and found no issues, without notes per proof):
 
 - **R1.** All three-edge paths of G lie on the same number of Hamiltonian cycles modulo 2.
   This parity π(G) is also the parity of HC(G − u − v) for every edge uv.
@@ -53,9 +53,10 @@ in part. `scripts/verify` passes (build, source scan, axiom audit, kernel replay
 `verification.md`). **Formally verified** in the sense of `VERIFICATION.md`, since the
 researcher's statement review of 2026-12-03: R1 to R6, R11 and R15. The review was made on a
 written correspondence prepared by the AI system that wrote the Lean code, which the
-researcher read and accepted. R7, R9, R10, R14 and R16 are not raised, because their Lean
-statements cover less than the written statements; `verification.md` gives the reason for
-each.
+researcher read and accepted; since 2026-12-03 their definitions are also fingerprinted. R7,
+R9, R10, R14 and R16 are not formally verified, because their Lean statements cover less than
+the written statements; `verification.md` gives the reason for each. With the researcher's
+check of the written proofs, they and R12, R13 have the status `FORMALIZATION_IN_PROGRESS`.
 
 **Quoted from the literature.** The sign rule R8 and the facts named in `background.md`. Some
 classical references were seen only in reference lists of other papers; this is stated where

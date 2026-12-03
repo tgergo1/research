@@ -3,16 +3,19 @@
 # are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
 # evidence does not support.
 #
-# Note on the statuses below (2026-12-03). R1 to R4 have complete Lean proofs in this
-# repository that pass scripts/verify. A statement review was recorded for them on 2026-12-03
-# and set aside the same day at the researcher's request, because its record does not show
-# that the definitions were read (verification.md, "Statement review of 2026-12-03"); they
-# are not formally verified until a new review is recorded. As the researcher's line-by-line
-# check of the written proofs in proof.md is not recorded either, no proof candidate exists
-# (METHODOLOGY.md, section 3.2), and R1 to R6 are EXPLORATORY with formalization.state
-# IN_PROGRESS. R5 and R6 have complete Lean proofs only in the external repository
-# tgergo1/hamiltonian-cycle-in-polynomial-time, on top of the unreviewed eth/ development of
-# anthropics/formal-math; they have no declaration in this repository.
+# Note on the statuses below (2026-12-03, after the second statement review of that day).
+# R1 to R4 are FORMALLY_VERIFIED: their Lean proofs pass scripts/verify, and the researcher's
+# review of the statement correspondence, which this time covers the definitions listed in
+# verification.md, is recorded for each declaration (statement_review, with statement and
+# definitions fingerprints). The first review of that day was set aside because its record
+# did not show that the definitions were read. Both reviews were given on a correspondence
+# prepared by an AI system; the second consists of the researcher's report that they read
+# the material and found no issues, without notes per item (verification.md, "Second
+# statement review of 2026-12-03"). R5 and R6 remain EXPLORATORY: R6 has no human-readable
+# proof, and the written proof of R5 rests on two theorems of the unreviewed eth/ development
+# of anthropics/formal-math whose definitions nobody has reviewed (see their assumptions);
+# their complete Lean proofs exist only in the external repository
+# tgergo1/hamiltonian-cycle-in-polynomial-time and have no declaration here.
 schema_version: 1
 id: hamiltonian-cycle-count
 title: "Counting Hamiltonian cycles through the grouping lemma of a formalised ETH development"
@@ -42,24 +45,36 @@ results:
   - id: R1
     title: "Cancellation over cycle covers: a signed sum over cycle covers and invariant vertex sets counts the single-cycle covers"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r1
     proof_ref: proof.md#proof-of-r1
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum
           role: main
           statement_fingerprint: sha256:318afd0c149872d55b3196096162e3389b88e1b985d03099543732b8c4efd3a5
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R1: for V finite, linearly ordered, with decidable equality, any relation Adj and root r, the sum over permutations σ with Adj v (σ v) for all v, and over U in invSets σ r (r ∉ U, σ maps U into U), of wt σ U = (-1)^(|U| + |invU σ U|) equals the number of such σ with σ.SameCycle r v for all v. invU σ U is the set of inversions of σ restricted to U. No hypotheses beyond the types. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
         - name: Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_weighted
           role: auxiliary
           statement_fingerprint: sha256:daf87ae1effd059d50bc70c4160ff003e17c7a425659d7ec7166c1c1754de7c9
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "The weighted form of R1: with a factor w σ for any w : Perm V → ℤ, the same sum equals the sum of w σ over the single-cycle covers. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
         - name: Research.Projects.HamiltonianCycleCount.CycleCount.sign_eq_inv
           role: auxiliary
           statement_fingerprint: sha256:d797b147a63117750ec7a14688978ee032a1f10d988c62c5d62a0717d4f9c58a
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "On a finite linear order, sign σ = (-1)^|invs σ|, invs σ the pairs i < j with σ j < σ i: the classical fact used in R1. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The statement review of 2026-12-03 was set aside on 2026-12-03 at the researcher's request, pending a review that reads the definitions listed in verification.md; the state is IN_PROGRESS until that review is recorded. See research-log.md."
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence, including the definitions listed in verification.md, was recorded on 2026-12-03 (statement_review, second review of that day; the first was set aside). The correspondence was prepared by an AI system; the researcher gave no notes per item. See verification.md."
     novelty:
       assessment: KNOWN
       literature_search:
@@ -78,21 +93,29 @@ results:
   - id: R2
     title: "The number of inversions splits into local terms and pairwise products over interval clusters"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r2
     proof_ref: proof.md#proof-of-r2
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCycleCount.CycleCount.inv_split
           role: main
           statement_fingerprint: sha256:46471d5ea995b7c3d0dc33bcec2677e030a950f54b3764bf5e4ccde66e195216
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R2: for cl : V → Fin g monotone (clusters are intervals) and a finite arc set A, |invA A| = Σ_a loc cl A a + Σ_{a<b} Σ_{c>d} N cl A a c · N cl A b d, with invA, N and loc as in results.md. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
         - name: Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_clusters
           role: auxiliary
           statement_fingerprint: sha256:9b42c6fab7a8385ddf4472f1fbf1cc7b6cc9cc961733d8c01c43a0e20edfab24
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R1 with the exponent rewritten by R2 for D = arcs σ U = {(v, σ v) : v ∈ U}; the combined identity of results.md, R2. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The statement review of 2026-12-03 was set aside on 2026-12-03 at the researcher's request, pending a review that reads the definitions listed in verification.md; the state is IN_PROGRESS until that review is recorded. See research-log.md."
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence, including the definitions listed in verification.md, was recorded on 2026-12-03 (statement_review, second review of that day; the first was set aside). The correspondence was prepared by an AI system; the researcher gave no notes per item. See verification.md."
     novelty:
       assessment: UNASSESSED
     review:
@@ -104,27 +127,43 @@ results:
   - id: R3
     title: "The Hamiltonian network: a network in the sense of Definition 2 of the ETH paper whose value is the number of directed Hamiltonian cycles"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r3
     proof_ref: proof.md#proof-of-r3
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_value
           role: main
           statement_fingerprint: sha256:992da871a519a84dec55dcf63ecfd7a0efa4873f219739ba18f14d31c3b0c6ec
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States the value part of R3: for cl : Fin n → Fin g monotone, A : Finset (Fin n × Fin n) and r : Fin n, the value of hamNet cl A r (the copy of the ETH paper's Z, module Network) equals the number of σ : Perm (Fin n) with (v, σ v) ∈ A and σ.SameCycle r v for all v, i.e. the directed Hamiltonian cycles of A for n ≥ 2. The network is defined in HamNetwork.lean as in Section 5 of the manuscript; it is stated with the copy of Definition 2, not with the original. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
         - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is
           role: auxiliary
           statement_fingerprint: sha256:806a7e2a1ba81a5d38dafaa24a8fdde1a9628c45825a8fba0132aea503f5c10f
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R3: hamNet cl A r is a network with parameters hamP cl A and B = 1 in the sense of the copy of Definition 2 (Net.Is, all but the procedures (iii)). Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
         - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_U
           role: auxiliary
           statement_fingerprint: sha256:a2d4a5b985d253979aaaca62addc9ba8ee186ff43250862ddd34e034e7a2bc3a
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R3: the total U of hamNet cl A r is at most 4|A| + g³. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
         - name: Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is_deg
           role: auxiliary
           statement_fingerprint: sha256:0b334db767d3a739352dd0ecd65bd0b93953deaf9a46ef9f909087012322e0a0
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "R3: under in- and out-degrees at most Δ and clusters of at most s vertices, hamNet cl A r is a network with P = (6Δ+1)s + g² + 1 and B = 1. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The statement review of 2026-12-03 was set aside on 2026-12-03 at the researcher's request, pending a review that reads the definitions listed in verification.md; the state is IN_PROGRESS until that review is recorded. See research-log.md."
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence, including the definitions listed in verification.md, was recorded on 2026-12-03 (statement_review, second review of that day; the first was set aside). The correspondence was prepared by an AI system; the researcher gave no notes per item. See verification.md. R3 is stated with a copy of Definition 2 of the ETH development (module Network), not with the original definition."
     novelty:
       assessment: UNASSESSED
       prior_work:
@@ -138,18 +177,22 @@ results:
   - id: R4
     title: "The arithmetic of the running-time bound"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r4
     proof_ref: proof.md#proof-of-r4
     assumptions: []
     formalization:
-      state: IN_PROGRESS
+      state: VERIFIED
       declarations:
         - name: Research.Projects.HamiltonianCycleCount.CountArith.arith
           role: main
           statement_fingerprint: sha256:efa49bc2a1e2bc2bac17d0ab51f4980e06facdae3de353ac4e4a4600db7461f1
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-03
+            correspondence: "States R4: the real inequality bounding the explicit cost of the grouping lemma at the chosen level by 2^(cst C₀ C₁ E · Δn/√(log₂ n)) τ, under the hypotheses established in TheoremF.lean of the external repository (2 ≤ K, K^25 ≤ n ≤ K^(25 C₀), g = 3K⁸, gP ≤ 29Δn, U ≤ 18Δn, the bounds on L, B', e). Lean conventions: Real.logb 2, √, ⌈·⌉₊. Basis of the review: this correspondence was prepared by an AI system (verification.md, 'Statement correspondence'). The researcher reported on 2026-12-03 that they had read it, the definitions listed in verification.md and proof.md, and found no issues; no notes per item were given (verification.md, 'Second statement review of 2026-12-03')."
       additional_axioms: []
-      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The statement review of 2026-12-03 was set aside on 2026-12-03 at the researcher's request, pending a review that reads the definitions listed in verification.md; the state is IN_PROGRESS until that review is recorded. See research-log.md."
+      notes: "The Lean proofs of the listed declarations are complete (ported on 2026-12-03 from tgergo1/hamiltonian-cycle-in-polynomial-time, lean/rounds, Lean 4.33.1, to Lean 4.36.0) and pass scripts/verify. The researcher's review of the statement correspondence, including the definitions listed in verification.md, was recorded on 2026-12-03 (statement_review, second review of that day; the first was set aside). The correspondence was prepared by an AI system; the researcher gave no notes per item. See verification.md."
     novelty:
       assessment: UNASSESSED
     review:
@@ -171,7 +214,7 @@ results:
       state: IN_PROGRESS
       declarations: []
       additional_axioms: []
-      notes: "The formal proof of the final theorem is NOT in this repository. It is Rounds.TheoremF.count_ham_cycles in tgergo1/hamiltonian-cycle-in-polynomial-time (lean/rounds, library NetworkLevel), on Lean 4.33.1 and Mathlib 0df444a3, and it imports the eth/ development of anthropics/formal-math (commit 487d559, about 1,050 modules). It cannot be built in this Lake package (other Lean and Mathlib versions; formal-math is not a dependency here, and adding it would change the verification infrastructure). Only its graph-theoretic and arithmetic parts (R1 to R4) are ported. See verification.md for the build of the external proof."
+      notes: "The formal proof of the final theorem is NOT in this repository. It is Rounds.TheoremF.count_ham_cycles in tgergo1/hamiltonian-cycle-in-polynomial-time (lean/rounds, library NetworkLevel), on Lean 4.33.1 and Mathlib 0df444a3, and it imports the eth/ development of anthropics/formal-math (commit 487d559, about 1,050 modules). It cannot be built in this Lake package (other Lean and Mathlib versions; formal-math is not a dependency here, and adding it would change the verification infrastructure). Only its graph-theoretic and arithmetic parts (R1 to R4) are ported. See verification.md for the build of the external proof. The researcher reported on 2026-12-03 that they had checked proof.md and found no issues; R5 is not raised to FORMALIZATION_IN_PROGRESS because its written proof uses two theorems of the eth/ development as black boxes, and the definitions in which they are stated have not been reviewed by a person (see the assumptions), which is an acknowledged gap in the human-readable argument."
     novelty:
       assessment: KNOWN
       literature_search:
@@ -201,7 +244,7 @@ results:
       state: IN_PROGRESS
       declarations: []
       additional_axioms: []
-      notes: "Not in this repository. Rounds.CountMachine.count_machine in tgergo1/hamiltonian-cycle-in-polynomial-time (lean/rounds, library CountMachine, Lean 4.33.1), proved after the manuscript papers/hamiltonian-cycle-count-lean was drafted. It needs the eth/ development, like R5, and cannot be built in this Lake package. See verification.md for the build."
+      notes: "Not in this repository. Rounds.CountMachine.count_machine in tgergo1/hamiltonian-cycle-in-polynomial-time (lean/rounds, library CountMachine, Lean 4.33.1), proved after the manuscript papers/hamiltonian-cycle-count-lean was drafted. It needs the eth/ development, like R5, and cannot be built in this Lake package. See verification.md for the build. R6 is not raised to FORMALIZATION_IN_PROGRESS by the researcher's check of proof.md on 2026-12-03, because proof.md contains no human-readable proof of R6 (only a description of the Lean development)."
     novelty:
       assessment: KNOWN
       literature_search:

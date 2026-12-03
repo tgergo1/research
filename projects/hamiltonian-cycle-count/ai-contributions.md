@@ -79,3 +79,19 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | The `NOTICE` text was compared with the fetched file. `scripts/verify` runs in the pull request's CI; it was not run locally (no Mathlib build in the session). |
 | Known limitations | The listing of the `eth/` folder could not be read, so the presence of a further licence file in that folder was not checked; the `NOTICE` itself refers to the repository's root `LICENSE` (Apache 2.0, checked). |
+
+## AI-5: record of the second statement review
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 to R4 (raised to `FORMALLY_VERIFIED`); R5, R6 (notes only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-03 |
+| Purpose | Write out the researcher's second review of the statement correspondence of R1 to R4 and their check of `proof.md`, and decide which statuses the evidence allows. |
+| Nature of contribution | exposition; preparation of the record of a review made by the researcher |
+| Prompts or workflow | The system sent the researcher a guide for the review. The researcher reported in the project chat that they had read the definitions, the statements and the written proofs for about an hour and had no notes (quoted verbatim in `verification.md`, "Second statement review of 2026-12-03"); the project's coordinator relayed these messages and asked for the review to be recorded. The system restored the `statement_review` entries of commit `82a0756` with a new sentence stating the basis of the review, added the definitions fingerprints printed by the audit, wrote the verification reports, and kept R5 and R6 at `EXPLORATORY` under the rule "when in doubt, the weaker status". |
+| Human modifications | None recorded. |
+| Verification performed | `scripts/verify` (output in `verification.md`, "Verification reports"). |
+| Known limitations | The researcher gave no notes per item, so the wording of every `statement_review` entry is the AI system's. The decision not to raise R5 can be revised by the researcher. |

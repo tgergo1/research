@@ -13,8 +13,8 @@ repository (`count_machine`) removes that assumption; the paper mentions it in a
 
 **Where the proofs are.**
 
-- In this repository (Lean 4.36.0, pass `scripts/verify`; not formally verified, because the
-  statement review of 2026-12-03 was set aside pending a review that reads the definitions):
+- In this repository (Lean 4.36.0, pass `scripts/verify`; formally verified after the
+  researcher's second statement review of 2026-12-03, see the project's `verification.md`):
   the cancellation, the split of the
   sign, the network and its value, and the arithmetic, in
   `Research/Projects/HamiltonianCycleCount/` (results R1 to R4 of the project).
@@ -39,5 +39,7 @@ repository (`count_machine`) removes that assumption; the paper mentions it in a
 
 **Still missing before submission** (requirements of [`papers/README.md`](../README.md)):
 the template's `amsart` class, author block with ORCID, MSC codes and keywords; the
-researcher's line-by-line check of the proofs; an archived version. The bibliography entries were checked on 2026-12-03 only for Wu–Wang, IsaGraphLib and
+a human-readable proof of the remark "Without the oracle" (R6) and a review of the `eth/` definitions that
+Theorem 1 uses (the researcher reported on 2026-12-03 that they had read the written proofs
+and found no issues); an archived version. The bibliography entries were checked on 2026-12-03 only for Wu–Wang, IsaGraphLib and
 the formal-math repository; the classical references were not re-checked at the source.
