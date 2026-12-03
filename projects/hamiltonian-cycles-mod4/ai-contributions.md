@@ -8,9 +8,10 @@ contribution, with anchors `ai-1`, `ai-2`, ... referenced from `metadata.yaml`.
 AI involvement in this project is **material**: the statements, the proofs, the computations,
 the Lean development and the first drafts of all texts were produced by an AI system at the
 researcher's request. The researcher posed the questions, chose the direction and decided
-what to keep. The researcher's own check of the written proofs and of the statement
-correspondence is not recorded yet; until it is, no result has a status above
-`FORMALIZATION_IN_PROGRESS`.
+what to keep. On 2026-12-03 the researcher reviewed the statement correspondence in the form
+recorded in [`verification.md`](verification.md) and under AI-6 below. The researcher's own
+line-by-line check of the written proofs is not recorded. Each entry describes the state at
+its date.
 
 The entries below were written by the AI system itself on 2026-12-03. The model identifier is
 given as "not available": the sessions did not record which model served each of them, and an
@@ -100,3 +101,20 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | `scripts/verify` validates `metadata.yaml`. The texts were not yet reviewed by the researcher. |
 | Known limitations | The draft of the statement correspondence in `verification.md` is AI-written and is not a recorded review. |
+
+<a id="ai-6"></a>
+## AI-6: record of the statement review
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2, R3, R4, R5, R6, R11, R15 (raised to `FORMALLY_VERIFIED`); the notes of R7, R9, R10, R14, R16 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-03 |
+| Purpose | Write out the researcher's statement review in `metadata.yaml` and `verification.md`, and decide which results the review allows to raise. |
+| Nature of contribution | exposition; preparation of the record of a review made by the researcher |
+| Prompts or workflow | The researcher read the correspondence that the system had prepared (AI-3, AI-5) and stated agreement with it ("I agree"; then "Yes, I read it and agree" to the question whether to record the review and mark the results formally verified). The system then wrote the `statement_review` entries, taking their wording from the accepted correspondence, from `results.md` and from the Lean statements printed by `scripts/audit`, wrote the verification reports, and applied the rule stated in `verification.md` to decide which results are raised. |
+| Human modifications | None recorded. |
+| Verification performed | `scripts/verify` passes with the recorded reviews and fingerprints (output in `verification.md`). The researcher confirmed the review before the record was written and the change was proposed in a pull request. |
+| Known limitations | The review itself is the researcher's, but its written form is not: the correspondence and the wording of every `statement_review` entry were written by the AI system that also wrote the Lean code. The researcher has not edited these entries. The choice of which results to raise was made by the AI system under the rule "when in doubt, the weaker status" and can be revised by the researcher. |
