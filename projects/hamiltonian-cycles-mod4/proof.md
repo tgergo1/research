@@ -5,9 +5,10 @@ there and in [`problem.md`](problem.md). The proofs were first written in the re
 `papers/three-path-parity.md` of the repository
 [tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time)
 (commit `27c0831`) and are reproduced here with the numbering of this project. They were
-written with an AI system (see [`ai-contributions.md`](ai-contributions.md)); the researcher's
-line-by-line check of these written proofs is not recorded yet, which is why no result has the
-status `PROOF_CANDIDATE`. The Lean proofs in `Research/Projects/HamiltonianCyclesMod4` follow
+written with an AI system (see [`ai-contributions.md`](ai-contributions.md)). On 2026-12-03
+the researcher reported that they had checked these written proofs and found no issues, without
+notes per proof ([`verification.md`](verification.md), "Check of the written proofs,
+2026-12-03"). The Lean proofs in `Research/Projects/HamiltonianCyclesMod4` follow
 the same arguments; where the formal proof takes a different route, `verification.md` says so.
 
 No step below is marked as a gap. The order is the order of logical dependence.

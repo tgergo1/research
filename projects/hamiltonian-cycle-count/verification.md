@@ -3,16 +3,17 @@
 Formal verification record for this project, following
 [`VERIFICATION.md`](../../VERIFICATION.md).
 
-**State on 2026-12-03, after the statement review of that day was set aside.** No result is
-formally verified. R1 to R4 have complete Lean proofs in this repository that pass
-`scripts/verify`. A review of their statement correspondence was recorded on 2026-12-03 and set
-aside the same day at the researcher's request: its record does not show that the definitions
-were read, which `VERIFICATION.md`, section 3, requires (see "Statement review of 2026-12-03").
-The definitions to read are listed with their Lean source in "Definitions to read for the
-review of R1 to R4". R1 to R4 return to `VERIFIED` when a new review is recorded. R5 and R6 are
-not raised: their Lean proofs exist only in an
-external repository, on another Lean version, on top of an unreviewed development (section
-"R5 and R6" below), and have no declaration here that could be audited.
+**State on 2026-12-03, after the second statement review of that day.** R1 to R4 are formally
+verified: their Lean proofs in this repository pass `scripts/verify`, and the researcher's
+review of their statement correspondence, which this time covers the definitions they use, is
+recorded with statement and definitions fingerprints (see "Second statement review of
+2026-12-03" and "Verification reports"). A first review of the same day was set aside because
+its record did not show that the definitions were read ("Statement review of 2026-12-03").
+Both reviews were given on a correspondence written by an AI system, and the second consists of
+the researcher's report that they read the material and found no issues; no notes per item
+exist. R5 and R6 are not raised: their Lean proofs exist only in an external repository, on
+another Lean version, on top of an unreviewed development (section "R5 and R6" below), and have
+no declaration here that could be audited; R6 also has no human-readable proof.
 
 ## Lean modules
 
@@ -173,6 +174,60 @@ recorded separately.
 to review again after reading the definitions: the `statement_review` entries were removed
 from `metadata.yaml` (they remain in the history of the repository, commit `82a0756`), and R1
 to R4 returned to `formalization.state: IN_PROGRESS`. The recorded fingerprints are unchanged.
+
+## Second statement review of 2026-12-03
+
+**Reviewer.** Gergely Várhelyi-Tóth (the researcher), 2026-12-03.
+
+**What was to be reviewed.** At 14:07:00 UTC an AI system (this thread of the project) sent
+the researcher a guide for the review. For R1 to R4 it asked them to read each of the 17
+definitions in "Definitions to read for the review of R1 to R4" against its intended reading,
+to compare each Lean statement in "Statement correspondence" with `results.md` (hypotheses,
+quantifiers, edge cases such as n = 1), and to write short notes. It also asked for a check of
+`proof.md` in both projects. A shorter version of the same guide was posted by the project's
+coordinator (an AI system) in the project chat at 14:07:06 UTC.
+
+**What the researcher reported.** The researcher's messages in the project chat, verbatim:
+
+- 14:07:21 UTC: "Okay I did review, no notes"
+- 14:08:05 UTC, after the coordinator had replied that it would not record a bare "no notes"
+  sent seconds after the guide, and had asked for a line per item: "I did read for like an
+  hour now, I just didn't know you were waiting for it"
+- 14:09:22 UTC, in answer to the coordinator's question whether the hour covered both reviews
+  (the 17 definitions and statements for counting R1 to R4, and `proof.md` in both projects):
+  "Yes, all of them, I also inspected the entire project as well, not that I didnt want to
+  review, but its just a really good job"
+
+**Form of the review.** The record consists of these messages. By their wording, the researcher
+read the definitions, the statement correspondence and the written proofs during about an hour
+before the guide was sent, and found nothing to note. There are no notes per definition or per
+result. The record does not show which version of the files was read: the list of definitions
+was merged into `main` at 13:34 UTC (pull request #8), within that hour. Between `main` at
+13:03 UTC (`7c08ee3`) and at 13:49 UTC (`b071823`, the base of this record) the Lean statements,
+definitions and proofs of R1 to R4 and the files `proof.md` did not change; the only change to
+their Lean files was the attribution comment at the head of `Network.lean`. The
+`statement_review` entries in `metadata.yaml` reuse the correspondence prepared by the AI
+system, with a sentence that states this basis; they were written out by an AI system from the
+researcher's messages as relayed by the coordinator
+([`ai-contributions.md`](ai-contributions.md#ai-5)). A reader who relies on R1 to R4 should
+treat this review as the researcher's acceptance, after reading, of the AI-written
+correspondence and list of definitions, not as an independent written comparison.
+
+**Fingerprints.** The statement fingerprints are those recorded on 2026-12-03 (unchanged). The
+definitions fingerprints were added with this review (VERIFICATION.md, section 3), as printed
+by `scripts/audit --decl` in the CI runs 47128179814 and 47128164264 of pull request #10; they cover
+the definitions of this repository that each statement uses: those listed below, and also the
+internals of `hamNet` and `hamP`, which the list does not ask to read (see its remarks).
+
+**Points accepted without a separate record.** As in the first review: R3 is stated with a copy
+of Definition 2 of the ETH development (`Network.lean`), and its application to the original
+rests on reading the two definitions as identical; the agreement of `hamNet` with Section 5 of
+the manuscript is not recorded separately (the claim of `hamNet_value` does not depend on it;
+the meaning of the parameter `hamP` in `hamNet_is` does).
+
+**Outcome.** R1 to R4 raised to `VERIFIED` and `FORMALLY_VERIFIED`. R5 and R6 not raised (see
+"Statement review of 2026-12-03" for why they have no declaration here, and `metadata.yaml`
+for why the check of `proof.md` does not raise them).
 
 ## Definitions to read for the review of R1 to R4
 
@@ -365,7 +420,7 @@ def cst (C₀ C₁ E : ℕ) : ℕ :=
   75 * C₀ + 240 * E * C₀ + 25 * C₀ ^ 2 * (9 + 50 * C₀) + 1450 * C₀ + 25 * C₀ * C₁ * (6 + 25 * C₀) + 2
 ```
 
-## Statement correspondence (reviewed 2026-12-03, see above)
+## Statement correspondence (reviewed twice on 2026-12-03, see above)
 
 Conventions common to all: vertices are a finite type with a linear order (`Fin n` in R3);
 counts are cardinalities of `Finset`s cast to `ℤ`; `(-1 : ℤ) ^ k` with `k : ℕ`.
@@ -401,3 +456,112 @@ counts are cardinalities of `Finset`s cast to `ℤ`; `(-1 : ℤ) ^ k` with `k : 
   `U ≤ 18Δn`, the bounds on `L`, `B'`, `e`) are those established in `TheoremF.lean` of the
   external repository. Lean conventions: `Real.logb 2`, `√`, `⌈·⌉₊`; natural subtraction
   does not occur.
+
+## Verification reports
+
+Written on 2026-12-03 with the second statement review. The following holds for all four
+reports.
+
+**Environment.** Lean 4.36.0 (`lean-toolchain`), Mathlib v4.36.0 at commit
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`lake-manifest.json`). Command: `scripts/verify`.
+
+**Automated checks.** `scripts/verify` in CI run 47130974482 of pull request #10, at commit
+`c412277` (merged with `main` = `b071823` as `16f4381`), with the recorded reviews and both
+fingerprints of every reviewed declaration of the two projects:
+
+```
+== 2. build: lake build Research
+  ok
+== 3. source scan of Research/
+  0 error(s), 0 warning(s)
+== 4. axiom audit of the Research library
+  audited 1189 declarations (651 non-internal) in 21 modules; 0 error(s)
+== 5. kernel replay (leanchecker)
+  ok (17 module(s) with declarations replayed)
+== 6. project metadata
+  2 project(s) checked
+== summary
+  revision: 16f4381 (with uncommitted changes)
+  errors: 0, warnings: 0, skipped: none, time: 192s
+  all checks passed
+```
+
+"With uncommitted changes" is caused by the untracked file `verification-report.json`, which
+`scripts/verify --report` writes before printing its summary (`scripts/verify`, lines 154 to
+164); the repository's content is that of the merge commit. `scripts/selftest` passed in the same run ("36 passed, 0
+failed").
+
+**Axioms.** For every declaration listed in the reports, `scripts/audit` reports the axioms
+`propext`, `Classical.choice` and `Quot.sound` and no other. No additional axiom is declared.
+
+**Statement correspondence.** Recorded for each declaration in `metadata.yaml`
+(`statement_review.correspondence`) and in "Statement correspondence" above.
+
+**Reviewer.** Gergely Várhelyi-Tóth, 2026-12-03, in the form described in "Second statement
+review of 2026-12-03".
+
+**Limitations common to all reports.**
+
+- The review consists of the researcher's report that they read the material and found no
+  issues; there are no notes per item, and the correspondence was written by the AI system
+  that ported the Lean code.
+- R3 is stated with a copy of Definition 2 of the ETH development, not with the original.
+- R4 is an arithmetic lemma whose hypotheses are those established in the external proof of
+  R5; it says nothing about R5 on its own.
+- R5 and R6, for which R1 to R4 were proved, are not verified here.
+
+### Verification report: R1 — 2026-12-03
+
+**Result.** R1, cancellation over cycle covers (`results.md`, R1).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint | Definitions fingerprint |
+|---|---|---|---|
+| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum` | main | `sha256:318afd0c149872d55b3196096162e3389b88e1b985d03099543732b8c4efd3a5` | `sha256:e542cdc740d452c1177030cf1ac78184664b3ac448883b960155b5d3adde7084` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_weighted` | auxiliary | `sha256:daf87ae1effd059d50bc70c4160ff003e17c7a425659d7ec7166c1c1754de7c9` | `sha256:e542cdc740d452c1177030cf1ac78184664b3ac448883b960155b5d3adde7084` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.sign_eq_inv` | auxiliary | `sha256:d797b147a63117750ec7a14688978ee032a1f10d988c62c5d62a0717d4f9c58a` | `sha256:bc1a65fa36f28aafd21a2176a8149c9f4273b84cf36afd76f975c8d315f1006e` |
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R2 — 2026-12-03
+
+**Result.** R2, the inversions split between interval clusters (`results.md`, R2).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint | Definitions fingerprint |
+|---|---|---|---|
+| `Research.Projects.HamiltonianCycleCount.CycleCount.inv_split` | main | `sha256:46471d5ea995b7c3d0dc33bcec2677e030a950f54b3764bf5e4ccde66e195216` | `sha256:4b32249f8cff16b8dc77c0080ed35acea042815cf8e55d2468bfd6978c48787e` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_clusters` | auxiliary | `sha256:9b42c6fab7a8385ddf4472f1fbf1cc7b6cc9cc961733d8c01c43a0e20edfab24` | `sha256:015d68b5a31220857ffd8d29d0e8f54b652aab4e3287833368612540f18bc0b5` |
+
+**Limitations.** Those common to all reports.
+
+### Verification report: R3 — 2026-12-03
+
+**Result.** R3, the Hamiltonian network (`results.md`, R3).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint | Definitions fingerprint |
+|---|---|---|---|
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_value` | main | `sha256:992da871a519a84dec55dcf63ecfd7a0efa4873f219739ba18f14d31c3b0c6ec` | `sha256:98c8a24dd43d5486e6e6e54af6e560a0c2aaaef59e4f28032462bc38c8f2f7ce` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is` | auxiliary | `sha256:806a7e2a1ba81a5d38dafaa24a8fdde1a9628c45825a8fba0132aea503f5c10f` | `sha256:3187204c0f6711ec55a93f3b4c6a01cf7630ca091d97425953e0a00c666d9056` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_U` | auxiliary | `sha256:a2d4a5b985d253979aaaca62addc9ba8ee186ff43250862ddd34e034e7a2bc3a` | `sha256:2209d3db6f0c8fae4c920388b50697b7973ea0d17cd0677bb4172f4caf9665a8` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is_deg` | auxiliary | `sha256:0b334db767d3a739352dd0ecd65bd0b93953deaf9a46ef9f909087012322e0a0` | `sha256:e63b87ab25dd6ed1c7c8dd0719133385aa74d9957557767b65d51121d23ca9c7` |
+
+**Limitations.** Those common to all reports; in particular the copy of Definition 2, and the
+agreement of `hamNet` with Section 5 of the manuscript, which is not recorded separately.
+
+### Verification report: R4 — 2026-12-03
+
+**Result.** R4, the arithmetic of the running-time bound (`results.md`, R4; exact statement
+`CountArith.arith`).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint | Definitions fingerprint |
+|---|---|---|---|
+| `Research.Projects.HamiltonianCycleCount.CountArith.arith` | main | `sha256:efa49bc2a1e2bc2bac17d0ab51f4980e06facdae3de353ac4e4a4600db7461f1` | `sha256:bbd09068ebcc6cf31735e62aa166257de1857f6ab0ede80d5a108a142d8c4a77` |
+
+**Limitations.** Those common to all reports.

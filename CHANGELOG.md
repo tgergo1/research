@@ -30,15 +30,15 @@ the results it contains and their statuses. Versions follow the scheme in
 - Research project `hamiltonian-cycles-mod4` (the number of Hamiltonian cycles of a cubic
   bipartite graph modulo 4): Lean development in `Research/Projects/HamiltonianCyclesMod4`,
   project record, experiments and manuscript draft. After the researcher's statement review
-  of 2026-12-03 the results R1 to R6, R11 and R15 are `FORMALLY_VERIFIED`; R8 is
-  `FORMALIZATION_IN_PROGRESS`; R7, R9, R10, R12 to R14 and R16 are `EXPLORATORY`, because
-  the researcher's check of their written proofs is not recorded; K1 is a conjecture (`PROPOSED`). No result is
+  of 2026-12-03 the results R1 to R6, R11 and R15 are `FORMALLY_VERIFIED`, with definitions
+  fingerprints; after the researcher's check of the written proofs, R7 to R10, R12 to R14
+  and R16 are `FORMALIZATION_IN_PROGRESS`; K1 is a conjecture (`PROPOSED`). No result is
   independently reviewed or published.
 - Research project `hamiltonian-cycle-count` (counting Hamiltonian cycles through the grouping
   lemma of a formalised ETH development): Lean proofs of R1 to R4 in
   `Research/Projects/HamiltonianCycleCount` (including a copy of a definition from
   anthropics/formal-math under Apache-2.0, listed in `LICENSING.md`), project record and
-  manuscript draft. R1 to R6 are `EXPLORATORY`; R1 to R4 pass `scripts/verify` but are not
-  formally verified, because the statement review of 2026-12-03 was set aside pending a review
-  that reads the definitions. R5 and R6 are proved in Lean only in an external repository, on
+  manuscript draft. R1 to R4 are `FORMALLY_VERIFIED` after the researcher's second statement
+  review of 2026-12-03 (the first was set aside because it did not record a reading of the
+  definitions). R5 and R6 are `EXPLORATORY`; they are proved in Lean only in an external repository, on
   top of an unreviewed development.

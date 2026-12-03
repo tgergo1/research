@@ -3,20 +3,20 @@
 # are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
 # evidence does not support.
 #
-# Note on the statuses below (2026-12-03, after the statement review of that day).
-# R1 to R6, R11 and R15 are FORMALLY_VERIFIED: scripts/verify passes and the researcher's
-# review of the statement correspondence is recorded for each of their declarations
-# (statement_review). The review was made on the correspondence prepared by an AI system in
-# verification.md, which the researcher read and accepted. The other theorem-like results
-# are not formally verified because their Lean statements cover less than the statement of
+# Note on the statuses below (2026-12-03, after the researcher's check of the written proofs
+# of that day). R1 to R6, R11 and R15 are FORMALLY_VERIFIED: scripts/verify passes and the
+# researcher's review of the statement correspondence is recorded for each of their
+# declarations (statement_review). The review was made on the correspondence prepared by an
+# AI system in verification.md, which the researcher read and accepted. Their definitions
+# fingerprints were added on 2026-12-03; the Lean source has not changed since the review
+# (verification.md, "Definitions fingerprints"). The other theorem-like results are not
+# formally verified because their Lean statements cover less than the statement of
 # results.md (R7, R9, R10, R14, R16) or because they have no Lean statement of their own
-# (R8, R12, R13); the reason is given in the notes of each. Their only complete evidence is
-# the written proof in proof.md, and the researcher's line-by-line check of it is not
-# recorded, so no proof candidate exists (METHODOLOGY.md, section 3.2): R7, R9, R10, R12,
-# R13, R14 and R16 are EXPLORATORY, with formalization.state IN_PROGRESS (lowered from
-# FORMALIZATION_IN_PROGRESS on 2026-12-03; see research-log.md). R8 is a known lemma whose
-# formalization follows the proof strategy in proof.md, which section 3.2 permits for
-# FORMALIZATION_IN_PROGRESS.
+# (R8, R12, R13); the reason is given in the notes of each. The researcher reported on
+# 2026-12-03 that they had checked the written proofs in proof.md and found no issues, without
+# notes per proof (verification.md, "Check of the written proofs, 2026-12-03"), so a proof
+# candidate exists for each of them (METHODOLOGY.md, section 3.2): R7, R9, R10, R12, R13, R14
+# and R16 are FORMALIZATION_IN_PROGRESS, as R8 already was.
 schema_version: 1
 id: hamiltonian-cycles-mod4
 title: "The number of Hamiltonian cycles of a cubic bipartite graph modulo 4"
@@ -58,6 +58,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.three_path_parity
           role: main
           statement_fingerprint: sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2
+          definitions_fingerprint: sha256:c0766f98550b72e0c8f5ee22652aa1ec7a07287a400ad457830692074819b6ec
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -65,6 +66,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.edges_parity
           role: main
           statement_fingerprint: sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -72,6 +74,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.del_parity
           role: auxiliary
           statement_fingerprint: sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371
+          definitions_fingerprint: sha256:d7026b4359440dc2c9f12af69327ca7863eb862d4e4c098c7410b0cf1807400d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -79,6 +82,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.del_parity
           role: auxiliary
           statement_fingerprint: sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -86,6 +90,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
           role: auxiliary
           statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+          definitions_fingerprint: sha256:bfbd0a66117d7fd3e5cf1b2dc4486cae843ca38742f59c216cb0bce3e0186b2f
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -93,6 +98,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
           role: auxiliary
           statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+          definitions_fingerprint: sha256:b5445d7446f26567830f23d0d7088f97a80cbabb4a9328d3e4483311115d70ca
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -134,6 +140,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4
           role: main
           statement_fingerprint: sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -141,6 +148,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_dvd
           role: auxiliary
           statement_fingerprint: sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -148,6 +156,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_two
           role: auxiliary
           statement_fingerprint: sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -155,6 +164,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.mod4_aux
           role: auxiliary
           statement_fingerprint: sha256:eca6596a96caf1bf2cd41478b8987281ed326940952d06592bc8585e31b3ab6e
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -192,6 +202,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity
           role: main
           statement_fingerprint: sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -199,6 +210,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity_aux
           role: auxiliary
           statement_fingerprint: sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -236,6 +248,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
           role: main
           statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+          definitions_fingerprint: sha256:bfbd0a66117d7fd3e5cf1b2dc4486cae843ca38742f59c216cb0bce3e0186b2f
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -243,6 +256,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
           role: main
           statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+          definitions_fingerprint: sha256:b5445d7446f26567830f23d0d7088f97a80cbabb4a9328d3e4483311115d70ca
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -284,6 +298,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_three_path
           role: main
           statement_fingerprint: sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86
+          definitions_fingerprint: sha256:a4fb2aa3a298405688dfe77e85df13ac9388ed79ceec94987ed4f8a4d987778a
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -291,6 +306,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_del
           role: main
           statement_fingerprint: sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -298,6 +314,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_six
           role: main
           statement_fingerprint: sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -305,6 +322,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_edge
           role: main
           statement_fingerprint: sha256:1473b3273539304f6868582ef12d859581272691bec9698fe3ffd71f86d1df76
+          definitions_fingerprint: sha256:a4fb2aa3a298405688dfe77e85df13ac9388ed79ceec94987ed4f8a4d987778a
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -312,6 +330,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_two_path
           role: main
           statement_fingerprint: sha256:625f1e5cd68464371cee6347f318ed804dfc5e95a7a881d1147f44315001cfa6
+          definitions_fingerprint: sha256:a4fb2aa3a298405688dfe77e85df13ac9388ed79ceec94987ed4f8a4d987778a
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -353,6 +372,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut2_even
           role: main
           statement_fingerprint: sha256:8ca23253c1fe073bfda1b387efed2498882e3e7ed683cb9fa475fe19d1a7519e
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -360,6 +380,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut3_even
           role: main
           statement_fingerprint: sha256:cb88404f2ac790cf7cfc5488944d03b432981d80d20901f658f7970f6a58332f
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -367,6 +388,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut_two
           role: auxiliary
           statement_fingerprint: sha256:ed30e697bc6369952f39cd54feda637bdaa357d4bc49b266b953024b95a01c7a
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -374,6 +396,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut_three
           role: auxiliary
           statement_fingerprint: sha256:07d279ff4dbf740fc53e329d46fe32921332b9f29183cde6d253aff74870f662
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -405,7 +428,7 @@ results:
   - id: R7
     title: "Even parity when every three-edge path lies on a Hamiltonian cycle"
     kind: corollary
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r7
     proof_ref: proof.md#proof-of-r7
     assumptions:
@@ -420,7 +443,7 @@ results:
           role: main
           statement_fingerprint: sha256:1743babc50b2b6fc69fda35b574eae11a4110480ec152909e74ef31d7b7153ac
       additional_axioms: []
-      notes: "Not raised by the statement review of 2026-12-03. The listed declarations state two of the four claims: HC(G) ≥ 12 (even_twelve) and at least four Hamiltonian cycles through every path of two edges (even_two_path). The claims 'at least two through every three-edge path' and 'at least 8 through every edge' are consequences of these and of R1 that are not Lean declarations. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
+      notes: "Not raised by the statement review of 2026-12-03. The listed declarations state two of the four claims: HC(G) ≥ 12 (even_twelve) and at least four Hamiltonian cycles through every path of two edges (even_two_path). The claims 'at least two through every three-edge path' and 'at least 8 through every edge' are consequences of these and of R1 that are not Lean declarations. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised. The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -478,7 +501,7 @@ results:
   - id: R9
     title: "Hamiltonian cycles modulo 4 and edge colourings"
     kind: proposition
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r9
     proof_ref: proof.md#proof-of-r9
     assumptions: []
@@ -495,7 +518,7 @@ results:
           role: main
           statement_fingerprint: sha256:e7519fe36d8853d4e8694f3ee57dcea9536cfb6056275b703b447c5be9ec05fe
       additional_axioms: []
-      notes: "Not raised by the statement review of 2026-12-03. In prop6_even and prop6_odd, F_≠ and F_= are the definitions Fne and Feq, in which 'the three matchings have the same sign' is expressed by the signs of the alternating permutations of pairs of matchings. Their identification with the signs ε(M) of results.md is the sign rule R8, which is not formalized. prop6_Q states part 2 as HC(G) ≡ 2 Q(c) (mod 4). The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
+      notes: "Not raised by the statement review of 2026-12-03. In prop6_even and prop6_odd, F_≠ and F_= are the definitions Fne and Feq, in which 'the three matchings have the same sign' is expressed by the signs of the alternating permutations of pairs of matchings. Their identification with the signs ε(M) of results.md is the sign rule R8, which is not formalized. prop6_Q states part 2 as HC(G) ≡ 2 Q(c) (mod 4). The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised. The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: UNASSESSED
       literature_search:
@@ -516,7 +539,7 @@ results:
   - id: R10
     title: "Reduction formula at an edge"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r10
     proof_ref: proof.md#proof-of-r10
     assumptions: []
@@ -530,7 +553,7 @@ results:
           role: auxiliary
           statement_fingerprint: sha256:bfe02f12e150d0864e1fa905f06bc9f4d0d5692f367267dd9b506f70457cf065
       additional_axioms: []
-      notes: "Not raised by the statement review of 2026-12-03, because the Lean statement is a special case: S = ∅, on every induced subgraph that contains the six vertices of the configuration. The statement with a general edge set S is not formalized. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
+      notes: "Not raised by the statement review of 2026-12-03, because the Lean statement is a special case: S = ∅, on every induced subgraph that contains the six vertices of the configuration. The statement with a general edge set S is not formalized. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised. The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -561,6 +584,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_pi
           role: main
           statement_fingerprint: sha256:d28fe119b5c19cbbd606b0513ff73eb85d14b68870191118a1f85b8cbe6e5bb2
+          definitions_fingerprint: sha256:b476aab7903a8013fd255f912fd981b11d0fc0c871c88decc453c728af0f4bae
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -568,6 +592,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R1
           role: main
           statement_fingerprint: sha256:486fb948886f60822fd7c2e40ac7a04c271361200bd08ddd238dab23bc1c8cb5
+          definitions_fingerprint: sha256:b476aab7903a8013fd255f912fd981b11d0fc0c871c88decc453c728af0f4bae
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -575,6 +600,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R2
           role: main
           statement_fingerprint: sha256:649a56131e8b6261841e1ee1aa6753678785b4199e3facd74e5b767d94ac5e35
+          definitions_fingerprint: sha256:b476aab7903a8013fd255f912fd981b11d0fc0c871c88decc453c728af0f4bae
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -582,6 +608,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9
           role: auxiliary
           statement_fingerprint: sha256:19c95b9feddd5a2953348d4528b1b7a660d44fa789890130dabe3d95c38c5d07
+          definitions_fingerprint: sha256:4be01fe593d23b26b30961e01001837d6955cfbaec8c74347f6b176dc1ee0841
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -589,6 +616,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9b
           role: auxiliary
           statement_fingerprint: sha256:87c4219bf5bf8726321a411fe20b4b4a9eb0193dfee5db155ac68929c6a10410
+          definitions_fingerprint: sha256:4be01fe593d23b26b30961e01001837d6955cfbaec8c74347f6b176dc1ee0841
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -616,7 +644,7 @@ results:
   - id: R12
     title: "Degenerate reductions"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r12
     proof_ref: proof.md#proof-of-r12
     assumptions: []
@@ -630,7 +658,7 @@ results:
           role: auxiliary
           statement_fingerprint: sha256:3c726f9d6f34cc78444bbc98f84808baa1c8c32da4033caa5e77cb11390c01cb
       additional_axioms: []
-      notes: "No Lean declaration has this statement. Its content is used inside mod4_aux and pairs_parity_aux through the two auxiliary declarations listed."
+      notes: "No Lean declaration has this statement. Its content is used inside mod4_aux and pairs_parity_aux through the two auxiliary declarations listed. The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -651,7 +679,7 @@ results:
   - id: R13
     title: "The parity of the two reductions"
     kind: lemma
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r13
     proof_ref: proof.md#proof-of-r13
     assumptions: []
@@ -662,7 +690,7 @@ results:
           role: auxiliary
           statement_fingerprint: sha256:b24a121cd51bedec3a076d1e35c3cda1554299c73b820a5601d2d786371eed51
       additional_axioms: []
-      notes: "No Lean declaration has this statement. The argument is carried out inside mod4_aux (result R2)."
+      notes: "No Lean declaration has this statement. The argument is carried out inside mod4_aux (result R2). The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -683,7 +711,7 @@ results:
   - id: R14
     title: "Consequences of the formula modulo 4"
     kind: corollary
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r14
     proof_ref: proof.md#proof-of-r14
     assumptions: []
@@ -712,7 +740,7 @@ results:
           role: main
           statement_fingerprint: sha256:8722d00d1d4469d6a4a1abdc74e14f40187191ed4917f47c81d5578690e86ebd
       additional_axioms: []
-      notes: "Not raised by the statement review of 2026-12-03. Stated by the listed declarations: HC(G) ≡ 2 (mod 4) implies π(G) = 1 (odd_of_mod4_two); a cut of the two kinds implies that 4 divides HC(G) (cut2_four_dvd, cut3_four_dvd); part 3 (odd_eight); part 4 (Q_parity, Q_even); the second claim of part 5 (odd_avoid). Not stated as Lean declarations: part 1 as an equivalence (its other direction and the residues of n are ham_mod4_two and ham_mod4_dvd of R2), the first claim of part 2 (odd_of_mod4_two combined with odd_three_path of R5), and the first claim of part 5 (the case m even of lemma9_pi of R11). The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
+      notes: "Not raised by the statement review of 2026-12-03. Stated by the listed declarations: HC(G) ≡ 2 (mod 4) implies π(G) = 1 (odd_of_mod4_two); a cut of the two kinds implies that 4 divides HC(G) (cut2_four_dvd, cut3_four_dvd); part 3 (odd_eight); part 4 (Q_parity, Q_even); the second claim of part 5 (odd_avoid). Not stated as Lean declarations: part 1 as an equivalence (its other direction and the residues of n are ham_mod4_two and ham_mod4_dvd of R2), the first claim of part 2 (odd_of_mod4_two combined with odd_three_path of R5), and the first claim of part 5 (the case m even of lemma9_pi of R11). The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised. The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -743,6 +771,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ends_parity
           role: main
           statement_fingerprint: sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -750,6 +779,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ends_lemma
           role: auxiliary
           statement_fingerprint: sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2
+          definitions_fingerprint: sha256:9e32ef1a6ab97cece919bb40ee570adee97f01d69c444ecbad880dd0601d2e53
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -777,7 +807,7 @@ results:
   - id: R16
     title: "Pairs of vertices of different colours"
     kind: corollary
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r16
     proof_ref: proof.md#proof-of-r16
     assumptions: []
@@ -788,7 +818,7 @@ results:
           role: main
           statement_fingerprint: sha256:d7eac30e6e3a3a1cf7817f3a263fd2c62d4fc014ad5a2f2984afc62681b000bf
       additional_axioms: []
-      notes: "Not raised by the statement review of 2026-12-03. The first claim is pairs_exists. The second claim has no declaration of its own: it is pairs_parity (R3) read with π(G) = 0. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised."
+      notes: "Not raised by the statement review of 2026-12-03. The first claim is pairs_exists. The second claim has no declaration of its own: it is pairs_parity (R3) read with π(G) = 0. The Lean proofs of the listed declarations are complete and scripts/verify passes. The statement review of 2026-12-03 (verification.md) covered these declarations too; no statement_review is recorded for them because the result is not raised. The researcher reported on 2026-12-03 that they had checked the written proof in proof.md and found no issues (verification.md, 'Check of the written proofs, 2026-12-03'); with that check a proof candidate exists, and the status was raised from EXPLORATORY to FORMALIZATION_IN_PROGRESS."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -829,9 +859,8 @@ open_questions:
   - "Is there a direct proof that every three-edge path of a cubic 3-connected planar bipartite graph with π(G) = 0 lies on at least two Hamiltonian cycles, without the hypothesis of R7?"
   - "Is there a refinement modulo higher powers of 2 in terms of an invariant finer than π(G)? In terms of π(G) and n alone there is none (computed, n ≤ 18)."
 known_limitations:
-  - "The written proofs (proof.md) were produced with an AI system and have not yet been checked line by line by the researcher."
+  - "The written proofs (proof.md) were produced with an AI system. The researcher reported on 2026-12-03 that they had checked them and found no issues; there are no notes per proof."
   - "The statement review of 2026-12-03 was made by the researcher on a correspondence prepared by the AI system that wrote the Lean code, not on notes of the researcher's own; whether the definitions were also read in the Lean source is not recorded."
-  - "The statement fingerprints do not cover the bodies of the definitions that a statement names (hc, P, Cv, Cfg, CB, Conn); a later change to one of them is not detected by scripts/verify and requires a new review by hand (verification.md)."
   - "R7, R9, R10, R14 and R16 are not formally verified: their Lean statements cover less than the statements of results.md."
   - "R12 and R13 have no Lean statement of their own; R8 is formalized only in the form used; R10 is formalized for S = ∅ on induced subgraphs, not for a general edge set."
   - "The literature search is not a systematic review; several classical references were seen only in reference lists of other papers (background.md). Novelty has not been assessed by a specialist."

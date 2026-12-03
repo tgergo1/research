@@ -37,8 +37,9 @@ verification and eight of whose sixteen results, among them its three main theor
 recorded as formally verified after the researcher's review of statement correspondence on
 2026-12-03; and [`hamiltonian-cycle-count`](projects/hamiltonian-cycle-count/) (counting
 Hamiltonian cycles through the grouping lemma of a formalised ETH development), whose four
-Lean results in this repository pass the automated verification but are not formally
-verified, pending the researcher's review. The other results are not formally verified, for
+Lean results in this repository are recorded as formally verified after the researcher's
+second review of statement correspondence on 2026-12-03, while its two main theorems are
+formalised only outside this repository. The other results are not formally verified, for
 the reasons given in each project. The repository also
 contains an
 infrastructure smoke test

@@ -103,3 +103,23 @@ approaches.
 - **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
 - **Next steps:** the researcher's review, reading the definitions in `verification.md`; then
   `statement_review` entries in the researcher's own words and R1 to R4 back to `VERIFIED`.
+
+## 2026-12-03 — Second statement review of R1 to R4
+
+- **Goal:** record the researcher's new review of R1 to R4 and their check of `proof.md`.
+- **Work done:** the researcher reported in the project chat that they had read the
+  definitions, the statement correspondence and the written proofs for about an hour and had
+  no notes; their messages are quoted verbatim in `verification.md`, "Second statement review
+  of 2026-12-03". The `statement_review` entries of commit `82a0756` were restored with a new
+  sentence stating this basis, the definitions fingerprints printed by `scripts/audit` were
+  added, and verification reports were written. The previous entry expected entries "in the
+  researcher's own words"; the researcher gave no notes per item, so the wording of the entries
+  remains that of the AI-written correspondence, and the record says so.
+- **Results:** R1 to R4 are `FORMALLY_VERIFIED` (`formalization.state: VERIFIED`). R5 and R6
+  stay `EXPLORATORY`: proof.md has no human-readable proof of R6, and the written proof of R5
+  uses two theorems of the unreviewed `eth/` development whose definitions nobody has reviewed.
+- **Statement changes:** none. The statement fingerprints are unchanged.
+- **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
+- **Next steps:** a review of the `eth/` definitions used by R5 and R6 (`QueryMachine`,
+  `Within`, `netOracle`, `groupingData`, `groupingInput`, `PolyTimeSteps`), and a
+  human-readable proof of R6, before either can be raised.

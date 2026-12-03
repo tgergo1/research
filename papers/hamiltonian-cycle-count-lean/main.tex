@@ -557,25 +557,25 @@ checked, Theorem~\ref{thm:main} is a theorem about those definitions, not an est
 about the complexity of counting Hamiltonian cycles.
 
 \section*{Formal verification and reproducibility}
-Kernel-checked in the research repository~\cite{researchrepo} (Lean~4.36.0; complete Lean proofs
-that pass its verification gate), but not yet formally verified in the sense of that repository,
-because the author's review of the correspondence between the formal and the informal statements
-is not complete: Lemmas~\ref{lem:cancel}
+Formally verified in the sense of the research repository~\cite{researchrepo} (Lean~4.36.0;
+kernel-checked Lean proofs that pass its verification gate, and a recorded review of the
+statements and of the definitions they use by the author): Lemmas~\ref{lem:cancel}
 and~\ref{lem:split} (\lean{CycleCount.signed\_sum}, \lean{inv\_split},
 \lean{signed\_sum\_clusters}), Lemma~\ref{lem:network} (\lean{HamNetwork.hamNet\_value},
 \lean{hamNet\_is}, \lean{hamNet\_U}, \lean{hamNet\_is\_deg}, with a copy of
 Definition~\ref{def:net}) and the arithmetic (\lean{CountArith.arith}), all in the namespace
 \lean{Research.Projects.HamiltonianCycleCount}. A first review, recorded on 3~December 2026,
-accepted a correspondence drafted by an AI system and was set aside the same day because it did
-not record a reading of the definitions; the repository's file \texttt{verification.md} states
-this. Theorem~\ref{thm:main} and
+was set aside the same day because it did not record a reading of the definitions. The second
+review, of the same day, consists of the author's report that they read the definitions, the
+correspondence drafted by an AI system and the written proofs, and found no issues; the
+repository's file \texttt{verification.md} states this. Theorem~\ref{thm:main} and
 Remark~\ref{rem:machine} are proved in Lean only in~\cite{hamrepo}, on top of the unreviewed ETH
 development. No archived version exists yet.
 
 \section*{Use of artificial intelligence}
 The mathematics, the Lean proofs and the first draft of this paper were produced by Claude
-(Anthropic), an AI system, at the author's request; the author chose the direction. The written
-proofs have not yet been checked line by line by the author. The ETH development on which the
+(Anthropic), an AI system, at the author's request; the author chose the direction. The author
+reported on 3~December 2026 that they had read the written proofs and found no issues. The ETH development on which the
 result rests was also produced by Claude (Anthropic). The contributions are recorded in the
 project file \texttt{ai-contributions.md} of~\cite{researchrepo}. AI systems are not authors of
 this paper.

@@ -32,7 +32,8 @@ The numbers are those of the PDF built from the present source.
 - The declaration on the use of artificial intelligence describes the present state: the
   statements, proofs, Lean code, computations, literature search and this draft were produced
   with an AI system, and the author's own check is not complete. It must be brought up to
-  date before any submission.
+  date before any submission: on 2026-12-03 the author reported that they had checked the
+  written proofs in the project's `proof.md` and found no issues (project `verification.md`).
 - The bibliography contains only entries checked against the source on 2026-12-03. The
   classical sources (Tutte 1946, Thomason 1978, Bosák 1967, Lovász and Plummer 1986, Abreu et
   al. 2008) are named in the text by author and year without entries, because they were seen
@@ -42,9 +43,9 @@ The numbers are those of the PDF built from the present source.
 
 ## To do before submission
 
-1. The author's check of the proofs and of the statement correspondence (project
-   `verification.md`), then the update of the verification statement and of the AI
-   declaration.
+1. The update of the verification statement and of the AI declaration after the author's
+   check of the proofs of 2026-12-03 (project `verification.md`), and a check of the proofs
+   as they appear in this manuscript.
 2. An assessment by a specialist of whether the three theorems are known.
 3. Check the classical references against the originals and add them to the bibliography;
    look for published versions of the arXiv preprints.

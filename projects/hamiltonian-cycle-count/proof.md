@@ -1,8 +1,11 @@
 # Proofs
 
 Human-readable proofs of the results in [`results.md`](results.md). They were written by an
-AI system (see [`ai-contributions.md`](ai-contributions.md)) and have not yet been checked by
-the researcher. The manuscript
+AI system (see [`ai-contributions.md`](ai-contributions.md)). On 2026-12-03 the researcher
+reported that they had read them and found no issues, without notes per proof
+([`verification.md`](verification.md), "Second statement review of 2026-12-03"). The proofs of
+R5 and R6 below are not complete human-readable proofs: R5 uses two theorems of the unreviewed
+`eth/` development as black boxes, and R6 is only described. The manuscript
 [`papers/hamiltonian-cycle-count-lean`](../../papers/hamiltonian-cycle-count-lean/) contains
 the same proofs with more detail; the formal proofs are listed in
 [`verification.md`](verification.md).
