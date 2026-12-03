@@ -7,6 +7,7 @@ module
 
 public import Research.Common
 public import Research.Projects.HamiltonianCyclesMod4
+public import Research.Projects.HamiltonianCycleCount
 
 /-!
 # The verified library
