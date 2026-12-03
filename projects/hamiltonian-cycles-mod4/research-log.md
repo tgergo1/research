@@ -91,3 +91,34 @@ commit history; they are a reconstruction, not a record written on the day.
   after which the formalization states can be set to `VERIFIED`. (3) Lean statements for R12,
   R13 and the pairwise form of R8, and for R10 with a general edge set S. (4) An assessment of
   novelty by a specialist. (5) Conjecture K1.
+
+## 2026-12-03 — Statement review; eight results recorded as formally verified
+
+- **Goal:** Record the researcher's review of the correspondence between the Lean statements
+  and the statements of `results.md`, and set the statuses that it supports.
+- **Work done:** The researcher read the correspondence in `verification.md` (revision
+  `b612b96`) and accepted it ("I agree"; then "Yes, I read it and agree" to the question
+  whether to record the review and mark the results formally verified). `statement_review`
+  entries were written for the declarations of R1 to R6, R11 and R15, and a verification
+  report for each of these results was added to `verification.md`. In `metadata.yaml`,
+  `edges_parity` (R1) and `prefix_lemma` (R4) became main declarations, and the two
+  declarations of the prefix lemma are now listed for R1 as well, as auxiliary declarations.
+- **Results:** R1, R2, R3, R4, R5, R6, R11 and R15 are `FORMALLY_VERIFIED` in the sense of
+  `VERIFICATION.md` (Lean proof, `scripts/verify`, recorded statement review). R7, R9, R10,
+  R14 and R16 are not raised: their Lean statements cover less than their written statements.
+  R8, R12 and R13 are unchanged. Nothing else changed status: review `NOT_REVIEWED`,
+  publication `UNPUBLISHED`, novelty as before.
+- **Problems and failed approaches:** An automated review of the pull request that entered
+  the project pointed out that a statement fingerprint does not change when the body of a
+  definition named in the statement changes. This was confirmed by reading
+  `scripts/lean/AxiomAudit.lean` and is recorded as a limitation in `verification.md`; the
+  infrastructure was not changed.
+- **Statement changes:** none, in `results.md` and in Lean.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6). The review is
+  the researcher's; its written record was prepared by an AI system.
+- **Next steps:** (1) Short Lean corollaries for the claims of R7, R14 and R16 that have no
+  declaration, followed by a review of the new statements. (2) A formal statement of R8, or a
+  definition of F_≠ and F_= in `results.md` by alternating permutations, for R9. (3) The
+  researcher's line-by-line check of `proof.md`. (4) A separate proposal to let the
+  fingerprints cover the definitions that a statement names. (5) An assessment of novelty by
+  a specialist. (6) Conjecture K1.
