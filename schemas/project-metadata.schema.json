@@ -221,6 +221,11 @@
           "type": "string",
           "pattern": "^sha256:[0-9a-f]{64}$"
         },
+        "definitions_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "Fingerprint of the definitions of this repository that the statement uses, as printed by scripts/audit at the time of the statement review."
+        },
         "statement_review": {
           "type": "object",
           "additionalProperties": false,

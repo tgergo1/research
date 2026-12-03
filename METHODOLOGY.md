@@ -140,7 +140,8 @@ describes the activity of the project as a whole and makes no claim about any re
 - A weaker statement that has been proved is recorded as what it is. It is not presented
   as a solution of the original problem.
 - For formal results, `scripts/verify` detects changes of a reviewed formal statement
-  through its statement fingerprint; see [`VERIFICATION.md`](VERIFICATION.md).
+  through its statement fingerprint, and changes of the definitions it uses through its
+  definitions fingerprint; see [`VERIFICATION.md`](VERIFICATION.md).
 
 ## 5. Novelty
 

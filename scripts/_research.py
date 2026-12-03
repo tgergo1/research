@@ -189,8 +189,35 @@ def fingerprint(decl: dict) -> Optional[str]:
     return "sha256:" + hashlib.sha256(stmt.encode("utf-8")).hexdigest()
 
 
+def definitions_fingerprint(decl: dict, definitions: Dict[str, str]) -> Optional[str]:
+    """Fingerprint of the repository definitions that the statement of `decl` uses.
+
+    It hashes, in a fixed order, the fully elaborated type and (for definitions) value of
+    every constant in the declaration's definition closure (see scripts/lean/AxiomAudit.lean).
+    The statement fingerprint covers only the statement, in which definitions appear by name;
+    this one changes when any of those definitions changes. Mathlib and Lean are not covered:
+    they are fixed by lean-toolchain and lake-manifest.json."""
+    names = decl.get("definition_closure")
+    if names is None:
+        return None
+    parts = []
+    for name in sorted(names):
+        text = definitions.get(name)
+        if text is None:
+            return None
+        parts.append(f"{name}\n{text}")
+    return "sha256:" + hashlib.sha256("\n\n".join(parts).encode("utf-8")).hexdigest()
+
+
 def declaration_index(audit: dict) -> Dict[str, dict]:
-    return {d["name"]: d for d in audit["declarations"]}
+    """Declarations by name. Each entry also gets its definitions fingerprint under
+    `definitions_fingerprint` (None if the audit does not report definitions)."""
+    definitions = audit.get("definitions") or {}
+    index = {}
+    for d in audit["declarations"]:
+        d.setdefault("definitions_fingerprint", definitions_fingerprint(d, definitions))
+        index[d["name"]] = d
+    return index
 
 
 def project_for_module(module: str) -> Optional[str]:
@@ -255,6 +282,10 @@ def format_audit_table(audit: dict, include_internal: bool = False,
         fp = fingerprint(d)
         if fp:
             lines.append(f"{'':11}   fingerprint: {fp}")
+        dfp = definitions_fingerprint(d, audit.get("definitions") or {})
+        if dfp:
+            n = len(d.get("definition_closure") or [])
+            lines.append(f"{'':11}   definitions: {dfp} ({n} constant(s) of this repository)")
         if d.get("statement"):
             stmt = d["statement"].replace("\n", "\n" + " " * 28)
             lines.append(f"{'':11}   statement:   {stmt}")
@@ -499,6 +530,17 @@ def consistency_findings(path: Path, meta: dict, decls: Optional[Dict[str, dict]
                     f.error("formal", f"{rid}: the statement of {name} changed after its review "
                                       f"(recorded {recorded[:19]}..., current {str(fingerprint(d))[:19]}...); "
                                       "re-review the statement correspondence")
+                if review_rec and recorded:
+                    rec_defs = entry.get("definitions_fingerprint")
+                    cur_defs = d.get("definitions_fingerprint")
+                    if not rec_defs:
+                        f.warning("formal", f"{rid}: {name} has no definitions_fingerprint; a change to a "
+                                            "definition its statement uses would not be detected "
+                                            "(record the value printed by scripts/audit at the next review)")
+                    elif rec_defs != cur_defs:
+                        f.error("formal", f"{rid}: a definition used by the statement of {name} changed "
+                                          f"after its review (recorded {rec_defs[:19]}..., current "
+                                          f"{str(cur_defs)[:19]}...); re-review the statement correspondence")
         elif fstate == "IN_PROGRESS" and decls is not None:
             for entry in decl_entries:
                 if entry.get("name") in decls:
