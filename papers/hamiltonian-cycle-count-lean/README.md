@@ -1,7 +1,24 @@
 # A machine-checked subexponential algorithm for counting Hamiltonian cycles
 
-Paper (draft, December 2026): [paper.pdf](paper.pdf), source [paper.tex](paper.tex), bibliography
-[references.bib](references.bib). Build with `make` (pdflatex + bibtex).
+Paper (draft, December 2026): source [main.tex](main.tex), bibliography
+[references.bib](references.bib). Build with `make` (latexmk); the PDF is not committed.
+
+**Status in this repository (2026-12-03).** This draft was written before the repository had
+its present structure and has only been moved here. It does **not** yet meet the
+requirements of [`papers/README.md`](../README.md):
+
+- it has no project under `projects/`, and its Lean development is not in this repository
+  (it is in the repository named below, for Lean 4.33.1, and depends on a package of
+  `anthropics/formal-math`), so nothing in it is formally verified in the sense of
+  [`VERIFICATION.md`](../../VERIFICATION.md);
+- its bibliography has not been checked entry by entry against the sources under the rules
+  of this repository;
+- it uses the plain article class, and has no verification statement and no declaration on
+  the use of artificial intelligence in the form of the template. The work was done with an
+  AI system (Claude, Anthropic), which also drafted the paper.
+
+The only changes made in the move are the file name (`paper.tex` became `main.tex`) and the
+Makefile of the template.
 
 **Result.** A Lean 4 proof, without `sorry` and with only the axioms `propext`,
 `Classical.choice`, `Quot.sound`, that one deterministic query machine counts the directed

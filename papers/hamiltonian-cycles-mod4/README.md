@@ -1,35 +1,62 @@
 # The number of Hamiltonian cycles of a cubic bipartite graph modulo 4
 
-Paper (draft, December 2026): [paper.pdf](paper.pdf), source [paper.tex](paper.tex), bibliography
-[references.bib](references.bib). Build with `make` (pdflatex + bibtex).
+Manuscript draft for the project
+[`projects/hamiltonian-cycles-mod4`](../../projects/hamiltonian-cycles-mod4/). **Draft of
+2026-12-03; not submitted, not reviewed.** Source: [`main.tex`](main.tex), bibliography
+[`references.bib`](references.bib). Build with `make` (latexmk); the PDF is not committed.
 
-**Result.** Let G be a connected cubic bipartite graph with 2m vertices.
+## Correspondence with the project
 
-1. All paths with three edges lie on the same number of Hamiltonian cycles modulo 2, and this
-   parity π(G) is the parity of the number of Hamiltonian cycles of G − u − v for every edge uv.
-2. The number of Hamiltonian cycles of G is congruent to π(G)(m² + m + 2) modulo 4.
-3. G − x − y has π(G) Hamiltonian cycles modulo 2 for all vertices x, y of different colours.
+| Paper | Project result | | Paper | Project result |
+|---|---|---|---|---|
+| Theorem 1.1 | R1 | | Lemma 5.1 (sign rule) | R8 |
+| Theorem 1.2 | R2 | | Proposition 5.2 | R9 |
+| Theorem 1.3 | R3 | | Lemma 6.1 | R10 |
+| Lemma 2.1 | R4 | | Lemma 6.2 | R11 |
+| Corollary 4.1 | R5 | | Lemma 6.3 | R12 |
+| Corollary 4.2 | R6 | | Lemma 6.4 | R13 |
+| Corollary 4.3 | R7 | | Corollary 6.5 | R14 |
+| Open question 1 | K1 | | Lemma 7.1, Corollary 7.2 | R15, R16 |
 
-If π(G) = 1, every three-edge path lies on a Hamiltonian cycle, G − x − y is Hamiltonian for
-all x, y of different colours, and G has at least six Hamiltonian cycles. No planarity is used.
+The numbers are those of the PDF built from the present source.
 
-**Where the proofs are.** [tgergo1/hamiltonian-cycle-in-polynomial-time](https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time),
-folder `lean/rounds/Rounds` (`PathParity.lean`, `Reduction.lean`, `Bridge.lean`, `Lemma9b.lean`,
-`Mod4.lean`, `Consequences.lean`, `Cuts.lean`, `Prop6.lean`, `Prop6b.lean`; main theorems
-`three_path_parity`, `ham_mod4`, `pairs_parity`), Lean 4 with Mathlib, no `sorry`, axioms
-`propext`, `Classical.choice`, `Quot.sound`. The paper cites commit `27c0831` of the main branch. The research note
-behind the paper is `papers/three-path-parity.md` there, and the programs of the computations
-are in `experiments/`.
+## State of the draft
 
-**To do before submission.**
+- The section "Formal verification and reproducibility" names the Lean declarations
+  (`Research.Projects.HamiltonianCyclesMod4.*`, Lean 4.36.0, Mathlib v4.36.0) and says what
+  they do not cover. It states that the correspondence between the formal statements and
+  the statements of the paper has **not yet been reviewed by the author**; under
+  [`VERIFICATION.md`](../../VERIFICATION.md) the results are therefore not described as
+  formally verified. No archived version (DOI) exists yet.
+- The declaration on the use of artificial intelligence describes the present state: the
+  statements, proofs, Lean code, computations, literature search and this draft were produced
+  with an AI system, and the author's own check is not complete. It must be brought up to
+  date before any submission.
+- The bibliography contains only entries checked against the source on 2026-12-03. The
+  classical sources (Tutte 1946, Thomason 1978, Bosák 1967, Lovász and Plummer 1986, Abreu et
+  al. 2008) are named in the text by author and year without entries, because they were seen
+  only in reference lists of other papers; see
+  [`background.md`](../../projects/hamiltonian-cycles-mod4/background.md).
+- The draft makes no claim of novelty.
 
-- A specialist should say whether the three theorems are known. The search behind the paper
-  found nothing, but the proofs are elementary, and the papers of Tutte (1946), Thomason (1978)
-  and Bosák (1967) were not read in full.
-- Check the bibliography entries marked "not read" or "to be checked" against the originals
-  (Bosák 1967 and the attribution to Kotzig, Lovász and Plummer Lemma 8.3.1, Abreu et al. 2008),
-  and add the published versions of the arXiv preprints.
-- Corollary 8 uses Corollary 7.2 of OpenAI's preprint on Barnette's conjecture only as a
-  hypothesis. That preprint has not been checked here beyond its statement.
-- A person should read the three Lean statements in Appendix A against the theorems.
-- Choose a journal and adapt the format (the draft uses the plain article class).
+## To do before submission
+
+1. The author's check of the proofs and of the statement correspondence (project
+   `verification.md`), then the update of the verification statement and of the AI
+   declaration.
+2. An assessment by a specialist of whether the three theorems are known.
+3. Check the classical references against the originals and add them to the bibliography;
+   look for published versions of the arXiv preprints.
+4. Corollary 4.3 uses a statement of an unreviewed manuscript only as a hypothesis. Decide
+   whether to keep the corollary and how to refer to that manuscript.
+5. Archive a release of the repository and cite its DOI ([`PUBLISHING.md`](../../PUBLISHING.md)).
+6. Choose a venue and follow its policy on AI use.
+
+## History
+
+The first draft (article class, citing the Lean development for Lean 4.33.1 in the
+repository `tgergo1/hamiltonian-cycle-in-polynomial-time`, commit `27c0831`) was merged into
+this repository on 2026-12-03 as `cubic-bipartite-mod4/paper.tex`. The present file replaces
+it: it uses the repository's manuscript template, refers to the Lean development in this
+repository, removes two venue claims and several bibliography entries that could not be
+confirmed, and replaces the acknowledgement by the AI declaration.
