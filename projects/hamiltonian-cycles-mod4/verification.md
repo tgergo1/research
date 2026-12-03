@@ -168,6 +168,42 @@ of the table above, the axioms `propext`, `Classical.choice` and `Quot.sound` an
 The count of 916 declarations includes the auxiliary lemmas of the project and the
 declarations of `Research.Common`.
 
+**Run of 2026-12-03 with the recorded statement review.** Revision `b30b412` with a clean
+working tree (the revision that records the review; the revision that added this paragraph
+differs from it in this file only). Same versions of Lean and Mathlib. Command:
+`scripts/verify`, exit status 0. For the eight results marked `VERIFIED`, the metadata check
+of this run compares each reviewed fingerprint with the compiled statement and checks the
+axioms of each listed declaration. Output from the first check on:
+
+```text
+== 1. toolchain
+  [INFO   ] toolchain: lean-toolchain matches Mathlib: leanprover/lean4:v4.36.0
+  [INFO   ] toolchain: Mathlib v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+== 2. build: lake build Research
+Build completed successfully (18282 jobs).
+  ok
+
+== 3. source scan of Research/
+  0 error(s), 0 warning(s)
+
+== 4. axiom audit of the Research library
+  audited 916 declarations (504 non-internal) in 16 modules; 0 error(s)
+
+== 5. kernel replay (leanchecker)
+  ok (13 module(s) with declarations replayed)
+
+== 6. project metadata
+  1 project(s) checked
+
+== 7. CITATION.cff and .zenodo.json
+
+== summary
+  revision: b30b412
+  errors: 0, warnings: 0, skipped: none, time: 631s
+  all checks passed
+```
+
 ## Statement review of 2026-12-03
 
 **Reviewer.** Gergely Várhelyi-Tóth (the researcher), 2026-12-03.
