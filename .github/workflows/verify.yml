@@ -62,7 +62,8 @@ jobs:
       # the report artifact or build Mathlib.
       - name: Print fingerprints of the reviewed declarations (temporary)
         if: always()
-        run: scripts/audit --no-build \
+        run: |
+          scripts/audit --no-build \
             --decl Research.Projects.HamiltonianCycleCount.CountArith.arith \
             --decl Research.Projects.HamiltonianCycleCount.CycleCount.inv_split \
             --decl Research.Projects.HamiltonianCycleCount.CycleCount.sign_eq_inv \
