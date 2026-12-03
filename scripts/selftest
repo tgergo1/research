@@ -178,8 +178,10 @@ def e2e_tests() -> None:
         good = lean.read_text().replace(
             "namespace Research.Projects.SelftestDemo\n",
             "namespace Research.Projects.SelftestDemo\n\n"
+            "/-- Self-test definition. -/\n"
+            "def demoSq (a : ℤ) : ℤ := a ^ 2\n\n"
             "/-- Self-test statement. -/\n"
-            "theorem demo (a b : ℤ) : (a - b) * (a + b) = a ^ 2 - b ^ 2 := by ring\n")
+            "theorem demo (a b : ℤ) : (a - b) * (a + b) = demoSq a - demoSq b := by unfold demoSq; ring\n")
         lean.write_text(good)
         proc = verify_in(root, replay=True)
         check("verify (with kernel replay) passes on a clean project", proc.returncode == 0,
@@ -216,10 +218,15 @@ def e2e_tests() -> None:
               proc.returncode != 0 and "statement_review" in proc.stdout, proc.stdout[-2000:])
 
         audit = R.run_axiom_audit(["Research.Projects.SelftestDemo"], "selftest-e2e", root=root)
-        fp = R.fingerprint(R.declaration_index(audit)["Research.Projects.SelftestDemo.demo"])
+        demo = R.declaration_index(audit)["Research.Projects.SelftestDemo.demo"]
+        fp = R.fingerprint(demo)
+        dfp = demo.get("definitions_fingerprint")
+        check("the audit reports the definition closure of a statement",
+              "Research.Projects.SelftestDemo.demoSq" in (demo.get("definition_closure") or [])
+              and dfp is not None, str(demo.get("definition_closure")))
         reviewed = copy.deepcopy(meta)
         reviewed["results"][0]["formalization"]["declarations"][0].update({
-            "statement_fingerprint": fp,
+            "statement_fingerprint": fp, "definitions_fingerprint": dfp,
             "statement_review": {"reviewer": "selftest", "date": "2026-01-01",
                                  "correspondence": "Synthetic self-test entry."}})
         meta_path.write_text(yaml.safe_dump(reviewed, allow_unicode=True, sort_keys=False))
@@ -227,10 +234,19 @@ def e2e_tests() -> None:
         check("verify passes for FORMALLY_VERIFIED with reviewed fingerprint", proc.returncode == 0,
               proc.stdout[-3000:])
 
-        lean.write_text(good.replace("(a - b) * (a + b) = a ^ 2 - b ^ 2", "(a + b) * (a + b) = (a + b) ^ 2"))
+        lean.write_text(good.replace("(a - b) * (a + b) = demoSq a - demoSq b := by unfold demoSq; ring",
+                                    "(a + b) * (a + b) = (a + b) ^ 2 := by ring"))
         proc = verify_in(root)
         check("verify fails when a reviewed statement is changed",
               proc.returncode != 0 and "changed after its review" in proc.stdout, proc.stdout[-2000:])
+
+        # The statement text stays the same, but the definition it names changes meaning
+        # (the theorem stays provable): the statement fingerprint cannot see this.
+        lean.write_text(good.replace("def demoSq (a : ℤ) : ℤ := a ^ 2", "def demoSq (a : ℤ) : ℤ := a ^ 2 + 1"))
+        proc = verify_in(root)
+        check("verify fails when a definition used by a reviewed statement is changed",
+              proc.returncode != 0 and "a definition used by the statement" in proc.stdout,
+              proc.stdout[-2000:])
 
         bogus = copy.deepcopy(reviewed)
         bogus["results"][0]["status"] = "PUBLISHED"

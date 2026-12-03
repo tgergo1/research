@@ -12,7 +12,10 @@ the results it contains and their statuses. Versions follow the scheme in
   (v4.36.0) Lake project with a verified library `Research` and an `Exploratory`
   library; verification gate (`scripts/verify`) with build, source scan, axiom audit,
   kernel replay and metadata checks; `scripts/audit`, `scripts/new-project` and
-  `scripts/selftest` with deliberately defective test fixtures.
+  `scripts/selftest` with deliberately defective test fixtures. The axiom audit also
+  reports a definitions fingerprint for each declaration (the definitions of this
+  repository that its statement uses), and `scripts/verify` fails when a definition used by
+  a reviewed statement changes after its review.
 - Policies: `METHODOLOGY.md`, `VERIFICATION.md`, `AI_POLICY.md`, `AGENTS.md`,
   `PUBLISHING.md`, `CONTRIBUTING.md`, `LICENSING.md`.
 - Templates for research projects, conjectures, theorems, proof attempts, research log

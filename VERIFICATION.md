@@ -27,7 +27,8 @@ A result is formally verified when **all** of the following hold.
    expresses the intended mathematical claim (section 3), and the review is recorded in
    the metadata together with the statement fingerprint of each declaration.
 7. **Unchanged statement.** The current statement fingerprint of each declaration equals
-   the fingerprint recorded at review.
+   the fingerprint recorded at review, and so does its definitions fingerprint where one
+   is recorded (section 3).
 8. **Reproducibility.** The verification can be repeated from a clean checkout with the
    commands in section 8, and the report states the repository revision and versions.
 
@@ -94,23 +95,31 @@ To record the review:
 scripts/audit --decl Research.Projects.<Name>.<theorem>
 ```
 
-prints the declaration's statement, axioms and **statement fingerprint** (SHA-256 of the
-fully elaborated statement printed with `pp.all`). Record in `metadata.yaml`:
+prints the declaration's statement, axioms, **statement fingerprint** (SHA-256 of the
+fully elaborated statement printed with `pp.all`) and **definitions fingerprint** (SHA-256
+of the fully elaborated types and values of the definitions of this repository that the
+statement uses, directly or through other such definitions; definitions of Lean and Mathlib
+are fixed by `lean-toolchain` and `lake-manifest.json` and are not included). Record in
+`metadata.yaml`:
 
 ```yaml
 declarations:
   - name: Research.Projects.<Name>.<theorem>
     role: main
     statement_fingerprint: sha256:<64 hex digits>
+    definitions_fingerprint: sha256:<64 hex digits>
     statement_review:
       reviewer: "<name>"
       date: YYYY-MM-DD
       correspondence: "<how the formal statement matches the informal one; deliberate differences>"
 ```
 
-If the statement later changes in any way, including through a changed definition it
-depends on, the fingerprint changes and `scripts/verify` fails until the statement is
-reviewed again. An update of Lean or Mathlib may also change fingerprints without
+If the statement later changes, the statement fingerprint changes; if a definition of
+this repository that it uses changes, the definitions fingerprint changes. In both cases
+`scripts/verify` fails until the statement is reviewed again. The statement fingerprint
+alone does not detect a changed definition, because a statement names its definitions
+without containing them; a reviewed declaration without a recorded definitions
+fingerprint is therefore reported with a warning. An update of Lean or Mathlib may also change fingerprints without
 changing the meaning; the statements must then be re-checked and the fingerprints
 re-recorded, which is intended.
 
