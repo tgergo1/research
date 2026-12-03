@@ -35,8 +35,9 @@ derivation checked in Lean? The original prompts are in [`problem.md`](problem.m
 
 As of 2026-12-03 (statuses in [`metadata.yaml`](metadata.yaml)):
 
-- **Formal proofs in this repository** (complete, pass `scripts/verify`; statement
-  correspondence not yet reviewed by the researcher): R1 (cancellation over cycle covers),
+- **Formally verified in this repository** (complete Lean proofs that pass `scripts/verify`;
+  statement review recorded on 2026-12-03, on an AI-written correspondence, see
+  [`verification.md`](verification.md)): R1 (cancellation over cycle covers),
   R2 (split of the inversions between clusters), R3 (the Hamiltonian network, stated with a
   copy of Definition 2 of the ETH development), R4 (the arithmetic of the bound).
 - **Formal proofs outside this repository**: R5 (Theorem F with table queries at cost `τ`)

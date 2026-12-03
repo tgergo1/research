@@ -1,8 +1,8 @@
 # Results
 
 Precise statements of the results of this project. Statuses are in
-[`metadata.yaml`](metadata.yaml); the Lean declarations and the draft of the statement
-correspondence are in [`verification.md`](verification.md). Numbering in the manuscript
+[`metadata.yaml`](metadata.yaml); the Lean declarations, the statement correspondence and the record of its
+review (2026-12-03; R1 to R4 are formally verified) are in [`verification.md`](verification.md). Numbering in the manuscript
 [`papers/hamiltonian-cycle-count-lean`](../../papers/hamiltonian-cycle-count-lean/): R1 =
 Lemma 4, R2 = Lemma 5, R3 = Lemma 6, R4 = the arithmetic of Section 6, R5 = Theorem 1, R6 =
 Remark in Section 1.

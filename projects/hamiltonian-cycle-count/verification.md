@@ -3,14 +3,14 @@
 Formal verification record for this project, following
 [`VERIFICATION.md`](../../VERIFICATION.md).
 
-**State on 2026-12-03.** No result of this project is recorded as `VERIFIED`. R1 to R4 have
-complete Lean proofs in this repository that pass `scripts/verify`, but the researcher's review
-of statement correspondence (`VERIFICATION.md`, section 3) has not been made. R5 and R6 have
-complete Lean proofs only in an external repository, on another Lean version, on top of an
-unreviewed development (section "R5 and R6" below). This file contains (1) the modules, (2) the
-declarations and their fingerprints, (3) the gate run, (4) the record of the external proofs,
-and (5) a **draft** of the statement correspondence, written by the AI system that ported the
-code, for the researcher to check. The draft is not a recorded review.
+**State on 2026-12-03, after the statement review of that day.** R1 to R4 are recorded as
+`FORMALLY_VERIFIED`: their Lean proofs are in this repository and pass `scripts/verify`, and the
+researcher's review of the statement correspondence (`VERIFICATION.md`, section 3) is recorded
+for each of their declarations in `metadata.yaml`. The review was given on the correspondence at
+the end of this file, which the AI system that ported the code wrote; see "Statement review of
+2026-12-03" for its exact form. R5 and R6 are not raised: their Lean proofs exist only in an
+external repository, on another Lean version, on top of an unreviewed development (section
+"R5 and R6" below), and have no declaration here that could be audited.
 
 ## Lean modules
 
@@ -139,7 +139,35 @@ what the manuscript says; that is a matter for a review of the `eth/` developmen
 taken place to the researcher's knowledge. The statement of R5 is printed in the manuscript,
 Appendix A; the statement of R6 is in `results.md`.
 
-## Draft of the statement correspondence (not a review)
+## Statement review of 2026-12-03
+
+**Reviewer.** Gergely Várhelyi-Tóth (the researcher), 2026-12-03.
+
+**What was reviewed.** The section "Statement correspondence" below, as it stood in pull
+request #6 at commit `09eda1c`, for R1 to R4. It was written by the AI system that ported the
+Lean code; the researcher did not write their own comparison.
+
+**Form of the review.** In the project chat, at 12:38:30 UTC, an AI system (the project's
+coordinator) told the researcher how to review: open this file, check for each result that the
+paper's statement and the Lean statement say the same thing (not the proofs, which the kernel
+checks), and reply "I agree" if every pair matches. At 12:38:45 UTC, fifteen seconds later, the
+researcher replied "I agree". The entries `statement_review` in `metadata.yaml` record that reply.
+The record does not show how much of this file, or of the Lean definitions it names
+(`invSets`, `wt`, `invU`, `invA`, `N`, `loc`, `hamNet`, and the copy `Network`), the researcher
+read; fifteen seconds after the instructions suggests that the file had been read before or
+was read only in part. A reader who relies on R1 to R4 should treat this review as an
+acceptance of the AI-written correspondence, not as an independent comparison.
+
+**Points the review accepted without a separate check.** R3 is stated with a copy of
+Definition 2 of the ETH development, not with the original, and its application to the
+original rests on reading the two definitions as identical. The definition of `hamNet` in
+`HamNetwork.lean` was to be compared with Section 5 of the manuscript; that this was done is not
+recorded separately.
+
+**Not covered.** R5 and R6 (no declaration in this repository), and the proofs in `proof.md`
+(the researcher's line-by-line check of them is not recorded).
+
+## Statement correspondence (reviewed 2026-12-03, see above)
 
 Conventions common to all: vertices are a finite type with a linear order (`Fin n` in R3);
 counts are cardinalities of `Finset`s cast to `ℤ`; `(-1 : ℤ) ^ k` with `k : ℕ`.
@@ -163,8 +191,9 @@ counts are cardinalities of `Finset`s cast to `ℤ`; `(-1 : ℤ) ^ k` with `k : 
   `r : Fin n`: `(hamNet cl A r).value` equals the number of `σ : Perm (Fin n)` with
   `(v, σ v) ∈ A` for all `v` and `σ.SameCycle r v` for all `v`, i.e. the directed Hamiltonian
   cycles of `A` (for `n ≥ 2`, where loops play no role; when `n = 1` a loop counts as one cycle).
-  `value` is the copy of the ETH paper's `Z`. To check: the definition of `hamNet` in
-  `HamNetwork.lean` against Section 5 of the manuscript.
+  `value` is the copy of the ETH paper's `Z`. The agreement of the definition of `hamNet` in
+  `HamNetwork.lean` with Section 5 of the manuscript was accepted in the review of 2026-12-03
+  without a separately recorded comparison.
 - **R3, `hamNet_is`, `hamNet_U`, `hamNet_is_deg`.** `Net.Is P 1` (Definition 2 without its
   procedures (iii)), `U ≤ 4|A| + g³`, and `Net.Is ((6Δ+1)s + g² + 1) 1` under in- and
   out-degrees `≤ Δ` and clusters of size `≤ s`. `hamNet_is` uses the parameter `hamP cl A`

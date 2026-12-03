@@ -52,3 +52,17 @@ approaches.
 - **Next steps:** the researcher's check of the proofs and review of the statement
   correspondence; an independent review of the parts of the ETH development that R5 and R6
   use.
+
+## 2026-12-03 — Statement review of R1 to R4
+
+- **Goal:** record the researcher's review of the statement correspondence.
+- **Work done:** the researcher replied "I agree" to the correspondence in `verification.md`
+  (form and timing recorded there). `statement_review` entries added for the ten declarations of
+  R1 to R4; R1 to R4 raised to `FORMALLY_VERIFIED`, `formalization.state: VERIFIED`. R5 and R6
+  unchanged (no declaration in this repository).
+- **Results:** R1 to R4 formally verified in the sense of `VERIFICATION.md`, with the caveat on
+  the form of the review recorded in `verification.md`.
+- **Statement changes:** none.
+- **AI involvement:** `ai-contributions.md#ai-3` (the correspondence and this record).
+- **Next steps:** the researcher's check of `proof.md`; a review of the parts of the ETH
+  development that R5 and R6 use.

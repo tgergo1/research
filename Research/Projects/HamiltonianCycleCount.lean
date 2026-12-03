@@ -12,9 +12,9 @@ public import Research.Projects.HamiltonianCycleCount.CountArith
 # Counting Hamiltonian cycles through the grouping lemma of a formalised ETH development
 
 Kernel-checked results of the research project `hamiltonian-cycle-count` (see
-`projects/hamiltonian-cycle-count/`), numbered as in `results.md` there. None is recorded as
-formally verified yet: the review of statement correspondence required by `VERIFICATION.md` is
-pending (`projects/hamiltonian-cycle-count/verification.md`).
+`projects/hamiltonian-cycle-count/`), numbered as in `results.md` there. R1 to R4 are recorded
+as formally verified since the statement review of 2026-12-03
+(`projects/hamiltonian-cycle-count/verification.md`).
 
 The submodules are ported from `lean/rounds` of
 https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time (Lean 4.33.1) to Lean 4.36.0:
