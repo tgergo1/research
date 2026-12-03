@@ -2,6 +2,14 @@
 # schemas/project-metadata.schema.json. Status values and the evidence they require
 # are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
 # evidence does not support.
+#
+# Note on the statuses below (2026-12-03). Every theorem-like result has a written proof
+# (proof.md), and most have a complete Lean proof that passes scripts/verify. They are
+# nevertheless recorded as FORMALIZATION_IN_PROGRESS with formalization.state IN_PROGRESS:
+# PROOF_CANDIDATE requires that the researcher has checked the written proof, and VERIFIED
+# requires the researcher's recorded review of the statement correspondence
+# (statement_review). Neither is recorded yet. The statement fingerprints are recorded so
+# that the review can refer to fixed statements.
 schema_version: 1
 id: hamiltonian-cycles-mod4
 title: "The number of Hamiltonian cycles of a cubic bipartite graph modulo 4"
@@ -12,47 +20,680 @@ researchers:
     orcid: 0009-0008-5899-6484
     affiliation: "Independent Researcher, Budapest, Hungary"
     role: "principal investigator"
-field: ""                       # e.g. "number theory"
-msc2020:                        # Mathematics Subject Classification 2020 codes
-  primary: []                   # e.g. ["11A41"]
-  secondary: []
-keywords: []
-research_question: ""           # one or two sentences; the full statement is in problem.md
-origin: original-question       # original-question | established-open-problem |
-                                # formalization-of-known-result | other
-status: PROPOSED                # PROPOSED | ACTIVE | PAUSED | CONCLUDED | ABANDONED
-ai_involvement: none            # none | minor | material (details in ai-contributions.md)
-results: []
-# A result entry has the following shape (copy, uncomment and fill in):
-#
-#  - id: R1
-#    title: ""
-#    kind: theorem               # theorem | lemma | proposition | corollary | conjecture |
-#                                # definition | counterexample | computation
-#    status: PROPOSED            # see METHODOLOGY.md, "Result status"
-#    statement_ref: results.md#r1
-#    proof_ref: proof.md#proof-of-r1     # required from PROOF_CANDIDATE onwards
-#    assumptions: []
-#    formalization:
-#      state: NOT_STARTED        # NOT_STARTED | IN_PROGRESS | VERIFIED | NOT_APPLICABLE
-#      declarations: []
-#      # - name: Research.Projects.HamiltonianCyclesMod4.main_theorem
-#      #   role: main            # main | auxiliary | definition | counterexample
-#      #   statement_fingerprint: sha256:...   # from `scripts/audit --decl <name>`
-#      #   statement_review:
-#      #     reviewer: "Gergely Várhelyi-Tóth"
-#      #     date: YYYY-MM-DD
-#      #     correspondence: "How the formal statement matches the informal one."
-#      additional_axioms: []     # each: {name: ..., justification: ...}
-#    novelty:
-#      assessment: UNASSESSED    # UNASSESSED | KNOWN | PARTIALLY_KNOWN | NO_PRIOR_RESULT_FOUND
-#      # literature_search: {date: YYYY-MM-DD, sources: [...], notes: ""}
-#      # prior_work: []
-#    review:
-#      state: NOT_REVIEWED       # NOT_REVIEWED | INDEPENDENTLY_REVIEWED
-#      reviews: []
-#    publication:
-#      state: UNPUBLISHED        # UNPUBLISHED | ARCHIVED | PREPRINT | PUBLISHED
-#    ai_contribution_refs: []    # e.g. ["ai-contributions.md#ai-1"]
-open_questions: []
-known_limitations: []
+field: "graph theory"
+msc2020:
+  primary: ["05C45"]
+  secondary: ["05C30", "05C70", "05C15", "68V20"]
+keywords:
+  - "Hamiltonian cycle"
+  - "cubic bipartite graph"
+  - "parity"
+  - "lollipop argument"
+  - "perfect matching"
+  - "edge colouring"
+  - "formal verification"
+  - "Lean 4"
+research_question: "For a connected cubic bipartite graph G: what is the number of Hamiltonian cycles of G modulo 4, and what is the parity of the number of Hamiltonian cycles through a prescribed path of three edges, or after deleting two vertices?"
+origin: original-question
+status: ACTIVE
+ai_involvement: material
+results:
+  - id: R1
+    title: "All three-edge paths of a connected cubic bipartite graph lie on the same number of Hamiltonian cycles modulo 2"
+    kind: theorem
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r1
+    proof_ref: proof.md#proof-of-r1
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.PathParity.three_path_parity
+          role: main
+          statement_fingerprint: sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2
+        - name: Research.Projects.HamiltonianCyclesMod4.PathParity.del_parity
+          role: auxiliary
+          statement_fingerprint: sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371
+        - name: Research.Projects.HamiltonianCyclesMod4.del_parity
+          role: auxiliary
+          statement_fingerprint: sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3
+        - name: Research.Projects.HamiltonianCyclesMod4.edges_parity
+          role: auxiliary
+          statement_fingerprint: sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, three passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2308.01574 (Björklund, Kaski, Nederlof)"
+          - "arXiv:2202.11641 (Gorsky, Steiner, Wiederrecht)"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999), doi:10.5802/aif.1694"
+          - "arXiv:2004.06036 (Deligkas, Mertzios, Spirakis, Zamaraev)"
+          - "Further papers listed in background.md, not re-checked at the source"
+        notes: "No statement of this kind was found. Not a systematic review: no review database was used and the classical papers were not read in full; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R2
+    title: "The number of Hamiltonian cycles of a connected cubic bipartite graph modulo 4"
+    kind: theorem
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r2
+    proof_ref: proof.md#proof-of-r2
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4
+          role: main
+          statement_fingerprint: sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196
+        - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_dvd
+          role: auxiliary
+          statement_fingerprint: sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22
+        - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_two
+          role: auxiliary
+          statement_fingerprint: sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91
+        - name: Research.Projects.HamiltonianCyclesMod4.mod4_aux
+          role: auxiliary
+          statement_fingerprint: sha256:eca6596a96caf1bf2cd41478b8987281ed326940952d06592bc8585e31b3ab6e
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R3
+    title: "Deleting two vertices of different colours leaves a number of Hamiltonian cycles of the same parity"
+    kind: theorem
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r3
+    proof_ref: proof.md#proof-of-r3
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity
+          role: main
+          statement_fingerprint: sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821
+        - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity_aux
+          role: auxiliary
+          statement_fingerprint: sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R4
+    title: "Prefix lemma"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r4
+    proof_ref: proof.md#proof-of-r4
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
+          role: main
+          statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+        - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
+          role: auxiliary
+          statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, three passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2308.01574 (Björklund, Kaski, Nederlof)"
+          - "arXiv:2202.11641 (Gorsky, Steiner, Wiederrecht)"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999), doi:10.5802/aif.1694"
+          - "arXiv:2004.06036 (Deligkas, Mertzios, Spirakis, Zamaraev)"
+          - "Further papers listed in background.md, not re-checked at the source"
+        notes: "No statement of this kind was found. Not a systematic review: no review database was used and the classical papers were not read in full; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R5
+    title: "Consequences of odd parity"
+    kind: corollary
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r5
+    proof_ref: proof.md#proof-of-r5
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_three_path
+          role: main
+          statement_fingerprint: sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_del
+          role: main
+          statement_fingerprint: sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_six
+          role: main
+          statement_fingerprint: sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_edge
+          role: main
+          statement_fingerprint: sha256:1473b3273539304f6868582ef12d859581272691bec9698fe3ffd71f86d1df76
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_two_path
+          role: main
+          statement_fingerprint: sha256:625f1e5cd68464371cee6347f318ed804dfc5e95a7a881d1147f44315001cfa6
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, three passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2308.01574 (Björklund, Kaski, Nederlof)"
+          - "arXiv:2202.11641 (Gorsky, Steiner, Wiederrecht)"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999), doi:10.5802/aif.1694"
+          - "arXiv:2004.06036 (Deligkas, Mertzios, Spirakis, Zamaraev)"
+          - "Further papers listed in background.md, not re-checked at the source"
+        notes: "No statement of this kind was found. Not a systematic review: no review database was used and the classical papers were not read in full; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R6
+    title: "Edge cuts of two or three edges force even parity"
+    kind: corollary
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r6
+    proof_ref: proof.md#proof-of-r6
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.cut2_even
+          role: main
+          statement_fingerprint: sha256:8ca23253c1fe073bfda1b387efed2498882e3e7ed683cb9fa475fe19d1a7519e
+        - name: Research.Projects.HamiltonianCyclesMod4.cut3_even
+          role: main
+          statement_fingerprint: sha256:cb88404f2ac790cf7cfc5488944d03b432981d80d20901f658f7970f6a58332f
+        - name: Research.Projects.HamiltonianCyclesMod4.cut_two
+          role: auxiliary
+          statement_fingerprint: sha256:ed30e697bc6369952f39cd54feda637bdaa357d4bc49b266b953024b95a01c7a
+        - name: Research.Projects.HamiltonianCyclesMod4.cut_three
+          role: auxiliary
+          statement_fingerprint: sha256:07d279ff4dbf740fc53e329d46fe32921332b9f29183cde6d253aff74870f662
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, three passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2308.01574 (Björklund, Kaski, Nederlof)"
+          - "arXiv:2202.11641 (Gorsky, Steiner, Wiederrecht)"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999), doi:10.5802/aif.1694"
+          - "arXiv:2004.06036 (Deligkas, Mertzios, Spirakis, Zamaraev)"
+          - "Further papers listed in background.md, not re-checked at the source"
+        notes: "No statement of this kind was found. Not a systematic review: no review database was used and the classical papers were not read in full; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R7
+    title: "Even parity when every three-edge path lies on a Hamiltonian cycle"
+    kind: corollary
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r7
+    proof_ref: proof.md#proof-of-r7
+    assumptions:
+      - "Every three-edge path of G lies on at least one Hamiltonian cycle. This is an explicit hypothesis; it is not proved in this project."
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.even_twelve
+          role: main
+          statement_fingerprint: sha256:1f6a14c9490f47ff272ae2bee4ca2dff8036f9925d70e537460b01651772a3cf
+        - name: Research.Projects.HamiltonianCyclesMod4.even_two_path
+          role: main
+          statement_fingerprint: sha256:1743babc50b2b6fc69fda35b574eae11a4110480ec152909e74ef31d7b7153ac
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, three passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2308.01574 (Björklund, Kaski, Nederlof)"
+          - "arXiv:2202.11641 (Gorsky, Steiner, Wiederrecht)"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999), doi:10.5802/aif.1694"
+          - "arXiv:2004.06036 (Deligkas, Mertzios, Spirakis, Zamaraev)"
+          - "Further papers listed in background.md, not re-checked at the source"
+        notes: "No statement of this kind was found. Not a systematic review: no review database was used and the classical papers were not read in full; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R8
+    title: "Sign rule for two disjoint perfect matchings of a bipartite graph (known)"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r8
+    proof_ref: proof.md#proof-of-r8
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.sign_triple
+          role: auxiliary
+          statement_fingerprint: sha256:112c03fad8f87fc403e48329cd9b066c5f7e6845d12f8aa26b82dab1487bdf73
+      additional_axioms: []
+      notes: "Only the consequence used in R9 and R11 is proved in Lean (sign_triple: the product of the signs of the three alternating permutations of an edge colouring is (-1)^m). The pairwise rule itself is not stated in Lean."
+    novelty:
+      assessment: KNOWN
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "arXiv:2408.04642 (Labbate, Romaniello), Lemma 2.1"
+        notes: "Checked in the survey; the original source was not seen."
+      prior_work:
+          - "Lovász and Plummer, Matching Theory (1986), Lemma 8.3.1, as cited in arXiv:2408.04642, Lemma 2.1; the book was not seen"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R9
+    title: "Hamiltonian cycles modulo 4 and edge colourings"
+    kind: proposition
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r9
+    proof_ref: proof.md#proof-of-r9
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.prop6_even
+          role: main
+          statement_fingerprint: sha256:bc9711594e64bc81847ec734538d241b2d2a8e782d75350f897e1f74fe6562d4
+        - name: Research.Projects.HamiltonianCyclesMod4.prop6_odd
+          role: main
+          statement_fingerprint: sha256:c28af6132885a39eed0971835edb7283d74a6d261d9c46f38d79adc07517bcd2
+        - name: Research.Projects.HamiltonianCyclesMod4.prop6_Q
+          role: main
+          statement_fingerprint: sha256:e7519fe36d8853d4e8694f3ee57dcea9536cfb6056275b703b447c5be9ec05fe
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: UNASSESSED
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, one pass, 2026-12-02 (query not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "Nothing found, but one search pass is not sufficient for an assessment."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R10
+    title: "Reduction formula at an edge"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r10
+    proof_ref: proof.md#proof-of-r10
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.reduction
+          role: main
+          statement_fingerprint: sha256:1185cb2351186e1ba7e372556605e43668e5adc414eb7013dd20e2f2a708a4a6
+        - name: Research.Projects.HamiltonianCyclesMod4.Mred_simple
+          role: auxiliary
+          statement_fingerprint: sha256:bfe02f12e150d0864e1fa905f06bc9f4d0d5692f367267dd9b506f70457cf065
+      additional_axioms: []
+      notes: "The Lean statement is the case S = ∅ on every induced subgraph that contains the six vertices of the configuration; the statement with a general edge set S is not formalized. The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R11
+    title: "Matchings whose complement is two cycles"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r11
+    proof_ref: proof.md#proof-of-r11
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.lemma9_pi
+          role: main
+          statement_fingerprint: sha256:d28fe119b5c19cbbd606b0513ff73eb85d14b68870191118a1f85b8cbe6e5bb2
+        - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R1
+          role: main
+          statement_fingerprint: sha256:486fb948886f60822fd7c2e40ac7a04c271361200bd08ddd238dab23bc1c8cb5
+        - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R2
+          role: main
+          statement_fingerprint: sha256:649a56131e8b6261841e1ee1aa6753678785b4199e3facd74e5b767d94ac5e35
+        - name: Research.Projects.HamiltonianCyclesMod4.lemma9
+          role: auxiliary
+          statement_fingerprint: sha256:19c95b9feddd5a2953348d4528b1b7a660d44fa789890130dabe3d95c38c5d07
+        - name: Research.Projects.HamiltonianCyclesMod4.lemma9b
+          role: auxiliary
+          statement_fingerprint: sha256:87c4219bf5bf8726321a411fe20b4b4a9eb0193dfee5db155ac68929c6a10410
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R12
+    title: "Degenerate reductions"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r12
+    proof_ref: proof.md#proof-of-r12
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.Mred_deg
+          role: auxiliary
+          statement_fingerprint: sha256:3e5bcaf7cfa514bb129253cc2df39256de342144828c0b368de4e7c1ff63325d
+        - name: Research.Projects.HamiltonianCyclesMod4.hc_eq_zero_of_not_conn
+          role: auxiliary
+          statement_fingerprint: sha256:3c726f9d6f34cc78444bbc98f84808baa1c8c32da4033caa5e77cb11390c01cb
+      additional_axioms: []
+      notes: "No Lean declaration has this statement. Its content is used inside mod4_aux and pairs_parity_aux through the two auxiliary declarations listed."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R13
+    title: "The parity of the two reductions"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r13
+    proof_ref: proof.md#proof-of-r13
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.exists_far_edge
+          role: auxiliary
+          statement_fingerprint: sha256:b24a121cd51bedec3a076d1e35c3cda1554299c73b820a5601d2d786371eed51
+      additional_axioms: []
+      notes: "No Lean declaration has this statement. The argument is carried out inside mod4_aux (result R2)."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R14
+    title: "Consequences of the formula modulo 4"
+    kind: corollary
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r14
+    proof_ref: proof.md#proof-of-r14
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_of_mod4_two
+          role: main
+          statement_fingerprint: sha256:24b7519df95ccdf2785acce5237b76b32daec7c283320c543908630f6eda5c21
+        - name: Research.Projects.HamiltonianCyclesMod4.cut2_four_dvd
+          role: main
+          statement_fingerprint: sha256:105d3bc4d5ff6a7ebd283d614e98448adac3772cc1d8b9a91a62be53909b591f
+        - name: Research.Projects.HamiltonianCyclesMod4.cut3_four_dvd
+          role: main
+          statement_fingerprint: sha256:262f3f116ddc10af3689616b2aaf0d206fc2165c4c91755db30837a38c9b94ac
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_eight
+          role: main
+          statement_fingerprint: sha256:4f90587dd7a8cdfd8dc6348735f4ec4feb52933abb03c8f55f4de2e93d92b9db
+        - name: Research.Projects.HamiltonianCyclesMod4.Q_parity
+          role: main
+          statement_fingerprint: sha256:9f9a8458f9ad1d920540b92319b04f75904ed18a495344b7e17168b984eb2aba
+        - name: Research.Projects.HamiltonianCyclesMod4.Q_even
+          role: main
+          statement_fingerprint: sha256:61e907edf1cbad138288825245a8bd60be2ae749de967e83bedc8f3af296ad32
+        - name: Research.Projects.HamiltonianCyclesMod4.odd_avoid
+          role: main
+          statement_fingerprint: sha256:8722d00d1d4469d6a4a1abdc74e14f40187191ed4917f47c81d5578690e86ebd
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R15
+    title: "The two ends of a three-edge path"
+    kind: lemma
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r15
+    proof_ref: proof.md#proof-of-r15
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.ends_parity
+          role: main
+          statement_fingerprint: sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39
+        - name: Research.Projects.HamiltonianCyclesMod4.ends_lemma
+          role: auxiliary
+          statement_fingerprint: sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: R16
+    title: "Pairs of vertices of different colours"
+    kind: corollary
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r16
+    proof_ref: proof.md#proof-of-r16
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HamiltonianCyclesMod4.pairs_exists
+          role: main
+          statement_fingerprint: sha256:d7eac30e6e3a3a1cf7817f3a263fd2c62d4fc014ad5a2f2984afc62681b000bf
+      additional_axioms: []
+      notes: "The Lean proofs of the listed declarations are complete and scripts/verify passes (build, source scan, axiom audit, kernel replay). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the statement correspondence is not recorded; a draft for that review is in verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-02
+        sources:
+          - "Web search, four passes, 2026-12-02 (queries not retained)"
+          - "arXiv:2408.04642 (Labbate, Romaniello), survey on 2-factors of regular graphs"
+        notes: "No statement on the number of Hamiltonian cycles modulo 4 or on deleting two vertices was found. Not a systematic review; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-2"
+      - "ai-contributions.md#ai-3"
+      - "ai-contributions.md#ai-4"
+  - id: K1
+    title: "Planar connected cubic bipartite graphs with n ≡ 2 (mod 4) have even parity"
+    kind: conjecture
+    status: PROPOSED
+    statement_ref: conjectures.md#k1
+    assumptions: []
+    formalization:
+      state: NOT_STARTED
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - "ai-contributions.md#ai-1"
+open_questions:
+  - "Prove Conjecture K1, or find a planar counterexample with n ≡ 2 (mod 4)."
+  - "Can π(G) be computed in polynomial time? For n ≡ 0 or 6 (mod 8) this is the question whether HC(G) modulo 4 can be computed in polynomial time."
+  - "Is there a direct proof that every three-edge path of a cubic 3-connected planar bipartite graph with π(G) = 0 lies on at least two Hamiltonian cycles, without the hypothesis of R7?"
+  - "Is there a refinement modulo higher powers of 2 in terms of an invariant finer than π(G)? In terms of π(G) and n alone there is none (computed, n ≤ 18)."
+known_limitations:
+  - "The written proofs (proof.md) were produced with an AI system and have not yet been checked line by line by the researcher."
+  - "The researcher's review of the correspondence between the Lean statements and the statements of results.md is not recorded; no result is formally verified in the sense of VERIFICATION.md."
+  - "R12 and R13 have no Lean statement of their own; R8 is formalized only in the form used; R10 is formalized for S = ∅ on induced subgraphs, not for a general edge set."
+  - "The literature search is not a systematic review; several classical references were seen only in reference lists of other papers (background.md). Novelty has not been assessed by a specialist."
+  - "Corollary R7 depends on a hypothesis that is claimed for Barnette graphs in an unreviewed manuscript; that manuscript was not verified here."
+related_identifiers:
+  - identifier: "https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time"
+    relation: "isDerivedFrom"
+    description: "Repository in which the work of 2026-12-02 was done (research note papers/three-path-parity.md, Lean development for Lean 4.33.1, programs); commit 27c0831."
