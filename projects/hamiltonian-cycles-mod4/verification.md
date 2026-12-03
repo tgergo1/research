@@ -269,3 +269,15 @@ reviewer should read them in the source.
 - The general form of R4 (odd degrees in one colour class) is not formalized.
 - The computations in `experiments/` are independent of the Lean development and are not
   formally verified.
+- **The statement fingerprints do not cover the definitions.** A fingerprint is the SHA-256
+  hash of the fully elaborated type of the theorem as printed by Lean
+  (`scripts/lean/AxiomAudit.lean`, `statement_pp_all`). The printed type names the constants
+  it uses, such as `hc`, `P`, `Cv` and `Mred`, but does not contain their bodies. A later
+  change to the body of one of these definitions that leaves its name and type unchanged
+  would therefore leave the fingerprints of the theorems unchanged, and `scripts/verify`
+  would not ask for a new review, although `VERIFICATION.md`, section 3, says that it would.
+  Until the infrastructure covers this, a review of statement correspondence has to record
+  the revision at which the definitions of the table above were read, and any later change
+  to the body of one of them has to be followed by a new review by hand. (Observed on
+  2026-12-03 by reading the script, after an automated review comment on the pull request
+  that added this project; not tested by changing a definition.)
