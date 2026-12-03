@@ -70,10 +70,10 @@ the theorem. (A later formal proof, on one Turing machine that counts every step
 assumption; see Remark~\ref{rem:machine}.) The proof rests on the Lean development that
 accompanies the paper ``A $2^{o(n)}$ time algorithm for 3-SAT'' (Claude, Anthropic, 2026). That
 paper claims to refute the Exponential Time Hypothesis; to our knowledge neither the paper nor the
-definitions of its development have been reviewed by a person, and our result is only as
-meaningful as those definitions. We do not use the claim about ETH. From the development we use
+definitions of its development have been reviewed by a person, and the meaning of our result
+depends on those definitions. We do not use the claim about ETH. From the development we use
 only two theorems: its grouping lemma for tensor networks with integer tables, and its recursive
-algorithm for cliques. We add three things.
+algorithm for cliques. Our contribution has three parts.
 The first is a cancellation over cycle covers that leaves exactly the covers by a single cycle.
 The second is an elementary lemma that splits the sign of a permutation into one factor per
 cluster of vertices and one factor per pair of clusters, each pair needing only $g$ parity bits
@@ -98,11 +98,11 @@ no $2^{o(n)}$ algorithm would exist for Hamiltonicity of sparse graphs.
 
 In 2026 Anthropic published a paper by Claude, ``A $2^{o(n)}$ time algorithm for 3-SAT''~\cite{claude-eth},
 together with a Lean~4 development that proves its main theorem on Mathlib's Turing machines.
-Its main theorem is a deterministic algorithm that counts the satisfying assignments of
+Its main theorem gives a deterministic algorithm that counts the satisfying assignments of
 $k$-CNF formulas, and the paper claims that this refutes ETH. To our knowledge, neither the paper
 nor the definitions of its Lean development (in particular its machine model and cost model) have
 been reviewed by a person, so we do not treat that claim as established, and nothing in this paper
-depends on it. The core of the paper is not about formulas. It is a
+depends on it. Its main tool is not specific to formulas. It is a
 \emph{grouping lemma} that evaluates tensor networks with integer tables, together with a
 recursive algorithm for \emph{cliques}. A network on $g$ nodes is a sum over all choices of one
 setting per node of a product of node tables and pairwise tables.
@@ -156,8 +156,7 @@ Staples~\cite{staples}. Our contributions are these:
 \item Lemma~\ref{lem:split}, an elementary identity for the number of inversions of a
   permutation over interval clusters. It is what makes the cancellation fit the interface of
   the grouping lemma: each pair of clusters needs only $g$ parity bits from each side. We have
-  not searched the literature for it; it is elementary and may well be known. It is close in
-  spirit to the parity bookkeeping of fermionic tensor networks.
+  not searched the literature for it; it is elementary and may well be known.
 \item A Lean proof without \lean{sorry}. It covers the cancellation, the split, the network
   and its value, the size parameters, the composition with the grouping lemma and the clique
   algorithm, the choice of level, and the arithmetic that turns the explicit bound into
@@ -172,11 +171,11 @@ of~\cite{researchrepo}) found no earlier machine-checked running-time bound belo
 exactly counting Hamiltonian cycles. The search was not systematic, and we do not claim priority.
 
 \paragraph{Caveats.}
-We state these up front because they bound what the theorem says.
+The following points limit what the theorem says.
 \begin{itemize}
 \item \emph{The foundation is unreviewed.} The ETH paper claims to refute ETH. To our
   knowledge, neither that paper nor its Lean development has been reviewed by a person. The
-  development builds, and on our side its two headline theorems passed two independent kernels
+  development builds, and in our builds its two main theorems passed two independent kernels
   (Lean's and \texttt{nanoda}) with the three standard axioms. Kernel checking shows that the
   Lean statements follow from the Lean definitions; it does not show that the definitions of
   machines, costs and networks mean what the paper says. Our Theorem~\ref{thm:main} is stated in
@@ -189,10 +188,10 @@ We state these up front because they bound what the theorem says.
   which makes the true running time $2^{O(\Delta n/\sqrt{\log n})}$; within
   Theorem~\ref{thm:main} that computability is not formalised. Remark~\ref{rem:machine} gives a
   later formal version in which it is.
-\item \emph{The bound is galactic.} The constant $C$ is explicit in terms of the development's
-  constants, which are not explicit. Like every bound derived from the ETH paper, this one beats
-  brute force only for inputs far larger than anything that can be written down. The result is
-  a statement about growth, not a program to run.
+\item \emph{The constants are impractical.} The constant $C$ is explicit in terms of the
+  development's constants, which are not explicit. As with the bounds of the ETH paper, this one
+  is below $2^n$ only for inputs far larger than anything that can be written down. The theorem
+  is an asymptotic statement; the algorithm is not meant to be run.
 \item \emph{Bounded degree.} The formal theorem assumes in- and out-degrees at most $\Delta$. A
   variant without that assumption, for every graph with $O(n)$ edges, is proved on paper in the
   project notes~\cite{hamrepo} but not formalised.
@@ -323,7 +322,7 @@ $N_D(\cl i,\cl j)\,N_D(\cl i',\cl j')$. Conversely, every pair counted on the ri
 inversion, because $\cl$ is monotone.
 \end{proof}
 
-What matters is who can compute what. $\loc_D(a)$ depends only on the arcs of $D$ with an end
+The lemma is useful because its terms are local. $\loc_D(a)$ depends only on the arcs of $D$ with an end
 in cluster~$a$. Modulo~2, the cross term of a pair $a<b$ is a function of the parity vectors
 $(N_D(a,c)\bmod 2)_c$ and $(N_D(b,d)\bmod2)_d$, which are $g$ bits from each side. Applied to
 $D=\{(v,\sigma v):v\in U\}$, Lemmas~\ref{lem:cancel} and~\ref{lem:split} give
@@ -416,7 +415,7 @@ $n<K_{\ell+1}^{25}\le K^{25C_0}$. With $D=\Delta n$ this gives $g\le n$, $gs\le2
 $g^3\le14n$, hence $gP\le29D$ and $U\le18D$.
 
 \paragraph{The arithmetic (\lean{CountArith.arith}).}
-Put $R=D/\sqrt{\lg n}$. Three facts carry the estimate, and they use only $\lg x\le x$ and
+Put $R=D/\sqrt{\lg n}$. The estimate rests on three facts, which use only $\lg x\le x$ and
 $\sqrt x\le x$ for $x\ge1$:
 \begin{itemize}
 \item $\lg n\le25C_0\lg K\le25C_0K$;
@@ -436,8 +435,8 @@ Adding up gives Theorem~\ref{thm:main} with
 \[
   C=75C_0+240EC_0+25C_0^2(9+50C_0)+1450C_0+25C_0C_1(6+25C_0)+2,\qquad n_0=K_0^{25}.
 \]
-The route, three facts and seven steps, was worked out on paper and checked numerically on
-69{,}120 parameter cases before the formal proof. The constants above are those of the formal
+This estimate was worked out on paper and checked numerically on 69{,}120 parameter cases
+before the formal proof. The constants above are those of the formal
 proof.
 
 \section{The formal development}\label{sec:formal}
@@ -497,9 +496,10 @@ few minutes after that.
 Settings must be lists of booleans. We encode a node's bits by \lean{List.map} over fixed lists
 of arcs and vertices, and decode them by \lean{getD} at \lean{idxOf}. The two lemmas
 \lean{useOf\_enc} and \lean{enc\_dec} are all that the rest of the proof uses of the encoding. The
-tables are noncomputable functions. This costs nothing, since the grouping lemma takes them as
+tables are noncomputable functions. This is harmless, since the grouping lemma takes them as
 an oracle. Decidability instances from \lean{open Classical} and from \lean{Fintype} differ
-inside \lean{Finset.filter}. The one place where this mattered is closed by \lean{convert rfl}.
+inside \lean{Finset.filter}; in the one place where this mattered, \lean{convert rfl} closes
+the goal.
 
 \subsection{The trusted base}\label{sec:trust}
 
@@ -507,10 +507,10 @@ Our theorem is about objects defined in the ETH development: \lean{QueryMachine}
 \lean{Within}, \lean{netOracle}, \lean{groupingData}, \lean{groupingInput} and
 \lean{PolyTimeSteps}. A reader who wants to know what Theorem~\ref{thm:main} says must read
 these definitions, and the statement of \lean{count\_ham\_cycles} in Appendix~\ref{app:statement}.
-These are not the two headline theorems of the ETH development that its own trusted statement
+These are not the two main theorems of the ETH development that its own trusted statement
 file \lean{MainResults.lean} fixes. They are internal statements, documented in
 \lean{eth/proof/PaperIndex.lean}, and the index notes where the Lean forms differ from the
-printed ones. On our side the whole development built, and its two headline theorems passed
+printed ones. In our builds the whole development compiled, and its two main theorems passed
 both Lean's kernel and \texttt{nanoda}. For our own theorems we have run Lean's kernel only.
 
 \section{Other results in the same development}\label{sec:other}

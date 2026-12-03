@@ -34,7 +34,7 @@ repository (`count_machine`) removes that assumption; the paper mentions it in a
   from a different, unverified hypothesis.
 - The claim that no such bound had been machine-checked before is now backed only by a short,
   recorded search (project `background.md`) and is phrased as "we did not find one".
-- The bound is galactic.
+- The constants are impractically large.
 
 **Still missing before submission** (requirements of [`papers/README.md`](../README.md)):
 the template's `amsart` class, author block with ORCID, MSC codes and keywords; the
