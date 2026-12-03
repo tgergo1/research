@@ -465,7 +465,31 @@ reports.
 **Environment.** Lean 4.36.0 (`lean-toolchain`), Mathlib v4.36.0 at commit
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`lake-manifest.json`). Command: `scripts/verify`.
 
-**Automated checks.** GATE_OUTPUT
+**Automated checks.** `scripts/verify` in CI run 47130974482 of pull request #10, at commit
+`c412277` (merged with `main` = `b071823` as `16f4381`), with the recorded reviews and both
+fingerprints of every reviewed declaration of the two projects:
+
+```
+== 2. build: lake build Research
+  ok
+== 3. source scan of Research/
+  0 error(s), 0 warning(s)
+== 4. axiom audit of the Research library
+  audited 1189 declarations (651 non-internal) in 21 modules; 0 error(s)
+== 5. kernel replay (leanchecker)
+  ok (17 module(s) with declarations replayed)
+== 6. project metadata
+  2 project(s) checked
+== summary
+  revision: 16f4381 (with uncommitted changes)
+  errors: 0, warnings: 0, skipped: none, time: 192s
+  all checks passed
+```
+
+"With uncommitted changes" is caused by the untracked file `verification-report.json`, which
+`scripts/verify --report` writes before printing its summary (`scripts/verify`, lines 154 to
+164); the repository's content is that of the merge commit. `scripts/selftest` passed in the same run ("36 passed, 0
+failed").
 
 **Axioms.** For every declaration listed in the reports, `scripts/audit` reports the axioms
 `propext`, `Classical.choice` and `Quot.sound` and no other. No additional axiom is declared.
