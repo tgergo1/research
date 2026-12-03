@@ -66,3 +66,21 @@ approaches.
 - **AI involvement:** `ai-contributions.md#ai-3` (the correspondence and this record).
 - **Next steps:** the researcher's check of `proof.md`; a review of the parts of the ETH
   development that R5 and R6 use.
+
+## 2026-12-03 — Statuses of R5 and R6; attribution notice of the copied code
+
+- **Goal:** bring the statuses in line with `METHODOLOGY.md`, section 3.2, and meet section 4(d)
+  of the Apache License 2.0 for the copy in `Network.lean`.
+- **Work done:** R5 and R6 were recorded as `FORMALIZATION_IN_PROGRESS`, which presupposes a
+  proof candidate (a written proof checked by the researcher); the researcher's check of
+  `proof.md` is not recorded, and their Lean proofs are not in this repository. They are lowered
+  to `EXPLORATORY`; `formalization.state` stays `IN_PROGRESS`. The folder `eth/` of
+  anthropics/formal-math carries a `NOTICE` file (fetched from
+  `raw.githubusercontent.com` at commit `487d559` on 2026-12-03; the repository root has none).
+  Its attribution notices that pertain to the copied code are now reproduced in the header of
+  `Network.lean`, and the copy is listed in `LICENSING.md`, section 4. Only a comment changed in
+  `Network.lean`; no statement or fingerprint changed.
+- **Results:** none new.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** the researcher's check of `proof.md`.

@@ -9,9 +9,11 @@
 # given on a correspondence prepared by an AI system in verification.md (see its section
 # "Statement review of 2026-12-03"). R5 and R6 have complete Lean proofs only in the external
 # repository tgergo1/hamiltonian-cycle-in-polynomial-time, on top of the unreviewed eth/
-# development of anthropics/formal-math; they have no declaration in this repository and stay
-# FORMALIZATION_IN_PROGRESS. No result is PROOF_CANDIDATE on the strength of proof.md: the
-# researcher's line-by-line check of the written proofs is not recorded.
+# development of anthropics/formal-math; they have no declaration in this repository. As the
+# researcher's line-by-line check of the written proofs in proof.md is not recorded, no proof
+# candidate exists for them (METHODOLOGY.md, section 3.2): R5 and R6 are EXPLORATORY, with
+# formalization.state IN_PROGRESS (lowered from FORMALIZATION_IN_PROGRESS on 2026-12-03; see
+# research-log.md).
 schema_version: 1
 id: hamiltonian-cycle-count
 title: "Counting Hamiltonian cycles through the grouping lemma of a formalised ETH development"
@@ -200,7 +202,7 @@ results:
   - id: R5
     title: "Theorem F: one query machine counts the directed Hamiltonian cycles of digraphs with degrees at most Delta within 2^(C Delta n / sqrt(log2 n)) tau operations, tau the cost of one table query"
     kind: theorem
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r5
     proof_ref: proof.md#proof-of-r5
     assumptions: 
@@ -231,7 +233,7 @@ results:
   - id: R6
     title: "Theorem F on one Turing machine: all steps counted, including reading the input and computing every table entry"
     kind: theorem
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r6
     proof_ref: proof.md#proof-of-r6
     assumptions: 

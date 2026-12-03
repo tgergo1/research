@@ -8,11 +8,15 @@
 # review of the statement correspondence is recorded for each of their declarations
 # (statement_review). The review was made on the correspondence prepared by an AI system in
 # verification.md, which the researcher read and accepted. The other theorem-like results
-# stay at FORMALIZATION_IN_PROGRESS because their Lean statements cover less than the
-# statement of results.md (R7, R9, R10, R14, R16) or because they have no Lean statement of
-# their own (R8, R12, R13); the reason is given in the notes of each. No result is recorded
-# as PROOF_CANDIDATE on the strength of the written proofs: the researcher's line-by-line
-# check of proof.md is not recorded.
+# are not formally verified because their Lean statements cover less than the statement of
+# results.md (R7, R9, R10, R14, R16) or because they have no Lean statement of their own
+# (R8, R12, R13); the reason is given in the notes of each. Their only complete evidence is
+# the written proof in proof.md, and the researcher's line-by-line check of it is not
+# recorded, so no proof candidate exists (METHODOLOGY.md, section 3.2): R7, R9, R10, R12,
+# R13, R14 and R16 are EXPLORATORY, with formalization.state IN_PROGRESS (lowered from
+# FORMALIZATION_IN_PROGRESS on 2026-12-03; see research-log.md). R8 is a known lemma whose
+# formalization follows the proof strategy in proof.md, which section 3.2 permits for
+# FORMALIZATION_IN_PROGRESS.
 schema_version: 1
 id: hamiltonian-cycles-mod4
 title: "The number of Hamiltonian cycles of a cubic bipartite graph modulo 4"
@@ -401,7 +405,7 @@ results:
   - id: R7
     title: "Even parity when every three-edge path lies on a Hamiltonian cycle"
     kind: corollary
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r7
     proof_ref: proof.md#proof-of-r7
     assumptions:
@@ -474,7 +478,7 @@ results:
   - id: R9
     title: "Hamiltonian cycles modulo 4 and edge colourings"
     kind: proposition
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r9
     proof_ref: proof.md#proof-of-r9
     assumptions: []
@@ -512,7 +516,7 @@ results:
   - id: R10
     title: "Reduction formula at an edge"
     kind: lemma
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r10
     proof_ref: proof.md#proof-of-r10
     assumptions: []
@@ -612,7 +616,7 @@ results:
   - id: R12
     title: "Degenerate reductions"
     kind: lemma
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r12
     proof_ref: proof.md#proof-of-r12
     assumptions: []
@@ -647,7 +651,7 @@ results:
   - id: R13
     title: "The parity of the two reductions"
     kind: lemma
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r13
     proof_ref: proof.md#proof-of-r13
     assumptions: []
@@ -679,7 +683,7 @@ results:
   - id: R14
     title: "Consequences of the formula modulo 4"
     kind: corollary
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r14
     proof_ref: proof.md#proof-of-r14
     assumptions: []
@@ -773,7 +777,7 @@ results:
   - id: R16
     title: "Pairs of vertices of different colours"
     kind: corollary
-    status: FORMALIZATION_IN_PROGRESS
+    status: EXPLORATORY
     statement_ref: results.md#r16
     proof_ref: proof.md#proof-of-r16
     assumptions: []

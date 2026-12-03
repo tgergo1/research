@@ -59,6 +59,13 @@ the scholarly obligation to attribute them. Accordingly:
   fetched at the revisions pinned in `lake-manifest.json`. They are not redistributed in
   this repository and remain under their own licences (Apache License 2.0 for Lean 4
   and Mathlib).
+- **`Research/Projects/HamiltonianCycleCount/Network.lean`** is a modified copy of parts of
+  the `eth/` development of [anthropics/formal-math](https://github.com/anthropics/formal-math)
+  (commit `487d55985d80f85f6b749248c513ec43eae38336`; files named in the file's header),
+  Copyright 2026 Anthropic, PBC, licensed under the Apache License 2.0. Its changes are
+  listed in the file's header. The `eth/` folder carries a `NOTICE` file; as section 4(d)
+  of the Apache License 2.0 requires, the attribution notices from it that pertain to the
+  copied code are reproduced in the header of `Network.lean`.
 - Material incorporated from other sources (quotations, figures, data, code) must
   carry its original licence and attribution at the point of use, and must be
   compatible with redistribution in this repository.

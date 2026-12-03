@@ -12,6 +12,14 @@ lemmas about them) and `eth/proof/networks/Eight/SecNetworks_Defs.lean` (`Net`, 
 `Research.Projects.HamiltonianCycleCount.Network`; the imports replaced by `Mathlib`; the
 `@[expose] public` attributes of the single declarations replaced by one
 `@[expose] public section`. The definitions and proofs are otherwise unchanged.
+
+Attribution notices from the file `eth/NOTICE` of anthropics/formal-math at the commit above,
+reproduced as section 4(d) of the Apache License 2.0 requires:
+
+  eth: a Lean 4 formalization of "A 2^o(n) Time Algorithm for 3-SAT"
+  Copyright 2026 Anthropic, PBC
+
+  This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 -/
 module
 

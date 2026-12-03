@@ -63,3 +63,19 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | `scripts/verify` (see `verification.md`); Wu and Wang's names and corollary checked on arxiv.org. |
 | Known limitations | The literature search is short and unsystematic (`background.md`). |
+
+## AI-4: status correction and licence notice
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R5, R6 (lowered to `EXPLORATORY`); R3 (licence notice of the copied definition) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-03 |
+| Purpose | Review of the repository's new content, and correction of what the review found. |
+| Nature of contribution | review; metadata correction; licence compliance |
+| Prompts or workflow | The system reported that R5 and R6 had a status presupposing a researcher-checked proof, and that `eth/NOTICE` had not been checked or carried over. The researcher asked for the points to be fixed; the system fetched `eth/NOTICE` at the pinned commit, copied its pertinent attribution lines into the header of `Network.lean`, listed the copy in `LICENSING.md` and lowered the two statuses. |
+| Human modifications | None recorded. |
+| Verification performed | The `NOTICE` text was compared with the fetched file. `scripts/verify` runs in the pull request's CI; it was not run locally (no Mathlib build in the session). |
+| Known limitations | The listing of the `eth/` folder could not be read, so the presence of a further licence file in that folder was not checked; the `NOTICE` itself refers to the repository's root `LICENSE` (Apache 2.0, checked). |
