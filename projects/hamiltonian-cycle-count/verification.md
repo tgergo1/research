@@ -214,7 +214,8 @@ treat this review as the researcher's acceptance, after reading, of the AI-writt
 correspondence and list of definitions, not as an independent written comparison.
 
 **Fingerprints.** The statement fingerprints are those recorded on 2026-12-03 (unchanged). The
-definitions fingerprints were added with this review (VERIFICATION.md, section 3); they cover
+definitions fingerprints were added with this review (VERIFICATION.md, section 3), as printed
+by `scripts/audit --decl` in the CI runs 47128179814 and 47128164264 of pull request #10; they cover
 the definitions of this repository that each statement uses: those listed below, and also the
 internals of `hamNet` and `hamP`, which the list does not ask to read (see its remarks).
 
@@ -493,9 +494,9 @@ review of 2026-12-03".
 
 | Declaration | Role | Statement fingerprint | Definitions fingerprint |
 |---|---|---|---|
-| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum` | main | `sha256:318afd0c149872d55b3196096162e3389b88e1b985d03099543732b8c4efd3a5` | `DEFS_FP_signed_sum` |
-| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_weighted` | auxiliary | `sha256:daf87ae1effd059d50bc70c4160ff003e17c7a425659d7ec7166c1c1754de7c9` | `DEFS_FP_signed_sum_weighted` |
-| `Research.Projects.HamiltonianCycleCount.CycleCount.sign_eq_inv` | auxiliary | `sha256:d797b147a63117750ec7a14688978ee032a1f10d988c62c5d62a0717d4f9c58a` | `DEFS_FP_sign_eq_inv` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum` | main | `sha256:318afd0c149872d55b3196096162e3389b88e1b985d03099543732b8c4efd3a5` | `sha256:e542cdc740d452c1177030cf1ac78184664b3ac448883b960155b5d3adde7084` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_weighted` | auxiliary | `sha256:daf87ae1effd059d50bc70c4160ff003e17c7a425659d7ec7166c1c1754de7c9` | `sha256:e542cdc740d452c1177030cf1ac78184664b3ac448883b960155b5d3adde7084` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.sign_eq_inv` | auxiliary | `sha256:d797b147a63117750ec7a14688978ee032a1f10d988c62c5d62a0717d4f9c58a` | `sha256:bc1a65fa36f28aafd21a2176a8149c9f4273b84cf36afd76f975c8d315f1006e` |
 
 **Limitations.** Those common to all reports.
 
@@ -507,8 +508,8 @@ review of 2026-12-03".
 
 | Declaration | Role | Statement fingerprint | Definitions fingerprint |
 |---|---|---|---|
-| `Research.Projects.HamiltonianCycleCount.CycleCount.inv_split` | main | `sha256:46471d5ea995b7c3d0dc33bcec2677e030a950f54b3764bf5e4ccde66e195216` | `DEFS_FP_inv_split` |
-| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_clusters` | auxiliary | `sha256:9b42c6fab7a8385ddf4472f1fbf1cc7b6cc9cc961733d8c01c43a0e20edfab24` | `DEFS_FP_signed_sum_clusters` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.inv_split` | main | `sha256:46471d5ea995b7c3d0dc33bcec2677e030a950f54b3764bf5e4ccde66e195216` | `sha256:4b32249f8cff16b8dc77c0080ed35acea042815cf8e55d2468bfd6978c48787e` |
+| `Research.Projects.HamiltonianCycleCount.CycleCount.signed_sum_clusters` | auxiliary | `sha256:9b42c6fab7a8385ddf4472f1fbf1cc7b6cc9cc961733d8c01c43a0e20edfab24` | `sha256:015d68b5a31220857ffd8d29d0e8f54b652aab4e3287833368612540f18bc0b5` |
 
 **Limitations.** Those common to all reports.
 
@@ -520,10 +521,10 @@ review of 2026-12-03".
 
 | Declaration | Role | Statement fingerprint | Definitions fingerprint |
 |---|---|---|---|
-| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_value` | main | `sha256:992da871a519a84dec55dcf63ecfd7a0efa4873f219739ba18f14d31c3b0c6ec` | `DEFS_FP_hamNet_value` |
-| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is` | auxiliary | `sha256:806a7e2a1ba81a5d38dafaa24a8fdde1a9628c45825a8fba0132aea503f5c10f` | `DEFS_FP_hamNet_is` |
-| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_U` | auxiliary | `sha256:a2d4a5b985d253979aaaca62addc9ba8ee186ff43250862ddd34e034e7a2bc3a` | `DEFS_FP_hamNet_U` |
-| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is_deg` | auxiliary | `sha256:0b334db767d3a739352dd0ecd65bd0b93953deaf9a46ef9f909087012322e0a0` | `DEFS_FP_hamNet_is_deg` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_value` | main | `sha256:992da871a519a84dec55dcf63ecfd7a0efa4873f219739ba18f14d31c3b0c6ec` | `sha256:98c8a24dd43d5486e6e6e54af6e560a0c2aaaef59e4f28032462bc38c8f2f7ce` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is` | auxiliary | `sha256:806a7e2a1ba81a5d38dafaa24a8fdde1a9628c45825a8fba0132aea503f5c10f` | `sha256:3187204c0f6711ec55a93f3b4c6a01cf7630ca091d97425953e0a00c666d9056` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_U` | auxiliary | `sha256:a2d4a5b985d253979aaaca62addc9ba8ee186ff43250862ddd34e034e7a2bc3a` | `sha256:2209d3db6f0c8fae4c920388b50697b7973ea0d17cd0677bb4172f4caf9665a8` |
+| `Research.Projects.HamiltonianCycleCount.HamNetwork.hamNet_is_deg` | auxiliary | `sha256:0b334db767d3a739352dd0ecd65bd0b93953deaf9a46ef9f909087012322e0a0` | `sha256:e63b87ab25dd6ed1c7c8dd0719133385aa74d9957557767b65d51121d23ca9c7` |
 
 **Limitations.** Those common to all reports; in particular the copy of Definition 2, and the
 agreement of `hamNet` with Section 5 of the manuscript, which is not recorded separately.
@@ -537,6 +538,6 @@ agreement of `hamNet` with Section 5 of the manuscript, which is not recorded se
 
 | Declaration | Role | Statement fingerprint | Definitions fingerprint |
 |---|---|---|---|
-| `Research.Projects.HamiltonianCycleCount.CountArith.arith` | main | `sha256:efa49bc2a1e2bc2bac17d0ab51f4980e06facdae3de353ac4e4a4600db7461f1` | `DEFS_FP_arith` |
+| `Research.Projects.HamiltonianCycleCount.CountArith.arith` | main | `sha256:efa49bc2a1e2bc2bac17d0ab51f4980e06facdae3de353ac4e4a4600db7461f1` | `sha256:bbd09068ebcc6cf31735e62aa166257de1857f6ab0ede80d5a108a142d8c4a77` |
 
 **Limitations.** Those common to all reports.

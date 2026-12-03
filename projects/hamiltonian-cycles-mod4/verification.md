@@ -263,7 +263,9 @@ after a review of the new statements.
 Added on 2026-12-03, after `scripts/verify` began to fingerprint the definitions of this
 repository that a reviewed statement uses (`VERIFICATION.md`, section 3). Each declaration with
 a `statement_review` in `metadata.yaml` now also records its `definitions_fingerprint`, the
-value printed by `scripts/audit --decl` at revision `REV_PLACEHOLDER`.
+value printed by `scripts/audit --decl` in the CI runs 47128179814 and 47128164264 of pull
+request #10 (commit `267efbc`; both runs printed the same values, and the statement
+fingerprints they printed equal the recorded ones).
 
 The fingerprints pin the definitions as they were reviewed: the Lean files of this project
 (`Research/Projects/HamiltonianCyclesMod4.lean` and `Research/Projects/HamiltonianCyclesMod4/`)

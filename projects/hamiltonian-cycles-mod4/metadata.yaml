@@ -58,6 +58,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.three_path_parity
           role: main
           statement_fingerprint: sha256:7d45fa4f9c26e176dc515fa481af0dc181660f05196fae2aacaa108095b156b2
+          definitions_fingerprint: sha256:c0766f98550b72e0c8f5ee22652aa1ec7a07287a400ad457830692074819b6ec
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -65,6 +66,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.edges_parity
           role: main
           statement_fingerprint: sha256:1a3331e10e5ae9b2e0a3bce9bf73803df77f17477096a67f883faf7b883dbc89
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -72,6 +74,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.del_parity
           role: auxiliary
           statement_fingerprint: sha256:82564f7bb52e167fe5efdc6cfbd424900fd44f6ea9fc22918531d22846fd9371
+          definitions_fingerprint: sha256:d7026b4359440dc2c9f12af69327ca7863eb862d4e4c098c7410b0cf1807400d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -79,6 +82,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.del_parity
           role: auxiliary
           statement_fingerprint: sha256:2850ecf2b106f37924736f2d0532e991b25b8a589bba75e2a82a2bf24a367cf3
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -86,6 +90,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
           role: auxiliary
           statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+          definitions_fingerprint: sha256:bfbd0a66117d7fd3e5cf1b2dc4486cae843ca38742f59c216cb0bce3e0186b2f
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -93,6 +98,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
           role: auxiliary
           statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+          definitions_fingerprint: sha256:b5445d7446f26567830f23d0d7088f97a80cbabb4a9328d3e4483311115d70ca
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -134,6 +140,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4
           role: main
           statement_fingerprint: sha256:29de28b79afdfa9d508ed026e3e4de27320bdbfdf0f7f05b78028a925d18c196
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -141,6 +148,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_dvd
           role: auxiliary
           statement_fingerprint: sha256:d2c0eafe16b9db5c3d166d41fe65032eadc1566e4bcd8b85b50fd21fca6a0c22
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -148,6 +156,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ham_mod4_two
           role: auxiliary
           statement_fingerprint: sha256:7cf4eac5490ca42d1f109c23d27fd402aef5fd8acd7b7f0d57d9d6060646ef91
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -155,6 +164,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.mod4_aux
           role: auxiliary
           statement_fingerprint: sha256:eca6596a96caf1bf2cd41478b8987281ed326940952d06592bc8585e31b3ab6e
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -192,6 +202,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity
           role: main
           statement_fingerprint: sha256:27d7b3653267c6366a550ee024714a3fe3461e40c7481fa38f53f15dd7604821
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -199,6 +210,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.pairs_parity_aux
           role: auxiliary
           statement_fingerprint: sha256:ed0f914da91b3d990ea3c89ac8d45eebf6a4963c03213bb5d0850d08b179324e
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -236,6 +248,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.PathParity.prefix_lemma
           role: main
           statement_fingerprint: sha256:8f6a32ece41e941bc11ed90bf04732c50c3e767692e77da3af7f732885744723
+          definitions_fingerprint: sha256:bfbd0a66117d7fd3e5cf1b2dc4486cae843ca38742f59c216cb0bce3e0186b2f
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -243,6 +256,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.prefix_lemma
           role: main
           statement_fingerprint: sha256:a02df865a3de0071f61e0772af0b4c7a7b85299e1aa13f4cb2d4e088a9a06bfa
+          definitions_fingerprint: sha256:b5445d7446f26567830f23d0d7088f97a80cbabb4a9328d3e4483311115d70ca
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -284,6 +298,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_three_path
           role: main
           statement_fingerprint: sha256:31cc5bab2a60533954c89d71334bd50a532c680f05ed07a59936e9880c6b8d86
+          definitions_fingerprint: sha256:a4fb2aa3a298405688dfe77e85df13ac9388ed79ceec94987ed4f8a4d987778a
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -291,6 +306,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_del
           role: main
           statement_fingerprint: sha256:056648eb1e431271d6382733b0bc04af68bf20defdda8aeb5b0c989e58319114
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -298,6 +314,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_six
           role: main
           statement_fingerprint: sha256:c7b5c22fbe2023d0d58f3ab4ae1fabcc6df542a4499b4d5fea9a8c337818cc88
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -305,6 +322,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_edge
           role: main
           statement_fingerprint: sha256:1473b3273539304f6868582ef12d859581272691bec9698fe3ffd71f86d1df76
+          definitions_fingerprint: sha256:a4fb2aa3a298405688dfe77e85df13ac9388ed79ceec94987ed4f8a4d987778a
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -312,6 +330,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.odd_two_path
           role: main
           statement_fingerprint: sha256:625f1e5cd68464371cee6347f318ed804dfc5e95a7a881d1147f44315001cfa6
+          definitions_fingerprint: sha256:a4fb2aa3a298405688dfe77e85df13ac9388ed79ceec94987ed4f8a4d987778a
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -353,6 +372,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut2_even
           role: main
           statement_fingerprint: sha256:8ca23253c1fe073bfda1b387efed2498882e3e7ed683cb9fa475fe19d1a7519e
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -360,6 +380,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut3_even
           role: main
           statement_fingerprint: sha256:cb88404f2ac790cf7cfc5488944d03b432981d80d20901f658f7970f6a58332f
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -367,6 +388,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut_two
           role: auxiliary
           statement_fingerprint: sha256:ed30e697bc6369952f39cd54feda637bdaa357d4bc49b266b953024b95a01c7a
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -374,6 +396,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.cut_three
           role: auxiliary
           statement_fingerprint: sha256:07d279ff4dbf740fc53e329d46fe32921332b9f29183cde6d253aff74870f662
+          definitions_fingerprint: sha256:6019fa924b20a758398b82d015cc0feecc8c496c85def35c239f9d417b5ef0c2
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -561,6 +584,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_pi
           role: main
           statement_fingerprint: sha256:d28fe119b5c19cbbd606b0513ff73eb85d14b68870191118a1f85b8cbe6e5bb2
+          definitions_fingerprint: sha256:b476aab7903a8013fd255f912fd981b11d0fc0c871c88decc453c728af0f4bae
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -568,6 +592,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R1
           role: main
           statement_fingerprint: sha256:486fb948886f60822fd7c2e40ac7a04c271361200bd08ddd238dab23bc1c8cb5
+          definitions_fingerprint: sha256:b476aab7903a8013fd255f912fd981b11d0fc0c871c88decc453c728af0f4bae
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -575,6 +600,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9_R2
           role: main
           statement_fingerprint: sha256:649a56131e8b6261841e1ee1aa6753678785b4199e3facd74e5b767d94ac5e35
+          definitions_fingerprint: sha256:b476aab7903a8013fd255f912fd981b11d0fc0c871c88decc453c728af0f4bae
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -582,6 +608,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9
           role: auxiliary
           statement_fingerprint: sha256:19c95b9feddd5a2953348d4528b1b7a660d44fa789890130dabe3d95c38c5d07
+          definitions_fingerprint: sha256:4be01fe593d23b26b30961e01001837d6955cfbaec8c74347f6b176dc1ee0841
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -589,6 +616,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.lemma9b
           role: auxiliary
           statement_fingerprint: sha256:87c4219bf5bf8726321a411fe20b4b4a9eb0193dfee5db155ac68929c6a10410
+          definitions_fingerprint: sha256:4be01fe593d23b26b30961e01001837d6955cfbaec8c74347f6b176dc1ee0841
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -743,6 +771,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ends_parity
           role: main
           statement_fingerprint: sha256:95c6e8d8b52dbbe33367bcc476fb49330e84146f1cdca77fc4fc32cfae151f39
+          definitions_fingerprint: sha256:b8a7ef60faf4cd148fc5ca0e284ba4228b491b4a75eab1d8992c07ea6618306d
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
@@ -750,6 +779,7 @@ results:
         - name: Research.Projects.HamiltonianCyclesMod4.ends_lemma
           role: auxiliary
           statement_fingerprint: sha256:536edb4e252b32d24bbca59157ba31d20959eec222b8764a9cc7e989a3d62cb2
+          definitions_fingerprint: sha256:9e32ef1a6ab97cece919bb40ee570adee97f01d69c444ecbad880dd0601d2e53
           statement_review:
             reviewer: "Gergely Várhelyi-Tóth"
             date: 2026-12-03
