@@ -98,18 +98,19 @@ Run date of the recorded outputs: 2026-12-02. No check of a proved statement fai
 ## Re-runs after the copy (2026-12-03)
 
 The programs were run again in this directory, in the environment given above, and their
-outputs compared with the recorded files by `diff`:
+outputs compared with the recorded files by `diff`, leaving aside the comment line that
+shows the command:
 
-| Command | Outcome |
-|---|---|
-| `python3 test_pathparity.py` | all twelve tests pass |
-| `python3 mod4_reduction.py 22 20` | identical to `mod4_reduction_results.txt` |
-| `python3 three_path_parity.py 6 22 22 20` | identical to the recorded lines for n ≤ 22 and for the named graphs |
-| `python3 mod4_induction.py 14 14 14` | identical to the recorded lines for n ≤ 14 |
+| Command | Wall time, 4 cores | Outcome |
+|---|---|---|
+| `python3 test_pathparity.py` | 6 s | all twelve tests pass |
+| `python3 three_path_parity.py 6 24 24 20` | 19 min 46 s | identical to `three_path_parity_results.txt` |
+| `python3 mod4_induction.py 22 22 18` | 13 min 14 s | identical to `mod4_induction_results.txt` |
+| `python3 mod4_reduction.py 22 20` | 1 min 32 s | identical to `mod4_reduction_results.txt` |
 
-The lines for n = 24 of `three_path_parity_results.txt` and the lines for n = 16 to 22 of
-`mod4_induction_results.txt` have not been reproduced after the copy; they rest on the runs
-of 2026-12-02 alone.
+All three recorded outputs are thus reproduced in full. The re-runs were made by the same
+programs on the same kind of machine; they are a check of reproducibility, not an independent
+implementation.
 
 ## Files
 
