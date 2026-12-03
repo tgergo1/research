@@ -17,8 +17,7 @@ all x, y of different colours, and G has at least six Hamiltonian cycles. No pla
 folder `lean/rounds/Rounds` (`PathParity.lean`, `Reduction.lean`, `Bridge.lean`, `Lemma9b.lean`,
 `Mod4.lean`, `Consequences.lean`, `Cuts.lean`, `Prop6.lean`, `Prop6b.lean`; main theorems
 `three_path_parity`, `ham_mod4`, `pairs_parity`), Lean 4 with Mathlib, no `sorry`, axioms
-`propext`, `Classical.choice`, `Quot.sound`. The paper cites commit `db0600d`, which is on the
-branch of pull request 2 of that repository and not on its main branch yet. The research note
+`propext`, `Classical.choice`, `Quot.sound`. The paper cites commit `27c0831` of the main branch. The research note
 behind the paper is `papers/three-path-parity.md` there, and the programs of the computations
 are in `experiments/`.
 
@@ -33,5 +32,4 @@ are in `experiments/`.
 - Corollary 8 uses Corollary 7.2 of OpenAI's preprint on Barnette's conjecture only as a
   hypothesis. That preprint has not been checked here beyond its statement.
 - A person should read the three Lean statements in Appendix A against the theorems.
-- Merge the Lean branch, then replace the commit in Section 9 by a commit of the main branch.
 - Choose a journal and adapt the format (the draft uses the plain article class).
