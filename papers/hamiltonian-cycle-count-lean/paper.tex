@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyvrb}
+\usepackage{newunicodechar}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+
+% Unicode used in the Lean excerpts
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Ψ}{\ensuremath{\Psi}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{⌈}{\ensuremath{\lceil}}
+\newunicodechar{⌉}{\ensuremath{\rceil}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\loc}{\operatorname{loc}}
+
+
+\title{A machine-checked subexponential algorithm\\ for counting Hamiltonian cycles}
+\author{Gergely Varhelyi-Toth}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a Lean~4 proof, with no gaps, that one deterministic algorithm computes the number of
+Hamiltonian cycles of every directed graph on $n$ vertices with in- and out-degrees at most
+$\Delta$ within $2^{C\Delta n/\sqrt{\log n}}\cdot\tau$ operations. Here $\tau$ is the cost of one
+lookup in the tables of a network that the algorithm queries. The proof rests on the Lean
+development that accompanies the paper ``A $2^{o(n)}$ time algorithm for 3-SAT'' (Claude,
+Anthropic, 2026). From that development we use only two theorems: its grouping lemma for tensor
+networks with integer tables, and its recursive algorithm for cliques. We add three things.
+The first is a cancellation over cycle covers that leaves exactly the covers by a single cycle.
+The second is an elementary lemma that splits the sign of a permutation into one factor per
+cluster of vertices and one factor per pair of clusters, each pair needing only $g$ parity bits
+from each side. The third is a network built from these whose value is the number of
+Hamiltonian cycles. The statement itself is not new: Wu and Wang derived it, for sparse graphs,
+from a theorem of a different preprint. What is new is the derivation from a formalised
+foundation, and the fact that the whole chain, from the cancellation to the final operation
+bound, is checked by Lean's kernel. The development uses only the axioms \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. In the same development we also formalise
+Ryjáček's local completion for claw-free graphs, a sign-refined form of Smith's theorem for
+cubic graphs, and several consequences of the two Anthropic papers for Hamiltonian cycles.
+\end{abstract}
+
+\section{Introduction}
+
+Counting Hamiltonian cycles exactly is \#P-hard. The classical algorithms take time $2^n$ up to
+polynomial factors: dynamic programming over subsets~\cite{held-karp} and inclusion--exclusion
+in polynomial space~\cite{karp-ie}. For deciding Hamiltonicity of undirected graphs, randomised
+algebraic methods are faster~\cite{bjorklund}, and parity arguments of the Cut\&Count kind are
+standard~\cite{cut-and-count}. Under the Exponential Time Hypothesis (ETH)~\cite{impagliazzo-paturi},
+no $2^{o(n)}$ algorithm would exist for Hamiltonicity of sparse graphs.
+
+In 2026 Anthropic published a paper by Claude, ``A $2^{o(n)}$ time algorithm for 3-SAT''~\cite{claude-eth},
+together with a Lean~4 development that proves its main theorem on Mathlib's Turing machines.
+The main theorem is a deterministic algorithm that counts the satisfying assignments of
+$k$-CNF formulas, and it refutes ETH. The core of the paper is not about formulas. It is a
+\emph{grouping lemma} that evaluates tensor networks with integer tables, together with a
+recursive algorithm for \emph{cliques}. A network on $g$ nodes is a sum over all choices of one
+setting per node of a product of node tables and pairwise tables.
+Section~\ref{sec:eth} recalls the definitions.
+
+This paper shows that the number of Hamiltonian cycles is the value of such a network. Its
+nodes are clusters of consecutive vertices, and the pairwise interface is small. We prove this,
+and the resulting running time, in Lean on top of the Anthropic development.
+
+\begin{theorem}[\lean{Rounds.TheoremF.count\_ham\_cycles}]\label{thm:main}
+There are a query machine $M$ whose steps are polynomial-time and constants $C, n_0$ with the
+following property. Let $n\ge n_0$, let $\Delta\ge1$ and $\tau\ge1$, and let $A$ be the arc set of
+a directed graph on $\{0,\dots,n-1\}$ whose in- and out-degrees are at most $\Delta$. Fix a root
+$r$. Then, for a level $\ell$ and a clustering chosen in the proof, $M$ outputs the number of
+permutations $\sigma$ with $(v,\sigma(v))\in A$ for all $v$ and with all vertices in one cycle.
+It does so within
+\[
+  T \;\le\; 2^{\,C\Delta n/\sqrt{\log_2 n}}\cdot \tau
+\]
+operations, where every query to the tables of the network of Section~\ref{sec:network} costs
+$\tau$ operations.
+\end{theorem}
+
+The permutations counted are exactly the directed Hamiltonian cycles. An undirected graph is
+read as having both arcs for every edge, and then the count is twice the number of Hamiltonian
+cycles when $n\ge3$. That last identity is not formalised.
+
+\paragraph{What is and is not new.}
+The statement is not new. Wu and Wang~\cite{wu-wang} count the directed Hamilton cycles of a
+graph with $n$ vertices and $m$ arcs in time $2^{O(s/\sqrt{\log s})}$, where
+$s=n(1+\log(1+m/n))$. They assume Theorem~D.1 of OpenAI's preprint ``The Exponential Time
+Hypothesis is False''~\cite{openai-eth}, a theorem on tensor networks with ring entries. Their
+encoding uses the same cancellation as our Lemma~\ref{lem:cancel}, which they attribute to
+Staples~\cite{staples}. Our contributions are these:
+\begin{enumerate}
+\item A derivation of the same kind of bound from the Anthropic development, whose proofs are
+  machine-checked, instead of from an unverified hypothesis.
+\item Lemma~\ref{lem:split}, an elementary identity for the number of inversions of a
+  permutation over interval clusters. It is what makes the cancellation fit the interface of
+  the grouping lemma: each pair of clusters needs only $g$ parity bits from each side. We did
+  not find it stated in this form. It is close in spirit to the parity bookkeeping of fermionic
+  tensor networks.
+\item A complete Lean proof. It covers the cancellation, the split, the network and its value,
+  the size parameters, the composition with the grouping lemma and the clique algorithm, the
+  choice of level, and the arithmetic that turns the explicit bound into
+  $2^{C\Delta n/\sqrt{\log n}}$.
+\end{enumerate}
+As far as we know, no running-time bound below $2^{n}$ for exactly counting Hamiltonian cycles
+has been machine-checked before.
+
+\paragraph{Caveats.}
+We state these up front because they bound what the theorem says.
+\begin{itemize}
+\item \emph{The foundation is unreviewed mathematics.} The Anthropic development builds, and on
+  our side passes two independent kernels (Lean's and \texttt{nanoda}) with the three standard
+  axioms. The mathematics of the ETH paper has, to our knowledge, not been checked by a person.
+  We use its theorems as Lean statements, and we read those statements against the paper. A
+  reader has to do the same for the statements we import (Section~\ref{sec:trust}).
+\item \emph{The tables are an oracle.} The bound counts the machine's own steps plus $\tau$ for
+  each table lookup. This is exactly how the development states its grouping lemma. Each entry
+  of our tables is computable in time polynomial in $n$, which makes the true running time
+  $2^{O(\Delta n/\sqrt{\log n})}$. That computability is not formalised.
+\item \emph{The bound is galactic.} The constant $C$ is explicit in terms of the development's
+  constants, which are not explicit. Like every bound derived from the ETH paper, this one beats
+  brute force only for inputs far larger than anything that can be written down. The result is
+  a statement about growth, not a program to run.
+\item \emph{Bounded degree.} The formal theorem assumes in- and out-degrees at most $\Delta$. A
+  variant without that assumption, for every graph with $O(n)$ edges, is proved on paper in the
+  project notes~\cite{hamrepo} but not formalised.
+\end{itemize}
+
+\paragraph{Organisation.}
+Section~\ref{sec:eth} recalls the parts of the Anthropic development that we use.
+Sections~\ref{sec:cancel}--\ref{sec:network} contain the mathematics: the cancellation, the
+split of the sign, and the network. Section~\ref{sec:cost} composes them with the grouping
+lemma and does the arithmetic. Section~\ref{sec:formal} describes the formal development and
+its trusted base. Section~\ref{sec:other} lists the other results formalised in the same
+project.
+
+\section{What is used from the Anthropic development}\label{sec:eth}
+
+All references are to the folder \texttt{eth/} of \url{https://github.com/anthropics/formal-math}
+at commit \texttt{487d559}, built with Lean~4.33.1 and Mathlib \texttt{0df444a3}.
+
+\begin{definition}[Network; \lean{Eight.SecNetworks.Net}, \lean{Net.Is}]\label{def:net}
+A network on the node set $\{0,\dots,g-1\}$ consists of the following data.
+For each node $a$: a length $P_a$, a set $S_a\subseteq\{0,1\}^{P_a}$ of \emph{settings}, and a
+table $W_a:S_a\to\mathbb{Z}$.
+For each ordered pair $a\ne b$: a table $\Psi_{ab}:S_a\times S_b\to\mathbb{Z}$, a number $c_{ab}$,
+and a function $f_{ab}:S_a\times\{0,1\}^{c_{ab}}\to\mathbb{Z}$.
+Its \emph{value} is
+\[
+  Z=\sum_{z\in\prod_a S_a}\ \prod_a W_a(z_a)\prod_{a<b}\Psi_{ab}(z_a,z_b),
+\]
+and its \emph{total} is $U=\sum_{a\ne b}c_{ab}$. It \emph{is a network with parameters $P,B$}
+(\lean{N.Is P B}) if all of the following hold:
+\begin{itemize}
+\item $P,B\ge1$ and $P_a\le P$;
+\item $\Psi_{ba}(z',z)=\Psi_{ab}(z,z')$ and $c_{ab}=c_{ba}$;
+\item $\Psi_{ab}(z,z')=\sum_{\theta\in\{0,1\}^{c_{ab}}}f_{ab}(z,\theta)f_{ba}(z',\theta)$ (the factorisation);
+\item $\sum_{b\ne a}c_{ab}\le P$ for every $a$;
+\item every value of $W$, $\Psi$ and $f$ is below $2^B$ in absolute value.
+\end{itemize}
+\end{definition}
+
+The algorithms of the development are \emph{query machines} (\lean{QueryMachine}). These are step
+machines that may ask an oracle questions. \lean{M.Within O w a T S b} says the following: on
+input $a$, with oracle $O$ and query costs $w$, the machine halts with output $b$, and its own
+steps plus the costs of its queries are at most $T$, on states of size at most $S$. For a
+network $N$, the oracle \lean{netOracle N} answers membership in $S_a$ and the values of $W$,
+$\Psi$ and $f$, and nothing else.
+
+\begin{theorem}[Lemma~8 of~\cite{claude-eth}; \lean{ExplicitCost.groupingExplicit}]\label{thm:grouping}
+There is a constant $C_1$ with the following property. Let $K\ge2$, $g\ge2$ and
+$0<\zeta=a/b\le1$, and let $N$ be a network on $g$ nodes with parameters $P,B$, total $U$ and
+query cost $\tau\ge1$, in case~(i) of the lemma. Let $E$ be a machine that outputs the value of
+every $(K,L)$-clique with tables below $2^{B'}$ within $\mathcal T$ operations, where
+$L=\lceil (U+2\zeta gP)/K^2\rceil$ and $B'=\lceil 2gP/K\rceil+g^2B$. Then one procedure
+\lean{groupingData E} outputs the value of $N$ within
+\[
+  \bigl(K^g+\mathcal T\cdot 2^{2gP/K}\cdot\tau\bigr)\cdot\bigl(g(P+B)\bigr)^{C_1}
+\]
+operations.
+\end{theorem}
+
+\begin{theorem}[The clique recursion; \lean{CountedInstance.theRecursionMeetsTheHypothesis}]\label{thm:clique}
+There are $x_0$, $C_0\ge1$, numbers $2\le K_0<K_1<\cdots$ with $K_{\ell+1}\le K_\ell^{C_0}$, rates
+$0<e_\ell\le(3x_0+6)/\sqrt{\lg K_\ell}$, and one polynomial-time query machine that, given
+$\ell$, outputs the value of every $(K_\ell,\lambda)$-clique with tables below $2^B$ within
+$2^{e_\ell K_\ell^2\lambda}(K_\ell(\lambda+B))^{C_0K_\ell^2}$ operations.
+\end{theorem}
+
+Here and below $\lg=\log_2$. The two theorems compose with $a=1$, $b=2K$ and $g=3K^8$. We record
+the composition as a statement about all networks, the theorem
+\lean{network\_value\_at\_level} of \lean{NetworkLevel.lean}. Nothing in it is about graphs.
+
+\section{The cancellation}\label{sec:cancel}
+
+Let $V$ be a finite set and $\mathrm{Adj}$ a relation on $V$. A \emph{cycle cover} is a
+permutation $\sigma$ of $V$ with $\mathrm{Adj}(v,\sigma(v))$ for all $v$. Fix a root $r\in V$.
+For a cycle cover $\sigma$ let $\mathcal U(\sigma)$ be the family of sets $U\subseteq V\setminus\{r\}$
+with $\sigma(U)=U$. These are the unions of cycles of $\sigma$ that avoid $r$. If $V$ is linearly
+ordered, write $\inv(\sigma|_U)$ for the number of inversions of $\sigma$ restricted to $U$.
+
+\begin{lemma}[\lean{CycleCount.signed\_sum}, \lean{signed\_sum\_weighted}]\label{lem:cancel}
+\[
+  \sum_{\sigma}\ \sum_{U\in\mathcal U(\sigma)} (-1)^{|U|+\inv(\sigma|_U)}
+  \;=\;\#\{\sigma \text{ cycle cover} : \text{all } v \text{ lie in the cycle of } r\}.
+\]
+More generally, for any weight $w$ on permutations, the left side with the factor $w(\sigma)$
+equals the sum of $w(\sigma)$ over the covers by a single cycle.
+\end{lemma}
+
+\begin{proof}
+A permutation of a set of $u$ elements with $\kappa$ cycles has sign $(-1)^{u-\kappa}$. So the
+summand is $(-1)^{\kappa(\sigma,U)}$, where $\kappa(\sigma,U)$ is the number of cycles of $\sigma$
+inside $U$. If some $w$ is not in the cycle of $r$, then $U\mapsto U\mathbin{\triangle}O_w$,
+where $O_w$ is the orbit of $w$, is a fixed-point-free involution on $\mathcal U(\sigma)$ that
+changes $\kappa$ by one. So the inner sum vanishes. Otherwise $\mathcal U(\sigma)=\{\emptyset\}$
+and the inner sum is~$1$.
+\end{proof}
+
+In Lean, the sign of a permutation of a finite linear order is $(-1)^{\#\text{inversions}}$
+(\lean{sign\_eq\_inv}). We prove this from Mathlib's \lean{Perm.sign} by the uniqueness of the
+sign homomorphism. The restriction is \lean{Perm.ofSubtype} of \lean{subtypePerm}, and the
+involution argument is \lean{Finset.sum\_involution}.
+
+\section{The sign splits between clusters}\label{sec:split}
+
+Let $V$ be linearly ordered and $\cl:V\to\{0,\dots,g-1\}$ monotone. Its fibres, the
+\emph{clusters}, are intervals. For a set $D$ of arcs $(i,j)$ (tail $i$, head $j$) put
+\begin{align*}
+  N_D(a,c)  &= \#\{(i,j)\in D:\cl(i)=a,\ \cl(j)=c\},\\
+  \inv(D)   &= \#\{((i,j),(i',j'))\in D^2: i<i',\ j'<j\},\\
+  \loc_D(a) &= \#\{\text{inversions with both heads in cluster } a\}\\
+            &\quad+\#\{((i,j),(i',j'))\in D^2: i<i',\ \cl(i)=\cl(i')=a,\ \cl(j')<\cl(j)\}.
+\end{align*}
+
+\begin{lemma}[\lean{CycleCount.inv\_split}]\label{lem:split}
+For every finite set of arcs $D$,
+\[
+  \inv(D)=\sum_a \loc_D(a)+\sum_{a<b}\ \sum_{c>d} N_D(a,c)\,N_D(b,d).
+\]
+\end{lemma}
+
+\begin{proof}
+Take an inversion: tails $i<i'$ and heads $j'<j$. If both heads lie in one cluster, it is
+counted in the first part of $\loc$ and nowhere else. Otherwise $\cl(j')<\cl(j)$, because
+clusters are intervals. If both tails then lie in one cluster, it is counted in the second part
+of $\loc$. Otherwise $\cl(i)<\cl(i')$, and it is counted exactly once in
+$N_D(\cl i,\cl j)\,N_D(\cl i',\cl j')$. Conversely, every pair counted on the right is an
+inversion, because $\cl$ is monotone.
+\end{proof}
+
+What matters is who can compute what. $\loc_D(a)$ depends only on the arcs of $D$ with an end
+in cluster~$a$. Modulo~2, the cross term of a pair $a<b$ is a function of the parity vectors
+$(N_D(a,c)\bmod 2)_c$ and $(N_D(b,d)\bmod2)_d$, which are $g$ bits from each side. Applied to
+$D=\{(v,\sigma v):v\in U\}$, Lemmas~\ref{lem:cancel} and~\ref{lem:split} give
+\begin{equation}\label{eq:clusters}
+\#\{\text{single-cycle covers}\}=\sum_\sigma\sum_{U\in\mathcal U(\sigma)}
+(-1)^{|U|+\sum_a\loc_D(a)+\sum_{a<b}\sum_{c>d}N_D(a,c)N_D(b,d)}
+\end{equation}
+(\lean{CycleCount.signed\_sum\_clusters}).
+
+\section{The Hamiltonian network}\label{sec:network}
+
+Let $A\subseteq\{0,\dots,n-1\}^2$ be the arc set, $r$ the root, and $\cl$ monotone with $g$ clusters.
+We define a network $\mathcal N=\lean{hamNet cl A r}$ on $g$ nodes as follows.
+
+\paragraph{Settings.}
+Node $a$ holds one bit $\mathrm{use}(e)$ for every arc $e\in A$ with an end in cluster $a$, and
+one bit $\mathrm{fl}(v)$ (``$v\in U$'') for every vertex $v$ of cluster $a$. A setting is the
+concatenation of these bits in a fixed order. So $P_a=|T_a|+|V_a|$, where $T_a$ is the set of
+arcs with an end in $a$ and $V_a$ is cluster $a$, and $S_a=\{0,1\}^{P_a}$.
+
+\paragraph{Node tables.}
+$W_a(z_a)=0$ unless the setting is \emph{locally valid}, which means three things. Every
+$v\in V_a$ has exactly one used arc out and exactly one used arc in. Used arcs with both ends in
+$a$ join vertices with equal flavour. If $r\in V_a$, then $\mathrm{fl}(r)=0$. Otherwise
+\[
+  W_a(z_a)=(-1)^{\#\{v\in V_a:\mathrm{fl}(v)=1\}+\loc_{D_a}(a)},
+\]
+where $D_a$ is the set of used arcs with an end in $a$ whose end in $a$ has flavour~1.
+
+\paragraph{Pair tables.}
+For $a<b$ let $E_{ab}$ be the list of arcs between the two clusters. Each side has a
+\emph{view} of these arcs: for every $e\in E_{ab}$, the bits ``used'' and ``used, with its end
+here of flavour~1''. Put
+\[
+  \Psi_{ab}(z_a,z_b)=[\text{the two views agree}]\cdot(-1)^{\sum_{c>d}(N_{D_a}(a,c)\bmod2)\,N_{D_b}(b,d)},
+  \qquad c_{ab}=2|E_{ab}|+g.
+\]
+Node $a$ factors $\Psi_{ab}$ by sending its view and its $g$ parities. Concretely,
+$f_{ab}(z_a,\theta)=[\theta=\text{view}_a\cdot\text{parities}_a]$. The function $f_{ba}(z_b,\theta)$
+checks that the first $2|E_{ab}|$ bits of $\theta$ are $b$'s view, and multiplies by the sign
+computed from the remaining $g$ bits and $b$'s counts. All values are $0$ or $\pm1$, so $B=1$.
+
+\begin{lemma}[\lean{hamNet\_is}, \lean{hamNet\_value}, \lean{hamNet\_U}, \lean{hamNet\_is\_deg}]\label{lem:network}
+$\mathcal N$ is a network with $B=1$, and if $\cl$ is monotone, its value is the number of
+single-cycle covers of $A$. Its total satisfies $U\le4|A|+g^3$. If all degrees are at most
+$\Delta$ and all clusters have at most $s$ vertices, it is a network with
+$P=(6\Delta+1)s+g^2+1$.
+\end{lemma}
+
+\begin{proof}[Proof of the value]
+Compare the value with~\eqref{eq:clusters} through a bijection between the nonzero terms
+(\lean{Finset.sum\_bij\_ne\_zero}). A pair $(\sigma,U)$ is sent to the settings
+$z_a=\mathrm{enc}_a\bigl(e\mapsto[\sigma(e_1)=e_2],\ v\mapsto[v\in U]\bigr)$. These are locally
+valid (\lean{valid\_zOf}), and the views agree (\lean{view\_zOf}) because $U$ is
+$\sigma$-invariant. Moreover $D_a$ is exactly the set of arcs of $\{(v,\sigma v):v\in U\}$ with an
+end in~$a$ (\lean{D\_zOf}). By the locality of $\loc$ and $N$, the product of the tables is the
+summand of~\eqref{eq:clusters} (\lean{prod\_zOf}); the reduction modulo~2 is harmless inside a
+power of $-1$.
+
+Conversely (\lean{exists\_of\_valid}), take settings with a nonzero product. Then all nodes are
+locally valid and all pairs agree. Reading every arc's bit at its tail's node defines a
+successor function $s$. It is injective because in-degrees are one, so it is a permutation
+$\sigma$. The flavours define a $\sigma$-invariant $U$ avoiding $r$, and the settings are those of
+$(\sigma,U)$. Injectivity of the encoding is \lean{zOf\_inj}.
+\end{proof}
+
+For the sizes, each arc between two clusters is counted from both ends with two bits, which
+gives $4|A|$, and the parities add $g$ per ordered pair, fewer than $g^3$ in all. The bound
+$\sum_{b\ne a}|E_{ab}|\le|T_a|$ is \lean{sum\_length\_El}. For an undirected graph with $m$
+edges, $|A|=2m$ and $U\le 8m+g^3$.
+
+\section{The cost}\label{sec:cost}
+
+\paragraph{Explicit form.}
+Lemma~\ref{lem:network} and the composition of Theorems~\ref{thm:grouping}
+and~\ref{thm:clique} give \lean{count\_at\_level}. For every level $\ell$, every graph as in
+Theorem~\ref{thm:main} and every monotone $\cl$ with at most $s$ vertices per cluster, the
+number of single-cycle covers is output within
+\[
+  \Bigl(K^g+\bigl\lceil 2^{e K^2L}(K(L+B'))^{C_0K^2}\bigr\rceil\,2^{2gP/K}\,\tau\Bigr)\bigl(g(P+1)\bigr)^{C_1}
+\]
+operations. Here $K=K_\ell$, $e=e_\ell$, $g=3K^8$, $P=(6\Delta+1)s+g^2+1$,
+$L=\lceil (U+gP/K)/K^2\rceil$, $B'=\lceil2gP/K\rceil+g^2$ and $U\le4|A|+g^3$. Clusters that are
+intervals of at most $\lceil n/g\rceil$ vertices exist (\lean{exists\_blocks}).
+
+\paragraph{The level.}
+Let $n\ge K_0^{25}$ and take the largest $\ell$ with $K_\ell^{25}\le n$
+(\lean{Nat.findGreatest}). Since $K_\ell\ge\ell+2$, this $\ell$ is at most $n$, and
+$n<K_{\ell+1}^{25}\le K^{25C_0}$. With $D=\Delta n$ this gives $g\le n$, $gs\le2n$, $g^2\le n$ and
+$g^3\le14n$, hence $gP\le29D$ and $U\le18D$.
+
+\paragraph{The arithmetic (\lean{CountArith.arith}).}
+Put $R=D/\sqrt{\lg n}$. Three facts carry the estimate, and they use only $\lg x\le x$ and
+$\sqrt x\le x$ for $x\ge1$:
+\begin{itemize}
+\item $\lg n\le25C_0\lg K\le25C_0K$;
+\item $D/\sqrt{\lg K}\le5C_0R$;
+\item $D/K\le25C_0R$, and therefore $\Delta K^j\le25C_0R$ for $j\le24$.
+\end{itemize}
+Every factor is then bounded by a power of two whose exponent is a multiple of $R$:
+\begin{itemize}
+\item $K^g\le2^{gK}$ with $gK=3K^9$;
+\item $2^{eK^2L}$, using $K^2L\le48D$ and $e\le E/\sqrt{\lg K}$ with $E=3x_0+6$;
+\item $(K(L+B'))^{C_0K^2}\le2^{(7+2\Delta+50C_0K)C_0K^2}$, since $K(L+B')\le108D^2$ and
+  $D\le2^{\Delta+25C_0K}$;
+\item $2^{2gP/K}\le2^{58D/K}$;
+\item $(g(P+1))^{C_1}\le2^{(5+\Delta+25C_0K)C_1}$.
+\end{itemize}
+Adding up gives Theorem~\ref{thm:main} with
+\[
+  C=75C_0+240EC_0+25C_0^2(9+50C_0)+1450C_0+25C_0C_1(6+25C_0)+2,\qquad n_0=K_0^{25}.
+\]
+The route, three facts and seven steps, was worked out on paper and checked numerically on
+69{,}120 parameter cases before the formal proof. The constants above are those of the formal
+proof.
+
+\section{The formal development}\label{sec:formal}
+
+The code is in the repository~\cite{hamrepo}, folders \texttt{lean/rounds} (Lean~4.33.1,
+Mathlib \texttt{0df444a3}, requiring \texttt{eth/} of formal-math at \texttt{487d559}) and
+\texttt{lean/rounds-vp} (the same, requiring \texttt{vp-vnp/}). The two formal-math packages
+cannot share a Lake workspace, because both define modules named \lean{Solution},
+\lean{Challenge} and \lean{Paper.*}. Table~\ref{tab:files} lists the files of the Hamiltonian
+count.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+File & Lines & Content \\
+\midrule
+\texttt{Rounds/CycleCount.lean} & 482 & sign = parity of inversions; Lemma~\ref{lem:cancel}; Lemma~\ref{lem:split}; equation~\eqref{eq:clusters} \\
+\texttt{NetworkLevel.lean} & 105 & Theorems~\ref{thm:grouping} and~\ref{thm:clique} composed, for every network \\
+\texttt{HamNetwork.lean} & 752 & the network, Lemma~\ref{lem:network} \\
+\texttt{Rounds/CountArith.lean} & 290 & the arithmetic, with no machines and no graphs \\
+\texttt{TheoremF.lean} & 232 & clusters, the explicit bound, the level, Theorem~\ref{thm:main} \\
+\bottomrule
+\end{tabularx}
+\caption{The files of the formal proof of Theorem~\ref{thm:main} (about 1{,}860 lines).}
+\label{tab:files}
+\end{table}
+
+\paragraph{Axioms.}
+Every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, as
+\lean{\#print axioms} reports. No file contains \lean{sorry}.
+
+\paragraph{Building.}
+\lean{lake build NetworkLevel} compiles the needed part of the ETH development, about
+1{,}050 modules. On a four-core cloud machine this takes about 45 minutes from scratch, and a
+few minutes after that.
+
+\paragraph{Design choices.}
+Settings must be lists of booleans. We encode a node's bits by \lean{List.map} over fixed lists
+of arcs and vertices, and decode them by \lean{getD} at \lean{idxOf}. The two lemmas
+\lean{useOf\_enc} and \lean{enc\_dec} are all that the rest of the proof uses of the encoding. The
+tables are noncomputable functions. This costs nothing, since the grouping lemma takes them as
+an oracle. Decidability instances from \lean{open Classical} and from \lean{Fintype} differ
+inside \lean{Finset.filter}. The one place where this mattered is closed by \lean{convert rfl}.
+
+\subsection{The trusted base}\label{sec:trust}
+
+Our theorem is about objects defined in the ETH development: \lean{QueryMachine},
+\lean{Within}, \lean{netOracle}, \lean{groupingData}, \lean{groupingInput} and
+\lean{PolyTimeSteps}. A reader who wants to know what Theorem~\ref{thm:main} says must read
+these definitions, and the statement of \lean{count\_ham\_cycles} in Appendix~\ref{app:statement}.
+These are not the two headline theorems of the ETH development that its own trusted statement
+file \lean{MainResults.lean} fixes. They are internal statements, documented in
+\lean{eth/proof/PaperIndex.lean}, and the index notes where the Lean forms differ from the
+printed ones. On our side the whole development built, and its two headline theorems passed
+both Lean's kernel and \texttt{nanoda}. For our own theorems we have run Lean's kernel only.
+
+\section{Other results in the same development}\label{sec:other}
+
+The same Lean projects formalise, without \lean{sorry} and with the standard axioms only:
+\begin{itemize}
+\item \textbf{Ryjáček's local completion}~\cite{ryjacek}. In a claw-free graph, making the
+  connected neighbourhood of a vertex a clique does not change Hamiltonicity
+  (\lean{isHamiltonian\_localCompletion\_iff}).
+\item \textbf{A signed Smith theorem.} Fix a rotation system of a cubic graph. For a Hamiltonian
+  cycle, count the vertices where the third edge leaves on the left. Then every edge lies on an
+  even number of Hamiltonian cycles with an even count, and on an even number with an odd count.
+  This refines Smith's theorem~\cite{tutte-1946,thomason}, which also follows
+  (\lean{even\_card\_left\_even}, \lean{even\_card\_left\_odd}, \lean{smith\_of\_regular}).
+\item \textbf{Parity of Hamiltonian cycles as a CNF.} A 3-CNF with $O(n)$ variables whose number
+  of models is congruent modulo 2 to the number of Hamiltonian cycles through prescribed edges.
+  With the main theorem of~\cite{claude-eth}, one machine finds a second Hamiltonian cycle of a
+  cubic graph with $\lceil\log_2(n-2)\rceil+n$ such counts (\lean{Unconditional.theoremA}).
+\item \textbf{A projection to the Hamiltonian cycle polynomial.} From the circuit lower bound
+  of~\cite{claude-vpvnp}, the polynomial counting Hamiltonian cycles of $K_{4m}$ through one edge
+  needs more than $m^{c(\log m)^{1/3}}$ gates over every field
+  (\lean{UnconditionalVP.lower\_bound\_T}).
+\end{itemize}
+
+\section{Limitations and further work}
+
+Four items remain unformalised.
+\begin{itemize}
+\item Procedures that compute the tables of $\mathcal N$ in polynomial time, in the
+  development's machine model. With them the bound would hold with $\tau$ polynomial in $n$.
+\item The degree-free version: guess the profile of arcs between clusters, and name the used
+  arcs by subset rank. This gives time $2^{O(s/\sqrt{\log n})}$ with $s=n(1+\log(1+m/n))$, the
+  bound of~\cite{wu-wang}.
+\item The identity ``single-cycle covers $=2\times$ Hamiltonian cycles'' for undirected graphs,
+  connected to Mathlib's \lean{SimpleGraph.Walk.IsHamiltonianCycle}.
+\item The running time of the second-cycle search as one composed machine.
+\end{itemize}
+Dense graphs remain open by this route, as they do in~\cite{wu-wang}.
+
+\section*{Acknowledgements}
+The mathematics and the Lean proofs were developed in collaboration with Claude (Anthropic),
+which also drafted this paper. The ETH development by Claude (Anthropic) is the foundation of
+the result.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{The formal statement}\label{app:statement}
+
+\begin{Verbatim}[fontsize=\small]
+theorem count_ham_cycles :
+  ∃ (x₀ : ℕ) (M : QueryMachine TableQuery ℤ
+        (List Unit × List Unit × List Unit) ℤ),
+    M.PolyTimeSteps ∧ ∃ C n₀ : ℕ,
+    ∀ (n Δ : ℕ) (A : Finset (Fin n × Fin n)) (r : Fin n) (τ : ℕ),
+      n₀ ≤ n → 1 ≤ Δ →
+      (∀ v, (A.filter fun e => e.1 = v).card ≤ Δ) →
+      (∀ v, (A.filter fun e => e.2 = v).card ≤ Δ) → 1 ≤ τ →
+      ∃ (l : ℕ) (cl : Fin n → Fin (3 * Levels.Gen.K x₀ l ^ 8))
+        (P T S : ℕ),
+        (groupingData M (fun x => (unary l, x.2.1, x.2.2))).Within
+          (netOracle (hamNet cl A r)) (fun _ => τ)
+          (groupingInput 1 (2 * Levels.Gen.K x₀ l)
+             (Levels.Gen.K x₀ l) (hamNet cl A r) P 1) T S
+          ((univ.filter fun σ : Perm (Fin n) =>
+              (∀ v, (v, σ v) ∈ A) ∧ ∀ v, σ.SameCycle r v).card : ℤ) ∧
+        (T : ℝ) ≤ 2 ^ ((C : ℝ) * ((Δ : ℝ) * n) / √(Real.logb 2 n)) * τ
+\end{Verbatim}
+
+\section{Reproducing the build}
+\begin{Verbatim}[fontsize=\small]
+git clone https://github.com/tgergo1/hamiltonian-cycle-in-polynomial-time
+cd hamiltonian-cycle-in-polynomial-time/lean/rounds
+lake exe cache get          # Mathlib 0df444a3
+lake build                  # Rounds: Lemmas 4, 5, the arithmetic, ...
+lake env lean Axioms.lean   # axioms of the main results
+lake build NetworkLevel     # Lemma 6 and Theorem 1 (builds parts of eth/)
+\end{Verbatim}
+
+\end{document}
