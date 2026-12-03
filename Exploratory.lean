@@ -6,6 +6,7 @@ Authors: Gergely Várhelyi-Tóth
 module
 
 public import Research
+public import Exploratory.HamiltonianCyclesMod4
 
 /-!
 # Exploratory library
