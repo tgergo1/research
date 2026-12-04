@@ -82,7 +82,7 @@ cycles of a cubic bipartite graph modulo 4}
 \keywords{Hamiltonian cycle, cubic bipartite graph, parity, lollipop argument, perfect
 matching, edge colouring, formal verification, Lean}
 
-\date{Draft of 3 December 2026. Not submitted; not reviewed.}
+\date{Preprint of 4 December 2026, Zenodo, \href{https://doi.org/10.5281/zenodo.24824443}{doi:10.5281/zenodo.24824443}. Not submitted to a journal; not peer reviewed.}
 
 \begin{document}
 
@@ -794,6 +794,12 @@ consequences of the Lean theorems without being Lean theorems themselves,
 comparison are given under ``Encoding'' and ``What the formal proofs do not cover'' below,
 and the three main formal statements are printed in \cref{app:statements}.
 
+Separately from this comparison, the author read the written proofs of all results of the
+project (project file \texttt{proof.md}), on which the proofs of this paper are based, during
+about an hour on 3 December 2026, and found no gaps. This check is recorded in
+\texttt{verification.md}; it was not documented with notes for each proof, and it is not an
+independent review. It does not change which statements are recorded as formally verified.
+
 \begin{center}
 \begin{tabularx}{\textwidth}{lX}
 \toprule
@@ -946,18 +952,19 @@ therefore make no claim of novelty; the search is recorded in the project file
 
 \section*{Declaration on the use of artificial intelligence}
 
-This is the declaration for the present draft; it has to be brought up to date by the author
-before any submission. An AI system, Claude (Anthropic), used through the coding agent Claude
-Code on 2 and 3 December 2026, contributed to this work materially. At the author's request
-it proposed the statements after a computation, wrote the proofs, wrote the Lean
-formalisation, wrote and ran the programs of \cref{sec:comp}, carried out the literature
-search, and wrote the first draft of this manuscript. The record of these contributions is
-the project file \texttt{ai-contributions.md}. The Lean proofs pass the automated
-verification of the repository. The author reviewed the correspondence between the formal
-and the informal statements on 3 December 2026, on a written comparison prepared by the AI
-system. The author's own line-by-line check of the written proofs and of the literature
-summary has not been completed for this draft. The author is responsible for the content of
-this paper and for every claim made in it. AI systems are not authors of this work.
+An AI system, Claude (Anthropic), used through the coding agent Claude Code from 2 to
+4 December 2026, contributed to this work materially. At the author's request it proposed
+the statements after a computation, wrote the proofs, wrote the Lean formalisation, wrote and
+ran the programs of \cref{sec:comp}, carried out the literature search, and wrote the drafts
+of this manuscript, including this declaration. The record of these contributions is the
+project file \texttt{ai-contributions.md}. The Lean proofs pass the automated verification of
+the repository. On 3 December 2026 the author reviewed the correspondence between the formal
+and the informal statements, on a written comparison prepared by the AI system, and read the
+written proofs of the project and its other records during about an hour, finding no gaps;
+this check was not documented with notes for each proof (project file
+\texttt{verification.md}). No other person has reviewed this work. The author is responsible
+for the content of this paper and for every claim made in it. AI systems are not authors of
+this work.
 
 \appendix
 \section{The formal statements}\label{app:statements}

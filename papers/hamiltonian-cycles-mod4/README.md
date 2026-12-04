@@ -1,8 +1,8 @@
 # The number of Hamiltonian cycles of a cubic bipartite graph modulo 4
 
 Manuscript draft for the project
-[`projects/hamiltonian-cycles-mod4`](../../projects/hamiltonian-cycles-mod4/). **Draft of
-2026-12-03; not submitted, not reviewed.** Source: [`main.tex`](main.tex), bibliography
+[`projects/hamiltonian-cycles-mod4`](../../projects/hamiltonian-cycles-mod4/). **Preprint
+version of 2026-12-04; not submitted to a journal, not peer reviewed.** Source: [`main.tex`](main.tex), bibliography
 [`references.bib`](references.bib). Build with `make` (latexmk). The PDF built from the present source is
 [`../pdf/hamiltonian-cycles-mod4.pdf`](../pdf/hamiltonian-cycles-mod4.pdf) (`make publish`).
 
@@ -30,11 +30,16 @@ The numbers are those of the PDF built from the present source.
   with an AI system, and which statements are recorded as formally verified under
   [`VERIFICATION.md`](../../VERIFICATION.md) (Theorems 1.1 to 1.3, Lemma 2.1, Corollaries
   4.1 and 4.2, Lemmas 6.2 and 7.1) and which are not. No archived version (DOI) exists yet.
-- The declaration on the use of artificial intelligence describes the present state: the
-  statements, proofs, Lean code, computations, literature search and this draft were produced
-  with an AI system, and the author's own check is not complete. It must be brought up to
-  date before any submission: on 2026-12-03 the author reported that they had checked the
-  written proofs in the project's `proof.md` and found no issues (project `verification.md`).
+- The same section and the declaration on the use of artificial intelligence state the
+  author's check of 2026-12-03 as recorded in the project's `verification.md`: the author read
+  the written proofs of the project (`proof.md`) and its other records during about an hour
+  and found no gaps, without notes for each proof. The declaration states that the
+  statements, proofs, Lean code, computations, literature search and the drafts of this
+  manuscript were produced with an AI system, and that no other person has reviewed the work.
+  Both were brought up to date on 2026-12-04, in preparation for depositing a preprint.
+- The date line gives the DOI 10.5281/zenodo.24824443, which Zenodo reserved for the
+  preprint record on 2026-12-04. When this was written the record was a draft and the DOI did
+  not yet resolve; `metadata.yaml` records a publication only once the record is published.
 - The bibliography contains only entries checked against the source on 2026-12-03. The
   classical sources (Tutte 1946, Thomason 1978, Bosák 1967, Lovász and Plummer 1986, Abreu et
   al. 2008) are named in the text by author and year without entries, because they were seen
@@ -44,9 +49,9 @@ The numbers are those of the PDF built from the present source.
 
 ## To do before submission
 
-1. The update of the verification statement and of the AI declaration after the author's
-   check of the proofs of 2026-12-03 (project `verification.md`), and a check of the proofs
-   as they appear in this manuscript.
+1. A check of the proofs as they appear in this manuscript, with notes for each proof (the
+   check of 2026-12-03 was of the project's `proof.md`). The verification statement and the
+   AI declaration were brought up to date with that check on 2026-12-04.
 2. An assessment by a specialist of whether the three theorems are known.
 3. Check the classical references against the originals and add them to the bibliography;
    look for published versions of the arXiv preprints.

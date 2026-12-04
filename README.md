@@ -32,7 +32,7 @@ public only through this repository: none has been archived with a DOI, posted a
 preprint, submitted, or peer reviewed, and none has been independently reviewed.
 
 1. **The number of Hamiltonian cycles of a cubic bipartite graph modulo 4**:
-   [PDF](papers/pdf/hamiltonian-cycles-mod4.pdf) (draft of 3 December 2026;
+   [PDF](papers/pdf/hamiltonian-cycles-mod4.pdf) (version of 4 December 2026;
    [source and notes](papers/hamiltonian-cycles-mod4/)).
    Its three main theorems and five further results are formally verified in this
    repository; the remaining results are not. The draft makes no claim of novelty, and
