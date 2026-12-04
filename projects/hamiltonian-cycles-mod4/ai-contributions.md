@@ -151,3 +151,20 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | `scripts/verify` (output in the counting project's `verification.md`, "Verification reports", same run). |
 | Known limitations | The researcher gave no notes per proof. The definitions fingerprints add no review of the definitions; they only detect later changes. |
+
+<a id="ai-9"></a>
+## AI-9: update of the manuscript's verification statement and AI declaration
+
+| Field | Value |
+|---|---|
+| Result(s) affected | none (manuscript `papers/hamiltonian-cycles-mod4/` only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-04 |
+| Purpose | At the researcher's request, before they deposit the manuscript as a preprint, bring the section "Formal verification and reproducibility" and the declaration on the use of AI up to date with the researcher's check of 2026-12-03. |
+| Nature of contribution | exposition |
+| Prompts or workflow | The system rewrote the two passages from the record in `verification.md` ("Check of the written proofs, 2026-12-03"), changed the date line to a preprint of 2026-12-04, rebuilt the PDF and updated the paper's README. No statement, proof or status changed. |
+| Human modifications | None recorded. |
+| Verification performed | The manuscript builds (`make`, `make arxiv`); the `Papers` workflow checks that the committed PDF matches the source. |
+| Known limitations | The declaration is written in the author's name by the AI system; it states only what `verification.md` records. |
