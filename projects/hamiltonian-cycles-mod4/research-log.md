@@ -163,3 +163,27 @@ commit history; they are a reconstruction, not a record written on the day.
   declaration, followed by a review of the new statements. (2) A formal statement of R8, or a
   definition of F_≠ and F_= in `results.md` by alternating permutations, for R9. (3) An
   assessment of novelty by a specialist. (4) Conjecture K1.
+
+## 2026-12-04 — Preprint on Zenodo
+
+- **Goal:** record the publication of the manuscript as a preprint.
+- **Work done:** the section "Formal verification and reproducibility" and the declaration on
+  the use of AI of the manuscript were brought up to date with the check of 2026-12-03, and the
+  date line was given the DOI that Zenodo had reserved (pull request 12, merged as `8410c98`).
+  The researcher then published the Zenodo record, preprint, version v1, 4 December 2026,
+  doi:10.5281/zenodo.24824443, licence CC BY 4.0. It contains `hamiltonian-cycles-mod4.pdf`
+  (md5 `d910b17fa1f59d1ea26abf98a1fd1edb`, identical to `papers/pdf/hamiltonian-cycles-mod4.pdf`
+  at `8410c98`) and a source archive of this repository at commit
+  `8410c98d114f640b6dd55d37209646d55e676ee9`, which the record also links as supplementing
+  software. The record was checked at https://zenodo.org/records/24824443 on 2026-12-04 by an
+  AI system (publicly visible, the fields above).
+- **Results:** `publication.state: PREPRINT` with the DOI and a citation for R1 to R16 and K1.
+  No status changed; the preprint states which results are formally verified, as
+  `METHODOLOGY.md`, section 3.3, rule 2 requires. This is not a peer-reviewed publication, and
+  the Zenodo record is not an archival release of the repository in the sense of
+  `PUBLISHING.md`, section 3.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-9`](ai-contributions.md#ai-9),
+  [`ai-contributions.md#ai-10`](ai-contributions.md#ai-10).
+- **Next steps:** as in the previous entry, and a check of the proofs as they appear in the
+  manuscript (paper README, item 1).

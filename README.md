@@ -27,19 +27,21 @@ is not accepted without verification.
 ## Papers
 
 Manuscripts written in this repository, as PDFs built from the committed LaTeX source
-(continuous integration checks that each PDF matches its source). All are drafts that are
-public only through this repository: none has been archived with a DOI, posted as a
-preprint, submitted, or peer reviewed, and none has been independently reviewed.
+(continuous integration checks that each PDF matches its source). None has been submitted to
+a journal, peer reviewed, or independently reviewed.
 
 1. **The number of Hamiltonian cycles of a cubic bipartite graph modulo 4**:
    [PDF](papers/pdf/hamiltonian-cycles-mod4.pdf) (version of 4 December 2026;
    [source and notes](papers/hamiltonian-cycles-mod4/)).
+   Preprint on Zenodo: [doi:10.5281/zenodo.24824443](https://doi.org/10.5281/zenodo.24824443)
+   (version v1, 4 December 2026).
    Its three main theorems and five further results are formally verified in this
    repository; the remaining results are not. The draft makes no claim of novelty, and
    whether its theorems are known has not been assessed by a specialist.
 2. **A machine-checked subexponential algorithm for counting Hamiltonian cycles**:
    [PDF](papers/pdf/hamiltonian-cycle-count-lean.pdf) (draft of December 2026;
-   [source and notes](papers/hamiltonian-cycle-count-lean/)).
+   [source and notes](papers/hamiltonian-cycle-count-lean/)). Public only through this
+   repository.
    Four supporting results are formally verified in this repository. The main theorem
    (stated in a cost model in which computing the network's tables is free) is proved in
    Lean only in an external repository, on top of a formal development accompanying an

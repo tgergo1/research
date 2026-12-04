@@ -33,3 +33,19 @@ keywords:
   - interactive theorem proving
   - AI-assisted mathematics
   - reproducible research
+references:
+  # Preprints of manuscripts written in this repository. These are not DOIs of the
+  # repository itself.
+  - type: generic
+    status: preprint
+    title: "The number of Hamiltonian cycles of a cubic bipartite graph modulo 4"
+    authors:
+      - family-names: "Várhelyi-Tóth"
+        given-names: "Gergely"
+        orcid: "https://orcid.org/0009-0008-5899-6484"
+    publisher:
+      name: "Zenodo"
+    year: 2026
+    version: "v1"
+    doi: "10.5281/zenodo.24824443"
+    url: "https://doi.org/10.5281/zenodo.24824443"

@@ -28,6 +28,10 @@ the results it contains and their statuses. Versions follow the scheme in
   section "Papers" of `README.md`. `make publish` builds them reproducibly (no dates or
   trailer ID), and the `Papers` workflow, now pinned to Ubuntu 24.04, fails when a
   committed PDF differs from the PDF built from the committed source.
+- The manuscript of `hamiltonian-cycles-mod4` was published by the researcher as a preprint on
+  Zenodo (version v1, 2026-12-04, doi:10.5281/zenodo.24824443); its results record
+  `publication.state: PREPRINT`. No result is peer reviewed, and no archival release of this
+  repository has been made.
 - Infrastructure smoke test `Research.Common.InfrastructureCheck` (not a mathematical
   contribution).
 

@@ -168,3 +168,20 @@ identifier is not guessed here. The researcher can add it from the account's rec
 | Human modifications | None recorded. |
 | Verification performed | The manuscript builds (`make`, `make arxiv`); the `Papers` workflow checks that the committed PDF matches the source. |
 | Known limitations | The declaration is written in the author's name by the AI system; it states only what `verification.md` records. |
+
+<a id="ai-10"></a>
+## AI-10: record of the Zenodo preprint
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 to R16, K1 (`publication` only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | not available |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-04 |
+| Purpose | Record the preprint that the researcher published on Zenodo. |
+| Nature of contribution | metadata update; exposition |
+| Prompts or workflow | The researcher reported that the record was published; the system read the public record page, compared the MD5 checksum of its PDF with the committed PDF, and wrote the publication fields, the research log entry and the README entries. |
+| Human modifications | None recorded. |
+| Verification performed | `scripts/verify --metadata-only`; CI on the pull request. |
+| Known limitations | The record page was read through a web-fetching tool, not by a person. |
