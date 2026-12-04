@@ -1,7 +1,8 @@
 # A machine-checked subexponential algorithm for counting Hamiltonian cycles
 
 Paper (draft, December 2026): source [main.tex](main.tex), bibliography
-[references.bib](references.bib). Build with `make` (latexmk); the PDF is not committed.
+[references.bib](references.bib). Build with `make` (latexmk). The PDF built from the present source is
+[`../pdf/hamiltonian-cycle-count-lean.pdf`](../pdf/hamiltonian-cycle-count-lean.pdf) (`make publish`).
 Project: [`projects/hamiltonian-cycle-count`](../../projects/hamiltonian-cycle-count/).
 
 **Result.** A Lean 4 proof, without `sorry` and with only the axioms `propext`,

@@ -1,5 +1,7 @@
 # Compiles the LaTeX paper template, and any manuscript under papers/ that has a
-# Makefile, with TeX Live from the Ubuntu archive, and checks the arXiv source package.
+# Makefile, with TeX Live from the Ubuntu archive, checks the arXiv source package, and
+# checks that every committed PDF in papers/pdf/ is the one built from the committed
+# source.
 
 name: Papers
 
@@ -16,7 +18,9 @@ permissions:
 jobs:
   latex:
     name: Compile manuscripts
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: the committed PDFs are byte-identical only with the
+    # same TeX Live (2023, Ubuntu 24.04 archive).
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,3 +42,21 @@ jobs:
               echo "::endgroup::"
             fi
           done
+      - name: Check that the committed PDFs match their source
+        run: |
+          status=0
+          for pdf in papers/pdf/*.pdf; do
+            [ -e "$pdf" ] || continue
+            name=$(basename "$pdf" .pdf)
+            if [ ! -f "papers/$name/Makefile" ]; then
+              echo "::error file=$pdf::no manuscript source papers/$name/ for this PDF"
+              status=1
+              continue
+            fi
+            make -C "papers/$name" publish
+          done
+          if ! git diff --exit-code --stat -- papers/pdf/; then
+            echo "::error::A committed PDF differs from the PDF built from the committed source. Run 'make publish' in the manuscript's directory (with the TeX Live of Ubuntu 24.04) and commit papers/pdf/."
+            status=1
+          fi
+          exit $status

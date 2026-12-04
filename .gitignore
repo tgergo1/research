@@ -18,6 +18,8 @@
 papers/**/build/
 papers/**/*.pdf
 !papers/**/figures/*.pdf
+# Committed copies of the manuscripts, built with `make publish` (see papers/README.md)
+!papers/pdf/*.pdf
 papers/**/arxiv-submission.tar.gz
 
 # Python

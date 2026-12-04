@@ -24,6 +24,10 @@ the results it contains and their statuses. Versions follow the scheme in
   integration is not yet enabled.
 - Continuous integration for verification, exploratory builds, metadata and the paper
   template.
+- Committed PDFs of the manuscripts in `papers/pdf/`, listed with their status in the
+  section "Papers" of `README.md`. `make publish` builds them reproducibly (no dates or
+  trailer ID), and the `Papers` workflow, now pinned to Ubuntu 24.04, fails when a
+  committed PDF differs from the PDF built from the committed source.
 - Infrastructure smoke test `Research.Common.InfrastructureCheck` (not a mathematical
   contribution).
 

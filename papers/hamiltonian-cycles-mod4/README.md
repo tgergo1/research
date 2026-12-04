@@ -3,7 +3,8 @@
 Manuscript draft for the project
 [`projects/hamiltonian-cycles-mod4`](../../projects/hamiltonian-cycles-mod4/). **Draft of
 2026-12-03; not submitted, not reviewed.** Source: [`main.tex`](main.tex), bibliography
-[`references.bib`](references.bib). Build with `make` (latexmk); the PDF is not committed.
+[`references.bib`](references.bib). Build with `make` (latexmk). The PDF built from the present source is
+[`../pdf/hamiltonian-cycles-mod4.pdf`](../pdf/hamiltonian-cycles-mod4.pdf) (`make publish`).
 
 ## Correspondence with the project
 
