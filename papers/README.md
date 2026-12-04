@@ -2,7 +2,8 @@
 
 Manuscripts derived from this repository, one directory per paper:
 `papers/<short-name>/`. [`template/`](template/) contains a LaTeX template suitable for
-mathematical research articles and arXiv submission.
+mathematical research articles and arXiv submission. The PDFs of the manuscripts listed in
+the top-level [`README.md`](../README.md) are committed in [`pdf/`](pdf/).
 
 ## Starting a manuscript
 
@@ -17,6 +18,18 @@ Requirements: a TeX distribution with `latexmk`, for example TeX Live (Linux:
 `brew install --cask mactex-no-gui`). No proprietary software is needed. The template
 uses only the standard packages `amsart`, `amsmath`, `amssymb`, `amsthm`, `mathtools`,
 `enumitem`, `hyperref` and `cleveref`, all part of TeX Live.
+
+## Committed PDFs
+
+`make publish` builds `main.pdf` and copies it to `papers/pdf/<short-name>.pdf`. Commit
+that file together with any change to the source, and list the manuscript in the section
+"Papers" of the top-level `README.md` with its status. The build omits the PDF's dates and
+trailer ID, so the same source and the same TeX Live give a byte-identical file. The
+`Papers` workflow rebuilds every PDF in `pdf/` with the TeX Live 2023 of Ubuntu 24.04 and
+fails if a committed PDF differs from the one built from the committed source. Build the
+PDF with that TeX Live (for example in an Ubuntu 24.04 container) or let the check show
+the difference; a PDF built with another TeX Live is correct in content but will not be
+byte-identical.
 
 ## Contents of a manuscript
 

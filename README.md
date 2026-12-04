@@ -24,6 +24,34 @@ Artificial intelligence systems are used as research instruments, under the
 conditions in [`AI_POLICY.md`](AI_POLICY.md). They are not authors, and their output
 is not accepted without verification.
 
+## Papers
+
+Manuscripts written in this repository, as PDFs built from the committed LaTeX source
+(continuous integration checks that each PDF matches its source). All are drafts that are
+public only through this repository: none has been archived with a DOI, posted as a
+preprint, submitted, or peer reviewed, and none has been independently reviewed.
+
+1. **The number of Hamiltonian cycles of a cubic bipartite graph modulo 4**:
+   [PDF](papers/pdf/hamiltonian-cycles-mod4.pdf) (draft of 3 December 2026;
+   [source and notes](papers/hamiltonian-cycles-mod4/)).
+   Its three main theorems and five further results are formally verified in this
+   repository; the remaining results are not. The draft makes no claim of novelty, and
+   whether its theorems are known has not been assessed by a specialist.
+2. **A machine-checked subexponential algorithm for counting Hamiltonian cycles**:
+   [PDF](papers/pdf/hamiltonian-cycle-count-lean.pdf) (draft of December 2026;
+   [source and notes](papers/hamiltonian-cycle-count-lean/)).
+   Four supporting results are formally verified in this repository. The main theorem
+   (stated in a cost model in which computing the network's tables is free) is proved in
+   Lean only in an external repository, on top of a formal development accompanying an
+   unreviewed paper that claims to refute the Exponential Time Hypothesis. That claim is
+   not established and the manuscript does not rely on it, but its main theorem is stated
+   in that development's definitions, which no person has reviewed. The running-time
+   statement is not new: Wu and Wang (arXiv:2611.02548, Corollary 1) derive it from a
+   different, unverified hypothesis.
+
+The status of each result is recorded in the corresponding project's `metadata.yaml`;
+the paper directories list what remains before submission.
+
 ## Projects
 
 Research is organized in projects under [`projects/`](projects/), each created from a
@@ -45,8 +73,6 @@ contains an
 infrastructure smoke test
 ([`Research/Common/InfrastructureCheck.lean`](Research/Common/InfrastructureCheck.lean)),
 which is not a mathematical contribution.
-
-Manuscript drafts are in [`papers/`](papers/), one for each project.
 
 ## Methodology and status of results
 
@@ -73,7 +99,7 @@ nothing about novelty or significance.
 | `Exploratory/` | Incomplete formal work; may contain `sorry`; never imported by `Research/` |
 | `projects/` | One directory per research project: problem, background, results, proofs, logs, AI record, verification record |
 | `experiments/` | Conventions for computational experiments |
-| `papers/` | Manuscripts; [`papers/template/`](papers/template/) is a LaTeX template suitable for arXiv |
+| `papers/` | Manuscripts, with their committed PDFs in [`papers/pdf/`](papers/pdf/); [`papers/template/`](papers/template/) is a LaTeX template suitable for arXiv |
 | `templates/` | Templates for projects, conjectures, theorems, proof attempts, log entries, AI contribution records and verification reports |
 | `scripts/` | `verify`, `audit`, `new-project`, `selftest` (see below) |
 | `schemas/` | JSON Schema for project metadata |

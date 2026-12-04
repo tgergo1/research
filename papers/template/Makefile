@@ -2,20 +2,30 @@
 # Copyright (c) 2026 Gergely Várhelyi-Tóth. Licensed under Apache-2.0 (see LICENSING.md).
 #
 #   make          build main.pdf (latexmk, pdfLaTeX + BibTeX)
+#   make publish  copy main.pdf to ../pdf/<directory name>.pdf, the copy that is
+#                 committed and linked from the top-level README
 #   make arxiv    build arxiv-submission.tar.gz and test that it compiles without BibTeX
 #   make clean    remove auxiliary files
 
 MAIN    := main
-LATEXMK := latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+# The PDF omits its dates and trailer ID, so that the same source and TeX Live give a
+# byte-identical file; CI uses this to check that committed PDFs match their source.
+LATEXMK := latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+           -usepretex='\pdfinfoomitdate=1 \pdftrailerid{}'
+PUBLISHED := ../pdf/$(notdir $(CURDIR)).pdf
 ARXIV   := build/arxiv
 CHECK   := build/arxiv-check
 
-.PHONY: all arxiv clean
+.PHONY: all publish arxiv clean
 
 all: $(MAIN).pdf
 
 $(MAIN).pdf: $(MAIN).tex references.bib $(wildcard figures/*)
 	$(LATEXMK) $(MAIN).tex
+
+publish: $(MAIN).pdf
+	mkdir -p $(dir $(PUBLISHED))
+	cp $(MAIN).pdf $(PUBLISHED)
 
 # arXiv does not run BibTeX, so the generated .bbl file is included.
 arxiv: $(MAIN).pdf
