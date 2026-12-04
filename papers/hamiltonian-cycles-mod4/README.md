@@ -37,6 +37,9 @@ The numbers are those of the PDF built from the present source.
   statements, proofs, Lean code, computations, literature search and the drafts of this
   manuscript were produced with an AI system, and that no other person has reviewed the work.
   Both were brought up to date on 2026-12-04, in preparation for depositing a preprint.
+- The date line gives the DOI 10.5281/zenodo.24824443, which Zenodo reserved for the
+  preprint record on 2026-12-04. When this was written the record was a draft and the DOI did
+  not yet resolve; `metadata.yaml` records a publication only once the record is published.
 - The bibliography contains only entries checked against the source on 2026-12-03. The
   classical sources (Tutte 1946, Thomason 1978, Bosák 1967, Lovász and Plummer 1986, Abreu et
   al. 2008) are named in the text by author and year without entries, because they were seen
