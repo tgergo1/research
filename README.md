@@ -34,7 +34,8 @@ a journal, peer reviewed, or independently reviewed.
    [PDF](papers/pdf/hamiltonian-cycles-mod4.pdf) (version of 4 December 2026;
    [source and notes](papers/hamiltonian-cycles-mod4/)).
    Preprint on Zenodo: [doi:10.5281/zenodo.24824443](https://doi.org/10.5281/zenodo.24824443)
-   (version v1, 4 December 2026).
+   (version v1, 4 December 2026; all versions:
+   [doi:10.5281/zenodo.24824442](https://doi.org/10.5281/zenodo.24824442)).
    Its three main theorems and five further results are formally verified in this
    repository; the remaining results are not. The draft makes no claim of novelty, and
    whether its theorems are known has not been assessed by a specialist.
