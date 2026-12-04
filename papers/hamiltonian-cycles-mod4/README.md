@@ -40,8 +40,10 @@ The numbers are those of the PDF built from the present source.
 - The date line gives the DOI 10.5281/zenodo.24824443. The researcher published the PDF
   built from this source at commit `8410c98` as a preprint on Zenodo on 2026-12-04 (version
   v1, [doi:10.5281/zenodo.24824443](https://doi.org/10.5281/zenodo.24824443)), together with
-  a source archive of the repository at that commit. A later change to the source makes the
-  PDF in this directory differ from version v1 on Zenodo.
+  a source archive of the repository at that commit. The DOI of all versions of the record
+  (Zenodo's concept DOI) is 10.5281/zenodo.24824442. A later change to the source makes the
+  PDF in this directory differ from version v1 on Zenodo; cite the version DOI when the exact
+  content matters.
 - The bibliography contains only entries checked against the source on 2026-12-03. The
   classical sources (Tutte 1946, Thomason 1978, Bosák 1967, Lovász and Plummer 1986, Abreu et
   al. 2008) are named in the text by author and year without entries, because they were seen

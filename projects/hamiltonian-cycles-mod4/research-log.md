@@ -176,7 +176,12 @@ commit history; they are a reconstruction, not a record written on the day.
   at `8410c98`) and a source archive of this repository at commit
   `8410c98d114f640b6dd55d37209646d55e676ee9`, which the record also links as supplementing
   software. The record was checked at https://zenodo.org/records/24824443 on 2026-12-04 by an
-  AI system (publicly visible, the fields above).
+  AI system (publicly visible, the fields above). After the researcher edited the record's
+  metadata the same day, its DataCite metadata (updated 2026-12-04T10:43:31Z, state
+  "findable") gave the creator as Gergely Várhelyi-Tóth, affiliation "Independent Researcher",
+  ORCID 0009-0008-5899-6484, with no further contributors, and the concept DOI (all versions)
+  10.5281/zenodo.24824442. The copyright statement of the record reads
+  "© 2026 Gergely Varhelyi-Toth" (without accents).
 - **Results:** `publication.state: PREPRINT` with the DOI and a citation for R1 to R16 and K1.
   No status changed; the preprint states which results are formally verified, as
   `METHODOLOGY.md`, section 3.3, rule 2 requires. This is not a peer-reviewed publication, and
