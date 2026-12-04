@@ -17,6 +17,12 @@
 # notes per proof (verification.md, "Check of the written proofs, 2026-12-03"), so a proof
 # candidate exists for each of them (METHODOLOGY.md, section 3.2): R7, R9, R10, R12, R13, R14
 # and R16 are FORMALIZATION_IN_PROGRESS, as R8 already was.
+#
+# Publication (2026-12-04). The manuscript containing all results R1 to R16 and the open
+# question K1 was published by the researcher as a preprint on Zenodo, version v1,
+# doi:10.5281/zenodo.24824443 (research-log.md, entry of 2026-12-04), so publication.state is
+# PREPRINT for each. The status fields are left unchanged: they keep the stage of the proof
+# and formalization that each result has reached, which the preprint does not change.
 schema_version: 1
 id: hamiltonian-cycles-mod4
 title: "The number of Hamiltonian cycles of a cubic bipartite graph modulo 4"
@@ -121,7 +127,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -183,7 +191,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -229,7 +239,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -279,7 +291,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -353,7 +367,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -419,7 +435,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -460,7 +478,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -493,7 +513,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -531,7 +553,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
       - "ai-contributions.md#ai-3"
@@ -566,7 +590,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -635,7 +661,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -671,7 +699,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -703,7 +733,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -753,7 +785,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -798,7 +832,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -831,7 +867,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-2"
       - "ai-contributions.md#ai-3"
@@ -850,7 +888,9 @@ results:
       state: NOT_REVIEWED
       reviews: []
     publication:
-      state: UNPUBLISHED
+      state: PREPRINT
+      doi: "10.5281/zenodo.24824443"
+      citation: "G. Várhelyi-Tóth, The number of Hamiltonian cycles of a cubic bipartite graph modulo 4, preprint, version v1, Zenodo, 4 December 2026, doi:10.5281/zenodo.24824443"
     ai_contribution_refs:
       - "ai-contributions.md#ai-1"
 open_questions:
