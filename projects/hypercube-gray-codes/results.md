@@ -169,6 +169,9 @@ inversion over the stabilizer types, using R2.
   modulo 2^51 (`proof.md#exactness`). For the exact values, a second program (`fdp.cpp`,
   frontier dynamic programming, non-negative additions with an overflow check, so exact)
   agrees with `count4.c` on every job for n = 4, 5, 6; for n = 7 see below.
+- Burnside check (R6): for n = 4, 5, 6 the fixed-point counts of all elements of B_n,
+  including the order-4 counts of the cyclic kind used here and the order-8 counts of R2,
+  reproduce the known total numbers of orbits exactly (9, 237675, 777739016577752714).
 - n = 7, cross-platform: the 46 counts were computed on an Apple M5 Pro (arm64, Apple clang,
   one thread per job, 2 h 42 min on 6 and later 18 cores); 7 of them (5 of the cyclic and 2 of the Klein
   kind) were recomputed on an x86-64 machine (gcc, AVX-512, OpenMP) with identical results.
@@ -198,3 +201,48 @@ literature we consulted (`background.md`).
 **Remarks.** The next residue, a(7) modulo 16 · 8!, depends on the parity of the number of
 orbits with stabilizer of order 2. The fixed points of a single involution form a quotient
 with 64 vertices, beyond the inclusion–exclusion used for R4.
+
+<a id="r6"></a>
+## Computation R6: orbits of Hamiltonian cycles of Q_6 by stabilizer order
+
+**Statement.** The 777739016577752714 orbits of B_6 on the Hamiltonian cycles of Q_6 have
+stabilizers of order 1, 2, 4, 8, 16 in the following numbers:
+
+| \|Stab\| | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| orbits | 777739009575607980 | 7001923981 | 220165 | 568 | 20 |
+
+**Assumptions.** Correctness of the programs and of the machines that ran them; the value of
+a(6) (OEIS A066037, from Haanpää and Östergård [`HaanpaaOstergard2014`]); Computations R2
+and R4 for n = 6.
+
+**Attribution.** Original to this project (computed here). The total is the known number of
+equivalence classes [`HaanpaaOstergard2014`], OEIS A159344; we did not find the distribution
+by stabilizer order in the literature we consulted (only the abstract of
+[`HaanpaaOstergard2014`] was read).
+
+**Method.** Burnside's lemma (`proof.md#burnside`): |B_6| times the number of orbits is a(6)
+plus the numbers of cycles fixed by the fixed-point-free involutions (as half-turn or as
+reflection, Lemmas Q1 and Q2), by the elements of order 4 (R4's counts of the cyclic kind)
+and by the elements of order 8 (R2). Given the numbers of orbits with stabilizer of order 4,
+8 and 16, the sum over g ≠ 1 determines the number with order 2, and the total then the number
+with order 1. See [`experiments/2026-12-05-order-four/`](experiments/2026-12-05-order-four/)
+(`burnside_n6.txt`).
+
+**Evidence of correctness.**
+- The computed total equals the published 777739016577752714. The total is computed
+  without R4's Klein counts, so this checks a(6), the involution counts, the order-4 counts of
+  the cyclic kind, R2's order-8 counts and the group computations together.
+- The same computation for n = 4 and 5 gives the full distributions found by brute force
+  (1, 3, 3, 2, 0 and 234543, 3024, 90, 16, 2 for orders 1, 2, 4, 8, 16).
+- 13 of the 15 involution counts for n = 6 are exact (`fdp.cpp`); the two others are
+  residues modulo 2^64 from `count4.c`, which agreed with `fdp.cpp` wherever both were run.
+
+**Formal verification.** Not formalized; this is a computational result.
+
+**Dependencies.** Theorem R1, Lemmas Q0 to Q2 (`proof.md#quotients`), Computations R2 and R4
+(n = 6).
+
+**Remarks.** The same method for n = 7 would give the number of orbits with stabilizer of
+order 2, and hence a(7) modulo 16 · 8!, but it needs the cycles fixed by single involutions of
+B_7, which live in quotients with 64 vertices; whether that is feasible was not tested.

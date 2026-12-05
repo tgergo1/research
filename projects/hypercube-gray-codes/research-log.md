@@ -72,3 +72,37 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Next steps:** The researcher's review of the Lean statement correspondence and of
   `proof.md`. The parity of the number of orbits with stabilizer of order 2 (a(7) modulo
   16 · 8!) would need a new method (64-vertex quotients).
+
+## 2026-12-05 — Response to an external review
+
+- **Goal:** The researcher forwarded an external assessment of R1–R5 ("Mathematical
+  correctness and novelty assessment") and asked how to proceed. Its pre-publication list:
+  exactness of the counts computed modulo 2^64; an independent check of R5, preferably by a
+  different algorithm; proofs of the quotient correspondences including the reflection cases;
+  a comparison with Haanpää–Östergård; adopting the sharper Gregor–Merino–Mütze bound in R1;
+  review of the Lean correspondence; contacting researchers; an OEIS submission. The last
+  three are left to the researcher.
+- **Work done:** (1) Exactness: the residues alone determine the number of orbits with
+  |Stab| = 4 modulo 2^51, which suffices for R5 (`proof.md#exactness`); the earlier wording
+  "exact, all below 2^45" was circular and was replaced. A second counter, `fdp.cpp`
+  (frontier dynamic programming, exact with overflow checks), recomputes the counts. (2) The
+  Burnside check (`prep2.py`, `burnside.py`) reproduces the known numbers of orbits for
+  n = 4, 5, 6, the last equal to the 777739016577752714 of Haanpää and Östergård. (3) Proofs of
+  Lemmas Q0–Q3 (`proof.md#quotients`) and a check that signed cycle types are conjugacy
+  classes for n ≤ 7. (4) R1 part 4.
+- **Results:** R1 part 4 (with a quoted lemma). R6: the n = 6 orbits by stabilizer order. The
+  n = 7 recount by `fdp.cpp` is recorded in the experiment README as it completes.
+- **Problems and failed approaches:** The first version of `fdp.cpp` sized its hash tables
+  generously and was killed for memory on the heavier n = 7 jobs in the 15 GB cloud
+  container; compacting the tables helped, but several n = 7 jobs still need more memory,
+  and some need frontiers wider than 16 (128-bit keys). They run on the researcher's
+  computer and take hours each. BSD `xargs` on macOS rejected the original `runfd.sh`.
+- **Statement changes:** R1 gained part 4 (2026-12-05), a sharper divisibility for n ≥ 3 that
+  rests on Lemma 3.2 of Gregor, Merino and Mütze; parts 1–3, which are formalized, are
+  unchanged. Reason: the review recommended adopting the known sharper bound with
+  attribution.
+- **AI involvement:** [`ai-contributions.md#ai-3`](ai-contributions.md#ai-3).
+- **Next steps:** Finish the exact n = 7 recount. The researcher's review of the proofs and of
+  the Lean correspondence; contacting specialists and the OEIS remain the researcher's
+  decision. Whether the involution quotients of Q_7 (64 vertices) are within reach of
+  `fdp.cpp`, which would give a(7) modulo 16 · 8! through R6's method.

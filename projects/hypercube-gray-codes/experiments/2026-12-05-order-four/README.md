@@ -45,8 +45,10 @@ fractions and checks that the result is a non-negative integer.
 - `prep4.py n`: the conjugacy classes, normalizers, centralizers and quotient multigraphs
   (jobs).
 - `count4.c`: the inclusion–exclusion counts, eight subsets at a time in 512-bit vectors,
-  modulo 2^64 (the counts are far below 2^64; the divisibility of W_1 − W_χ by 4 is
-  checked).
+  modulo 2^64 (residues; see "Exactness" below; the divisibility of W_1 − W_χ by 4 modulo
+  2^64 is checked).
+- `fdp.cpp`, `runfd.sh jobs out [P]`: the exact second counter (below).
+- `prep2.py n`, `burnside.py`, `classcheck.py n`: the Burnside check (below).
 - `combine4.py n out ../2026-12-05-symmetric-cycles/result_n<n>.txt`: the formula above.
 - `run4.sh n [P]`: all of it, P jobs at a time; resumable.
 
@@ -90,8 +92,57 @@ Checks:
 
 - The result is an integer, as it must be; the individual contributions have denominators
   up to 92160 and only their sum is integral.
-- The largest count is about 2.3 · 10^13, far below 2^64, so the arithmetic modulo 2^64 is
-  exact.
+- Exactness. `count4.c` works modulo 2^64 (the cyclic counts modulo 2^62 after the division
+  by 4); that the counts are smaller than that is not shown by the computation itself.
+  Corollary R5 does not need it: the residues determine the number of orbits with
+  |Stab| = 4 modulo 2^51 (`../../proof.md#exactness`). The exact values are recomputed with
+  `fdp.cpp` (below).
 - Seven jobs were recomputed in the cloud container (x86-64, gcc, AVX-512, OpenMP): jobs
   000 to 004 (cyclic kind) and 022, 045 (Klein kind). All seven agree with the counts from the
   Mac.
+
+## Second counter: frontier dynamic programming (`fdp.cpp`)
+
+`fdp.cpp` counts the same jobs by a different algorithm: dynamic programming over the edges
+of the quotient multigraph in a vertex order chosen to keep the frontier small (greedy, then
+local search), with states that record the degree of each frontier vertex and the pairing of
+the ends of the open paths, and two counters for the parity of the number of edges of odd
+holonomy. P jobs are turned into Hamiltonian cycles through two added vertices joined by a
+forced edge. All operations are additions of non-negative integers and every addition is
+checked for overflow, so the counts are exact. Frontiers wider than 16 vertices use 128-bit
+keys (`-DWIDE`, chosen automatically by `runfd.sh`).
+
+- n = 4, 5, 6: identical to `count4.c` on every job (prep4 jobs: 10, 16 and 31).
+- n = 7: 15 jobs run in the cloud container (000–006, 009, 011, 012, 014, 018, 021 and
+  others listed in the results section once complete) agree with `count4_n7.txt`; the
+  remaining jobs need more memory and run on the researcher's computer.
+
+## Burnside check (`prep2.py`, `burnside.py`)
+
+Burnside's lemma, with the fixed-point counts of all elements of B_n (`../../proof.md#burnside`),
+gives the total number of orbits, which is known for n ≤ 6 (OEIS A159344; for n = 6 also the
+abstract of Haanpää and Östergård, Math. Comp. 83 (2014) 979–995). This tests the
+correspondences, the conjugacy classes and normalizers, the order-4 counts of the cyclic
+kind and the order-8 counts of R2 together. Given R2 and R4 it also yields the number of
+orbits with stabilizer of order 2, and then of order 1.
+
+`prep2.py n` writes, for each class of fixed-point-free involutions g, a C job (g as the
+half-turn, Lemma Q1 with m = 2) and, when some x ~ g(x), a P job (g as a reflection,
+Lemma Q2; the count is twice the number of cycles). Counts: `inv_n<n>.txt` (fdp.cpp for
+n = 4, 5; for n = 6, 13 jobs by fdp.cpp on the researcher's computer and the two widest,
+`P 1+1+1+1-2+` and `C 1-1-1-1-1-1-`, by count4.c in the container; count4.c agreed with fdp.cpp
+on all n = 5 involution jobs and on the one other n = 6 involution job compared,
+`C 1+1+1-1-2+`). The count4.c values are residues modulo 2^64; the identity holds exactly
+with them. Output: `burnside_n<n>.txt`.
+
+| n | orbits from Burnside | known | orbits with \|Stab\| = 2 | with \|Stab\| = 1 |
+|---|---|---|---|---|
+| 4 | 9 | 9 | 3 | 1 |
+| 5 | 237675 | 237675 | 3024 | 234543 |
+| 6 | 777739016577752714 | 777739016577752714 | 7001923981 | 777739009575607980 |
+
+For n = 4 and 5 the numbers with |Stab| = 2 and 1 equal the brute-force values
+(`../2026-12-05-symmetric-cycles/brute4_output.txt`, `brute5_output.txt`).
+
+`classcheck.py n` checks that each signed cycle type of B_n is a single conjugacy class
+(n = 4 to 7: 20, 36, 65 and 110 types, no mismatch), which `prep4.py` and `prep2.py` assume.

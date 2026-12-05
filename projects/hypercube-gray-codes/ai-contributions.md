@@ -43,3 +43,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | `lake build Research.Projects.HypercubeGrayCodes`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (no findings; axioms `propext`, `Classical.choice`, `Quot.sound`) and `leanchecker` on the module, locally; the full `scripts/verify` runs in CI. The order-4 counts agree with brute force for n = 4 and 5 and with the known a(6) modulo 8; for n = 7 the combination is an integer and 7 of the 46 counts were recomputed on a second machine and compiler with identical results. |
 | Known limitations | The statement correspondence is not reviewed. Non-emptiness of the set of Hamiltonian cycles is proved for n = 7 only (`a_seven_pos`). The formalization does not prove that B_n is the full automorphism group. The counting programs are not formally verified. |
+
+<a id="ai-3"></a>
+## AI-3: response to the external review (exactness, independent checks, proofs, R1 part 4)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R4, R5, R6 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-05 |
+| Purpose | The researcher forwarded an external assessment of R1–R5 and asked how to proceed; the system was asked to work through its pre-publication list, except contacting researchers and submitting to the OEIS, which remain with the researcher. |
+| Nature of contribution | proof, computation, literature check, exposition |
+| Prompts or workflow | The system wrote the proofs of the quotient correspondences (`proof.md#quotients`) and the 2-adic argument (`proof.md#exactness`); wrote a second, exact counter (`fdp.cpp`) and the Burnside check (`prep2.py`, `burnside.py`, `classcheck.py`); added part 4 of R1 from Lemma 3.2 of Gregor, Merino and Mütze after re-reading it; read the abstract of Haanpää and Östergård. Long runs were operated on the researcher's computer through a remote session, as the researcher chose for long runs. |
+| Human modifications | None. |
+| Verification performed | `fdp.cpp` agrees with `count4.c` on every job for n = 4, 5, 6 and on the n = 7 jobs listed in the experiment README; the Burnside check reproduces the published numbers of orbits for n = 4, 5, 6 and the brute-force stabilizer distributions for n = 4, 5; `classcheck.py` for n = 4 to 7. The new proofs have not been checked by the researcher. |
+| Known limitations | Only the abstract of Haanpää and Östergård was read. Two of the 15 n = 6 involution counts used for R6 are residues from `count4.c`. The programs are not formally verified. |

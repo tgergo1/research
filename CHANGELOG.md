@@ -58,4 +58,8 @@ the results it contains and their statuses. Versions follow the scheme in
   n ≤ 7 (R4) and the consequence that 8 · 8! divides a(7) (R5). All five are `EXPLORATORY`.
   R1 has a Lean formalization in `Research.Projects.HypercubeGrayCodes` (stabilizer bound,
   divisibility, 8! ∣ a(7), and 0 < a(7)) whose statement correspondence awaits review
-  (formalization `IN_PROGRESS`).
+  (formalization `IN_PROGRESS`). After an external review: R1 part 4 (the sharper bound
+  from Lemma 3.2 of Gregor, Merino and Mütze, quoted, n ≥ 3); proofs of the quotient
+  correspondences and an argument that R5 needs only the residues computed; a second, exact
+  counter; a Burnside check against the published numbers of orbits for n ≤ 6; and the
+  distribution of the orbits of Q_6 by stabilizer order (R6, `EXPLORATORY`).

@@ -36,14 +36,18 @@ As of 2026-12-05 (statuses in [`metadata.yaml`](metadata.yaml)):
 
 - **Proved (written proof, not yet checked by the researcher):** R1, the stabilizer of a
   Hamiltonian cycle of Q_n has order at most 2^(⌊log₂ n⌋+2); hence 8! divides a(7), sixteen
-  times more than the divisibility by 7!/2 recorded in OEIS A066037.
+  times more than the divisibility by 7!/2 recorded in OEIS A066037. Part 4 adds, from a
+  quoted lemma of Gregor, Merino and Mütze, the sharper bound 2^(⌈log₂ n⌉+1) for n ≥ 3.
 - **Computed:** R2, the numbers of orbits with stabilizer of order 16 and 8 for n = 4 to 7;
   for n = 7 they are 1326 and 4,166,525.
 - **Proved from the computation:** R3, 4 · 8! = 161280 divides a(7).
 - **Formalized, not yet reviewed:** R1 is proved in Lean (`verification.md`); the statement
-  correspondence awaits the researcher's review. R2 to R5 are not formalized.
+  correspondence awaits the researcher's review (parts 1 to 3). R2 to R6 are not formalized.
 - **Computed:** R4, the numbers of orbits with stabilizer of order 4 for n = 4 to 7; for
   n = 7 it is 5,524,199,587,634.
-- **Proved from the computations:** R5, 8 · 8! = 322560 divides a(7).
+- **Proved from the computations:** R5, 8 · 8! = 322560 divides a(7). It needs only the
+  residues modulo 2^64 that were computed (`proof.md#exactness`).
+- **Computed:** R6, the orbits of Q_6 by stabilizer order, from Burnside's lemma, which
+  reproduces the published total 777739016577752714 (and the totals for n = 4, 5).
 - Nothing is reviewed or published. The novelty has not been
   assessed by a specialist; R1 may be folklore (`background.md`).
