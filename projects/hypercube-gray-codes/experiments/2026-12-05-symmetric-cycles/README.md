@@ -68,7 +68,10 @@ argument). It is practical for n ≤ 6.
   testing all 384 automorphisms, and the orbits by stabilizer order. No symmetry argument is
   used.
 - `brute5.c`: all Hamiltonian cycles of Q_5 by plain search (each once), the order of the
-  stabilizer of each by testing all 64 dihedral relabellings; orbits by stabilizer order.
+  stabilizer of each by testing all 64 dihedral relabellings; numbers of cycles by
+  stabilizer order. It takes an optional prefix (0, c1, c2) so that the search can be split
+  into 20 independent runs; `brute5_sum.py` adds up their outputs and converts cycles to
+  orbits (an orbit with stabilizer of order s contains 3840/s cycles).
 - The known values of a(n) for n = 3, …, 6 (OEIS A066037) against the residue that the
   counts predict.
 
@@ -86,7 +89,11 @@ From this directory:
 ./run.sh 7 4                              # about 15 minutes on 4 cores; result_n7.txt
 python3 symcycles.py 6                    # Python implementation, n <= 6 (about 30 s)
 python3 brute4.py                         # output: brute4_output.txt
-gcc -O2 -o brute5 brute5.c && ./brute5    # output: brute5_output.txt
+gcc -O2 -o output/brute5 brute5.c
+for c1 in 1 2 4 8 16; do for j in 0 1 2 3 4; do c2=$((c1 ^ (1 << j)))
+  [ $c2 -ne 0 ] && output/brute5 $c1 $c2 > output/brute5_${c1}_$c2.txt
+done; done                                # 16 non-empty runs; run them in parallel
+python3 brute5_sum.py output/brute5_*.txt # output: brute5_output.txt
 ```
 
 `run.sh` writes the job files and the per-job outputs to `output/`, which is not committed;
@@ -115,6 +122,10 @@ Run date: 2026-12-05.
 - The C and Python implementations agree job by job for n = 4, 5, 6.
 - `brute4.py` gives 1344 cycles, orbits by stabilizer order {1: 1, 2: 3, 4: 3, 8: 2}, 9 orbits
   in total (OEIS A159344: 9).
+- `brute5.c` (20 runs, four at a time, 35 minutes on the shared 4-core machine) gives
+  906,545,760 cycles (= a(5)) in 237,675 orbits (OEIS A159344: 237675); orbits by
+  stabilizer order: 234,543 (order 1), 3,024 (2), 90 (4), 16 (8), 2 (16). The numbers for orders 16 and 8 agree with the table
+  above; the 90 orbits of order 4 agree with the count in `../2026-12-05-order-four`.
 - n = 7: the C8 searches produced 16,284,096 cycles; the D4 searches produced 6,996,472,320
   triples, of which 6,993,295,872 belong to cycles whose rotation part is exactly H
   (874,161,984 cycles with stabilizer exactly ⟨h, σ⟩, counted with the weights of the

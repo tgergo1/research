@@ -1,0 +1,6 @@
+stabiliser order  1: 900645120 cycles, 234543 orbits
+stabiliser order  2: 5806080 cycles, 3024 orbits
+stabiliser order  4: 86400 cycles, 90 orbits
+stabiliser order  8: 7680 cycles, 16 orbits
+stabiliser order 16: 480 cycles, 2 orbits
+total 906545760 cycles, 237675 orbits
