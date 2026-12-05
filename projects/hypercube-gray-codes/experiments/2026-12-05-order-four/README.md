@@ -50,6 +50,9 @@ fractions and checks that the result is a non-negative integer.
 - `combine4.py n out ../2026-12-05-symmetric-cycles/result_n<n>.txt`: the formula above.
 - `run4.sh n [P]`: all of it, P jobs at a time; resumable.
 
+Committed outputs: `count4_n<n>.txt` (the counts F, one line per job) and `result4_n<n>.txt`
+(the output of `combine4.py`) for n = 4 to 7.
+
 ## Validation
 
 | n | #O4 from this method | independent value | a(n)/(\|B_n\|/16) mod 8, predicted | known |
@@ -60,6 +63,35 @@ fractions and checks that the result is a non-negative integer.
 
 (`brute4.py`, `brute5.c`: `../2026-12-05-symmetric-cycles`. a(6) from OEIS A066037.)
 
+## Environment
+
+- n = 4, 5, 6 and the cross-checks for n = 7: gcc 13.3.0, `-O3 -march=native -fopenmp`,
+  Intel Xeon with AVX-512, 4 cores, cloud container; Python 3.13.18.
+- n = 7: Apple M5 Pro (arm64, 18 cores), Apple clang 21.0.0 (`-O3 -march=native`, without
+  OpenMP, so one thread per job), the researcher's computer, run through a remote session;
+  `prep4.py` was run there as well and produced the same 46 jobs (labels and weights) as in
+  the container.
+
 ## Results for n = 7
 
-Running.
+Run date: 2026-12-05. The 46 jobs were run with `./run4.sh 7 6` on the 6 fastest cores from
+12:47 CET and, from 13:22 CET, a second runner took jobs from the end of the list on the
+other 12 cores (each job run exactly once); all were done at 15:29 CET. A job took 30 to 75
+minutes on one core. `combine4.py` on the 46 counts (`count4_n7.txt`, `result4_n7.txt`):
+
+    sum of contributions: 5524205512888
+    orbits with |Stab| = 16: 1326; |Stab| = 8: 4166525 (326191 rotation, 3840334 dihedral)
+    orbits with |Stab| = 4: 5524199587634
+    a(7) / 40320 == 0 (mod 8)
+
+So 8 · 8! divides a(7) (Corollary R5).
+
+Checks:
+
+- The result is an integer, as it must be; the individual contributions have denominators
+  up to 92160 and only their sum is integral.
+- The largest count is about 2.3 · 10^13, far below 2^64, so the arithmetic modulo 2^64 is
+  exact.
+- Seven jobs were recomputed in the cloud container (x86-64, gcc, AVX-512, OpenMP): jobs
+  000 to 004 (cyclic kind) and 022, 045 (Klein kind). All seven agree with the counts from the
+  Mac.

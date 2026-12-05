@@ -1,0 +1,14 @@
+C                                   1+1+2-           64 F =                0  contribution 0
+C                                   1+1-2-           32 F =                4  contribution 1/2
+C                                   1-1-2-           64 F =                0  contribution 0
+C                                     2+2-           32 F =                0  contribution 0
+C                                     2-2-           64 F =                8  contribution 1/2
+P               1+1+1-1-/1+1+1+1-/1+1+1+1-         2/64 F =                8  contribution 1/2
+P                   1+1+1-1-/1+1-2+/1+1-2+         4/64 F =                8  contribution 1
+P                   1+1+1-1-/1+1-2+/1+1-2+         4/64 F =                4  contribution 1/2
+P                   1-1-1-1-/1+1-2+/1+1-2+       24/384 F =                8  contribution 1
+P                   1-1-2+/1+1+1+1-/1+1-2+         4/32 F =                8  contribution 2
+sum of contributions: 6
+orbits with |Stab| = 16: 0; |Stab| = 8: 2 (0 rotation, 2 dihedral)
+orbits with |Stab| = 4: 3
+a(4) / 24 == 0 (mod 8)

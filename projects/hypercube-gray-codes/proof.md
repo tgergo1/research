@@ -68,3 +68,37 @@ first search), or has stabilizer exactly a dihedral group ⟨h, σ⟩ of order 8
 rotates C by N/4 positions and σ is a reflection (the second search). In a dihedral group of
 order 8 whose rotation h has order 4, the four reflections are σ, σh, σh², σh³; since N/4 is
 even, they are all of the same kind as σ (fixing two vertices of C, or fixing two edges).
+
+<a id="proof-of-r5"></a>
+## Proof of Corollary R5
+
+As in the proof of R3, a(7)/8! = Σ_O 2^(4 − s(O)) with s(O) ≤ 4, and modulo 8 only the orbits
+with s(O) ≥ 2 contribute:
+
+    a(7) / 8! ≡ #{O : s(O) = 4} + 2 · #{O : s(O) = 3} + 4 · #{O : s(O) = 2}   (mod 8).
+
+By R2 and R4 these numbers are 1326, 4166525 and 5524199587634, so
+a(7)/8! ≡ 1326 + 8333050 + 22096798350536 ≡ 6 + 2 + 0 ≡ 0 (mod 8): 8 · 8! divides a(7).
+Finally a(7)/2520 = 16 · a(7)/8!, which is divisible by 128. ∎
+
+**The formula behind R4** (the completeness of the count rests on it). Let O_t^X be the number
+of orbits whose stabilizer has order t and, inside the dihedral group of the cycle, type X.
+By R1, a stabilizer of order 4 is either C = ⟨ρ^(N/4)⟩ (ρ the rotation by one position) or
+a Klein group K = {1, ρ^(N/2), τ, τρ^(N/2)} with τ a reflection; a stabilizer of order 8 is
+cyclic (C8) or dihedral (D4); one of order 16 is dihedral (D8). For a subgroup H of B_n
+let F(H) be the number of cycles C with H ≤ Stab(C), with H acting on C in a prescribed way
+(for a Klein group: with a prescribed element as the half-turn). For an orbit with stabilizer
+L, the number of its cycles whose stabilizer contains a given conjugate of H is
+|N(H)| k / |L|, where k is the number of subgroups of L of the same kind conjugate to H.
+Summing F(H) · 4/|N(H)| over the conjugacy classes of H therefore counts every orbit with
+stabilizer L with weight 4 k(L)/|L|, where k(L) is the number of subgroups of L of the given
+kind. For the cyclic kind k = 1 for C4, C8, D4 and D8; for the Klein kind k = 1 for K, 0 for
+C4 and C8, 2 for D4 and 4 for D8. Hence
+
+    O_4 = Σ_[H cyclic] 4 F(H)/|N(H)| + Σ_[K] 4 F(K)/|N(K)| − O_8^(C8)/2 − O_8^(D4)/2
+          − O_16/4 − O_8^(D4) − O_16,
+
+the formula evaluated by `combine4.py` (`experiments/2026-12-05-order-four/README.md`).
+The reflections in K reverse an edge of the cycle: a reflection that fixes a vertex x of C
+is an involution of B_n fixing x, and such an involution fixes at least 2^⌈n/2⌉ > 2 vertices,
+all of them on C, while a reflection of C fixes at most two vertices of C.

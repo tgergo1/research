@@ -54,3 +54,21 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-2`](ai-contributions.md#ai-2).
 - **Next steps:** The researcher's review of the statement correspondence. The n = 7 result
   for a(7) modulo 8 · 8!.
+
+## 2026-12-05 — a(7) modulo 8 · 8!
+
+- **Goal:** The second half of the researcher's request: a(7) modulo 8 · 8!.
+- **Work done:** The n = 7 counts of `experiments/2026-12-05-order-four/` (46 jobs) were run
+  on the researcher's computer (Apple M5 Pro, 18 cores, 2 h 42 min), as the researcher chose
+  for long runs. Two attempts to run them in the cloud container were interrupted by
+  restarts of the container after 5 jobs; those 5 jobs and 2 more were used as a cross-check.
+- **Results:** Computational: R4, 5,524,199,587,634 orbits with stabilizer of order 4 for
+  n = 7 (and 3, 90, 220165 for n = 4, 5, 6). Proved from R2 and R4: R5, 8 · 8! divides a(7).
+- **Problems and failed approaches:** The cloud runs did not survive restarts of the
+  container; the program is resumable, but the long run was moved to the researcher's
+  computer. On that computer the compiler has no OpenMP, so each job ran on one core.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-2`](ai-contributions.md#ai-2).
+- **Next steps:** The researcher's review of the Lean statement correspondence and of
+  `proof.md`. The parity of the number of orbits with stabilizer of order 2 (a(7) modulo
+  16 · 8!) would need a new method (64-vertex quotients).

@@ -117,10 +117,62 @@ results:
     publication:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-1"]
+  - id: R4
+    title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 4 are 3, 90, 220165, 5524199587634"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r4
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-05-order-four and of the compilers and machines that ran them"
+      - "Computation R2"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-05
+        sources:
+          - "OEIS A066037, A159344"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "No counts of Hamiltonian cycles of Q_n by stabilizer order were found. Not a systematic search; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-2"]
+  - id: R5
+    title: "a(7) is divisible by 8 · 8! = 322560"
+    kind: corollary
+    status: EXPLORATORY
+    statement_ref: results.md#r5
+    proof_ref: proof.md#proof-of-r5
+    assumptions:
+      - "Computations R2 and R4 for n = 7"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-05
+        sources:
+          - "OEIS A066037, A091302"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "No residue of a(7) was found. Not a systematic search; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-2"]
 open_questions:
-  - "The parity of the number of orbits with stabilizer of order 4, which decides a(7) modulo 8 · 8!. These cycles are invariant under the half-turn; the quotient has 64 vertices."
-  - "A Lean formalization of Theorem R1 (needs the description of Aut(Q_n), the dihedral group of a cycle, and orbit counting)."
+  - "The parity of the number of orbits with stabilizer of order 2, which decides a(7) modulo 16 · 8!. The cycles fixed by one involution correspond to Hamiltonian structures in a 64-vertex quotient, beyond the inclusion-exclusion used for R4."
+  - "Review of the statement correspondence of the Lean formalization of R1 (verification.md)."
   - "An estimate of a(7) (for example by sequential importance sampling)."
 known_limitations:
-  - "R2 and therefore R3 rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
+  - "R2 and R4, and therefore R3 and R5, rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
   - "The proofs in proof.md were written by an AI system and have not been checked by the researcher."

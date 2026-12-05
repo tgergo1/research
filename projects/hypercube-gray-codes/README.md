@@ -41,7 +41,9 @@ As of 2026-12-05 (statuses in [`metadata.yaml`](metadata.yaml)):
   for n = 7 they are 1326 and 4,166,525.
 - **Proved from the computation:** R3, 4 · 8! = 161280 divides a(7).
 - **Formalized, not yet reviewed:** R1 is proved in Lean (`verification.md`); the statement
-  correspondence awaits the researcher's review. R2 and R3 are not formalized.
-- **In progress:** a(7) modulo 8 · 8! (`experiments/2026-12-05-order-four/`).
+  correspondence awaits the researcher's review. R2 to R5 are not formalized.
+- **Computed:** R4, the numbers of orbits with stabilizer of order 4 for n = 4 to 7; for
+  n = 7 it is 5,524,199,587,634.
+- **Proved from the computations:** R5, 8 · 8! = 322560 divides a(7).
 - Nothing is reviewed or published. The novelty has not been
   assessed by a specialist; R1 may be folklore (`background.md`).
