@@ -20,19 +20,32 @@ not formalized.
 2. The rotations of C that lie in Stab(C) form a cyclic subgroup of index at most 2, of
    order at most 2^(⌊log₂ n⌋ + 1). Hence |Stab(C)| ≤ 2^(⌊log₂ n⌋ + 2).
 3. a(n) is divisible by 2^n n! / 2^(⌊log₂ n⌋ + 2). For n = 7 this number is 8! = 40320.
+4. (Sharper form, using a quoted lemma.) If n ≥ 3, the rotations in Stab(C) form a group of
+   order at most 2^⌈log₂ n⌉, so |Stab(C)| ≤ 2^(⌈log₂ n⌉ + 1) and a(n) is divisible by
+   2^(n − ⌈log₂ n⌉ − 1) n!. For n = 2 this fails: Q_2 is a 4-cycle, its only Hamiltonian cycle
+   has |Stab(C)| = |B_2| = 8 > 2^(⌈log₂ 2⌉ + 1) = 4, and a(2) = 1; parts 1 to 3 hold for n = 2.
 
-**Assumptions.** None beyond n ≥ 2.
+Parts 3 and 4 differ only when n is a power of 2 (otherwise ⌈log₂ n⌉ + 1 = ⌊log₂ n⌋ + 2); for
+n = 4 part 4 gives 48 | a(4) instead of 24, and for n = 8 it gives 16 · 8! instead of 8 · 8!.
+For n = 5, 6, 7 they coincide.
 
-**Attribution.** Part 1 and the orbit counting behind part 3 are elementary. The bound on the
-rotations in part 2 is, in a sharper form, Lemma 3.2 of Gregor, Merino and Mütze
-[`GregorMerinoMutze2022`] (quoted below); the proof in `proof.md` is independent of it and
-gives the weaker bound stated here. We did not find part 3 stated in the literature we
+**Assumptions.** None beyond n ≥ 2 for parts 1 to 3. Part 4 assumes n ≥ 3 and rests on
+Lemma 3.2 of [`GregorMerinoMutze2022`], quoted and not re-proved here.
+
+**Attribution.** Part 1 and the orbit counting behind parts 3 and 4 are elementary. The bound
+on the rotations is due to Gregor, Merino and Mütze [`GregorMerinoMutze2022`]: their Lemma 3.2
+states that for n ≥ 3 a k-symmetric Hamiltonian cycle of Q_n (one whose rotation by N/k
+positions is induced by an automorphism) has k = 2^i < 2n, and 2^i < 2n is equivalent to
+i ≤ ⌈log₂ n⌉; their Theorem 3.8 shows that 2^⌈log₂ n⌉ is attained for every n ≥ 3. Part 4 is
+this lemma combined with part 1 and orbit counting. The proof of part 2 in `proof.md` is
+independent of their paper and gives the weaker bound of parts 2 and 3, which is the form that
+is formalized. We did not find part 3 stated in the literature we
 consulted (`background.md`); OEIS A066037 records only that a(n) is a multiple of n!/2. As
 an immediate consequence of known facts it may well be folklore.
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** In progress: formalized in
+**Formal verification.** Parts 1 to 3 are in progress (part 4 is not formalized): formalized in
 `Research.Projects.HypercubeGrayCodes` (`card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`,
 `factorial_eight_dvd_a_seven`, and `a_seven_pos` for non-vacuity); the build and the axiom
 audit pass, the statement
@@ -45,13 +58,8 @@ group of maps x ↦ t + x∘π⁻¹, not Aut(Q_n) defined abstractly (`verificat
 **Dependencies.** |B_n| = 2^n n! and the description of B_n (quoted).
 
 **Remarks.**
-- Gregor, Merino and Mütze define a Hamiltonian cycle to be k-symmetric when the rotation by
-  N/k positions is induced by an automorphism, and prove (their Lemma 3.2, quoted from the
-  arXiv version, not re-derived here) that for n ≥ 3 this forces k = 2^i < 2n; their
-  Theorem 3.8 states that the largest such k is 2^⌈log₂ n⌉ for n ≥ 3. With this, part 2
-  improves to |Stab(C)| ≤ 2^(⌈log₂ n⌉ + 1), which differs from the bound above only when n
-  is a power of 2, and part 3 to divisibility by 2^n n! / 2^(⌈log₂ n⌉ + 1) (for n = 4:
-  48 instead of 24).
+- Lemma 3.2 and Theorem 3.8 of [`GregorMerinoMutze2022`] were read in the arXiv version
+  (arXiv:2205.08126v2) on 2026-12-05; the statements above are quoted from it.
 - For n = 5, 6, 7 the bound of part 2 is attained (R2), so for these n part 3 cannot be
   improved by the size of the stabilizers alone.
 - Compared with the known divisibility by n!/2, part 3 gains a factor 2^(n − 1 − ⌊log₂ n⌋);
@@ -154,7 +162,13 @@ inversion over the stabilizer types, using R2.
   values of a(n) (0, 2, 0).
 - n = 7: the formula yields an integer (it is a sum of 46 fractions with denominators up to
   92160, minus R2 terms with denominators 2 and 4); this holds only if the counts are
-  consistent. The fixed-point counts are exact (computed modulo 2^64, all below 2^45).
+  consistent.
+- Exactness: `count4.c` computes the counts modulo 2^64 (the cyclic ones modulo 2^62, after a
+  division by 4), and that the true counts are below 2^62 is not proved by the computation
+  itself. R5 does not need it: the residues determine the number of orbits with |Stab| = 4
+  modulo 2^51 (`proof.md#exactness`). For the exact values, a second program (`fdp.cpp`,
+  frontier dynamic programming, non-negative additions with an overflow check, so exact)
+  agrees with `count4.c` on every job for n = 4, 5, 6; for n = 7 see below.
 - n = 7, cross-platform: the 46 counts were computed on an Apple M5 Pro (arm64, Apple clang,
   one thread per job, 2 h 42 min on 6 and later 18 cores); 7 of them (5 of the cyclic and 2 of the Klein
   kind) were recomputed on an x86-64 machine (gcc, AVX-512, OpenMP) with identical results.

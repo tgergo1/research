@@ -29,10 +29,13 @@ The following statements are known and are not results of this project.
 
 ## Related work
 
-- Haanpää and Östergård, "Counting Hamiltonian cycles in bipartite graphs", Math. Comp.
-  (2014), computed a(6). *Seen only as a search result (DOI 10.1090/S0025-5718-2013-02741-X in
-  a link); not read, so not in `references.bib`.* Whether they use or report stabilizers was
-  not checked.
+- [`HaanpaaOstergard2014`] (Math. Comp. 83 (2014) 979–995) computed a(6) by dynamic
+  programming with the automorphism group of the graph. Their abstract (read 2026-12-05; the
+  full text was not read) gives 35 838 213 722 570 883 870 720 Hamiltonian cycles of the
+  6-cube and 777 739 016 577 752 714 equivalence classes, "obtained via a classification",
+  the values recorded in A066037 and A159344. Whether the paper reports the classes by the
+  order of their automorphism group, which would allow a comparison with R2 and R4 for n = 6,
+  could not be checked.
 - Chebiryak and Kroening, "Towards a classification of Hamiltonian cycles in the 6-cube",
   ETH Zürich technical report (2008): classify cycles by their change sequences, a coarser
   equivalence than B_n; no counts by stabilizer (read through an AI summary on 2026-12-05).
@@ -46,9 +49,12 @@ The following statements are known and are not results of this project.
 | 2026-12-05 | Web search (standard mode) | symmetric Gray codes hypercube automorphism group of a Hamiltonian cycle stabilizer order "Gray code" symmetry group dihedral 7-cube | [`GregorMerinoMutze2022`] and the Mütze survey on combinatorial Gray codes (not read). |
 | 2026-12-05 | OEIS A066037, A159344, A091302 (read) | — | Only the divisibility by n!/2; no value for n = 7. |
 | 2026-12-05 | arXiv:2205.08126, arXiv:2610.11941, arXiv:1003.4391 (abstracts; the relevant section of 2205.08126) | — | Rotational symmetry bounded as in item 4; no counting by stabilizer, no residues of a(n). |
+| 2026-12-05 | Web search (standard mode) | Gregor Merino Mütze "rotation" Gray codes hypercube symmetric Hamilton cycles arXiv 2205.08126 | arXiv:2205.08126; section 3 of the PDF re-read: Lemma 3.2 and Theorem 3.8 as in item 4 (adopted in R1, part 4). |
+| 2026-12-05 | Web search (standard mode) | Haanpää Östergård "Counting Hamiltonian cycles in bipartite graphs" Mathematics of Computation hypercube | Abstract and metadata of [`HaanpaaOstergard2014`] (via unpaywall.org); arXiv:2610.11941 checked again: asymptotic bounds only, no value or residue for n = 7. |
 
 **Limits of the search.** Web searches and OEIS only; MathSciNet and zbMATH were not
-consulted, and the Haanpää–Östergård paper and the Mütze survey were not read. Theorem R1 is
+consulted; of the Haanpää–Östergård paper only the abstract was read, and the Mütze survey was
+not read. Theorem R1 is
 an elementary consequence of item 4 and the orbit–stabilizer theorem, and may be known to
 specialists. An assessment by a specialist in Gray codes is needed before any claim of novelty.
 
