@@ -50,3 +50,16 @@ the results it contains and their statuses. Versions follow the scheme in
   review of 2026-12-03 (the first was set aside because it did not record a reading of the
   definitions). R5 and R6 are `EXPLORATORY`; they are proved in Lean only in an external repository, on
   top of an unreviewed development.
+- Research project `hypercube-gray-codes` (symmetric Hamiltonian cycles of the hypercube and
+  the number of 7-bit Gray codes): a written proof that the stabilizer of a Hamiltonian cycle
+  of Q_n has order at most 2^(⌊log₂ n⌋+2), so that 8! divides the unknown number a(7) (R1);
+  a computation of the orbits with stabilizer of order 8 and 16 for n ≤ 7 (R2); and the
+  consequence that 4 · 8! divides a(7) (R3); the orbits with stabilizer of order 4 for
+  n ≤ 7 (R4) and the consequence that 8 · 8! divides a(7) (R5). All five are `EXPLORATORY`.
+  R1 has a Lean formalization in `Research.Projects.HypercubeGrayCodes` (stabilizer bound,
+  divisibility, 8! ∣ a(7), and 0 < a(7)) whose statement correspondence awaits review
+  (formalization `IN_PROGRESS`). After an external review: R1 part 4 (the sharper bound
+  from Lemma 3.2 of Gregor, Merino and Mütze, quoted, n ≥ 3); proofs of the quotient
+  correspondences and an argument that R5 needs only the residues computed; a second, exact
+  counter; a Burnside check against the published numbers of orbits for n ≤ 6; and the
+  distribution of the orbits of Q_6 by stabilizer order (R6, `EXPLORATORY`).

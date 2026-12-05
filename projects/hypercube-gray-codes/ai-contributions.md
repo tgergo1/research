@@ -1,0 +1,62 @@
+# AI contributions
+
+Record of material contributions by AI systems to this project, as required by
+[`AI_POLICY.md`](../../AI_POLICY.md). Use the entry format in
+[`templates/ai-contribution.md`](../../templates/ai-contribution.md), one entry per
+contribution, with anchors `ai-1`, `ai-2`, ... referenced from `metadata.yaml`.
+
+AI involvement in this project is **material**: the direction was proposed by an AI system,
+and the proofs, the programs, the computations and the texts were produced by it at the
+researcher's request. The researcher chose the direction ("Yes do 1", quoted in
+`problem.md`). Nothing has yet been checked by the researcher.
+
+<a id="ai-1"></a>
+## AI-1: direction, proofs, programs and computation
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2, R3 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-05 |
+| Purpose | Asked by the researcher for a more exotic research direction, the system proposed to study a(7) through the symmetry group of the cube; the researcher chose it (`problem.md`). |
+| Nature of contribution | proof idea, proof, computation, literature lead, exposition |
+| Prompts or workflow | The system observed that stabilizers are 2-groups (so that no odd residue is accessible, contrary to its own proposal), proved R1, designed and wrote the searches (`experiments/2026-12-05-symmetric-cycles/`), validated them against n = 3 to 6 and two brute-force checks, ran them for n = 7, and wrote all files of this project. The conversation is kept in the researcher's project thread and is not part of this repository. |
+| Human modifications | None. |
+| Verification performed | Computations reproduced from the committed code (n = 4 to 7); independent brute force for n = 4, and for n = 5 (completed after the first commit, recorded in AI-2); agreement with the known a(n), n ≤ 6. The proofs have not been checked by the researcher. No Lean formalization at the time of this entry (see AI-2). |
+| Known limitations | The searches are not formally verified. The literature search was a web search without MathSciNet or zbMATH. |
+
+<a id="ai-2"></a>
+## AI-2: Lean formalization of R1, brute force for n = 5, orbits with stabilizer of order 4
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2, R3, R4, R5 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-05 |
+| Purpose | The researcher asked for both proposed next steps ("both"): a Lean formalization of R1, and a(7) modulo 8 · 8!. |
+| Nature of contribution | formalization, computation, exposition |
+| Prompts or workflow | The system wrote `Research/Projects/HypercubeGrayCodes.lean` (definitions of Q_n, its Hamiltonian cycles as edge sets, the group B_n and its action; the stabilizer bound and the divisibility), compiled it against locally built Mathlib modules, and drafted the statement correspondence in `verification.md` for the researcher's review. It completed the n = 5 brute force of the symmetric-cycles experiment, and designed, wrote and validated the counting method of `experiments/2026-12-05-order-four/` (R4), from which R5 follows. The n = 7 count ran on the researcher's computer, operated by the system through a remote session at the researcher's choice ("On your Mac", for long runs); the researcher did not modify anything. |
+| Human modifications | None. |
+| Verification performed | `lake build Research.Projects.HypercubeGrayCodes`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (no findings; axioms `propext`, `Classical.choice`, `Quot.sound`) and `leanchecker` on the module, locally; the full `scripts/verify` runs in CI. The order-4 counts agree with brute force for n = 4 and 5 and with the known a(6) modulo 8; for n = 7 the combination is an integer and 7 of the 46 counts were recomputed on a second machine and compiler with identical results. |
+| Known limitations | The statement correspondence is not reviewed. Non-emptiness of the set of Hamiltonian cycles is proved for n = 7 only (`a_seven_pos`). The formalization does not prove that B_n is the full automorphism group. The counting programs are not formally verified. |
+
+<a id="ai-3"></a>
+## AI-3: response to the external review (exactness, independent checks, proofs, R1 part 4)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R4, R5, R6 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-05 |
+| Purpose | The researcher forwarded an external assessment of R1–R5 and asked how to proceed; the system was asked to work through its pre-publication list, except contacting researchers and submitting to the OEIS, which remain with the researcher. |
+| Nature of contribution | proof, computation, literature check, exposition |
+| Prompts or workflow | The system wrote the proofs of the quotient correspondences (`proof.md#quotients`) and the 2-adic argument (`proof.md#exactness`); wrote a second, exact counter (`fdp.cpp`) and the Burnside check (`prep2.py`, `burnside.py`, `classcheck.py`); added part 4 of R1 from Lemma 3.2 of Gregor, Merino and Mütze after re-reading it; read the abstract of Haanpää and Östergård. Long runs were operated on the researcher's computer through a remote session, as the researcher chose for long runs. |
+| Human modifications | None. |
+| Verification performed | `fdp.cpp` agrees with `count4.c` on every job for n = 4, 5, 6 and on the n = 7 jobs listed in the experiment README; the Burnside check reproduces the published numbers of orbits for n = 4, 5, 6 and the brute-force stabilizer distributions for n = 4, 5; `classcheck.py` for n = 4 to 7. The new proofs have not been checked by the researcher. |
+| Known limitations | Only the abstract of Haanpää and Östergård was read. Two of the 15 n = 6 involution counts used for R6 are residues from `count4.c`. The programs are not formally verified. |

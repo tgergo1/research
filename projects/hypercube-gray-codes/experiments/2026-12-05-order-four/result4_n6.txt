@@ -1,0 +1,35 @@
+C                               1+1+1+1+2-         3072 F =                0  contribution 0
+C                               1+1+1+1-2-          768 F =           181632  contribution 946
+C                               1+1+1-1-2-          512 F =                0  contribution 0
+C                                 1+1+2+2-          256 F =                0  contribution 0
+C                                 1+1+2-2-          512 F =           326400  contribution 2550
+C                               1+1-1-1-2-          768 F =           404544  contribution 2107
+C                                 1+1-2+2-          128 F =           278112  contribution 8691
+C                                 1+1-2-2-          256 F =                0  contribution 0
+C                               1-1-1-1-2-         3072 F =                0  contribution 0
+C                                 1-1-2+2-          256 F =                0  contribution 0
+C                                 1-1-2-2-          512 F =           510720  contribution 3990
+C                                   2+2+2-          256 F =                0  contribution 0
+C                                   2+2-2-          256 F =           420096  contribution 6564
+C                                   2-2-2-          768 F =                0  contribution 0
+C                                     2-4+           64 F =                0  contribution 0
+P   1+1+1+1+1-1-/1+1+1+1+1+1-/1+1+1+1+1+1-       2/3072 F =            91392  contribution 119
+P       1+1+1+1+1-1-/1+1+1+1-2+/1+1+1+1-2+      24/3072 F =           302912  contribution 4733
+P           1+1+1+1+1-1-/1+1-2+2+/1+1-2+2+      24/3072 F =           405760  contribution 6340
+P       1+1+1+1+1-1-/1+1+1+1-2+/1+1+1+1-2+       8/3072 F =           503232  contribution 2621
+P           1+1+1+1+1-1-/1+1-2+2+/1+1-2+2+      48/3072 F =           429920  contribution 13435
+P       1+1+1-1-1-1-/1+1+1+1-2+/1+1+1+1-2+      24/3072 F =           398720  contribution 6230
+P           1+1+1-1-1-1-/1+1-2+2+/1+1-2+2+      48/3072 F =           467648  contribution 14614
+P           1+1+1-1-1-1-/1+1-2+2+/1+1-2+2+      24/3072 F =           504960  contribution 7890
+P       1+1+1-1-2+/1+1+1+1+1+1-/1+1+1+1-2+        4/256 F =           166464  contribution 5202
+P           1+1+1-1-2+/1+1+1+1-2+/1+1-2+2+        8/256 F =           378336  contribution 23646
+P           1+1+1-1-2+/1+1+1+1-2+/1+1-2+2+        8/256 F =           496480  contribution 31030
+P           1-1-1-1-1-1-/1+1-2+2+/1+1-2+2+    360/46080 F =           482304  contribution 7536
+P           1-1-1-1-2+/1+1+1+1-2+/1+1-2+2+      48/1536 F =           440576  contribution 27536
+P           1-1-2+2+/1+1+1+1+1+1-/1+1-2+2+        4/256 F =           205248  contribution 6414
+P           1-1-2+2+/1+1+1+1-2+/1+1+1+1-2+        4/256 F =           337856  contribution 10558
+P               1-1-2+2+/1+1-2+2+/1+1-2+2+        8/256 F =           451456  contribution 28216
+sum of contributions: 220968
+orbits with |Stab| = 16: 20; |Stab| = 8: 568 (74 rotation, 494 dihedral)
+orbits with |Stab| = 4: 220165
+a(6) / 2880 == 0 (mod 8)

@@ -1,0 +1,8 @@
+D4           1+1+2- |N(H)|=    64 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4           1+1-2- |N(H)|=    32 cycles with stabiliser <h,sigma>:         4  (triples 32)  orbits: 1
+D4           1-1-2- |N(H)|=    64 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4             2+2- |N(H)|=    32 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4             2-2- |N(H)|=    64 cycles with stabiliser <h,sigma>:         8  (triples 64)  orbits: 1
+C8               4- |N(H)|=    32 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+orbits with |Stab| = 16: 0   orbits with |Stab| = 8: 2
+a(4) is divisible by 24; a(4)/24 == 0 (mod 4)

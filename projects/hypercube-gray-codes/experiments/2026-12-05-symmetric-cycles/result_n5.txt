@@ -1,0 +1,12 @@
+D4         1+1+1+2- |N(H)|=   384 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4         1+1+1-2- |N(H)|=   128 cycles with stabiliser <h,sigma>:        64  (triples 512)  orbits: 4
+D4         1+1-1-2- |N(H)|=   128 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4           1+2+2- |N(H)|=    64 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4           1+2-2- |N(H)|=   128 cycles with stabiliser <h,sigma>:        48  (triples 640)  orbits: 3
+C8             1+4- |N(H)|=    64 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4         1-1-1-2- |N(H)|=   384 cycles with stabiliser <h,sigma>:       144  (triples 1152)  orbits: 3
+D4           1-2+2- |N(H)|=    64 cycles with stabiliser <h,sigma>:        40  (triples 320)  orbits: 5
+D4           1-2-2- |N(H)|=   128 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8             1-4- |N(H)|=    64 cycles |Stab|=8:         8 |Stab|=16:         8  orbits: 1, 2
+orbits with |Stab| = 16: 2   orbits with |Stab| = 8: 16
+a(5) is divisible by 240; a(5)/240 == 2 (mod 4)
