@@ -40,5 +40,8 @@ As of 2026-12-05 (statuses in [`metadata.yaml`](metadata.yaml)):
 - **Computed:** R2, the numbers of orbits with stabilizer of order 16 and 8 for n = 4 to 7;
   for n = 7 they are 1326 and 4,166,525.
 - **Proved from the computation:** R3, 4 · 8! = 161280 divides a(7).
-- **Not formalized** in Lean; nothing is reviewed or published. The novelty has not been
+- **Formalized, not yet reviewed:** R1 is proved in Lean (`verification.md`); the statement
+  correspondence awaits the researcher's review. R2 and R3 are not formalized.
+- **In progress:** a(7) modulo 8 · 8! (`experiments/2026-12-05-order-four/`).
+- Nothing is reviewed or published. The novelty has not been
   assessed by a specialist; R1 may be folklore (`background.md`).

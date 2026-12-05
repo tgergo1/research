@@ -35,9 +35,18 @@ results:
     proof_ref: proof.md#proof-of-r1
     assumptions: []
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
+          role: auxiliary
       additional_axioms: []
+      notes: "Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05). The statement correspondence drafted in verification.md awaits the researcher's review."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:

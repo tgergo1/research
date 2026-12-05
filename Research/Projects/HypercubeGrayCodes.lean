@@ -36,6 +36,8 @@ Main results:
   order dividing `2 ^ (⌊log₂ n⌋ + 2)` (R1, parts 1 and 2, in the form of a divisibility).
 * `two_pow_mul_factorial_dvd`: `2 ^ n * n! ∣ a n * 2 ^ (⌊log₂ n⌋ + 2)` (R1, part 3).
 * `factorial_eight_dvd_a_seven`: `8! ∣ a 7`.
+* `a_seven_pos`: `0 < a 7` (the binary reflected Gray code, checked by `decide +kernel`), so
+  that the statements for `n = 7` are not vacuous.
 
 Proof outline. An element of the stabilizer of the cycle `c` induces, by conjugation with `c`,
 a permutation of `ZMod (2 ^ n)` whose steps are all `+1` or all `-1` (`Φ_step_const`). The
@@ -550,6 +552,43 @@ theorem factorial_eight_dvd_a_seven : Nat.factorial 8 ∣ a 7 := by
   have h' : Nat.factorial 8 * 16 ∣ a 7 * 16 := by
     simpa [Nat.factorial, mul_comm] using h
   exact Nat.dvd_of_mul_dvd_mul_right (by norm_num) h'
+
+/-! ### Non-vacuity for `n = 7` -/
+
+/-- Bits of a natural number as a vertex. -/
+def bitsV (n k : ℕ) : V n := fun j => if Nat.testBit k j then 1 else 0
+
+/-- The vertex as a natural number. -/
+def valV {n : ℕ} (v : V n) : ℕ := ∑ j : Fin n, (v j).val * 2 ^ (j : ℕ)
+
+/-- The inverse of the binary reflected Gray code on 7 bits (prefix xor). -/
+def ungray7 (g : ℕ) : ℕ := g ^^^ (g >>> 1) ^^^ (g >>> 2) ^^^ (g >>> 3) ^^^ (g >>> 4) ^^^ (g >>> 5) ^^^ (g >>> 6)
+
+/-- The binary reflected Gray code of length 128 as an enumeration of the vertices of `Q_7`. -/
+def gray7 : ZMod (2 ^ 7) ≃ V 7 where
+  toFun i := bitsV 7 (i.val ^^^ (i.val >>> 1))
+  invFun v := (ungray7 (valV v) : ZMod (2 ^ 7))
+  left_inv := by
+    intro i
+    revert i
+    decide +kernel
+  right_inv := by
+    intro v
+    revert v
+    decide +kernel
+
+/-- The binary reflected Gray code is a Hamiltonian cycle (checked by kernel evaluation). -/
+theorem gray7_isHamSeq : IsHamSeq 7 gray7 := by
+  show ∀ i : ZMod (2 ^ 7), hammingDist (gray7 i) (gray7 (i + 1)) = 1
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Non-vacuity: `Q_7` has a Hamiltonian cycle. -/
+theorem a_seven_pos : 0 < a 7 := by
+  have h1 : edgesOf gray7 ∈ hamCycles 7 :=
+    (mem_hamCycles (n := 7) (C := edgesOf gray7)).mpr ⟨gray7, gray7_isHamSeq, Eq.refl _⟩
+  have h2 : (hamCycles 7).Nonempty := ⟨_, h1⟩
+  exact Finset.card_pos.mpr h2
 
 end Research.Projects.HypercubeGrayCodes
 

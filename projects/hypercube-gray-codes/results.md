@@ -6,7 +6,9 @@ Precise statements of the results of this project. Each result has an HTML ancho
 
 The status of each result is recorded in `metadata.yaml`; it is not repeated here. Notation
 is fixed in [`problem.md`](problem.md): a(n) is the number of Hamiltonian cycles of Q_n,
-B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). None of the results is formalized in Lean.
+B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 has a Lean formalization whose
+statement correspondence has not yet been reviewed (`verification.md`); the other results are
+not formalized.
 
 <a id="r1"></a>
 ## Theorem R1: stabilizers of Hamiltonian cycles and a divisibility of a(n)
@@ -30,7 +32,15 @@ an immediate consequence of known facts it may well be folklore.
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** Not formalized.
+**Formal verification.** In progress: formalized in
+`Research.Projects.HypercubeGrayCodes` (`card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`,
+`factorial_eight_dvd_a_seven`, and `a_seven_pos` for non-vacuity); the build and the axiom
+audit pass, the statement
+correspondence awaits the researcher's review. The formal statements cover the divisibility
+|Stab(C)| ∣ 2^(⌊log₂ n⌋ + 2) (which gives the 2-group property of part 1 and the bound of
+part 2) and part 3; the embedding into the dihedral group and the order bound for the
+rotations are proved inside the formal proof but not stated separately. The group is the
+group of maps x ↦ t + x∘π⁻¹, not Aut(Q_n) defined abstractly (`verification.md`).
 
 **Dependencies.** |B_n| = 2^n n! and the description of B_n (quoted).
 
@@ -76,8 +86,10 @@ the full stabilizer of each is computed, and the orbits are counted by the mass 
 **Evidence of correctness.**
 - n = 4: an independent brute force over all 1344 Hamiltonian cycles and all 384
   automorphisms gives the same numbers, and 9 orbits in total (OEIS A159344 gives 9).
-- n = 5: an independent brute force over all 906545760 Hamiltonian cycles; see the
-  experiment's README for its outcome.
+- n = 5: an independent brute force over all 906545760 Hamiltonian cycles (each with its
+  stabilizer computed by testing the 64 dihedral relabellings) gives 2 orbits with
+  |Stab| = 16, 16 with |Stab| = 8, and 237675 orbits in total (OEIS A159344 gives 237675)
+  (`brute5_output.txt`, completed 2026-12-05).
 - n = 3, 5: the residue that R3's argument predicts from these numbers, a(n)/(odd part of
   |B_n| · 2^(v₂|B_n| − 4)) ≡ 2 (mod 4), agrees with the known values of a(n). For n = 4, 6 the
   predicted residue 0 also agrees.
@@ -107,5 +119,7 @@ literature we consulted (`background.md`).
 **Dependencies.** Theorem R1, Computation R2 (n = 7).
 
 **Remarks.** The next residue, a(7) modulo 8 · 8!, depends on the parity of the number of
-orbits with |Stab| = 4. These cycles are invariant under the half-turn of the cycle, whose
-quotient has 64 vertices; their enumeration was not attempted.
+orbits with |Stab| = 4. These are counted (not enumerated) by inclusion–exclusion in
+32-vertex quotients in `experiments/2026-12-05-order-four/`; the method reproduces the
+brute-force values for n = 4 and 5 and the known residue for n = 6. The n = 7 computation is
+in progress.

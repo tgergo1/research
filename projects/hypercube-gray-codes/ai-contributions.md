@@ -24,5 +24,22 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Nature of contribution | proof idea, proof, computation, literature lead, exposition |
 | Prompts or workflow | The system observed that stabilizers are 2-groups (so that no odd residue is accessible, contrary to its own proposal), proved R1, designed and wrote the searches (`experiments/2026-12-05-symmetric-cycles/`), validated them against n = 3 to 6 and two brute-force checks, ran them for n = 7, and wrote all files of this project. The conversation is kept in the researcher's project thread and is not part of this repository. |
 | Human modifications | None. |
-| Verification performed | Computations reproduced from the committed code (n = 4 to 7); independent brute force for n = 4 and n = 5; agreement with the known a(n), n ≤ 6. The proofs have not been checked by the researcher. No Lean formalization. |
+| Verification performed | Computations reproduced from the committed code (n = 4 to 7); independent brute force for n = 4, and for n = 5 (completed after the first commit, recorded in AI-2); agreement with the known a(n), n ≤ 6. The proofs have not been checked by the researcher. No Lean formalization at the time of this entry (see AI-2). |
 | Known limitations | The searches are not formally verified. The literature search was a web search without MathSciNet or zbMATH. |
+
+<a id="ai-2"></a>
+## AI-2: Lean formalization of R1, brute force for n = 5, orbits with stabilizer of order 4
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2, R3 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-05 |
+| Purpose | The researcher asked for both proposed next steps ("both"): a Lean formalization of R1, and a(7) modulo 8 · 8!. |
+| Nature of contribution | formalization, computation, exposition |
+| Prompts or workflow | The system wrote `Research/Projects/HypercubeGrayCodes.lean` (definitions of Q_n, its Hamiltonian cycles as edge sets, the group B_n and its action; the stabilizer bound and the divisibility), compiled it against locally built Mathlib modules, and drafted the statement correspondence in `verification.md` for the researcher's review. It completed the n = 5 brute force of the symmetric-cycles experiment, and designed, wrote and validated the counting method of `experiments/2026-12-05-order-four/`. |
+| Human modifications | None. |
+| Verification performed | `lake build Research.Projects.HypercubeGrayCodes`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (no findings; axioms `propext`, `Classical.choice`, `Quot.sound`) and `leanchecker` on the module, locally; the full `scripts/verify` runs in CI. The order-4 counts agree with brute force for n = 4 and 5 and with the known a(6) modulo 8. |
+| Known limitations | The statement correspondence is not reviewed. Non-emptiness of the set of Hamiltonian cycles is proved for n = 7 only (`a_seven_pos`). The formalization does not prove that B_n is the full automorphism group. The counting programs are not formally verified. |
