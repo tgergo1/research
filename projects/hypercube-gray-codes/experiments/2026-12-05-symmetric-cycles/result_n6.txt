@@ -1,0 +1,22 @@
+D4       1+1+1+1+2- |N(H)|=  3072 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4       1+1+1+1-2- |N(H)|=   768 cycles with stabiliser <h,sigma>:      4224  (triples 33792)  orbits: 44
+D4       1+1+1-1-2- |N(H)|=   512 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4         1+1+2+2- |N(H)|=   256 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4         1+1+2-2- |N(H)|=   512 cycles with stabiliser <h,sigma>:      7040  (triples 59392)  orbits: 110
+C8           1+1+4- |N(H)|=   256 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4       1+1-1-1-2- |N(H)|=   768 cycles with stabiliser <h,sigma>:      5568  (triples 44544)  orbits: 58
+D4         1+1-2+2- |N(H)|=   128 cycles with stabiliser <h,sigma>:      1024  (triples 8192)  orbits: 64
+D4         1+1-2-2- |N(H)|=   256 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8           1+1-4- |N(H)|=   128 cycles |Stab|=8:       432 |Stab|=16:        48  orbits: 27, 6
+D4       1-1-1-1-2- |N(H)|=  3072 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4         1-1-2+2- |N(H)|=   256 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4         1-1-2-2- |N(H)|=   512 cycles with stabiliser <h,sigma>:      6016  (triples 55296)  orbits: 94
+C8           1-1-4- |N(H)|=   256 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4           2+2+2- |N(H)|=   256 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4           2+2-2- |N(H)|=   256 cycles with stabiliser <h,sigma>:      3968  (triples 31744)  orbits: 124
+C8             2+4- |N(H)|=   128 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4           2-2-2- |N(H)|=   768 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4             2-4+ |N(H)|=    64 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8             2-4- |N(H)|=   128 cycles |Stab|=8:       752 |Stab|=16:       112  orbits: 47, 14
+orbits with |Stab| = 16: 20   orbits with |Stab| = 8: 568
+a(6) is divisible by 2880; a(6)/2880 == 0 (mod 4)

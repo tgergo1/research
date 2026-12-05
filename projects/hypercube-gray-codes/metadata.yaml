@@ -1,0 +1,117 @@
+# Authoritative metadata for this project. Validated by scripts/verify against
+# schemas/project-metadata.schema.json. Status values and the evidence they require
+# are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
+# evidence does not support.
+schema_version: 1
+id: hypercube-gray-codes
+title: "Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes"
+lean_namespace: Research.Projects.HypercubeGrayCodes
+created: 2026-12-05
+researchers:
+  - name: "Gergely Várhelyi-Tóth"
+    orcid: 0009-0008-5899-6484
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    role: "principal investigator"
+field: "combinatorics"
+msc2020:
+  primary: ["05C45"]
+  secondary: ["05C30", "05E18", "94B25"]
+keywords:
+  - "hypercube"
+  - "Hamiltonian cycle"
+  - "Gray code"
+  - "automorphism group"
+  - "orbit counting"
+research_question: "What can be proved about the unknown number a(7) of Hamiltonian cycles of the 7-cube from the action of the automorphism group of the cube on its Hamiltonian cycles?"
+origin: original-question
+status: ACTIVE
+ai_involvement: material
+results:
+  - id: R1
+    title: "Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n)"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r1
+    proof_ref: proof.md#proof-of-r1
+    assumptions: []
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-05
+        sources:
+          - "OEIS A066037, A159344, A091302"
+          - "arXiv:2205.08126 (Gregor, Merino, Mütze), section 3"
+          - "arXiv:2610.11941 (Perezhogin, Potapov), abstract"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "Part 2 is a weaker form of Lemma 3.2 of arXiv:2205.08126. The divisibility of part 3 was not found; OEIS records only divisibility by n!/2. As an elementary consequence of known facts it may be folklore. MathSciNet and zbMATH were not consulted."
+      prior_work:
+        - "arXiv:2205.08126, Lemma 3.2 and Theorem 3.8 (rotational symmetry of Hamiltonian cycles of Q_n)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+  - id: R2
+    title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r2
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-05-symmetric-cycles and of the machine that ran them"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-05
+        sources:
+          - "OEIS A066037, A159344"
+          - "arXiv:2205.08126, arXiv:1003.4391 (abstract)"
+          - "Chebiryak and Kroening, ETH Zürich technical report 601 (2008)"
+        notes: "No counts of Hamiltonian cycles of Q_n by stabilizer order were found. Not a systematic search; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+  - id: R3
+    title: "a(7) is divisible by 4 · 8! = 161280"
+    kind: corollary
+    status: EXPLORATORY
+    statement_ref: results.md#r3
+    proof_ref: proof.md#proof-of-r3
+    assumptions:
+      - "Computation R2 for n = 7"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-05
+        sources:
+          - "OEIS A066037, A091302"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "No residue of a(7) was found. Not a systematic search; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+open_questions:
+  - "The parity of the number of orbits with stabilizer of order 4, which decides a(7) modulo 8 · 8!. These cycles are invariant under the half-turn; the quotient has 64 vertices."
+  - "A Lean formalization of Theorem R1 (needs the description of Aut(Q_n), the dihedral group of a cycle, and orbit counting)."
+  - "An estimate of a(7) (for example by sequential importance sampling)."
+known_limitations:
+  - "R2 and therefore R3 rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
+  - "The proofs in proof.md were written by an AI system and have not been checked by the researcher."

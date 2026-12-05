@@ -8,6 +8,7 @@ module
 public import Research.Common
 public import Research.Projects.HamiltonianCyclesMod4
 public import Research.Projects.HamiltonianCycleCount
+public import Research.Projects.HypercubeGrayCodes
 
 /-!
 # The verified library

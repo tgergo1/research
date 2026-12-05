@@ -50,3 +50,9 @@ the results it contains and their statuses. Versions follow the scheme in
   review of 2026-12-03 (the first was set aside because it did not record a reading of the
   definitions). R5 and R6 are `EXPLORATORY`; they are proved in Lean only in an external repository, on
   top of an unreviewed development.
+- Research project `hypercube-gray-codes` (symmetric Hamiltonian cycles of the hypercube and
+  the number of 7-bit Gray codes): a written proof that the stabilizer of a Hamiltonian cycle
+  of Q_n has order at most 2^(⌊log₂ n⌋+2), so that 8! divides the unknown number a(7) (R1);
+  a computation of the orbits with stabilizer of order 8 and 16 for n ≤ 7 (R2); and the
+  consequence that 4 · 8! divides a(7) (R3). All three are `EXPLORATORY`; nothing is
+  formalized.
