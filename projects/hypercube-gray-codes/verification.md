@@ -64,15 +64,21 @@ for `n = 7`).
 
 **Results.**
 - Theorem R7 ([`results.md#r7`](results.md#r7)): part 1 (free vertex action of every non-identity
-  element of `Stab_(B_n)(C)` for `n ≥ 3`, together with Lemma Q0 for involutions) and the
-  even-translation zero-count law of part 2 (`parityV t = 0` for every rotation in `R c hc` when
-  `n ≥ 3`). Parts 2–5's quotient-graph bijections, wreath-product centralizer formula, and Möbius
-  recurrences are not yet formalized.
+  element of `Stab_(B_n)(C)` for `n ≥ 3`, together with Lemma Q0 for involutions), part 2's
+  even-translation zero-count law (`parityV t = 0` for every rotation in `R c hc` when `n ≥ 3`) and
+  quotient non-loop property (`rotation_ne_succ`: consecutive cycle vertices never lie in the same
+  rotation orbit), and part 4's wreath normalizer order law (`|N_G(⟨h⟩)| = 2^(r−1) |C_G(h)|` for
+  elements of order `2^r` conjugate to their odd powers). The quotient-graph bijections, explicit
+  wreath centralizer product, and Möbius recurrences are not yet formalized.
 - Theorem R9 ([`results.md#r9`](results.md#r9)): part 1 (exact modulo-16 bifurcation of `a(7)/8!`
-  and equivalence `|B_7| ∣ a(7) ↔ Even O_2(7)`, conditional on explicit premises from R2 and R4)
-  and part 3's combinatorial core (Cut-and-Count component-cut parity cancellation modulo `2`).
-  Part 2 (the 16-to-10 involution classification on `B_7`) and part 4's `2^(s−1)` matching-cut rank
-  bound are not yet formalized.
+  and equivalence `|B_7| ∣ a(7) ↔ Even O_2(7)`, conditional on explicit premises from R2 and R4),
+  part 2's constructive free-involution characterization (`affine_involution_free_iff`), active
+  half-turn (`Even k`) / reflection (`k = 1`) classification
+  (`involution_mem_stabilizer_negFixed_even_or_one`), and elimination of all odd `k ≥ 3` involution
+  classes (`not_mem_stabilizer_of_odd_negFixed_ge_three`, including the antipodal map for odd
+  `n ≥ 3` in `antipodal_not_mem_stabilizer_of_odd`), part 3's combinatorial core (Cut-and-Count
+  component-cut parity cancellation modulo `2`), and part 4's bilinear `ZMod 2` Cut-and-Count
+  factorization of single-cycle separator/matching gluing (`gluing_cut_bilinear_mod_two`).
 
 **Formal declarations.**
 
@@ -81,9 +87,22 @@ for `n = 7`).
 | `Research.Projects.HypercubeGrayCodes.no_fixed_vertex_of_involution_mem_stabilizer` | auxiliary | `sha256:35dc352343687ed9c09aba4d7ef810296643b42489804d5174a5da15fcfdefb7` | `sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe` |
 | `Research.Projects.HypercubeGrayCodes.stabilizer_acts_freely` | main | `sha256:d97cf97b1f1ce7de4d6fbcf2dbaa4c92077b496c81c22772f70a9918758b8375` | `sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe` |
 | `Research.Projects.HypercubeGrayCodes.parityV_eq_zero_of_mem_R` | main | `sha256:a1ed4070623aef5b5aace097285253c1cfa79be099dc2dd9e4c0998c8475ffb9` | `sha256:86eb3fa30067a59850a4cb37383d1e1204f9ebe05744fccbfaeb92b070f0c23b` |
+| `Research.Projects.HypercubeGrayCodes.rotation_ne_succ` | main | `sha256:661963da561d6da31134544bd0a928b552ec529d715a5982c6a9c58f2a849d85` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
+| `Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq` | main | `sha256:e198bb404aefeea2d4da8b339e6459fb705dd6c68b07484cfeb871e22666a9dc` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen` | main | `sha256:5ead34c01284c7cafd194194aa013a094a12735e2e8362c1dc2e9b2a80e036af` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff` | main | `sha256:291cd3d5294914e6f4d53b7c80d5e3b986f47fe13929c7949ea86e24001a3de6` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.negFixedCoords` | definition | `sha256:ab040c79edbf97de649f2a9af2e297099f5e1e7d2f6b4d38f89aab344dbe62a2` | `sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c` |
+| `Research.Projects.HypercubeGrayCodes.affine_mul_self_eq_one_iff` | auxiliary | `sha256:1710c29be3d46c0628e513daffae6c1d912cb0f20e084cb552cf9f73c328ae67` | `sha256:1fc5eb9634b13a3084f258e280bfd56f86c96f908f0e13f1d52b10c00762cd68` |
+| `Research.Projects.HypercubeGrayCodes.affine_involution_free_iff` | main | `sha256:8d0bf62376dd14fd28ae727510aa9fa87e2b507ad5de515beabd11b415a157d7` | `sha256:ade80a7f8545433cdf3d9814ff5cda8ccf61e36c30d283607cd67d0cc8477b54` |
+| `Research.Projects.HypercubeGrayCodes.parityV_eq_card_negFixedCoords` | auxiliary | `sha256:e8f7043c74fbaa28fe411f5c0406df4722929d8cb31c3a7b884f8a06ec9d5cb5` | `sha256:0a997aeb36ccbcaaa1f3f4ee7a78f6ac451b2fc97fcf35babef928aedb4a9861` |
+| `Research.Projects.HypercubeGrayCodes.even_negFixedCoords_of_mem_R` | auxiliary | `sha256:1f2ab2aebe7e09d3b3df2fa29f6d9d499e656108b47cd36881f1b27c07c35127` | `sha256:ba5990fbcdc3dc0a39d747d91c8683485cec98f8b051b61ee00a2fae0145f24a` |
+| `Research.Projects.HypercubeGrayCodes.card_negFixedCoords_eq_one_of_not_mem_R` | auxiliary | `sha256:8dc1bd0c2062118d959ec0f29259fc12fb4af43e99b7d6af6c023d3ced55926f` | `sha256:ba5990fbcdc3dc0a39d747d91c8683485cec98f8b051b61ee00a2fae0145f24a` |
+| `Research.Projects.HypercubeGrayCodes.involution_mem_stabilizer_negFixed_even_or_one` | main | `sha256:87e8b8c4d524355dd2c5986c53cea3962510a1627af0baeca26a5f7f0d338737` | `sha256:b89507975d09ace628cedc5b7fb3ff16050a330992f197c85f659c62e7ba7911` |
+| `Research.Projects.HypercubeGrayCodes.not_mem_stabilizer_of_odd_negFixed_ge_three` | main | `sha256:f9e9c37c74e91c63d3af02cb243775112c68fd418e0c6960b27d3688cad13f86` | `sha256:b89507975d09ace628cedc5b7fb3ff16050a330992f197c85f659c62e7ba7911` |
+| `Research.Projects.HypercubeGrayCodes.antipodal_not_mem_stabilizer_of_odd` | auxiliary | `sha256:cc65bdfff56491e348dabfe2e0e539a6f5a01befbc693f775fea220d5ae13e45` | `sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe` |
 | `Research.Projects.HypercubeGrayCodes.consistent_cuts_card_mod_two` | main | `sha256:28729aa61b295be6e12bf3b0e984881174c5e8a50804698bee8f527c003234ee` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `Research.Projects.HypercubeGrayCodes.respectsCut` | definition | `sha256:a28d7a9d30c463a405a8f2c3f1c3091f94ff90c5b2179de202f0590c7c325d1a` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `Research.Projects.HypercubeGrayCodes.gluing_cut_bilinear_mod_two` | main | `sha256:9f91071a3d41ea09f7d7f2a67e29bfe8612b3b08c2b636326111718ebeff7764` | `sha256:37013283ca254f430f0d3918829db71e5563b769ec8e7e771b22082a9b9c46ac` |
 
 The fingerprints above were printed by `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`
 on 2026-12-06; they are to be recorded in `metadata.yaml` together with the researcher's review,
@@ -138,16 +157,35 @@ not before.
   `eight_mul_factorial_eight_dvd_a_seven` (`R5`), `a_seven_div_factorial_eight_mod_sixteen` (note:
   `a 7 / 8!` uses exact division because `8! ∣ a 7` by `a_seven_eq_orbit_sum`), and
   `card_B_seven_dvd_a_seven_iff` (`R9` part 1).
-- *Theorem R7(1)–(2) and R9(3):* `stabilizer_acts_freely` proves `g.1.1 x ≠ x` for all `3 ≤ n`,
-  `C : HamCycle n`, `g ∈ stabilizer (B n) C` with `g ≠ 1`, and `x : V n` (implying free vertex
-  action of every subgroup `H ≤ Stab(C)`). `parityV_eq_zero_of_mem_R` proves
-  `parityV t = ∑ i, t i = 0` in `ZMod 2` whenever `r ∈ R c hc` has `r.1.1 = affine t π` and
-  `3 ≤ n`. `consistent_cuts_card_mod_two` proves that for any finite component set `K` and root
-  component `r₀ ∈ K`, `#(K.powerset.filter (r₀ ∉ ·))` cast to `ZMod 2` is `if #K = 1 then 1 else 0`.
+- *Theorem R7(1), (2), (4) and R9(2), (3), (4):*
+  - `stabilizer_acts_freely` proves `g.1.1 x ≠ x` for all `3 ≤ n`, `C : HamCycle n`,
+    `g ∈ stabilizer (B n) C` with `g ≠ 1`, and `x : V n` (implying free vertex action of every
+    subgroup `H ≤ Stab(C)`).
+  - `parityV_eq_zero_of_mem_R` proves `parityV t = ∑ i, t i = 0` in `ZMod 2` whenever `r ∈ R c hc`
+    has `r.1.1 = affine t π` and `3 ≤ n`, and `rotation_ne_succ` deduces `r (c i) ≠ c (i + 1)` (no
+    cycle edge connects two vertices in the same rotation orbit).
+  - `card_normalizer_zpowers_eq` proves in any `[Group G] [Finite G]` that if `orderOf h = 2 ^ r`
+    (`1 ≤ r`, so `r - 1` is exact subtraction) and `h` is conjugate in `G` to `h ^ a` for every odd
+    `a < 2 ^ r`, then `Nat.card (Subgroup.normalizer (Subgroup.zpowers h : Set G)) = 2 ^ (r - 1) *
+    Nat.card (Subgroup.centralizer {h})`.
+  - `negFixedCoords t π` is the `Finset` of coordinates `i : Fin n` with `π i = i ∧ t i = 1` (the
+    `(1−)` signed cycles of an involution `affine t π`). `affine_involution_free_iff` proves that an
+    involution `affine t π` acts freely on `V n` iff `(negFixedCoords t π).Nonempty`.
+    `involution_mem_stabilizer_negFixed_even_or_one` proves that for `3 ≤ n`, any non-identity
+    involution in `stabilizer (B n) C` has `1 ≤ #(negFixedCoords t π)` and either `Even k` (half-turn
+    `∈ R`) or `k = 1` (reflection `∉ R`); `not_mem_stabilizer_of_odd_negFixed_ge_three` eliminates
+    all odd-`k ≥ 3` involutions (specialized to the antipodal map for odd `n ≥ 3` in
+    `antipodal_not_mem_stabilizer_of_odd`).
+  - `consistent_cuts_card_mod_two` proves that for any finite component set `K` and root component
+    `r₀ ∈ K`, `#(K.powerset.filter (r₀ ∉ ·))` cast to `ZMod 2` is `if #K = 1 then 1 else 0`, and
+    `gluing_cut_bilinear_mod_two` proves that for any finite boundary `[Fintype α]`, root `r₀ : α`,
+    and boundary permutations `m₁ m₂ : Equiv.Perm α`, the `ZMod 2` inner product over cuts
+    `U ⊆ α \ {r₀}` of `1_[respectsCut m₁ U]` and `1_[respectsCut m₂ U]` equals `1` if `⟨m₁, m₂⟩` acts
+    transitively on `α` (single alternating cycle) and `0` otherwise.
 
 **Reviewer.** Not yet reviewed.
 
 **Limitations.** Computations R2, R4, R6, R8, R10 are not formally verified in Lean; R3, R5, and
-R9(1) formalize the deduction *from* explicit computational premises. R7 parts 2–5 (quotient-graph
-bijections, wreath centralizer orders, Möbius recurrences) and R9 parts 2 and 4 are only partially
-formalized as noted above.
+R9(1) formalize the deduction *from* explicit computational premises. R7's quotient-graph bijections,
+explicit wreath centralizer product, and Möbius recurrences, and R9's coordinate-projection counts
+and BCKN `2^(s−1)` matching-cut row-space compression are not yet formalized.

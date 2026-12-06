@@ -513,29 +513,42 @@ modulo-$2^{64}$ and modulo-$(2^{61}-1)$ inclusion--exclusion on $32$-vertex quot
 
 \subsection*{Exact $2$-adic valuation of $a(7)$ and $64$-vertex involution quotients}
 Notice that in the proof of \cref{thm:main},
-\[
-  \#O_{16}+2\,\#O_8+4\,\#O_4 = 22\,096\,806\,684\,912 = 16\cdot 1\,381\,050\,417\,807 \equiv 0 \pmod{16},
-\]
+\begin{multline*}
+  \#O_{16}+2\,\#O_8+4\,\#O_4 = 22\,096\,806\,684\,912 \\
+  = 16\cdot 1\,381\,050\,417\,807 \equiv 0 \pmod{16},
+\end{multline*}
 so $a(7)/8! \equiv 8\,\#O_2 \pmod{16}$. Thus $\#O_2$ odd implies $v_2(a(7))=10$ exactly, whereas
 $\#O_2$ even implies $v_2(a(7))\ge 11$ ($|B_7|=645\,120\mid a(7)$). Among the $16$ free involution
 conjugacy classes of $B_7$, bipartition parity and reflection adjacency eliminate $6$ classes,
 leaving $10$ active $64$-vertex quotient jobs ($6$ half-turn cycle jobs and $4$ reflection path
-jobs); $9$ of the $10$ admit palindromic BFS layerings of maximum width $20$ (and one has width
-$24$), requiring counts modulo $2^8$ to $2^{11}$. While Cut-and-Count frontier dynamic programming
+jobs): $7$ are bipartite with pure independent-set BFS layers ($6$ of maximum width $20$ and one of
+width $24$), and $3$ reflection quotients are non-bipartite of BFS layer width $20$, requiring
+counts modulo $2^8$ to $2^{11}$. In particular, the reflection class $(1^+)^6(1^-)$ reduces to the
+number of Hamiltonian paths of $Q_6$ ($\mathrm{A284673}(6) = \tfrac{1}{2}\mathrm{A091299}(6) =
+960\,h_{0\to 1\to 3}(Q_6)$). While Cut-and-Count frontier dynamic programming
 reduces parity ($\bmod\,2$) to $2$ bits per frontier slot (and the single-cycle perfect-matching
 gluing matrix $H_s$ collapses from rank $(2s-1)!!$ over $\Q$ to rank $2^{s-1}$ over $\F_2$), its
 Smith Normal Form attains $2$-adic valuation $(s-1)+v_2((s-1)!)$ for $1\le s\le 5$, so raw
 modulo-$2^{11}$ quotient evaluation does not enjoy the same rank collapse without first factoring
 out quotient automorphisms.
 
-\subsection*{Magnitude of $a(7)$ and Hamming-layer obstruction}
+\subsection*{Magnitude of $a(7)$, $\#O_2(Q_7)$, and Hamming-layer obstruction}
 Extending the $S_n$-canonical Hamming-weight level representation of~\cite[Section~2]{HaanpaaOstergard2014}
 to $Q_7$ yields $1$ canonical structure on $V_1$ and $83\,267$ canonical structures on $V_2$
 ($|V_2|=21$, total multiplicity $549\,262\,770$), before encountering a storage barrier on $V_3$
-($|V_3|=35$, Burnside upper bound $\approx 1.53\times 10^{19}$ structures). An unbiased
-Warnsdorff sequential importance sampler ($5\times 10^6$ trials, calibrated within $0.9$ standard
-errors of exact $a(3),\dots,a(6)$) estimates
-$a(7) \approx (1.652 \pm 0.026) \times 10^{53}$ ($\log_{10} a(7) \approx 53.218 \pm 0.007$). Since $|\Stab(C)|$ is always a power of
+($|V_3|=35$, Burnside upper bound $\approx 1.53\times 10^{19}$ structures). Unbiased
+Warnsdorff sequential importance samplers provide calibrated Monte Carlo estimates:
+\begin{itemize}[leftmargin=*]
+  \item on $Q_7$ ($5\times 10^6$ trials, calibrated within $0.9\sigma$ of exact $a(3),\dots,a(6)$),
+    $a(7) \approx (1.652 \pm 0.026) \times 10^{53}$ ($\log_{10} a(7) \approx 53.218 \pm 0.007$),
+    giving $\#O_1(Q_7) \approx \mathrm{A159344}(7) \approx (2.561 \pm 0.040)\times 10^{47}$;
+  \item across the $10$ active $64$-vertex involution quotients of $Q_7$ ($10^6$ trials per job,
+    calibrated within $0.46\sigma$ on the $Q_6$ involution sum), the directed Hamiltonian path count
+    of $Q_6$ is $\mathrm{A091299}(6) \approx (2.409 \pm 0.022) \times 10^{25}$ (undirected
+    $\mathrm{A284673}(6) \approx (1.204 \pm 0.011) \times 10^{25}$), and Burnside's formula yields
+    $\#O_2(Q_7) \approx (4.390 \pm 0.019) \times 10^{24}$.
+\end{itemize}
+Since $|\Stab(C)|$ is always a power of
 $2$, the orbit decomposition $a(n)=\sum_O|B_n|/|\Stab(C_O)|$ gives, modulo odd primes, only
 the divisibility of $a(n)$ by the odd part of $n!$.
 
@@ -557,14 +570,23 @@ the repository \url{https://github.com/tgergo1/research}:
   \item \lean{a_pos} (and \lean{a_seven_pos}): $a(n)>0$ for every $n\ge1$ by inductive
     reflected Gray-code doubling, so that the statements are non-vacuous in every dimension;
   \item \lean{no_fixed_vertex_of_involution_mem_stabilizer}, \lean{stabilizer_acts_freely},
-    and \lean{parityV_eq_zero_of_mem_R}: \cref{lem:fixedvertex}, free vertex action of all
-    stabilizer elements for $n\ge3$, and the even-translation rotation law;
+    \lean{parityV_eq_zero_of_mem_R}, \lean{rotation_ne_succ}, and
+    \lean{card_normalizer_zpowers_eq}: \cref{lem:fixedvertex}, free vertex action of all
+    stabilizer elements for $n\ge3$, the even-translation and non-loop rotation laws, and
+    $|N_G(\langle h\rangle)| = 2^{r-1}|C_G(h)|$ for elements of order $2^r$ conjugate to their
+    odd powers;
+  \item \lean{affine_involution_free_iff}, \lean{involution_mem_stabilizer_negFixed_even_or_one},
+    \lean{not_mem_stabilizer_of_odd_negFixed_ge_three}, and
+    \lean{antipodal_not_mem_stabilizer_of_odd}: constructive characterization of free involutions in
+    $B_n$, active half-turn/reflection classification, and elimination of odd-$k\ge 3$ involution
+    classes (including the antipodal map for odd $n\ge 3$);
   \item \lean{a_seven_eq_orbit_sum}, \lean{eight_mul_factorial_eight_dvd_a_seven},
-    \lean{a_seven_div_factorial_eight_mod_sixteen}, \lean{card_B_seven_dvd_a_seven_iff}, and
-    \lean{consistent_cuts_card_mod_two}: the exact orbit-stabilizer decomposition of $a(7)$,
-    the deduction of \cref{thm:main} and of the modulo-$16$ bifurcation from the explicit
-    premises $\#O_{16}=1326$, $\#O_8=4166525$, $\#O_4=5524199587634$, and Cut-and-Count
-    parity cancellation modulo $2$.
+    \lean{a_seven_div_factorial_eight_mod_sixteen}, \lean{card_B_seven_dvd_a_seven_iff},
+    \lean{consistent_cuts_card_mod_two}, and \lean{gluing_cut_bilinear_mod_two}: the exact
+    orbit-stabilizer decomposition of $a(7)$, the deduction of \cref{thm:main} and of the
+    modulo-$16$ bifurcation from the explicit premises $\#O_{16}=1326$, $\#O_8=4166525$,
+    $\#O_4=5524199587634$, Cut-and-Count parity cancellation modulo $2$, and its bilinear
+    $\F_2$ separator-gluing factorization.
 \end{itemize}
 The proofs use only the axioms \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. In the formalization the group is the group of

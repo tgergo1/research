@@ -324,10 +324,11 @@ orbits were developed for this project.
 **Proof.** See [proof.md](proof.md#proof-of-r7).
 
 **Formal verification.** In progress (partial): part 1 (`stabilizer_acts_freely` and Lemma Q0
-`no_fixed_vertex_of_involution_mem_stabilizer`) and the odd-translation zero-count law of part 2
-(`parityV_eq_zero_of_mem_R`) are formalized in `Research.Projects.HypercubeGrayCodes` (`verification.md`);
-the quotient-multigraph bijections, wreath-product centralizer counts, and Möbius recurrences are
-not yet formalized.
+`no_fixed_vertex_of_involution_mem_stabilizer`), the odd-translation zero-count law and quotient
+non-loop property of part 2 (`parityV_eq_zero_of_mem_R` and `rotation_ne_succ`), and the normalizer
+order law `|N_G(⟨h⟩)| = 2^(r−1) |C_G(h)|` of part 4 (`card_normalizer_zpowers_eq`) are formalized in
+`Research.Projects.HypercubeGrayCodes` (`verification.md`); the quotient-multigraph bijections,
+wreath-product centralizer counts, and Möbius recurrences are not yet formalized.
 
 **Dependencies.** Theorem R1; Lemmas Q0 and Q1 (`proof.md#quotients`).
 
@@ -394,10 +395,11 @@ inclusion–exclusion (`dih_ie.c`) and independently by 128-bit Held–Karp dyna
    conjugacy classes (1+)^f (1−)^k (2+)^c of B_7 (f + k + 2c = 7, k ≥ 1), at most 10 quotient jobs
    on M = 64 vertices can be non-zero: 6 half-turn (`C`) jobs with k ∈ {2, 4, 6} and 4 reflection
    (`P`) jobs with k = 1; the 6 classes with k ∈ {3, 5, 7} have F_half = F_refl = 0. Moreover:
-   - for g of type (1+)^(n−2)(1−)^2 (n ≥ 3), F_half(g) = Σ_(D ∈ H(Q_(n−1))) 2^(m(D)−1), where m(D) ≥ 1
-     is half the number of edges of the cycle D along coordinate n − 1;
-   - for g of type (1+)^(n−1)(1−) (n ≥ 3), F_refl(g) = 2^(n−1) · |{{u, v} ∈ E(Q_(n−1))}| · h_(0→1→3)(Q_(n−1))
-     (for n = 7, F_refl((1+)^6(1−)) = 1920 · h_(0→1→3)(Q_6), reducing to OEIS A091299(6)).
+   - for g of type (1+)^(n−2)(1−)^2 (n ≥ 3), F_half(g) = Σ_(D ∈ H(Q_(n−1))) 2^(m(D)−1), where m(D) ≥ 2
+     is the (even) number of edges of the cycle D along coordinate n − 1;
+   - for g of type (1+)^(n−1)(1−) (n ≥ 3), F_refl(g) = A284673(n−1) = (1/2) A091299(n−1) =
+     2^(n−2) (n − 1)(n − 2) · h_(0→1→3)(Q_(n−1)) (for n = 7, F_refl((1+)^6(1−)) = 960 · h_(0→1→3)(Q_6),
+     while the directed `P`-job count is W_P = 2 F_refl = 1920 · h_(0→1→3)(Q_6) = A091299(6)).
 3. *2-bit-per-slot Cut-and-Count parity reduction.* For any quotient multigraph G = (V, E) with
    holonomy signs λ : E → {0, 1} and fixed root r_0 ∈ V, the number of 2-factors F of G of odd
    holonomy coated with a component-consistent vertex cut (V_0, V_1) satisfying r_0 ∈ V_0 is
@@ -409,20 +411,27 @@ inclusion–exclusion (`dih_ie.c`) and independently by 128-bit Held–Karp dyna
    and its bipartite restriction B_s on K_(s,s) (size s! × s!) satisfy rank_(F_2)(H_s) ≤ 2^(s−1)
    and rank_(F_2)(B_s) ≤ 2^(s−1).
 
-**Assumptions.** Part 1 assumes Computations R2 and R4 for n = 7; parts 2, 3, and 4 have no
-unproved or computational assumptions.
+**Assumptions.** Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 have no unproved or
+computational assumptions; part 4 quotes Theorem 3.7 of Bodlaender–Cygan–Kratsch–Nederlof (*J. ACM*
+**62** (2015)) for the general 2^(s−1) matching-cut row-space bound (verified directly for 1 ≤ s ≤ 5
+in Computation R10(1)).
 
 **Attribution.** Original to this project; part 3 adapts the Cut-and-Count parity principle of
-Cygan et al. (2011) to Z_2-holonomy quotient multigraphs, and part 4 adapts F_2-cut-rank arguments
-for connectivity matrices to hypercube layer/separator gluing.
+Cygan et al. (2011) to Z_2-holonomy quotient multigraphs, and part 4 combines Cut-and-Count bilinear
+gluing with the matching-cut rank theorem of Bodlaender–Cygan–Kratsch–Nederlof (2015).
 
 **Proof.** See [proof.md](proof.md#proof-of-r9).
 
 **Formal verification.** In progress (partial): part 1 (`a_seven_div_factorial_eight_mod_sixteen`
-and `card_B_seven_dvd_a_seven_iff`, conditional on explicit premises from R2 and R4) and the
-combinatorial Cut-and-Count parity cancellation of part 3 (`consistent_cuts_card_mod_two`) are
-formalized in `Research.Projects.HypercubeGrayCodes` (`verification.md`); parts 2 and 4 are not yet
-formalized.
+and `card_B_seven_dvd_a_seven_iff`, conditional on explicit premises from R2 and R4), the active/inactive
+involution classification of part 2 (`affine_involution_free_iff`,
+`involution_mem_stabilizer_negFixed_even_or_one`, `not_mem_stabilizer_of_odd_negFixed_ge_three`,
+and `antipodal_not_mem_stabilizer_of_odd`), the combinatorial Cut-and-Count parity cancellation of
+part 3 (`consistent_cuts_card_mod_two`), and the bilinear F_2 Cut-and-Count separator-gluing
+factorization of part 4 (`gluing_cut_bilinear_mod_two`) are formalized in
+`Research.Projects.HypercubeGrayCodes` (`verification.md`); the DP state bijection of part 3, the
+coordinate-projection formulas of part 2, and the 2^(s−1) matching-cut compression bound of part 4
+are not yet formalized.
 
 **Dependencies.** Theorem R1; Lemmas Q0–Q2 and `zero-counts` (`proof.md`); Computations R2 and R4
 (for part 1 only).
@@ -441,21 +450,31 @@ formalized.
    DP (`qfdp.cpp`) modulo 2 across 60 random holonomy multigraphs (odd and even counts) and all
    tested Q_5, Q_6, and Q_7 cyclic and involution quotients, achieving up to 58.4× peak-state
    reduction on Q_7 order-8 quotients where doubled edge bundles cancel modulo 2.
-3. *Q_7 involution layer profile (`q7_involution_profile.py`).* Nine of the 10 active 64-vertex
-   involution quotients of Q_7 admit a palindromic BFS layering `(2, 10, 20, 20, 10, 2)` of maximum
-   layer width 20 (matching Q_6), while `C 1+1−1−1−1−1−1−` has `(2, 12, 24, 20, 6)` (width 24).
-   Determining O_2(7) mod 2 via Burnside's lemma requires the 10 fixed-point counts modulo 2^8
-   (1 job), 2^9 (3 jobs), 2^10 (2 jobs), and 2^11 (4 jobs).
+3. *Q_7 involution layer profile (`q7_involution_profile.py`).* Seven of the 10 active 64-vertex
+   involution quotients of Q_7 (all 6 `C` jobs and `P 1+1+1+1+1+1+1−` ≅ Q_6) are bipartite with pure
+   independent-set BFS layers (`(2, 10, 20, 20, 10, 2)` of width 20 on 6 jobs and `(2, 12, 24, 20, 6)`
+   of width 24 on `C 1+1−1−1−1−1−1−`), while the 3 reflection quotients with 2-cycles (`P 1+1+1+1+1−2+`,
+   `P 1+1+1−2+2+`, `P 1−2+2+2+`) are non-bipartite with width-20 BFS layers `(2, 10, 20, 20, 10, 2)`
+   containing 16, 24, and 28 intra-layer edges. Determining O_2(7) mod 2 via Burnside's lemma requires
+   the 10 fixed-point counts modulo 2^8 (1 job), 2^9 (3 jobs), 2^10 (2 jobs), and 2^11 (4 jobs).
 4. *Exact S_7-canonical Hamming-level census on Q_7 (`level_census.cpp`).* Under the coordinate-
    permutation stabilizer S_7 (|S_7| = 5040), Q_7 has 1 canonical structure on Level 1 (multiplicity
    21) and **83,267** canonical structures on Level 2 (|V_2| = 21, compressed from 26,062,800 raw
    structures, total multiplicity 549,262,770), distributed across s = 1, …, 6 open paths as
    69, 1895, 13033, 31750, 28737, 7783 (verified distinct under exhaustive S_7 canonicalization).
-5. *Calibrated Sequential Importance Sampling estimate of a(7) (`sis_q7.c`).* With 5,000,000 trials
-   (seed 20261206, Warnsdorff exponent α = 1.2, 180,180 completed cycles, ESS = 4123.3), calibrated
-   within 0.9 standard errors of the exact values a(3), a(4), a(5), and a(6) (+0.08σ on Q_6):
-   a(7) ≈ (1.652 ± 0.026) × 10^53 (relative SE 1.56%), log₁₀ a(7) ≈ 53.218 ± 0.007,
-   log₂ a(7) ≈ 176.79 ± 0.02.
+5. *Calibrated Sequential Importance Sampling estimates of a(7), A091299(6), and O_2(7) (`sis_q7.c`,
+   `sis_q7_inv.c`).*
+   - On Q_7 (`sis_q7.c`, 5,000,000 trials, seed 20261206, α = 1.2, 180,180 hits, ESS = 4123.3,
+     calibrated within 0.9σ of exact a(3), …, a(6) and +0.08σ on Q_6):
+     a(7) ≈ (1.652 ± 0.026) × 10^53 (relative SE 1.56%), log₁₀ a(7) ≈ 53.218 ± 0.007,
+     log₂ a(7) ≈ 176.79 ± 0.02, giving O_1(7) ≈ A159344(7) ≈ (2.561 ± 0.040) × 10^47.
+   - Across all 10 active 64-vertex Q_7 involution quotients (`sis_q7_inv.c`, 1,000,000 trials/job,
+     seed 20261206, α = 1.2, calibrated across all 6 Q_5 and 9 Q_6 involution jobs within 1.2σ and
+     −0.46σ on the total Q_6 involution Burnside sum):
+     A091299(6) ≈ (2.409 ± 0.022) × 10^25 directed Hamiltonian paths of Q_6 (relative SE 0.91%,
+     ESS = 11,867.1; undirected A284673(6) ≈ (1.204 ± 0.011) × 10^25), total involution Burnside sum
+     Σ_(ord(g)=2) Fix(g) ≈ (1.416 ± 0.006) × 10^30, and O_2(7) ≈ (4.390 ± 0.019) × 10^24
+     (relative SE 0.44%).
 
 **Assumptions.** Correctness of the programs in
 [`experiments/2026-12-06-modular-gluing/`](experiments/2026-12-06-modular-gluing/) and
@@ -478,7 +497,10 @@ and [`attempts/2026-12-06-q7-hamming-layer-explosion.md`](attempts/2026-12-06-q7
   for all n ∈ {4, 5, 6, 7}.
 - `sis_q7.c` was checked for exact tree expectation E[W] = 1344.0 on Q_4 and hits exact a(3) = 6,
   a(4) = 1344 (+0.89σ), a(5) = 906,545,760 (−0.48σ), and a(6) ≈ 3.58382 × 10^22 (+0.08σ) using
-  disjoint 2^128-jumped `xoshiro256**` thread streams.
+  disjoint 2^128-jumped `xoshiro256**` thread streams; `sis_q7_inv.c` hits all 6 active Q_5 jobs and
+  all 9 active Q_6 jobs in `inv_n5.txt` and `inv_n6.txt` within 1.2σ (500,000 trials/job, −0.46σ on
+  the total Q_6 Burnside involution sum), and its Q_6 path estimate A091299(6) ≈ 2.409 × 10^25 agrees
+  with the bipartite endpoint-adjacency heuristic 128 a(6) / (6/32) ≈ 2.447 × 10^25.
 
 **Formal verification.** Not formalized; computational and statistical result.
 

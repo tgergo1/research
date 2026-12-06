@@ -245,8 +245,12 @@ results:
           role: main
         - name: Research.Projects.HypercubeGrayCodes.parityV_eq_zero_of_mem_R
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.rotation_ne_succ
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq
+          role: main
       additional_axioms: []
-      notes: "Partial formalization covering part 1 (free vertex action of all stabilizer elements for n >= 3, including Lemma Q0) and the odd-translation zero-count law of part 2 (every rotation in R c hc has even translation weight for n >= 3). Quotient-multigraph bijections, wreath-product centralizer counts, and Mobius recurrences (parts 2-5) remain to be formalized."
+      notes: "Partial formalization covering part 1 (free vertex action of all stabilizer elements for n >= 3, including Lemma Q0), part 2's even-translation zero-count law and quotient non-loop property (consecutive cycle vertices never lie in the same rotation orbit), and part 4's wreath normalizer order formula |N_G(<h>)| = 2^(r-1) |C_G(h)|. Quotient-multigraph bijections, explicit wreath centralizer counts, and Mobius recurrences remain to be formalized."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -298,7 +302,7 @@ results:
     statement_ref: results.md#r9
     proof_ref: proof.md#proof-of-r9
     assumptions:
-      - "Part 1 assumes Computations R2 and R4 for n = 7; parts 2, 3, and 4 have no computational assumptions"
+      - "Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 have no unproved or computational assumptions; part 4 quotes Theorem 3.7 of Bodlaender-Cygan-Kratsch-Nederlof (J. ACM 62, 2015) for the general 2^(s-1) matching-cut row-space bound"
     formalization:
       state: IN_PROGRESS
       declarations:
@@ -306,10 +310,32 @@ results:
           role: main
         - name: Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.negFixedCoords
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.affine_mul_self_eq_one_iff
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.affine_involution_free_iff
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.parityV_eq_card_negFixedCoords
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.even_negFixedCoords_of_mem_R
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.card_negFixedCoords_eq_one_of_not_mem_R
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.involution_mem_stabilizer_negFixed_even_or_one
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.not_mem_stabilizer_of_odd_negFixed_ge_three
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.antipodal_not_mem_stabilizer_of_odd
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.consistent_cuts_card_mod_two
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.respectsCut
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.gluing_cut_bilinear_mod_two
+          role: main
       additional_axioms: []
-      notes: "Partial formalization covering part 1 (exact modulo-16 bifurcation of a(7)/8! and |B_7| | a(7) <-> Even O_2(7), conditional on explicit premises from R2 and R4) and the combinatorial Cut-and-Count parity cancellation of part 3. Part 2 (B_7 involution class reduction) and part 4 (F_2 matching-gluing rank bound) remain to be formalized."
+      notes: "Formalizes part 1 (exact modulo-16 bifurcation of a(7)/8! and |B_7| | a(7) <-> Even O_2(7), conditional on explicit premises from R2 and R4), part 2's constructive free-involution characterization, active half-turn/reflection classification, and elimination of odd-k >= 3 involution classes (including the antipodal map for odd n >= 3), part 3's combinatorial Cut-and-Count parity cancellation, and part 4's bilinear ZMod 2 Cut-and-Count separator-gluing factorization. Coordinate-projection formulas and the 2^(s-1) BCKN row-space compression bound remain unformalized."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -328,12 +354,12 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-6"]
   - id: R10
-    title: "2-adic Smith Normal Form spectrum of H_s and B_s (1 <= s <= 5), 2-bit Cut-and-Count parity benchmarks, width-20 layerings of 9/10 active Q_7 involution quotients, exact 83267 S_7-canonical Level-2 structures on Q_7, and calibrated SIS estimate a(7) approx (1.652 +- 0.026) * 10^53"
+    title: "2-adic Smith Normal Form spectrum of H_s and B_s (1 <= s <= 5), 2-bit Cut-and-Count parity benchmarks, bipartite vs non-bipartite layer profile of the 10 active Q_7 involution quotients, exact 83267 S_7-canonical Level-2 structures on Q_7, and calibrated SIS estimates of a(7), A091299(6), and O_2(7)"
     kind: computation
     status: EXPLORATORY
     statement_ref: results.md#r10
     assumptions:
-      - "Correctness of the programs in experiments/2026-12-06-modular-gluing and experiments/2026-12-06-q7-feasibility and of the compilers and machine that ran them; part 5 is a Monte Carlo statistical estimate subject to sampling variance"
+      - "Correctness of the programs in experiments/2026-12-06-modular-gluing and experiments/2026-12-06-q7-feasibility and of the compilers and machine that ran them; part 5 consists of Monte Carlo statistical estimates subject to sampling variance"
     formalization:
       state: NOT_STARTED
       declarations: []
@@ -353,10 +379,10 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-6"]
 open_questions:
-  - "The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9 and Computation R10, this reduces to 10 active 64-vertex quotient jobs (9 of palindromic layer width 20, 1 of width 24) evaluated modulo 2^8 to 2^11, or symmetry-broken meet-in-the-middle Cut-and-Count modulo 2."
+  - "The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9 and Computation R10, this reduces to 10 active 64-vertex quotient jobs (7 bipartite independent-layer quotients: 6 of width 20 and 1 of width 24; 3 non-bipartite reflection quotients of width 20) evaluated modulo 2^8 to 2^11, with calibrated SIS magnitude O_2(7) approx (4.390 +- 0.019) * 10^24."
   - "Exact enumeration of a(7): direct Hamming-weight Level-3 DP faces >10^17 canonical states (attempts/2026-12-06-q7-hamming-layer-explosion.md); rank-compressed gluing across B_s (rank C(2s-2, s-1) < s!) or distributed partition-based DP remains open."
-  - "Review of the statement correspondence of the Lean formalizations of R1 (all four parts and general non-vacuity a_pos), R3, R5, R7 (parts 1-2), and R9 (parts 1 and 3) in verification.md, and completion of Lean formalizations for the quotient-graph bijections and wreath normalizers of R7 and parts 2 and 4 of R9."
+  - "Review of the statement correspondence of the Lean formalizations of R1 (parts 1-4 and a_pos), R3, R5, R7 (parts 1, 2, 4), and R9 (parts 1, 2, 3, 4) in verification.md, and Lean formalization of the remaining quotient-multigraph bijections, explicit wreath centralizers, and Mobius recurrences."
 known_limitations:
   - "R2, R4, R8, and R10 (and therefore R3, R5, and R9 part 1) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
-  - "The SIS value a(7) approx (1.652 +- 0.026) * 10^53 in R10(5) is a statistical Monte Carlo estimate, not a rigorous interval."
+  - "The SIS values in R10(5) (a(7) approx (1.652 +- 0.026) * 10^53, A091299(6) approx (2.409 +- 0.022) * 10^25, and O_2(7) approx (4.390 +- 0.019) * 10^24) are statistical Monte Carlo estimates, not rigorous intervals."
   - "The proofs in proof.md were written by AI systems and have not been checked by the researcher."

@@ -263,13 +263,18 @@ by adding a new entry that references the earlier one, not by rewriting history.
     apparent $5\sigma$ discrepancy on $Q_4$ (`1334.7` vs `1344`); exact tree-expectation verification
     on $Q_4$ confirmed $\mathbb{E}[W] = 1344.0$ and replacing the RNG with $2^{128}$-jumped
     `xoshiro256**` eliminated the overlap ($< 0.9\sigma$ across $Q_3..Q_6$).
-  - TeX (`latexmk`/`pdflatex`) is not installed locally, so `main.pdf` was not rebuilt locally.
+  - TeX (`latexmk`/`pdflatex`) is not installed locally, so `main.pdf` was initially not rebuilt; subsequently rebuilt cleanly via `/opt/homebrew/bin/tectonic` (commenting out `\pdfoutput=1` in a temporary build copy while retaining `\pdfoutput=1` in `papers/hypercube-gray-codes/main.tex` for arXiv).
+- **Follow-up extension (same date, 2026-12-06):**
+  - Extended `Research/Projects/HypercubeGrayCodes.lean` with `rotation_ne_succ` (R7 part 2 non-loop property), `card_normalizer_zpowers_eq` (R7 part 4 normalizer order formula `|N_G(<h>)| = 2^(r-1) |C_G(h)|`), `negFixedCoords`, `affine_mul_self_eq_one_iff`, `affine_involution_free_iff`, `parityV_eq_card_negFixedCoords`, `even_negFixedCoords_of_mem_R`, `card_negFixedCoords_eq_one_of_not_mem_R`, `involution_mem_stabilizer_negFixed_even_or_one`, `not_mem_stabilizer_of_odd_negFixed_ge_three`, `antipodal_not_mem_stabilizer_of_odd` (R9 part 2 active/inactive involution classification), and `respectsCut`, `gluing_cut_bilinear_mod_two` (R9 part 4 bilinear `ZMod 2` Cut-and-Count gluing factorization).
+  - Corrected two wording slips in `results.md` under R9(2) to match `proof.md` and `inv_n4.txt` / `burnside.py` (`m(D) >= 2` is the even number of coordinate-(n-1) edges of `D`, not half the number; and `F_refl((1+)^(n-1)(1-)) = A284673(n-1) = A091299(n-1)/2 = 960 * h_{0->1->3}(Q_6)` for `n = 7`, while the directed `P`-job count is `W_P = 2 F_refl = 1920 * h_{0->1->3}(Q_6) = A091299(6)`).
+  - Refined `q7_involution_profile.py` to distinguish the 7 bipartite pure-independent-layer quotients (`0` intra-layer edges) from the 3 non-bipartite `P` quotients (`16, 24, 28` intra-layer edges), and wrote/ran 18-thread `sis_q7_inv.c` (`1,000,000` trials/job on `Q_7`, calibrated within `1.2σ` across all 15 active `Q_5`/`Q_6` involution jobs and `-0.46σ` on the `Q_6` Burnside sum), obtaining `A091299(6) ≈ (2.409 ± 0.022) × 10^25` (`A284673(6) ≈ (1.204 ± 0.011) × 10^25`) and `O_2(7) ≈ (4.390 ± 0.019) × 10^24`.
+  - Drafted local OEIS notes in `oeis-notes.md` and rebuilt `papers/pdf/hypercube-gray-codes.pdf` via `tectonic`.
 - **Statement changes:** R1 part 4 no longer depends on quoting Lemma 3.2 of Gregor, Merino and Mütze
   as an unproved assumption and is now formalized in Lean (`Research.Projects.HypercubeGrayCodes`,
   statement unchanged). Novelty classifications of R1, R2, R4, R6 updated as above. Added R7, R8,
-  R9, R10.
+  R9, R10 (with R9(2) wording in `results.md` aligned to `proof.md` as noted above).
 - **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
-- **Next steps:** Researcher review of `proof.md` and `verification.md`; evaluation of the 10
-  active $Q_7$ involution quotients modulo $2^8..2^{11}$ (or symmetry-broken meet-in-the-middle
-  $\bmod\, 2$) to decide $v_2(a(7)) = 10$ vs $\ge 11$; Lean formalization of the remaining
-  quotient-graph bijections and wreath normalizers of R7 and parts 2 and 4 of R9.
+- **Next steps:** Researcher review of `proof.md` and `verification.md` (to authorize `statement_review`
+  and promotion of R1 to `FORMALLY_VERIFIED`); exact evaluation of the 10 active $Q_7$ involution
+  quotients modulo $2^8..2^{11}$ (starting with bidirectional layer DP on the 6 width-20 bipartite
+  quotients) to decide $v_2(a(7)) = 10$ vs $\ge 11$; optional manual submission of `oeis-notes.md`.
