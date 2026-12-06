@@ -51,3 +51,6 @@ As of 2026-12-05 (statuses in [`metadata.yaml`](metadata.yaml)):
   reproduces the published total 777739016577752714 (and the totals for n = 4, 5).
 - Nothing is reviewed or published. The novelty has not been
   assessed by a specialist; R1 may be folklore (`background.md`).
+- **Manuscript:** a draft of 2026-12-06 in
+  [`papers/hypercube-gray-codes/`](../../papers/hypercube-gray-codes/)
+  ([PDF](../../papers/pdf/hypercube-gray-codes.pdf)), not yet checked by the researcher.

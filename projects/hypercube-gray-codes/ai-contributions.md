@@ -60,3 +60,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | `fdp.cpp` agrees with `count4.c` on every job for n = 4, 5, 6 and on 17 of the 46 n = 7 jobs; `count4.c -DMODP` with `crt4.py` shows all 46 n = 7 counts to be exact (run on the researcher's computer); the Burnside check reproduces the published numbers of orbits for n = 4, 5, 6 and the brute-force stabilizer distributions for n = 4, 5; `classcheck.py` for n = 4 to 7. The new proofs have not been checked by the researcher. |
 | Known limitations | Only the abstract of Haanpää and Östergård was read. `fdp.cpp` could not complete 29 of the 46 n = 7 jobs (memory and time), so the second algorithm covers only part of R4 for n = 7; the exactness of the rest rests on the same inclusion–exclusion program run with two moduli. The programs are not formally verified. |
+
+<a id="ai-4"></a>
+## AI-4: manuscript draft
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1–R6 (exposition only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-06 |
+| Purpose | The researcher chose "Write the note (preprint draft)" as the next step. |
+| Nature of contribution | exposition |
+| Prompts or workflow | The system wrote `papers/hypercube-gray-codes/` (LaTeX source, bibliography restricted to checked entries, README with the correspondence to the project's results) from `results.md`, `proof.md` and the experiment READMEs, and built the PDF with TeX Live 2023 (Ubuntu 24.04). It also measured heuristic frontier widths of the involution quotients of Q_7 (25 to 33) for the remark on a(7) modulo 16 · 8! (scratch script, not committed). |
+| Human modifications | None. |
+| Verification performed | The PDF builds without warnings; the numbers in the text were compared with the committed outputs. The draft has not been checked by the researcher. |
+| Known limitations | Same as AI-1 to AI-3; the frontier widths come from a greedy heuristic and are upper bounds for that heuristic only. |

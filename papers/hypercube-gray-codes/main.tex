@@ -1,0 +1,477 @@
+% !TEX program = pdflatex
+\pdfoutput=1 % instructs arXiv to use pdfLaTeX; keep within the first five lines
+%
+% Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes (draft).
+% Copyright (c) 2026 Gergely Várhelyi-Tóth. Licensed under CC BY 4.0 (see LICENSING.md).
+%
+% Written from papers/template/main.tex. Project: projects/hypercube-gray-codes.
+% Cite only references that have been checked against the original source.
+%
+% Build:        make              (latexmk, pdfLaTeX + BibTeX)
+% arXiv source: make arxiv        (see papers/README.md)
+
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\adj}{\sim}
+\setlength{\emergencystretch}{3em}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+
+\title[Symmetric Hamiltonian cycles of the hypercube]{Symmetric Hamiltonian cycles of
+the hypercube and the number of \texorpdfstring{$7$}{7}-bit cyclic Gray codes}
+
+\author{Gergely V\'arhelyi-T\'oth}
+\address{Independent Researcher, Budapest, Hungary}
+\urladdr{\href{https://orcid.org/0009-0008-5899-6484}{https://orcid.org/0009-0008-5899-6484}} % ORCID iD
+
+\subjclass[2020]{Primary 05C45; Secondary 05C30, 05E18, 94B25}
+\keywords{hypercube, Hamiltonian cycle, Gray code, automorphism group, orbit counting,
+Burnside's lemma}
+
+\date{Draft of 6 December 2026. Not submitted; not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+Let $a(n)$ be the number of Hamiltonian cycles of the $n$-dimensional hypercube $Q_n$, that
+is, the number of cyclic $n$-bit Gray codes; $a(7)$ is not known. We study the action of the
+automorphism group $B_n$ of $Q_n$, of order $2^n n!$, on the Hamiltonian cycles. The
+stabilizer of a Hamiltonian cycle embeds in the dihedral group of the cycle, so it is a
+$2$-group, and its rotations form a cyclic group of order at most $2^{\lfloor\log_2
+n\rfloor+1}$ (by a lemma of Gregor, Merino and M\"utze, at most $2^{\lceil\log_2
+n\rceil}$). Hence $2^{n-\lceil\log_2 n\rceil-1}\, n!$ divides $a(n)$ for $n\ge 3$; for $n=7$
+this is $8!$. By counting, in quotients of $Q_7$ with $32$ vertices, the Hamiltonian cycles
+with a stabilizer of order $4$, $8$ or $16$, we show that $8\cdot 8! = 322560$ divides
+$a(7)$. The same method, combined with Burnside's lemma, reproduces the known number of
+equivalence classes of Hamiltonian cycles of $Q_6$ and gives their distribution by the order
+of the stabilizer. The divisibility $8!\mid a(7)$ is proved in Lean; the other results rest
+on computations, whose programs and outputs are public.
+\end{abstract}
+
+\maketitle
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+% ===========================================================================
+
+The $n$-dimensional hypercube $Q_n$ has vertex set $\{0,1\}^n$, two vertices being adjacent
+when they differ in one coordinate; we write $N=2^n$. A Hamiltonian cycle of $Q_n$ is a
+cyclic $n$-bit Gray code up to the choice of its starting word and direction. We count
+Hamiltonian cycles as sets of $N$ edges and write $a(n)$ for their number. The known values
+are $a(2)=1$, $a(3)=6$, $a(4)=1344$, $a(5)=906545760$ and
+\[
+  a(6) = 35\,838\,213\,722\,570\,883\,870\,720,
+\]
+the last computed by Haanp\"a\"a and \"Osterg\aa rd~\cite{HaanpaaOstergard2014}
+(OEIS~\cite{OEIS-A066037}); $a(7)$ is not known. The entry~\cite{OEIS-A066037} records that
+$a(n)$ is a multiple of $n!/2$. Asymptotic bounds for $\log a(n)$ are given by Perezhogin
+and Potapov~\cite{PerezhoginPotapov2026}; they give no information on $a(7)$ itself.
+
+The automorphism group $B_n$ of $Q_n$ consists of the maps $x\mapsto \pi(x)\oplus t$, where
+$\pi$ permutes the coordinates and $t\in\{0,1\}^n$; $|B_n|=2^n n!$. It acts on the set of
+Hamiltonian cycles, and $a(n)=\sum_{O}|B_n|/|\Stab(C_O)|$, summed over the orbits $O$ with
+a representative $C_O$. The number of orbits (equivalence classes of Hamiltonian cycles) is
+$1,1,1,9,237675,777739016577752714$ for $n=1,\dots,6$~\cite{OEIS-A159344}, the last again
+from~\cite{HaanpaaOstergard2014}.
+
+\begin{theorem}\label{thm:stab}
+Let $n\ge2$ and let $C$ be a Hamiltonian cycle of $Q_n$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\Stab(C)$ is isomorphic to a subgroup of the dihedral group of order $2N$; in
+    particular $|\Stab(C)|$ is a power of $2$.
+  \item The rotations of $C$ in $\Stab(C)$ form a cyclic group of order at most
+    $2^{\lfloor\log_2 n\rfloor+1}$, so $|\Stab(C)|\le 2^{\lfloor\log_2 n\rfloor+2}$.
+  \item $2^n n!/2^{\lfloor\log_2 n\rfloor+2}$ divides $a(n)$; for $n=7$ this number is $8!$.
+  \item \textup{(With \cite[Lemma~3.2]{GregorMerinoMutze2022}.)} If $n\ge3$, the rotations in
+    $\Stab(C)$ form a group of order at most $2^{\lceil\log_2 n\rceil}$, so
+    $|\Stab(C)|\le 2^{\lceil\log_2 n\rceil+1}$ and $2^{n-\lceil\log_2 n\rceil-1}\,n!$
+    divides $a(n)$.
+\end{enumerate}
+\end{theorem}
+
+Parts (3) and (4) differ only when $n$ is a power of $2$; for $n=8$, part (4) gives
+$16\cdot 8!\mid a(8)$. Part (4) fails for $n=2$: the only Hamiltonian cycle of $Q_2$ is
+fixed by all of $B_2$, of order $8$. Compared with the divisibility by $n!/2$, part (3)
+gains the factor $2^{n-1-\lfloor\log_2 n\rfloor}$, which is $16$ for $n=7$. Gregor, Merino and
+M\"utze~\cite{GregorMerinoMutze2022} study the rotational symmetry of Hamiltonian cycles of
+$Q_n$ in detail (their \emph{Hamilton compression}); part (4) is their Lemma~3.2 combined
+with orbit counting, and we did not find parts (3) and (4) stated in the literature we
+consulted. Since they follow quickly from known facts, they may well be known.
+
+Our main result goes three factors of $2$ further for $n=7$.
+
+\begin{theorem}\label{thm:main}
+$8\cdot 8! = 322560 = 2^{10}\cdot 315$ divides $a(7)$. Equivalently, $a(7)/2520$ is
+divisible by $128$.
+\end{theorem}
+
+The proof (\cref{sec:main}) uses \cref{thm:stab} and the numbers of orbits whose stabilizer
+has order $16$, $8$ and $4$, which we computed. Since $|B_7| = 2^{11}\cdot 315$ and every
+stabilizer has order at most $16$,
+\begin{equation}\label{eq:class}
+  \frac{a(7)}{8!} = \sum_{O} \frac{16}{|\Stab(C_O)|}
+  \equiv \#O_{16} + 2\,\#O_8 + 4\,\#O_4 \pmod 8,
+\end{equation}
+where $\#O_s$ is the number of orbits with stabilizer of order $s$. \Cref{tab:orbits} lists
+these numbers. The rows $n\le 6$ serve as checks: for $n=4$ and $5$ they agree with a brute
+force over all Hamiltonian cycles, and for $n=6$ the total, obtained by Burnside's lemma from
+the numbers of cycles fixed by each element of $B_6$, is the number published
+in~\cite{HaanpaaOstergard2014}.
+
+\begin{table}[ht]
+\centering
+\caption{Orbits of $B_n$ on the Hamiltonian cycles of $Q_n$ by the order of the
+stabilizer. For $n=7$ only the orders $4$, $8$, $16$ are known.}\label{tab:orbits}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$|\Stab|$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ \\
+\midrule
+1 & 1 & 234543 & 777739009575607980 & ? \\
+2 & 3 & 3024 & 7001923981 & ? \\
+4 & 3 & 90 & 220165 & 5524199587634 \\
+8 & 2 & 16 & 568 & 4166525 \\
+16 & 0 & 2 & 20 & 1326 \\
+\midrule
+total & 9 & 237675 & 777739016577752714 & ? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since the stabilizers are $2$-groups, symmetry alone gives no information on $a(7)$ modulo
+an odd prime. The next residue, $a(7)$ modulo $16\cdot8!$, depends on the parity of
+$\#O_2$; we discuss in \cref{sec:remarks} why the present methods do not reach it.
+
+The computations behind \cref{tab:orbits} count (and for orders $8$ and $16$ enumerate)
+Hamiltonian cycles in quotients of $Q_n$ by small groups of automorphisms. The
+correspondence between symmetric cycles and structures in the quotient is proved in
+\cref{sec:quotients}; the counting and its checks are described in \cref{sec:computations}.
+
+% ===========================================================================
+\section{Stabilizers}\label{sec:stab}
+% ===========================================================================
+
+We write elements of $B_n$ as $g(x) = P(x)\oplus t$, where $P$ is a coordinate permutation,
+viewed as a linear map of $\F_2^n$. A Hamiltonian cycle $C$ is written by positions,
+$C=(c_0,\dots,c_{N-1})$ with indices modulo $N$.
+
+\begin{proof}[Proof of \cref{thm:stab}]
+(1) An element $g\in\Stab(C)$ maps the edge set of $C$ to itself, so it restricts to an
+automorphism of the cycle $C$, and since $C$ passes through every vertex, $g$ is determined
+by this restriction. Restriction is therefore an injective homomorphism into the
+automorphism group of an $N$-cycle, the dihedral group of order $2N=2^{n+1}$.
+
+(2) The rotations form a cyclic subgroup of index $2$ of the dihedral group, so
+$R=\Stab(C)\cap\{\text{rotations}\}$ is cyclic, of index at most $2$ in $\Stab(C)$. Let $g$
+generate $R$ and write $g(x)=P(x)\oplus t$. Then $g^k(x)=P^k(x)\oplus t_k$ for some $t_k$,
+so the order of $P$ divides that of $g$, a power of $2$; hence every cycle of the
+permutation $P$ has length a power of $2$ and at most $n$. If $2^r$ is the largest such
+length, then $P^{2^r}=1$, so $g^{2^r}$ is a translation and $g^{2^{r+1}}=1$. Thus
+$|R|\le 2^{r+1}\le 2^{\lfloor\log_2n\rfloor+1}$ and $|\Stab(C)|\le 2|R|$.
+
+(3) Each term $|B_n|/|\Stab(C_O)|$ of the orbit sum is divisible by
+$2^nn!/2^{\lfloor\log_2n\rfloor+2}$, because $|\Stab(C_O)|$ is a power of $2$ that is at most
+$2^{\lfloor\log_2n\rfloor+2}$. For $n=7$: $2^7\cdot7!/2^4=8!$.
+
+(4) The generator of $R$ acts on $C$ as the rotation by $N/|R|$ positions, so $C$ is
+$|R|$-symmetric in the sense of~\cite{GregorMerinoMutze2022}. By Lemma~3.2 there, for
+$n\ge3$ this forces $|R|=2^i<2n$, that is, $i\le\lceil\log_2n\rceil$. The rest is as in (3).
+\end{proof}
+
+\begin{remark}
+Gregor, Merino and M\"utze also show that $2^{\lceil\log_2 n\rceil}$ is attained for every
+$n\ge3$~\cite[Theorem~3.8]{GregorMerinoMutze2022}. For $n=5,6,7$ the bound $16$ of part (2)
+is attained (\cref{tab:orbits}), so for these $n$ parts (3) and (4) cannot be improved by
+the size of the stabilizers alone.
+\end{remark}
+
+% ===========================================================================
+\section{Symmetric cycles and quotients}\label{sec:quotients}
+% ===========================================================================
+
+Throughout this section $n\ge3$. Every $g\in\Stab(C)$ acts on $C$ as a rotation
+$c_i\mapsto c_{i+k}$ or a reflection $c_i\mapsto c_{k-i}$.
+
+\begin{lemma}\label{lem:fixedvertex}
+An involution of $B_n$ with a fixed vertex fixes no Hamiltonian cycle of $Q_n$.
+\end{lemma}
+
+\begin{proof}
+Let $g(x)=P(x)\oplus t$ with $P^2=1$ and $g(x_0)=x_0$. Then $g(x_0\oplus y)=x_0\oplus P(y)$,
+so $g$ fixes the $2^{n-c}\ge 2^{\lceil n/2\rceil}\ge4$ vertices $x_0\oplus\ker(P-1)$, where
+$c\le\lfloor n/2\rfloor$ is the number of transpositions of $P$. An element of order $2$ of
+$\Stab(C)$ acts on $C$ as the half-turn, which fixes no vertex, or as a reflection, which
+fixes at most two. Since $C$ contains every vertex, this is a contradiction.
+\end{proof}
+
+Consequently every non-trivial element of a stabilizer that acts as a rotation, and every
+reflection in a stabilizer, is fixed-point-free on the vertices of $Q_n$. It also follows
+that a stabilizer of order $4$ is either the cyclic group generated by the rotation by $N/4$,
+or a Klein group $\{1,\rho,\tau,\tau\rho\}$ in which $\rho$ is the half-turn and $\tau,\tau\rho$
+are reflections without fixed vertices.
+
+\subsection*{Quotients}
+Let $H\le B_n$ be a group of order $m$ whose non-trivial elements have no fixed vertex. The
+quotient $Q_n/H$ is the multigraph whose vertices are the $H$-orbits of vertices ($M=N/m$ of
+them) and whose edges are the $H$-orbits of those edges of $Q_n$ that join different vertex
+orbits. If such an edge $\{x,y\}$ is mapped to itself by $h\in H$, then $hx=x$ (as $hx=y$
+is impossible), so $h=1$; every such edge orbit has $m$ edges, and every vertex of the orbit
+of $x$ lies on exactly one of them. A vertex of the quotient has degree at most $n$, counted
+with multiplicities. We fix a representative $r_i$ of each vertex orbit $i$.
+
+\begin{lemma}[rotations]\label{lem:rot}
+Let $H=\langle h\rangle$ be cyclic of order $m\in\{2,4\}$, acting freely on the vertices, with
+$M\ge3$. For an edge orbit $e$ from $i$ to $j$ define $\lambda_i(e)\in\Z_m$ by
+$\{r_i,h^{\lambda_i(e)}r_j\}\in e$; then $\lambda_j(e)=-\lambda_i(e)$. The map
+$C\mapsto\{\text{$H$-orbits of edges of $C$}\}$ is a bijection from the Hamiltonian cycles
+$C$ of $Q_n$ with $H\le\Stab(C)$ on which $h$ acts as a rotation, onto the Hamiltonian cycles
+of $Q_n/H$ whose holonomy $\sum\lambda$ is odd.
+\end{lemma}
+
+\begin{proof}
+A walk in $Q_n$ at $h^ar_i$ that follows the edge of $e$ at that vertex arrives at
+$h^{a+\lambda_i(e)}r_j$; so the lift from $r_i$ of a closed walk of the quotient ends at
+$h^ur_i$, where $u$ is the holonomy of the walk.
+
+Let $C$ be as stated; $h$ acts as a rotation of order $m$, by $kN/m$ positions with $k$
+odd. The vertex orbits are $\{c_i,c_{i+N/m},\dots\}$, so $c_0,\dots,c_{M-1}$ represent all of
+them once. The edge $\{c_i,c_{i+1}\}$ joins different orbits, because $c_{i+1}=h^jc_i$ would
+give $1\equiv jkN/m\pmod N$, which is impossible as $N/m\ge2$. Its orbit consists of edges of
+$C$, so the edge set of $C$ is the union of the orbits of $\{c_i,c_{i+1}\}$, $0\le i<M$, and
+these project to a Hamiltonian cycle $D$ of the quotient. Its lift from $c_0$ is
+$c_0,\dots,c_M$, and $c_M=h^uc_0$ is the image of $c_0$ under the rotation by $N/m$, a
+generator of $H$; so $u$ is odd.
+
+Conversely, let $D$ have odd holonomy $u$. Its lift from a vertex $x$ reaches $h^{ju}x$ after
+$jM$ steps, and first closes after $mM=N$ steps; the vertices of round $j$ are the images
+under $h^{ju}$ of those of round $0$, one in each orbit, so all $N$ are distinct and the walk
+is a Hamiltonian cycle $C$, whose edge set is the union of the edge orbits of $D$. So $C$ is
+$H$-invariant, $h^u$ rotates it by $M$ positions, and $h$ is a power of $h^u$. The two maps
+are inverse to each other.
+\end{proof}
+
+For $m=4$ every cyclic subgroup of order $4$ of a dihedral group consists of rotations, so
+\cref{lem:rot} counts all cycles with $H\le\Stab(C)$.
+
+\begin{lemma}[one reflection]\label{lem:refl}
+Let $g\in B_n$ be a fixed-point-free involution and $A$ the set of vertices $\{x,g(x)\}$ of
+$Q_n/\langle g\rangle$ with $x\adj g(x)$. The Hamiltonian cycles of $Q_n$ on which $g$ acts as a
+reflection correspond bijectively to the Hamiltonian paths of $Q_n/\langle g\rangle$ with both
+ends in $A$.
+\end{lemma}
+
+\begin{proof}
+Number $C$ so that $g(c_i)=c_{1-i}$; then $g$ fixes exactly the edges $\{c_0,c_1\}$ and
+$\{c_{N/2},c_{N/2+1}\}$. The vertices $c_1,\dots,c_{N/2}$ represent the orbits once, and the
+edges between consecutive ones lie in different edge orbits, so they project to a Hamiltonian
+path from $[c_1]$ to $[c_{N/2}]$; both ends lie in $A$. Conversely, the condition
+$x\adj g(x)$ is constant on orbits, so a Hamiltonian path with ends in $A$ lifts to
+$v_1,\dots,v_M$ with $v_1\adj g(v_1)$ and $v_M\adj g(v_M)$, and
+$v_1,\dots,v_M,g(v_M),\dots,g(v_1)$ is a Hamiltonian cycle reversed by $g$. It does not depend
+on the lift, and it determines the path as the set of orbits of its edges that join different
+orbits.
+\end{proof}
+
+\begin{lemma}[Klein groups]\label{lem:klein}
+Let $V=\{1,g,s,sg\}\le B_n$ be a Klein group whose involutions have no fixed vertex, and
+let $A_s$, $A_{sg}$ be the sets of vertex orbits $[x]$ of $Q_n/V$ with $x\adj s(x)$,
+respectively $x\adj sg(x)$. The Hamiltonian cycles of $Q_n$ on which $g$ acts as the half-turn
+and $s$ as a reflection correspond bijectively to the Hamiltonian paths of $Q_n/V$ oriented
+from a vertex of $A_s$ to a vertex of $A_{sg}$.
+\end{lemma}
+
+\begin{proof}
+Number $C$ so that $s(c_i)=c_{1-i}$ and $g(c_i)=c_{i+N/2}$; then $sg(c_i)=c_{1-N/2-i}$, $s$
+fixes the edges $\{c_0,c_1\}$, $\{c_{N/2},c_{N/2+1}\}$ and $sg$ fixes $\{c_{N/4},c_{N/4+1}\}$,
+$\{c_{3N/4},c_{3N/4+1}\}$. For $1\le i\le N/4$ the four indices $i$, $1-i$, $i+N/2$, $1-i+N/2$
+of the orbit of $c_i$ fall into the four disjoint intervals $[1,N/4]$, $[1-N/4,0]$,
+$[N/2+1,3N/4]$, $[N/4+1,N/2]$, so $c_1,\dots,c_{N/4}$ represent each orbit once, and they
+project to a Hamiltonian path from $[c_1]\in A_s$ to $[c_{N/4}]\in A_{sg}$. Its orientation is
+determined by $C$: it starts at the orbit containing the $s$-invariant edges of $C$.
+Conversely, a lift $v_1,\dots,v_M$ ($M=N/4$) of such an oriented path satisfies
+$v_1\adj s(v_1)$ and $v_M\adj sg(v_M)$, since these conditions are constant on orbits ($V$ is
+abelian), and
+\[
+  v_1,\dots,v_M,\ sg(v_M),\dots,sg(v_1),\ g(v_1),\dots,g(v_M),\ s(v_M),\dots,s(v_1)
+\]
+is a closed walk (the blocks are joined by $\{v_M,sg(v_M)\}$, $sg\{v_1,s(v_1)\}$,
+$g\{v_M,sg(v_M)\}$ and $\{s(v_1),v_1\}$) that visits every vertex once, on which $g$ shifts
+positions by $N/2$ and $s$ maps position $i$ to $1-i$. Its edge set does not depend on the
+lift, and the two constructions are inverse.
+\end{proof}
+
+% ===========================================================================
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.2}}\label{sec:main}
+% ===========================================================================
+
+For a subgroup $H\le B_n$ let $F(H)$ be the number of Hamiltonian cycles $C$ with
+$H\le\Stab(C)$, the elements of $H$ acting in a prescribed way when $H$ is a Klein group
+(the marked element as the half-turn). By \cref{thm:stab}, for $n\le7$ a stabilizer of order
+$4$ is of type $C_4$ (rotations) or $V_4$ (half-turn and two reflections), one of order $8$ is
+cyclic ($C_8$) or dihedral ($D_4$), and one of order $16$ is dihedral ($D_8$). For an orbit
+with stabilizer $L$ and a subgroup $H$, the number of cycles of the orbit whose stabilizer
+contains a given conjugate of $H$ in the prescribed way is $|N(H)|\,k/|L|$, where $k$ is the
+number of such subgroups of $L$ conjugate to $H$. Summing $4F(H)/|N(H)|$ over the conjugacy
+classes of $H$ therefore counts each orbit with stabilizer $L$ with weight $4k(L)/|L|$.
+Counting the subgroups of each type in $C_4$, $V_4$, $C_8$, $D_4$, $D_8$ gives
+\begin{multline}\label{eq:mobius}
+  \#O_4 = \sum_{[H]\text{ cyclic}}\frac{4F(H)}{|N(H)|}
+  + \sum_{[g]}\frac{2}{|C(g)|}\sum_{s}F(\langle g,s\rangle)
+  \\ - \#O_8^{C_8}/2 - \#O_8^{D_4}/2 - \#O_{16}/4 - \#O_8^{D_4} - \#O_{16},
+\end{multline}
+where the first sum is over the classes of cyclic subgroups of order $4$ acting freely, the
+second over the classes of fixed-point-free involutions $g$ (the half-turn) and the
+involutions $s\in C(g)\setminus\{1,g\}$ for which $s$ and $sg$ have no fixed vertex, and
+$\#O_8=\#O_8^{C_8}+\#O_8^{D_4}$ splits the orbits with stabilizer of order $8$ by type.
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{tab:orbits} and \eqref{eq:class},
+\begin{align*}
+  \frac{a(7)}{8!}&\equiv 1326+2\cdot4166525+4\cdot5524199587634\\
+  &= 22\,096\,806\,684\,912 \equiv 0 \pmod 8. \qedhere
+\end{align*}
+\end{proof}
+
+Only the parity of $\#O_4$ enters. In \eqref{eq:mobius} every $|N(H)|$ and $|C(g)|$ divides
+$|B_7|=2^{11}\cdot315$, so the coefficients have denominators $2^e\cdot(\text{odd})$ with
+$e\le11$. If the $46$ counts $F$ are known only modulo $2^{62}$, then $\#O_4$ is still
+determined modulo $2^{51}$, because $\#O_4$ minus the value computed from the residues lies in
+$2^{62-11}\Z_{(2)}$. So \cref{thm:main} needs only the residues; the exact values were
+nevertheless determined as well (\cref{sec:computations}).
+
+% ===========================================================================
+\section{Computations}\label{sec:computations}
+% ===========================================================================
+
+All programs are in the repository named in \cref{sec:verification}; we summarize them.
+Conjugacy classes of $B_n$ are given by signed cycle types; we checked by computer that each
+of the $20$, $36$, $65$, $110$ signed cycle types for $n=4,5,6,7$ is a single conjugacy class.
+Normalizers and centralizers were computed by running over all of $B_n$.
+
+\subsection*{Orders 8 and 16}
+By \cref{thm:stab} and \cref{lem:fixedvertex}, a cycle with $|\Stab(C)|\ge8$ is invariant
+under a cyclic group $H$ of order $8$ acting by rotations, or has stabilizer exactly a dihedral
+group $\langle h,\sigma\rangle$ of order $8$ with $h$ the rotation by $N/4$. For each class of
+such groups the invariant cycles were enumerated through a fundamental segment of length
+$N/8$, the full stabilizer of each was determined, and the orbits were counted by the mass
+formula $\#\{C:\text{rotation part }H,\ |\Stab(C)|=2^s\}\cdot2^s/|N(H)|$, which must be an
+integer for every class. Two independent implementations (Python and C) agree for $n\le6$.
+
+\subsection*{Order 4}
+The counts $F(H)$ of \cref{lem:rot} ($m=4$) and $F(\langle g,s\rangle)$ of \cref{lem:klein}
+were computed in quotients with $N/4$ vertices ($32$ for $n=7$; $22$ classes of cyclic and $24$
+pieces of classes of Klein groups) by inclusion--exclusion over the vertex subsets: for a
+Hamiltonian cycle with holonomy weights $\chi(e)=(-1)^{\lambda(e)}$, $F(H)=(W_1-W_\chi)/4$,
+where $W$ is the weighted number of closed walks of length $M$ from a fixed vertex that visit
+every vertex; paths are counted in the same way. The arithmetic was done modulo $2^{64}$ and
+again modulo the prime $p=2^{61}-1$. A count is at most $n^M$ (cycles) or $Mn^{M-1}$ (paths),
+less than $2^{93}$ for $n=7$, and the two residues determine it modulo
+$2^{62}p>2^{122}$; so all $46$ counts are exact. They are between $0$ and about
+$2.3\cdot10^{13}$.
+
+A second program counts the same Hamiltonian cycles and paths by dynamic programming over the
+edges of the quotient (states record the degrees of the frontier vertices and the pairing of
+the ends of open paths), using only additions of non-negative integers with an overflow
+check. It agrees with the first on every job for $n=4,5,6$ and on $17$ of the $46$ jobs for
+$n=7$; the remaining jobs needed more memory or time than were available to it.
+
+\subsection*{Burnside's lemma}
+By \cref{lem:fixedvertex} and \cref{thm:stab}, an element $g\ne1$ of $B_n$ ($n\le7$) fixes a
+Hamiltonian cycle only if it is a fixed-point-free involution, acting as the half-turn
+(\cref{lem:rot}, $m=2$) or as a reflection (\cref{lem:refl}), or generates a cyclic group of
+order $4$ or $8$ acting by rotations. With these counts, Burnside's lemma gives the number of
+orbits; given $\#O_4$, $\#O_8$, $\#O_{16}$, the sum over $g\ne1$, which equals
+$|B_n|\sum_O(1-1/|\Stab(C_O)|)$, gives $\#O_2$, and then $\#O_1$. For $n=4,5,6$ this
+reproduces the known numbers of orbits $9$, $237675$ and $777739016577752714$, and for $n=4,5$
+the full distributions found by brute force (the brute force for $n=5$ runs through all
+$906545760$ Hamiltonian cycles). For $n=6$ the involutions give quotients with $32$ vertices;
+the $15$ counts were computed exactly by the two programs above. This yields the row $n=6$ of
+\cref{tab:orbits}. As far as we know, the distribution by stabilizer order is new, but we have
+read only the abstract of~\cite{HaanpaaOstergard2014}, whose classification may contain it.
+
+The check of the total for $n=6$ uses the counts for the cyclic groups of order $4$ and $8$,
+but not those for the Klein groups; the Klein counts are checked by the brute force for $n=4,5$
+and by the agreement of \eqref{eq:class} modulo $8$ with the known $a(n)$ for $n=4,5,6$.
+
+% ===========================================================================
+\section{Remarks}\label{sec:remarks}
+% ===========================================================================
+
+The residue of $a(7)$ modulo $16\cdot8!$ is $8\,\#O_2$ modulo $16$ plus known terms, so it
+depends on the parity of $\#O_2$. By the Burnside argument of \cref{sec:computations},
+$\#O_2$ would follow from the numbers of Hamiltonian cycles fixed by the fixed-point-free
+involutions of $B_7$. These live in quotients with $64$ vertices, where a heuristic vertex
+order gives frontiers of $25$ to $33$ vertices, against $17$ for the corresponding quotients
+of $Q_6$, which already needed hours and tens of gigabytes; inclusion--exclusion over $2^{64}$
+subsets is out of reach as well. A new idea is needed. Since $|\Stab(C)|$ is always a power of
+$2$, the action of $B_n$ says nothing about $a(n)$ modulo odd primes.
+
+% ===========================================================================
+\section{Formal verification and reproducibility}\label{sec:verification}
+% ===========================================================================
+
+Parts (1)--(3) of \cref{thm:stab} are proved in Lean~4 (version 4.36.0) with Mathlib
+(v4.36.0) in the module \lean{Research.Projects.HypercubeGrayCodes} of the repository
+\url{https://github.com/tgergo1/research}:
+\begin{itemize}[leftmargin=*]
+  \item \lean{card_stabilizer_dvd}: $|\Stab(C)|$ divides $2^{\lfloor\log_2n\rfloor+2}$ for
+    $n\ge2$;
+  \item \lean{two_pow_mul_factorial_dvd}: part (3) in the form
+    $2^nn!\mid a(n)\cdot2^{\lfloor\log_2n\rfloor+2}$;
+  \item \lean{factorial_eight_dvd_a_seven}: $8!\mid a(7)$;
+  \item \lean{a_seven_pos}: $a(7)>0$, by the reflected Gray code, so that the statements are
+    not vacuous.
+\end{itemize}
+The proofs use only the axioms \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. In the formalization the group is the group of
+maps $x\mapsto t+x\circ\pi^{-1}$; that these are all automorphisms of $Q_n$ is not
+formalized. The correspondence between the formal statements and \cref{thm:stab} has not yet
+been reviewed by the author, so no result of this paper is recorded as formally verified.
+Part (4), \cref{lem:fixedvertex,lem:rot,lem:refl,lem:klein}, \cref{thm:main} and all
+computations are not formalized.
+
+The programs (Python and C), their inputs and outputs, and the records of the runs are in the
+directory \texttt{projects/hypercube-gray-codes} of the same repository. No archived version
+with a persistent identifier exists yet.
+
+\section*{Declaration on the use of artificial intelligence}
+
+The research direction was proposed by an AI system (Claude, Anthropic; model identifier
+claude-opus-5-5) at the author's request, and the statements, proofs, Lean code, programs,
+computations, literature search and the draft of this manuscript were produced with it; the
+author chose the direction and the next steps and had the long computations run on the author's own
+computer through the system. At the time of this draft the author has not checked the proofs,
+and no other person has reviewed the work. An assessment of an earlier version that the
+author received (not a peer review) led to part (4) of \cref{thm:stab}, the exactness
+argument and the Burnside checks. The project's records of AI contributions are in the
+repository.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -43,6 +43,10 @@ a journal, peer reviewed, or independently reviewed.
    [PDF](papers/pdf/hamiltonian-cycle-count-lean.pdf) (draft of December 2026;
    [source and notes](papers/hamiltonian-cycle-count-lean/)). Public only through this
    repository.
+3. **Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit cyclic Gray
+   codes**: [PDF](papers/pdf/hypercube-gray-codes.pdf) (draft of 6 December 2026;
+   [source and notes](papers/hypercube-gray-codes/)). Not yet checked by the author; public
+   only through this repository.
    Four supporting results are formally verified in this repository. The main theorem
    (stated in a cost model in which computing the network's tables is free) is proved in
    Lean only in an external repository, on top of a formal development accompanying an

@@ -1,0 +1,49 @@
+# Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit cyclic Gray codes
+
+Manuscript draft for the project
+[`projects/hypercube-gray-codes`](../../projects/hypercube-gray-codes/). **Draft of
+2026-12-06; not checked by the author, not submitted, not peer reviewed.** Source:
+[`main.tex`](main.tex), bibliography [`references.bib`](references.bib). Build with `make`
+(latexmk). The PDF built from the present source is
+[`../pdf/hypercube-gray-codes.pdf`](../pdf/hypercube-gray-codes.pdf) (`make publish`).
+
+## Correspondence with the project
+
+| Paper | Project result |
+|---|---|
+| Theorem 1.1, parts (1)–(4) | R1, parts 1–4 |
+| Theorem 1.2 | R5 |
+| Table 1, n = 7, orders 8 and 16 | R2 |
+| Table 1, order 4 | R4 |
+| Table 1, n = 6 | R6 |
+| Table 1, n = 4, 5 | brute force (R2, R4 evidence) |
+| Equation (1) modulo 4 | R3 |
+| Lemmas 3.1–3.4 | `proof.md#quotients` (Lemmas Q0–Q3) |
+| Equation (2) | `proof.md#proof-of-r5`, "The formula behind R4" |
+| Section 5, exactness | `proof.md#exactness` |
+| Section 5, Burnside's lemma | `proof.md#burnside` |
+
+The numbers are those of the PDF built from the present source.
+
+## State of the draft
+
+- Written by an AI system (`ai-contributions.md#ai-4` of the project) at the researcher's
+  request, from the project's `results.md`, `proof.md` and experiment READMEs.
+- The section "Formal verification and reproducibility" names the Lean declarations and
+  states that their statement correspondence has not been reviewed, so that no result is
+  recorded as formally verified.
+- The bibliography contains only entries checked against the source (see the project's
+  `references.bib`). Of Haanpää and Östergård only the abstract was read; the draft says so
+  where it matters (the novelty of the distribution for n = 6).
+- The draft claims novelty for nothing; it states where the literature consulted did not
+  contain a result.
+
+## To do before any publication
+
+1. The author's check of the proofs (Sections 2–4) and of the statement correspondence of
+   the Lean formalization (`projects/hypercube-gray-codes/verification.md`); then update the
+   verification statement and the AI declaration.
+2. A specialist's assessment of novelty (Theorem 1.1 may be folklore; the n = 6 distribution
+   may be in the full text of Haanpää and Östergård).
+3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
+4. Choose a venue and follow its policy on AI use.

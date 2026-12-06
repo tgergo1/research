@@ -111,3 +111,21 @@ by adding a new entry that references the earlier one, not by rewriting history.
   the Lean correspondence; contacting specialists and the OEIS remain the researcher's
   decision. Whether the involution quotients of Q_7 (64 vertices) are within reach of
   `fdp.cpp`, which would give a(7) modulo 16 · 8! through R6's method.
+
+## 2026-12-06 — Manuscript draft
+
+- **Goal:** The researcher asked what is next and chose, among a manuscript draft, an estimate
+  of a(7) by sampling, and an attempt at a(7) modulo 16 · 8!, the manuscript ("Write the note
+  (preprint draft)").
+- **Work done:** `papers/hypercube-gray-codes/` (draft of 2026-12-06, PDF in `papers/pdf/`).
+  Before proposing the options, a quick test of the third: a greedy vertex order on the
+  quotients of Q_7 by fixed-point-free involutions (64 vertices) gives frontiers of 25 to 33
+  vertices, against 17 for Q_6, where the exact counter already needed hours and tens of
+  gigabytes; so the order-2 counts for n = 7 are out of reach of the present programs.
+- **Results:** None new.
+- **Problems and failed approaches:** None.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** The researcher's check of the draft, the proofs and the Lean statement
+  correspondence; a specialist's view on novelty; archiving and a venue are the researcher's
+  decisions.
