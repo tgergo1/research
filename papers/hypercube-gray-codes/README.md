@@ -29,6 +29,11 @@ The numbers are those of the PDF built from the present source.
 
 - Written by an AI system (`ai-contributions.md#ai-4` of the project) at the researcher's
   request, from the project's `results.md`, `proof.md` and experiment READMEs.
+- The AI declaration was shortened on 2026-12-06 at the researcher's request ("this is a
+  continue idea pursuing … I've been chasing for 15 years"). It states the researcher's
+  long-standing line of research and summarizes the AI contributions, including that the
+  symmetry approach to residues of a(7) was among the system's suggestions, as recorded in
+  the project's `problem.md` and `ai-contributions.md#ai-1`.
 - The section "Formal verification and reproducibility" names the Lean declarations and
   states that their statement correspondence has not been reviewed, so that no result is
   recorded as formally verified.
