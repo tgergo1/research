@@ -52,6 +52,7 @@ fractions and checks that the result is a non-negative integer.
 - `combine4.py n out ../2026-12-05-symmetric-cycles/result_n<n>.txt [jobs]`: the formula
   above, with two checks described below (zero counts, parity).
 - `jobs.py`: job identifiers, resumable runs and completeness checks (below).
+- `count5.c`, `run5.sh`, `cmp5.py`: the third counter (below).
 - `run4.sh n [P]`: all of it, P jobs at a time; resumable.
 
 Committed outputs: `count4_n<n>.txt` (the counts F, one line per job), `result4_n<n>.txt`
@@ -168,6 +169,26 @@ keys (`-DWIDE`, chosen automatically by `runfd.sh`).
   width 16 to 20 or more, hundreds of millions of states and, for some, more memory than
   the 64 GB of the researcher's computer (job 013 exceeded 98 GB); the run was stopped after
   about 9 hours, since the exact values were obtained otherwise (next section).
+
+## Third counter: subset dynamic programming (`count5.c`, `run5.sh`, `cmp5.py`)
+
+Written on 2026-12-06 after the second review, to check the n = 7 counts that `fdp.cpp` did
+not finish, independently of both the inclusion–exclusion of `count4.c` and the quotients
+built by `prep4.py`. It reads only the group elements of each job (`prep4.py n --elements`:
+the vertex permutations of h, or of g and s), checks them (affine automorphisms of Q_n, orders,
+no fixed vertices, g and s commuting, signed cycle types equal to the label), builds the
+quotient multigraph, holonomy signs and end sets itself, and counts by dynamic programming over
+vertex subsets (Held–Karp), one subset size at a time, with 16-bit arithmetic: for a C job the
+directed Hamiltonian cycles through orbit 0 with weights m and χ, F = (D_1 − D_χ)/4 modulo
+2^14; for a P job the oriented Hamiltonian paths from the start to the end set, modulo 2^16.
+Both moduli exceed 2^10, which suffices for R5 (see "Parity"). `run5.sh n outdir T [jobs]`
+runs the jobs one at a time with T threads (resumable, as above) and `cmp5.py` compares the
+residues with `count4_n<n>.txt`.
+
+- n = 4, 5, 6: equal to `count4_n<n>.txt` modulo 2^14 or 2^16 on all 10, 16 and 31 jobs
+  (container, gcc 13.3.0).
+- n = 7: needs about 19 GB (C jobs) and 39 GB (P jobs); run on the researcher's computer
+  (results below when available).
 
 ## Exact counts by a second modulus (`count4.c -DMODP`, `crt4.py`)
 

@@ -20,6 +20,10 @@ so for n >= 3 no cycle of Q_n has g as half-turn and s as reflection, and there 
 
 Output, for each job, the data count4.c reads; weights for combine4.py are in the header.
 Usage: prep4.py n > jobs.txt
+
+With --elements, print instead, for each job in the same order, its kind, label and weight
+and the vertex permutations x -> h(x) (C jobs) or x -> g(x), x -> s(x) (P jobs), for
+count5.c, which builds the quotients itself (see README.md, "Third counter").
 """
 import sys
 import itertools
@@ -27,6 +31,7 @@ import random
 
 n = int(sys.argv[1])
 N = 1 << n
+GROUP_ELEMS = []
 
 
 def mk_apply(p, t):
@@ -162,6 +167,7 @@ def c_jobs():
                 A[(i, orb[y])] = (a + 1, b + (-1) ** expo[y])
         edges = [(u, v, a, b) for (u, v), (a, b) in sorted(A.items())]
         out.append(("C", name(st), nh, M, edges, [0], [0], M))
+        GROUP_ELEMS.append([h])
     return out
 
 
@@ -224,11 +230,20 @@ def p_jobs():
             if not start or not end:
                 continue
             out.append(("P", label, f"{w}/{len(C)}", M, edges, start, end, L))
+            GROUP_ELEMS.append([g, s0])
     return out
 
 
 def main():
     jobs = c_jobs() + p_jobs()
+    assert len(GROUP_ELEMS) == len(jobs)
+    if "--elements" in sys.argv[2:]:
+        print(n, len(jobs))
+        for j, els in zip(jobs, GROUP_ELEMS):
+            print(j[0], j[1], j[2])
+            for e in els:
+                print(*mk_apply(*e))
+        return
     print(n, len(jobs))
     for j in jobs:
         emit(*j)
