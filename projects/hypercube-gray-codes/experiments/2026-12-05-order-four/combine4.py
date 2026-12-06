@@ -21,7 +21,8 @@ if len(sys.argv) > 4:
     subprocess.run([sys.executable, __file__.replace("combine4.py", "jobs.py"), "check",
                     sys.argv[4], sys.argv[2]], check=True, stdout=sys.stderr)
 T = Fraction(0)
-coef = []  # (coefficient of F in the sum, F)
+coef = []  # coefficient of F in the sum
+counts = []
 odd_zero = []  # C jobs whose generator has odd translation weight: F must be 0
 for line in open(sys.argv[2]):
     f = line.split()
@@ -40,6 +41,7 @@ for line in open(sys.argv[2]):
         c = Fraction(2 * w, cg)
     x = c * F
     coef.append(c)
+    counts.append(F)
     T += x
     print(f"{kind} {label:>40} {weight:>12} F = {F:>16}  contribution {x}")
 o8c = o8d = o16 = 0
@@ -77,6 +79,9 @@ if corr.denominator == 1 and corr % 2 == 0:
     k = max(1 - v2(c) for c in coef)
     print(f"correction {corr} is even, so #O4 = sum (mod 2); the counts F modulo 2^{k} "
           f"determine the parity of #O4")
+    cert = sum(c * (F % (1 << k)) for c, F in zip(coef, counts))
+    print(f"certificate: sum of q_j (F_j mod 2^{k}) = {cert}; #O4 is "
+          f"{'even' if cert.denominator == 1 and cert % 2 == 0 else 'odd or undetermined'}")
 G = 2 ** n * factorial(n)
 r = (o16 + 2 * o8 + 4 * int(o4)) % 8
 print(f"a({n}) / {G // 16} == {r} (mod 8)")

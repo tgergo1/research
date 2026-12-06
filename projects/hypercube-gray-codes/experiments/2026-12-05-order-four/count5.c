@@ -195,9 +195,10 @@ static uint16_t *run_dp(const uint16_t *init, int job) {
         for (int i = 0; i < nthreads; i++) {
             rg[i].lo = cnt * i / nthreads;
             rg[i].hi = cnt * (i + 1) / nthreads;
-            pthread_create(&th[i], NULL, work, &rg[i]);
+            if (pthread_create(&th[i], NULL, work, &rg[i])) die("pthread_create failed", job);
         }
-        for (int i = 0; i < nthreads; i++) pthread_join(th[i], NULL);
+        for (int i = 0; i < nthreads; i++)
+            if (pthread_join(th[i], NULL)) die("pthread_join failed", job);
         free(prev);
         prev = cur;
     }

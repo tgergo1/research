@@ -345,7 +345,7 @@ lift, and the two constructions are inverse.
 
 For a subgroup $H\le B_n$ let $F(H)$ be the number of Hamiltonian cycles $C$ with
 $H\le\Stab(C)$, the elements of $H$ acting in a prescribed way when $H$ is a Klein group
-(the marked element as the half-turn). By \cref{thm:stab}, for $n\le7$ a stabilizer of order
+(the marked element as the half-turn). By \cref{thm:stab}, for $3\le n\le7$ a stabilizer of order
 $4$ is of type $C_4$ (rotations) or $V_4$ (half-turn and two reflections), one of order $8$ is
 cyclic ($C_8$) or dihedral ($D_4$), and one of order $16$ is dihedral ($D_8$). For an orbit
 with stabilizer $L$ and a subgroup $H$, the number of cycles of the orbit whose stabilizer
@@ -397,7 +397,14 @@ number, so $\#O_4$ has the parity of the two sums. In these sums every $|N(H)|$ 
 $|C(g)|$ divides $|B_7|=2^{11}\cdot315$, and for the $46$ terms of $n=7$ the coefficients of
 the counts $F$ have $2$-adic valuation at least $-9$. Hence the counts modulo $2^{10}$
 determine the parity of $\#O_4$: \cref{thm:main} needs only these residues, while the
-computation gave the exact values (\cref{sec:computations}).
+computation gave the exact values (\cref{sec:computations}). Explicitly, if $q_j$ are the
+$46$ coefficients and $r_j\in\{0,\dots,1023\}$ the residues of the counts $F_j$ modulo
+$2^{10}$, then $\sum_j q_j(F_j-r_j)\in2\Z_{(2)}$ and
+\[
+  \sum_{j=1}^{46} q_j r_j = 154,
+\]
+so $\#O_4\equiv154\equiv0\pmod 2$. This certificate can be checked from the residues alone;
+both independent programs of \cref{sec:computations} give it.
 
 % ===========================================================================
 \section{Computations}\label{sec:computations}
@@ -453,15 +460,27 @@ A third program shares neither code nor algorithm with the first two. It reads o
 group elements of each job ($h$, or $g$ and $s$), checks them (automorphisms of $Q_n$ of the
 right orders, without fixed vertices, commuting, of the signed cycle types of the job),
 constructs the quotient, its holonomy signs and its sets of admissible ends itself, and
-counts by dynamic programming over vertex subsets, once modulo $2^{16}$ ($2^{14}$ for the
-cyclic kind, after the division by $4$) and once modulo the prime $65521$. On all jobs for
+counts by dynamic programming over vertex subsets (Held--Karp), once modulo $2^{16}$
+($2^{14}$ for the cyclic kind, after the division by $4$) and once modulo the prime $65521$.
+For the Klein kind, with $m(u,v)$ the number of edges between the vertices $u\ne v$ of the
+quotient, $A_s$ and $A_{sg}$ as in \cref{lem:klein}, and $P(S,v)$ the number of paths that start
+in $A_s$, visit exactly the vertex set $S$ and end at $v\in S$,
+\[
+  P(\{v\},v)=[v\in A_s],\qquad P(S,v)=\sum_{u\in S\setminus\{v\}}P(S\setminus\{v\},u)\,m(u,v),
+\]
+and the count is $\sum_{v\in A_{sg}}P(V,v)$. For the cyclic kind the same recursion over the
+vertices other than a fixed vertex $0$, started with $P(\{v\},v)=w(0,v)$ and closed with the
+weight $w(v,0)$, gives the numbers $D_w$ of directed Hamiltonian cycles through $0$ weighted
+by $w=m$ and by $w=\chi$ (the sum of the signs $(-1)^{\lambda}$ over the edges from $u$ to
+$v$), and $F(H)=(D_m-D_\chi)/4$ by \cref{lem:rot}. The subsets are processed by size, in
+colexicographic order, so that two sizes are held in memory at a time. On all jobs for
 $n=4,5,6$ and on all $46$ jobs for $n=7$ its residues agree with the counts. Since the counts
 modulo $2^{10}$ determine the parity of $\#O_4$ (\cref{sec:main}), \cref{thm:main} is
 established by two independent computations; they share only the list of jobs (class
 representatives and weights), which the Burnside check below tests for $n\le6$.
 
 \subsection*{Burnside's lemma}
-By \cref{lem:fixedvertex} and \cref{thm:stab}, an element $g\ne1$ of $B_n$ ($n\le7$) fixes a
+By \cref{lem:fixedvertex} and \cref{thm:stab}, an element $g\ne1$ of $B_n$ ($3\le n\le7$) fixes a
 Hamiltonian cycle only if it is a fixed-point-free involution, acting as the half-turn
 (\cref{lem:rot}, $m=2$) or as a reflection (\cref{lem:refl}), or generates a cyclic group of
 order $4$ or $8$ acting by rotations. With these counts, Burnside's lemma gives the number of

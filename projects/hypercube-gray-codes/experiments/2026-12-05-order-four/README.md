@@ -103,7 +103,9 @@ other 11 have F > 0.
 Theorem R5 needs only the parity of #O4. For n = 7 the correction term in the formula above,
 #O8(C8)/2 + 3 #O8(D4)/2 + 5 #O16/4 = 5925254, is even, and every coefficient of a count F has 2-adic valuation at least −9. So the counts F
 modulo 2^10 determine the parity of #O4 (`combine4.py` prints this). An independent check of R5
-needs the 46 counts only modulo 2^10.
+needs the 46 counts only modulo 2^10. Certificate: with r_j = F_j mod 2^10 and q_j the
+coefficients, Σ_j q_j r_j = 154 (an integer), so #O4 is even. `combine4.py` prints it from
+`count4_n7.txt`, and `cmp5.py` prints the same value from the residues of `count5.c` alone.
 
 ## Validation
 
@@ -183,7 +185,9 @@ directed Hamiltonian cycles through orbit 0 with weights m and χ, F = (D_1 − 
 2^14; for a P job the oriented Hamiltonian paths from the start to the end set, modulo 2^16.
 Both moduli exceed 2^10, which suffices for R5 (see "Parity"). `run5.sh n outdir T [jobs]`
 runs the jobs one at a time with T threads (resumable, as above) and `cmp5.py` compares the
-residues with `count4_n<n>.txt`.
+residues with `count4_n<n>.txt`; it exits with an error if a job is missing, an output
+belongs to another job, a modulus is not the expected one (2^14 for C jobs, 2^16 for P jobs, or
+65521 for all), or a residue disagrees.
 
 The n = 7 counts are divisible by 2^7 to 2^16, so their residues modulo 2^16 carry few
 informative bits. Compiled with `-DMODP` (`CFLAGS5=-DMODP run5.sh ...`), `count5.c` computes

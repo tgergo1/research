@@ -231,3 +231,21 @@ by adding a new entry that references the earlier one, not by rewriting history.
   Hamiltonian cycles is older than both (Haanpää and Östergård 2014).
 - **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4) (manuscript).
 - **Next steps:** None for this item.
+
+## 2026-12-06 — Third review round
+
+- **Goal:** The researcher forwarded a third assessment (same unidentified reviewer; "minor
+  revision"). It reports checking `count5.c`, the committed residues, the 24 Klein-group pieces
+  against full centralizers (1336 eligible involutions in six classes, all covered once) and
+  the 22 cyclic classes, and recomputing Σ q_j (F_j mod 2^10) = 154 from the residues.
+- **Work done:** The certificate 154 was recomputed here from `count4_n7.txt` and from the
+  `count5.c` residues (both 154). Added to the draft (Section 4) with the Held–Karp recursion
+  (Section 5) and the range 3 ≤ n ≤ 7 where n ≤ 7 was written; `cmp5.py` now fails on missing
+  jobs or unexpected moduli and prints the certificate; `count5.c` checks `pthread_create` and
+  `pthread_join`; `combine4.py` prints the certificate.
+- **Results:** No result changed.
+- **Problems and failed approaches:** None.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
+- **Next steps (the researcher's):** check of the proofs and of the Lean statement
+  correspondence; an archived release with a DOI before any submission.
