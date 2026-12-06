@@ -50,4 +50,4 @@ orbits with |Stab| = 4: 5524199587634
 C jobs with odd translation weight: 11, all with F = 0 as they must be
 correction 5925254 is even, so #O4 = sum (mod 2); the counts F modulo 2^10 determine the parity of #O4
 certificate: sum of q_j (F_j mod 2^10) = 154; #O4 is even
-a(7) / 40320 == 0 (mod 8)
+a(7) / 40320 == 0 == 4 (T - #O8(D4) - #O16) (mod 8)

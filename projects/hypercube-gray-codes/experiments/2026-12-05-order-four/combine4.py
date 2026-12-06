@@ -84,4 +84,9 @@ if corr.denominator == 1 and corr % 2 == 0:
           f"{'even' if cert.denominator == 1 and cert % 2 == 0 else 'odd or undetermined'}")
 G = 2 ** n * factorial(n)
 r = (o16 + 2 * o8 + 4 * int(o4)) % 8
-print(f"a({n}) / {G // 16} == {r} (mod 8)")
+# Substituting #O4 = T - #O8(C8)/2 - 3 #O8(D4)/2 - 5 #O16/4 into the class equation gives
+# a(n)/(|B_n|/16) == 4 (T - #O8(D4) - #O16) (mod 8): the count #O8(C8) cancels, and the
+# residue depends only on T, #O8(D4) and #O16 modulo 2 (README.md, "Parity").
+r2 = 4 * (T - o8d - o16)
+assert r2.denominator == 1 and r2 % 8 == r
+print(f"a({n}) / {G // 16} == {r} == 4 (T - #O8(D4) - #O16) (mod 8)")

@@ -178,7 +178,7 @@ results:
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5", "ai-contributions.md#ai-6"]
   - id: R6
     title: "The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20"
     kind: computation

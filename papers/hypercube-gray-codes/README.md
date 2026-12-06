@@ -55,6 +55,12 @@ The numbers are those of the PDF built from the present source.
   version of Gregor–Merino–Mütze, and the title (formerly "... and the number of 7-bit cyclic
   Gray codes"). The same day a third counter confirmed all 46 n = 7 counts modulo 2^16 and
   modulo 65521 (Section 5).
+- Revised again on 2026-12-06 after reviews of revisions 5 and 6 (`research-log.md`, "Third
+  review round" and "Review of revision 6"): the certificate 154 and the Held–Karp recursion;
+  then the proof of Theorem 1.2 shortened to three parities (the reviewer's reduction, credited
+  in Section 4), the Klein-group term derived by counting ordered pairs (g, s), "at most 32
+  vertices" in the abstract, a statement of which computations each input of Theorem 1.2
+  rests on, and Table 3 (appendix) with the 46 coefficients and residues.
 - The draft claims novelty for nothing; it states where the literature consulted did not
   contain a result.
 

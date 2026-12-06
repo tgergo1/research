@@ -249,3 +249,30 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
 - **Next steps (the researcher's):** check of the proofs and of the Lean statement
   correspondence; an archived release with a DOI before any submission.
+
+## 2026-12-06 — Review of revision 6
+
+- **Goal:** The researcher forwarded a fourth assessment (same unidentified reviewer; "minor
+  revision"). It proposes a shorter proof of R5, asks for a derivation of the Klein-group term
+  without normalizers of marked groups, a notation fix in the Held–Karp recursion, a precise
+  statement of which computations R5 rests on, "at most 32 vertices" in the abstract, a table
+  of the 46 coefficients and residues, and a fix for stale outputs in `run5.sh`. It reports
+  rechecking the committed residues (46/46 in both passes) and the certificate 154.
+- **Work done:** The reduction was checked here: substituting the formula of R4 into the class
+  equation gives a(7)/8! ≡ 4 (T − #O8(D4) − #O16) (mod 8), so the count #O8(C8) cancels and R5
+  needs only the parities of T, #O8(D4) = 3840334 and #O16 = 1326 (`combine4.py` checks the
+  identity for n = 4 to 7). Adopted in `proof.md` and in the draft, credited to the review.
+  The Klein-group term is now derived by counting ordered pairs (g, s); the formula is
+  unchanged. Added `certificate.py`, `certificate_n7.txt` and the appendix table; `run5.sh`
+  removes an old output and key before recomputing a job, and `cmp5.py` rejects outputs whose
+  key does not match the elements file (and the binary, if present).
+- **Results:** No result changed. The dependencies of R5 are narrower: the exact value of
+  #O4 and the number #O8(C8) are no longer used.
+- **Problems and failed approaches:** The parities of #O8(D4) and #O16 for n = 7 rest on the
+  single C implementation of R2 (checks as stated there); this is now said in R5 and in the
+  draft.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+- **Next steps (the researcher's):** check of the proofs and of the Lean statement
+  correspondence; an archived release with a DOI before any submission.
+

@@ -219,16 +219,25 @@ Computation R2.
 **Statement.** a(7) is divisible by 8 · 8! = 322560 = 2^10 · 315. Equivalently, the number
 a(7)/2520 of OEIS A091302 is divisible by 128.
 
-**Assumptions.** Computations R2 and R4 for n = 7.
+**Assumptions.** Computations R2 and R4 for n = 7, of which only three parities are used
+(since the review of 2026-12-06, revision 6): of the number of orbits with stabilizer of
+type D4 (3840334), of the number with stabilizer of order 16 (1326), and of the weighted sum T
+of the 46 counts of R4, which the counts modulo 2^10 determine (certificate 154,
+`experiments/2026-12-05-order-four/certificate_n7.txt`). The parity of T is confirmed by two
+independent programs (`count4.c`, `count5.c`); the two orbit numbers come from the C
+implementation of R2 (n = 7 run twice; the Python implementation confirmed the cycle counts of
+the order-8 rotation searches, from which the order-16 number is obtained, but not the
+dihedral searches).
 
 **Attribution.** Original to this project. We did not find any residue of a(7) in the
-literature we consulted (`background.md`).
+literature we consulted (`background.md`). The reduction to three parities was suggested by
+the reviewer of 2026-12-06 (revision 6).
 
 **Proof.** See [proof.md](proof.md#proof-of-r5).
 
 **Formal verification.** Not formalized.
 
-**Dependencies.** Theorem R1, Computations R2 and R4 (n = 7).
+**Dependencies.** Theorem R1, Computations R2 and R4 (n = 7; parities only).
 
 **Remarks.** The next residue, a(7) modulo 16 · 8!, depends on the parity of the number of
 orbits with stabilizer of order 2. The fixed points of a single involution form a quotient

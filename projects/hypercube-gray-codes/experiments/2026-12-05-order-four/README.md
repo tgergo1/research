@@ -53,6 +53,8 @@ fractions and checks that the result is a non-negative integer.
   above, with two checks described below (zero counts, parity).
 - `jobs.py`: job identifiers, resumable runs and completeness checks (below).
 - `count5.c`, `run5.sh`, `cmp5.py`: the third counter (below).
+- `certificate.py jobs_n<n>.ids count4_n<n>.txt [--latex]`: the parity certificate (below);
+  output for n = 7 in `certificate_n7.txt` (the table in the appendix of the manuscript).
 - `run4.sh n [P]`: all of it, P jobs at a time; resumable.
 
 Committed outputs: `count4_n<n>.txt` (the counts F, one line per job), `result4_n<n>.txt`
@@ -100,12 +102,19 @@ other 11 have F > 0.
 
 ## Parity
 
-Theorem R5 needs only the parity of #O4. For n = 7 the correction term in the formula above,
-#O8(C8)/2 + 3 #O8(D4)/2 + 5 #O16/4 = 5925254, is even, and every coefficient of a count F has 2-adic valuation at least −9. So the counts F
-modulo 2^10 determine the parity of #O4 (`combine4.py` prints this). An independent check of R5
-needs the 46 counts only modulo 2^10. Certificate: with r_j = F_j mod 2^10 and q_j the
-coefficients, Σ_j q_j r_j = 154 (an integer), so #O4 is even. `combine4.py` prints it from
-`count4_n7.txt`, and `cmp5.py` prints the same value from the residues of `count5.c` alone.
+Theorem R5 needs only three parities (reduction suggested in the review of 2026-12-06,
+revision 6; `proof.md#proof-of-r5`). With T = Σ_j q_j F_j the sum of the two sums in the
+formula above, A = #O8(C8), B = #O8(D4), D = #O16, the formula reads
+#O4 = T − A/2 − 3B/2 − 5D/4, and substituting it into the class equation gives
+a(7)/8! ≡ 4 (T − B − D) (mod 8): A cancels, and 8 · 8! divides a(7) if and only if
+T − B − D ∈ 2Z_(2). `combine4.py` checks this identity for n = 4 to 7. For n = 7, B = 3840334
+and D = 1326 are even. Every coefficient q_j has 2-adic valuation at least −9, so the counts
+modulo 2^10 determine the parity of T, and an independent check of R5 needs the 46 counts only
+modulo 2^10. Certificate: with r_j = F_j mod 2^10, Σ_j q_j r_j = 154 (an integer), so T is
+even. `combine4.py` and `certificate.py` print it from `count4_n7.txt` (the latter with every
+q_j and r_j, `certificate_n7.txt`), and `cmp5.py` prints the same value from the residues of
+`count5.c` alone. (Before that review the argument went through #O4: the correction term
+A/2 + 3B/2 + 5D/4 = 5925254 is even, so #O4 ≡ T (mod 2).)
 
 ## Validation
 
@@ -184,8 +193,11 @@ vertex subsets (Held–Karp), one subset size at a time, with 16-bit arithmetic:
 directed Hamiltonian cycles through orbit 0 with weights m and χ, F = (D_1 − D_χ)/4 modulo
 2^14; for a P job the oriented Hamiltonian paths from the start to the end set, modulo 2^16.
 Both moduli exceed 2^10, which suffices for R5 (see "Parity"). `run5.sh n outdir T [jobs]`
-runs the jobs one at a time with T threads (resumable, as above) and `cmp5.py` compares the
-residues with `count4_n<n>.txt`; it exits with an error if a job is missing, an output
+runs the jobs one at a time with T threads (resumable, as above; since 2026-12-06 a job that
+is recomputed first loses its old output and key, so a failed recomputation cannot leave a
+stale result) and `cmp5.py` compares the residues with `count4_n<n>.txt`; it exits with an
+error if a job is missing, an output has no key file recording it as produced from
+`outdir/elements.txt` (and by `outdir/count5`, if that binary is present), an output
 belongs to another job, a modulus is not the expected one (2^14 for C jobs, 2^16 for P jobs, or
 65521 for all), or a residue disagrees.
 
@@ -206,8 +218,10 @@ themselves.
 So every n = 7 count is now confirmed modulo 2^16 and modulo 65521 by a program that shares
 with `count4.c` neither code nor algorithm nor the construction of the quotients; what the
 two share is the list of jobs (the class representatives and weights of `prep4.py`), which
-the Burnside check (n ≤ 6) tests. Since the counts modulo 2^10 determine the parity of #O4,
-R5 rests on two independent computations.
+the Burnside check (n ≤ 6) tests. Since the counts modulo 2^10 determine the parity of T,
+this input of R5 rests on two independent computations. The other two inputs, the parities
+of #O8(D4) and #O16, come from `../2026-12-05-symmetric-cycles` (see its README for the
+checks).
 
 ## Exact counts by a second modulus (`count4.c -DMODP`, `crt4.py`)
 

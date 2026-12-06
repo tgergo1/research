@@ -66,7 +66,7 @@ stabilizer of a Hamiltonian cycle embeds in the dihedral group of the cycle, so 
 $2$-group, and its rotations form a cyclic group of order at most $2^{\lfloor\log_2
 n\rfloor+1}$ (by a lemma of Gregor, Merino and M\"utze, at most $2^{\lceil\log_2
 n\rceil}$). Hence $2^{n-\lceil\log_2 n\rceil-1}\, n!$ divides $a(n)$ for $n\ge 3$; for $n=7$
-this is $8!$. By counting, in quotients of $Q_7$ with $32$ vertices, the Hamiltonian cycles
+this is $8!$. By counting, in quotients of $Q_7$ with at most $32$ vertices, the Hamiltonian cycles
 with a stabilizer of order $4$, $8$ or $16$, we show that $8\cdot 8! = 322560$ divides
 $a(7)$. The same method, combined with Burnside's lemma, reproduces the numbers of
 equivalence classes of Hamiltonian cycles of $Q_6$ by the order of the stabilizer found by
@@ -137,8 +137,8 @@ $8\cdot 8! = 322560 = 2^{10}\cdot 315$ divides $a(7)$. Equivalently, $a(7)/2520$
 divisible by $128$.
 \end{theorem}
 
-The proof (\cref{sec:main}) uses \cref{thm:stab} and the numbers of orbits whose stabilizer
-has order $16$, $8$ and $4$, which we computed. Since $|B_7| = 2^{11}\cdot 315$ and every
+The proof (\cref{sec:main}) uses \cref{thm:stab} and counts of symmetric Hamiltonian cycles,
+which we computed; in the end it needs only three parities. Since $|B_7| = 2^{11}\cdot 315$ and every
 stabilizer has order at most $16$,
 \begin{equation}\label{eq:class}
   \frac{a(7)}{8!} = \sum_{O} \frac{16}{|\Stab(C_O)|}
@@ -343,68 +343,99 @@ lift, and the two constructions are inverse.
 \section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.2}}\label{sec:main}
 % ===========================================================================
 
-For a subgroup $H\le B_n$ let $F(H)$ be the number of Hamiltonian cycles $C$ with
-$H\le\Stab(C)$, the elements of $H$ acting in a prescribed way when $H$ is a Klein group
-(the marked element as the half-turn). By \cref{thm:stab}, for $3\le n\le7$ a stabilizer of order
+For a cyclic subgroup $H\le B_n$ of order $4$ let $F(H)$ be the number of Hamiltonian cycles
+$C$ with $H\le\Stab(C)$; the counts $F(g,s)$ for Klein groups are defined below. By \cref{thm:stab}, for $3\le n\le7$ a stabilizer of order
 $4$ is of type $C_4$ (rotations) or $V_4$ (half-turn and two reflections), one of order $8$ is
-cyclic ($C_8$) or dihedral ($D_4$), and one of order $16$ is dihedral ($D_8$). For an orbit
-with stabilizer $L$ and a subgroup $H$, the number of cycles of the orbit whose stabilizer
-contains a given conjugate of $H$ in the prescribed way is $|N(H)|\,k/|L|$, where $k$ is the
-number of such subgroups of $L$ conjugate to $H$. Summing $4F(H)/|N(H)|$ over the conjugacy
-classes of $H$ therefore counts each orbit with stabilizer $L$ with weight $4k(L)/|L|$.
-The subgroups of each type in $C_4$, $V_4$, $C_8$, $D_4$, $D_8$ are counted in
-\cref{tab:weights}: a dihedral group of order $2^{j+1}$ ($j\ge1$) has $2^j$ reflections
-and $2^{j-1}$ Klein groups containing the half-turn, each consisting of $1$, the half-turn and
-two reflections, and for $j\ge2$ one cyclic subgroup of order $4$, consisting of rotations. So the two
-sums together count an orbit with stabilizer $L$ with the weight $w(L)$ of the table, and
+cyclic ($C_8$) or dihedral ($D_4$), and one of order $16$ is dihedral ($D_8$). For a
+subgroup $L$ of the dihedral group of a cycle let $k_c(L)$ be the number of cyclic subgroups of
+order $4$ of $L$ and $k_V(L)$ the number of Klein groups in $L$ that contain the half-turn; for
+an orbit $O$ let $L_O$ be the stabilizer of one of its cycles. A dihedral group of order
+$2^{j+1}$ ($j\ge1$) has $2^j$ reflections and $2^{j-1}$ Klein groups containing the half-turn,
+each consisting of $1$, the half-turn and two reflections, and for $j\ge2$ one cyclic subgroup
+of order $4$, consisting of rotations; \cref{tab:weights} lists $k_c$ and $k_V$.
+
+We count pairs in two ways. A cyclic subgroup $H$ of order $4$ of $\Stab(C)$ acts by rotations
+and, by \cref{lem:fixedvertex}, without fixed vertex. Counting the pairs $(C,H)$ with
+$H\le\Stab(C)$ cyclic of order $4$ gives $\sum_H F(H)=\sum_O |B_n|\,k_c(L_O)/|L_O|$, and
+grouping the $H$ on the left into conjugacy classes, of size $|B_n|/|N(H)|$,
+\[
+  \sum_{[H]}\frac{4F(H)}{|N(H)|}=\sum_O\frac{4k_c(L_O)}{|L_O|}.
+\]
+For the Klein groups we count ordered pairs of elements, so that no normalizer of a marked
+group is needed. For a fixed-point-free involution $g$ and an involution
+$s\in C(g)\setminus\{1,g\}$ such that $s$ and $sg$ have no fixed vertex, let $F(g,s)$ be the
+number of Hamiltonian cycles on which $g$ acts as the half-turn and $s$ as a reflection
+(\cref{lem:klein}). If $g,s\in\Stab(C)$ act in this way, then $g$ is the half-turn of $C$, the
+only rotation of order $2$, and $s$ is a reflection in $\Stab(C)$; conversely, if $\Stab(C)$
+contains the half-turn, then every reflection in $\Stab(C)$ commutes with it, and no element
+$\ne1$ of $\Stab(C)$ has a fixed vertex. So the number of such pairs for $C$ is the number of
+reflections in $\Stab(C)$ if $\Stab(C)$ contains the half-turn, and $0$ otherwise; in both cases
+it is $2k_V(\Stab(C))$, since each reflection lies in exactly one Klein group with the
+half-turn. Hence $\sum_{(g,s)}F(g,s)=\sum_O|B_n|\,2k_V(L_O)/|L_O|$. Conjugation permutes the
+pairs and preserves $F$; grouping them by the class of $g$, of size $|B_n|/|C(g)|$, gives
+\[
+  \sum_{[g]}\frac{2}{|C(g)|}\sum_{s}F(g,s)=\sum_O\frac{4k_V(L_O)}{|L_O|},
+\]
+where for each class a representative $g$ is fixed and $s$ runs over the involutions above.
+Each marked Klein group $\langle g,s\rangle$ appears twice in the inner sum, as $(g,s)$ and
+$(g,sg)$. Together, the two sums count an orbit with stabilizer $L$ with the weight
+$w(L)=4(k_c(L)+k_V(L))/|L|$ of \cref{tab:weights}, which is $0$ for $|L|\le2$, and
 \begin{table}[ht]
 \centering
 \caption{Subgroups of a stabilizer $L$ counted in \eqref{eq:mobius}: cyclic subgroups of
-order $4$, Klein groups containing the half-turn (marked by it), and the resulting weight
-$w(L)=4(\text{cyclic}+\text{Klein})/|L|$.}\label{tab:weights}
+order $4$ ($k_c$), Klein groups containing the half-turn ($k_V$), and the resulting weight
+$w(L)=4(k_c(L)+k_V(L))/|L|$.}\label{tab:weights}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 $L$ & $C_4$ & $V_4$ & $C_8$ & $D_4$ & $D_8$ \\
 \midrule
-cyclic subgroups of order $4$ & $1$ & $0$ & $1$ & $1$ & $1$ \\
-Klein groups with the half-turn & $0$ & $1$ & $0$ & $2$ & $4$ \\
+$k_c(L)$ & $1$ & $0$ & $1$ & $1$ & $1$ \\
+$k_V(L)$ & $0$ & $1$ & $0$ & $2$ & $4$ \\
 $w(L)$ & $1$ & $1$ & $1/2$ & $3/2$ & $5/4$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{multline}\label{eq:mobius}
   \#O_4 = \sum_{[H]\text{ cyclic}}\frac{4F(H)}{|N(H)|}
-  + \sum_{[g]}\frac{2}{|C(g)|}\sum_{s}F(\langle g,s\rangle)
+  + \sum_{[g]}\frac{2}{|C(g)|}\sum_{s}F(g,s)
   \\ - \#O_8^{C_8}/2 - \#O_8^{D_4}/2 - \#O_{16}/4 - \#O_8^{D_4} - \#O_{16},
 \end{multline}
 where the first sum is over the classes of cyclic subgroups of order $4$ acting freely, the
-second over the classes of fixed-point-free involutions $g$ (the half-turn) and the
-involutions $s\in C(g)\setminus\{1,g\}$ for which $s$ and $sg$ have no fixed vertex, and
-$\#O_8=\#O_8^{C_8}+\#O_8^{D_4}$ splits the orbits with stabilizer of order $8$ by type.
+second as above, and $\#O_8=\#O_8^{C_8}+\#O_8^{D_4}$ splits the orbits with stabilizer of
+order $8$ by type. Let $T$ be the sum of the two sums in \eqref{eq:mobius}, and write
+$A=\#O_8^{C_8}$, $B=\#O_8^{D_4}$ and $D=\#O_{16}$, so that \eqref{eq:mobius} reads
+\begin{equation}\label{eq:T}
+  \#O_4=T-\frac A2-\frac{3B}2-\frac{5D}4 .
+\end{equation}
+Let $\Z_{(2)}$ be the ring of rationals with odd denominator.
 
 \begin{proof}[Proof of \cref{thm:main}]
-By \cref{tab:orbits} and \eqref{eq:class},
-\begin{align*}
-  \frac{a(7)}{8!}&\equiv 1326+2\cdot4166525+4\cdot5524199587634\\
-  &= 22\,096\,806\,684\,912 \equiv 0 \pmod 8. \qedhere
-\end{align*}
+Substituting \eqref{eq:T} into \eqref{eq:class} gives
+\[
+  \frac{a(7)}{8!}\equiv D+2A+2B+4\#O_4 = 4T-4B-4D \pmod 8 ;
+\]
+the count $A$ cancels. Since $4T=4\#O_4+2A+6B+5D$ is an integer, $8\cdot8!$ divides $a(7)$ if
+and only if $T-B-D\in2\Z_{(2)}$. By \cref{sec:computations}, $B=3\,840\,334$ and $D=1326$ are
+even, and $T\equiv0\pmod2$ by the certificate below. \qedhere
 \end{proof}
 
-Only the parity of $\#O_4$ enters. For $n=7$ the computation of \cref{sec:computations}
-gives $\#O_8^{C_8}=326\,191$ and $\#O_8^{D_4}=3\,840\,334$, so the correction terms in
-\eqref{eq:mobius} add up to $\#O_8^{C_8}/2+3\#O_8^{D_4}/2+5\#O_{16}/4=5\,925\,254$, an even
-number, so $\#O_4$ has the parity of the two sums. In these sums every $|N(H)|$ and
-$|C(g)|$ divides $|B_7|=2^{11}\cdot315$, and for the $46$ terms of $n=7$ the coefficients of
-the counts $F$ have $2$-adic valuation at least $-9$. Hence the counts modulo $2^{10}$
-determine the parity of $\#O_4$: \cref{thm:main} needs only these residues, while the
-computation gave the exact values (\cref{sec:computations}). Explicitly, if $q_j$ are the
-$46$ coefficients and $r_j\in\{0,\dots,1023\}$ the residues of the counts $F_j$ modulo
-$2^{10}$, then $\sum_j q_j(F_j-r_j)\in2\Z_{(2)}$ and
+Thus \cref{thm:main} needs only the parities of $B$, $D$ and $T$; neither $\#O_4$ nor
+$\#O_8^{C_8}$ enters. This reduction was suggested in a review of an earlier draft. The
+computation gives more: by \cref{tab:orbits},
+$a(7)/8!\equiv1326+2\cdot4166525+4\cdot5524199587634=22\,096\,806\,684\,912\equiv0\pmod8$,
+in agreement with the proof.
+
+The parity of $T$ needs only residues of the counts. In \eqref{eq:mobius} every $|N(H)|$ and
+$|C(g)|$ divides $|B_7|=2^{11}\cdot315$, and for the $46$ terms of $n=7$ the coefficients of the
+counts $F$ have $2$-adic valuation at least $-9$. Explicitly, if $q_j$ are the $46$
+coefficients and $r_j\in\{0,\dots,1023\}$ the residues of the counts $F_j$ modulo $2^{10}$,
+then $T-\sum_jq_jr_j=\sum_j q_j(F_j-r_j)\in2\Z_{(2)}$ and
 \[
   \sum_{j=1}^{46} q_j r_j = 154,
 \]
-so $\#O_4\equiv154\equiv0\pmod 2$. This certificate can be checked from the residues alone;
-both independent programs of \cref{sec:computations} give it.
+so $T\equiv154\equiv0\pmod 2$. \Cref{tab:certificate} in the appendix lists the $q_j$ and
+$r_j$, so that this certificate can be checked from the paper alone; both independent programs
+of \cref{sec:computations} give the same residues.
 
 % ===========================================================================
 \section{Computations}\label{sec:computations}
@@ -422,10 +453,14 @@ group $\langle h,\sigma\rangle$ of order $8$ with $h$ the rotation by $N/4$. For
 such groups the invariant cycles were enumerated through a fundamental segment of length
 $N/8$, the full stabilizer of each was determined, and the orbits were counted by the mass
 formula $\#\{C:\text{rotation part }H,\ |\Stab(C)|=2^s\}\cdot2^s/|N(H)|$, which must be an
-integer for every class. Two independent implementations (Python and C) agree for $n\le6$.
+integer for every class. Two independent implementations (Python and C) agree job by job for
+$n\le6$. For $n=7$ the C implementation was run twice, with identical results; the Python
+implementation reproduced the numbers of cycles found by its searches for cyclic groups of
+order $8$, from which $\#O_{16}$ is obtained, but not its searches for dihedral groups, from
+which $\#O_8^{D_4}$ is obtained.
 
 \subsection*{Order 4}
-The counts $F(H)$ of \cref{lem:rot} ($m=4$) and $F(\langle g,s\rangle)$ of \cref{lem:klein}
+The counts $F(H)$ of \cref{lem:rot} ($m=4$) and $F(g,s)$ of \cref{lem:klein}
 were computed in quotients with $N/4$ vertices ($32$ for $n=7$; $22$ classes of cyclic and $24$
 pieces of classes of Klein groups) by inclusion--exclusion over the vertex subsets: for a
 Hamiltonian cycle with holonomy weights $\chi(e)=(-1)^{\lambda(e)}$, $F(H)=(W_1-W_\chi)/4$,
@@ -462,22 +497,24 @@ right orders, without fixed vertices, commuting, of the signed cycle types of th
 constructs the quotient, its holonomy signs and its sets of admissible ends itself, and
 counts by dynamic programming over vertex subsets (Held--Karp), once modulo $2^{16}$
 ($2^{14}$ for the cyclic kind, after the division by $4$) and once modulo the prime $65521$.
-For the Klein kind, with $m(u,v)$ the number of edges between the vertices $u\ne v$ of the
-quotient, $A_s$ and $A_{sg}$ as in \cref{lem:klein}, and $P(S,v)$ the number of paths that start
+For the Klein kind, with $U$ the vertex set of the quotient, $m(u,v)$ the number of edges
+between the vertices $u\ne v$ of $U$, $A_s$ and $A_{sg}$ as in \cref{lem:klein}, and $P(S,v)$ the number of paths that start
 in $A_s$, visit exactly the vertex set $S$ and end at $v\in S$,
 \[
   P(\{v\},v)=[v\in A_s],\qquad P(S,v)=\sum_{u\in S\setminus\{v\}}P(S\setminus\{v\},u)\,m(u,v),
 \]
-and the count is $\sum_{v\in A_{sg}}P(V,v)$. For the cyclic kind the same recursion over the
+and the count is $\sum_{v\in A_{sg}}P(U,v)$. For the cyclic kind the same recursion over the
 vertices other than a fixed vertex $0$, started with $P(\{v\},v)=w(0,v)$ and closed with the
 weight $w(v,0)$, gives the numbers $D_w$ of directed Hamiltonian cycles through $0$ weighted
 by $w=m$ and by $w=\chi$ (the sum of the signs $(-1)^{\lambda}$ over the edges from $u$ to
 $v$), and $F(H)=(D_m-D_\chi)/4$ by \cref{lem:rot}. The subsets are processed by size, in
 colexicographic order, so that two sizes are held in memory at a time. On all jobs for
 $n=4,5,6$ and on all $46$ jobs for $n=7$ its residues agree with the counts. Since the counts
-modulo $2^{10}$ determine the parity of $\#O_4$ (\cref{sec:main}), \cref{thm:main} is
-established by two independent computations; they share only the list of jobs (class
-representatives and weights), which the Burnside check below tests for $n\le6$.
+modulo $2^{10}$ determine the parity of $T$ (\cref{sec:main}), this input of \cref{thm:main}
+is established by two independent computations; they share only the list of jobs (class
+representatives and coefficients), which the Burnside check below tests for $n\le6$. The other
+two inputs, the parities of $\#O_8^{D_4}$ and $\#O_{16}$, rest on the computation for orders
+$8$ and $16$ described above, with the cross-checks stated there.
 
 \subsection*{Burnside's lemma}
 By \cref{lem:fixedvertex} and \cref{thm:stab}, an element $g\ne1$ of $B_n$ ($3\le n\le7$) fixes a
@@ -535,11 +572,90 @@ the Hamiltonian cycles; the fact that it is the whole automorphism group matters
 reading \lean{card_stabilizer_dvd} as a statement about the full stabilizer. The correspondence between the formal statements and \cref{thm:stab} has not yet
 been reviewed by the author, so no result of this paper is recorded as formally verified.
 Part (4), \cref{lem:fixedvertex,lem:rot,lem:refl,lem:klein}, \cref{thm:main} and all
-computations are not formalized.
+computations are not formalized. In summary, $8!\mid a(7)$ has a written proof and a Lean
+proof; \cref{thm:main} has a computer-assisted proof, in which the parity of $T$ is confirmed
+by two independent programs and the parities of $\#O_8^{D_4}$ and $\#O_{16}$ by the checks of
+\cref{sec:computations}; the numbers of \cref{tab:orbits} for $n=7$ are computational results,
+those for orders $4$ exact by the Chinese remainder theorem.
 
 The programs (Python and C), their inputs and outputs, and the records of the runs are in the
 directory \texttt{projects/hypercube-gray-codes} of the same repository. No archived version
 with a persistent identifier exists yet.
+
+\appendix
+
+\section{The parity certificate}\label{app:certificate}
+
+\Cref{tab:certificate} lists, for each of the $46$ jobs of $n=7$, the coefficient $q_j$ of its
+count in \eqref{eq:mobius} and the residue $r_j$ of the count modulo $2^{10}$. A signed cycle
+type lists the cycle lengths of the coordinate permutation, each marked $+$ or $-$ according as
+the translation part has even or odd weight on that cycle. For a job of the cyclic kind (C)
+the type is that of a generator $h$ of $H$ and $q_j=4/|N(H)|$; for a job of the Klein kind
+(P) the types are those of $g$, $s$ and $sg$, and $q_j=2c/|C(g)|$, where $c$ is the number of
+involutions $s$ of $C(g)$ that the job represents. The identifier is the beginning of the
+hash of the job's description (\cref{sec:computations}). Jobs for which $s$ or $sg$ has a
+fixed vertex, or the set $A_s$ or $A_{sg}$ is empty, have count $0$ and are omitted. The sum
+$\sum_jq_jr_j$ is $154$.
+
+\begin{table}[p]
+\centering
+\caption{Coefficients $q_j$ and residues $r_j=F_j\bmod2^{10}$ of the $46$ counts for $n=7$.}
+\label{tab:certificate}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rllllr@{}}
+\toprule
+$j$ & id & kind & signed cycle type(s) & $q_j$ & $r_j$ \\
+\midrule
+0 & \texttt{ee6b6cb8} & C & \texttt{1+1+1+1+1+2-} & $1/7680$ & 0 \\
+1 & \texttt{aca20ec8} & C & \texttt{1+1+1+1+1-2-} & $1/1536$ & 0 \\
+2 & \texttt{0aa1910b} & C & \texttt{1+1+1+1-1-2-} & $1/768$ & 0 \\
+3 & \texttt{ce21cb75} & C & \texttt{1+1+1+2+2-} & $1/384$ & 0 \\
+4 & \texttt{e86907d0} & C & \texttt{1+1+1+2-2-} & $1/768$ & 0 \\
+5 & \texttt{49e7e6ec} & C & \texttt{1+1+1-1-1-2-} & $1/768$ & 512 \\
+6 & \texttt{5dca808f} & C & \texttt{1+1+1-2+2-} & $1/128$ & 768 \\
+7 & \texttt{24507274} & C & \texttt{1+1+1-2-2-} & $1/256$ & 0 \\
+8 & \texttt{29f28df7} & C & \texttt{1+1-1-1-1-2-} & $1/1536$ & 0 \\
+9 & \texttt{8d98e94b} & C & \texttt{1+1-1-2+2-} & $1/128$ & 0 \\
+10 & \texttt{6b736765} & C & \texttt{1+1-1-2-2-} & $1/256$ & 0 \\
+11 & \texttt{a9cf3ca1} & C & \texttt{1+2+2+2-} & $1/128$ & 0 \\
+12 & \texttt{6c60f811} & C & \texttt{1+2+2-2-} & $1/128$ & 512 \\
+13 & \texttt{099500f9} & C & \texttt{1+2-2-2-} & $1/384$ & 0 \\
+14 & \texttt{7e343d93} & C & \texttt{1+2-4+} & $1/32$ & 0 \\
+15 & \texttt{dacb2f4c} & C & \texttt{1-1-1-1-1-2-} & $1/7680$ & 0 \\
+16 & \texttt{b3967329} & C & \texttt{1-1-1-2+2-} & $1/384$ & 768 \\
+17 & \texttt{458beb01} & C & \texttt{1-1-1-2-2-} & $1/768$ & 0 \\
+18 & \texttt{b2d3f746} & C & \texttt{1-2+2+2-} & $1/128$ & 768 \\
+19 & \texttt{1c0eee23} & C & \texttt{1-2+2-2-} & $1/128$ & 0 \\
+20 & \texttt{7ef40c7a} & C & \texttt{1-2-2-2-} & $1/384$ & 0 \\
+21 & \texttt{5684a18c} & C & \texttt{1-2-4+} & $1/32$ & 640 \\
+22 & \texttt{908a3334} & P & \texttt{1+1+1+1+1+1-1-, 1+1+1+1+1+1+1-, 1+1+1+1+1+1+1-} & $1/7680$ & 0 \\
+23 & \texttt{a6e704f8} & P & \texttt{1+1+1+1+1+1-1-, 1+1+1+1+1-2+, 1+1+1+1+1-2+} & $1/384$ & 512 \\
+24 & \texttt{c688c26c} & P & \texttt{1+1+1+1+1+1-1-, 1+1+1-2+2+, 1+1+1-2+2+} & $1/128$ & 256 \\
+25 & \texttt{85abdcbe} & P & \texttt{1+1+1+1+1+1-1-, 1+1+1+1+1-2+, 1+1+1+1+1-2+} & $1/1536$ & 0 \\
+26 & \texttt{7c7278be} & P & \texttt{1+1+1+1+1+1-1-, 1+1+1-2+2+, 1+1+1-2+2+} & $1/128$ & 0 \\
+27 & \texttt{70e13c7c} & P & \texttt{1+1+1+1+1+1-1-, 1-2+2+2+, 1-2+2+2+} & $1/128$ & 0 \\
+28 & \texttt{5db0b2d7} & P & \texttt{1+1+1+1-1-1-1-, 1+1+1+1+1-2+, 1+1+1+1+1-2+} & $1/384$ & 0 \\
+29 & \texttt{a3f3cb0f} & P & \texttt{1+1+1+1-1-1-1-, 1+1+1-2+2+, 1+1+1-2+2+} & $1/64$ & 512 \\
+30 & \texttt{eed9ae3b} & P & \texttt{1+1+1+1-1-1-1-, 1+1+1-2+2+, 1+1+1-2+2+} & $1/256$ & 0 \\
+31 & \texttt{30668fa6} & P & \texttt{1+1+1+1-1-1-1-, 1-2+2+2+, 1-2+2+2+} & $1/128$ & 0 \\
+32 & \texttt{e4cda8ce} & P & \texttt{1+1+1+1-1-2+, 1+1+1+1+1+1+1-, 1+1+1+1+1-2+} & $1/192$ & 0 \\
+33 & \texttt{3269db86} & P & \texttt{1+1+1+1-1-2+, 1+1+1+1+1-2+, 1+1+1-2+2+} & $1/32$ & 768 \\
+34 & \texttt{cb60e886} & P & \texttt{1+1+1+1-1-2+, 1+1+1+1+1-2+, 1+1+1-2+2+} & $1/64$ & 0 \\
+35 & \texttt{80d1f491} & P & \texttt{1+1+1+1-1-2+, 1+1+1-2+2+, 1-2+2+2+} & $1/32$ & 512 \\
+36 & \texttt{1359b2d4} & P & \texttt{1+1-1-1-1-1-1-, 1+1+1-2+2+, 1+1+1-2+2+} & $1/128$ & 512 \\
+37 & \texttt{7c547879} & P & \texttt{1+1-1-1-1-1-1-, 1-2+2+2+, 1-2+2+2+} & $1/384$ & 0 \\
+38 & \texttt{252c45fd} & P & \texttt{1+1-1-1-1-2+, 1+1+1+1+1-2+, 1+1+1-2+2+} & $1/32$ & 128 \\
+39 & \texttt{08a6f2f0} & P & \texttt{1+1-1-1-1-2+, 1+1+1-2+2+, 1-2+2+2+} & $1/64$ & 0 \\
+40 & \texttt{7c44758e} & P & \texttt{1+1-1-2+2+, 1+1+1+1+1+1+1-, 1+1+1-2+2+} & $1/64$ & 256 \\
+41 & \texttt{d10e4bd5} & P & \texttt{1+1-1-2+2+, 1+1+1+1+1-2+, 1+1+1+1+1-2+} & $1/64$ & 768 \\
+42 & \texttt{f0f3e5f4} & P & \texttt{1+1-1-2+2+, 1+1+1-2+2+, 1+1+1-2+2+} & $1/32$ & 512 \\
+43 & \texttt{9cd23d01} & P & \texttt{1+1-1-2+2+, 1+1+1+1+1-2+, 1-2+2+2+} & $1/64$ & 0 \\
+44 & \texttt{083db753} & P & \texttt{1+1-1-2+2+, 1+1+1-2+2+, 1+1+1-2+2+} & $1/64$ & 0 \\
+45 & \texttt{a8d3bc0d} & P & \texttt{1+1-1-2+2+, 1-2+2+2+, 1-2+2+2+} & $1/32$ & 768 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section*{Declaration on the use of artificial intelligence}
 

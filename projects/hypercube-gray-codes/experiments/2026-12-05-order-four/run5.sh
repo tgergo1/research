@@ -6,7 +6,8 @@
 # Run count5.c (README.md, "Third counter") on the jobs of prep4.py for n, one job at a time
 # with T threads, in the order given (default: all jobs in order); resumable: a job is
 # skipped only if its output is recorded (jobs.py stamp) as produced by the same program from
-# the same elements file. Then compare with count4_n<n>.txt (cmp5.py).
+# the same elements file; otherwise its old output and key are removed before the job is
+# recomputed. Then compare with count4_n<n>.txt (cmp5.py).
 # Usage: run5.sh n outdir [T [job ...]]     (CFLAGS5=-DMODP for the residues modulo 65521)
 set -eu
 n=$1; out=$2; T=${3:-4}
@@ -25,7 +26,8 @@ jobs=${*:-$(seq 0 $((k - 1)))}
 for i in $jobs; do
     o=$(printf "%s/job_%03d.out" "$out" "$i")
     python3 "$here/jobs.py" fresh "$out/elements.txt" "$out/count5" "$o" && continue
-    s=$(date +%s)
+    # a stale output must not survive a failed recomputation
+    rm -f "$o" "${o%.out}.key"; s=$(date +%s)
     if "$out/count5" "$out/elements.txt" "$T" "$i" "$i" > "$o.tmp" 2> "${o%.out}.err" && [ -s "$o.tmp" ]; then
         mv "$o.tmp" "$o"; python3 "$here/jobs.py" stamp "$out/elements.txt" "$out/count5" "$o"
         echo "$(basename "$o") ok $(( $(date +%s) - s ))s $(cat "$o")" >> "$out/times.log"

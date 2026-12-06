@@ -87,9 +87,22 @@ with s(O) ≥ 2 contribute:
 
     a(7) / 8! ≡ #{O : s(O) = 4} + 2 · #{O : s(O) = 3} + 4 · #{O : s(O) = 2}   (mod 8).
 
-By R2 and R4 these numbers are 1326, 4166525 and 5524199587634, so
-a(7)/8! ≡ 1326 + 8333050 + 22096798350536 ≡ 6 + 2 + 0 ≡ 0 (mod 8): 8 · 8! divides a(7).
-Finally a(7)/2520 = 16 · a(7)/8!, which is divisible by 128. ∎
+Write A = O_8^(C8), B = O_8^(D4), D = O_16 (notation below) and let T be the sum of the two
+sums in the formula behind R4, so that O_4 = T − A/2 − 3B/2 − 5D/4. Substituting,
+
+    a(7) / 8! ≡ D + 2A + 2B + 4 O_4 = 4T − 4B − 4D   (mod 8);
+
+the count A cancels. Since 4T = 4 O_4 + 2A + 6B + 5D is an integer, 8 · 8! divides a(7) if and
+only if T − B − D ∈ 2Z_(2) (Z_(2): rationals with odd denominator). By R2, B = 3840334 and
+D = 1326 are even, and T ≡ 0 (mod 2) by the certificate of the section on exactness below
+(it uses only the 46 counts of R4 modulo 2^10). Hence 8 · 8! divides a(7). Finally
+a(7)/2520 = 16 · a(7)/8!, which is divisible by 128. ∎
+
+So R5 needs only three parities: of B, of D and of T. This reduction, which eliminates the
+count A and the exact value of O_4, was suggested in the review of 2026-12-06 (revision 6;
+`research-log.md`) and checked here. As a consistency check, the full values of R2 and R4
+(1326, 4166525 and 5524199587634) give a(7)/8! ≡ 1326 + 8333050 + 22096798350536 ≡ 6 + 2 + 0
+≡ 0 (mod 8).
 
 **The formula behind R4** (the completeness of the count rests on it). Let O_t^X be the number
 of orbits whose stabilizer has order t and, inside the dihedral group of the cycle, type X.
@@ -97,15 +110,36 @@ By R1, a stabilizer of order 4 is either C = ⟨ρ^(N/4)⟩ (ρ the rotation by 
 a Klein group K = {1, ρ^(N/2), τ, τρ^(N/2)} with τ a reflection; a stabilizer of order 8 is
 cyclic (C8) or dihedral (D4); one of order 16 is dihedral (D8). For a subgroup H of B_n
 let F(H) be the number of cycles C with H ≤ Stab(C), with H acting on C in a prescribed way
-(for a Klein group: with a prescribed element as the half-turn). For an orbit with stabilizer
-L, the number of its cycles whose stabilizer contains a given conjugate of H is
-|N(H)| k / |L|, where k is the number of subgroups of L of the same kind conjugate to H.
-Summing F(H) · 4/|N(H)| over the conjugacy classes of H therefore counts every orbit with
-stabilizer L with weight 4 k(L)/|L|, where k(L) is the number of subgroups of L of the given
-kind. For the cyclic kind k = 1 for C4, C8, D4 and D8; for the Klein kind k = 1 for K, 0 for
-C4 and C8, 2 for D4 and 4 for D8. Hence
+(for a Klein group: with a prescribed element as the half-turn). Let k_c(L) be the number of
+cyclic subgroups of order 4 of L and k_V(L) the number of Klein groups in L that contain the
+half-turn: k_c = 1 for C4, C8, D4 and D8 (0 otherwise), and k_V = 1 for K, 2 for D4, 4 for D8
+(0 otherwise).
 
-    O_4 = Σ_[H cyclic] 4 F(H)/|N(H)| + Σ_[K] 4 F(K)/|N(K)| − O_8^(C8)/2 − O_8^(D4)/2
+*Cyclic kind.* Counting the pairs (C, H) with H ≤ Stab(C) cyclic of order 4 (such H act by
+rotations, without fixed vertex by Lemma Q0) gives Σ_H F(H) = Σ_O |B_n| k_c(L_O)/|L_O|;
+grouping the H into conjugacy classes of size |B_n|/|N(H)| gives
+Σ_[H] 4 F(H)/|N(H)| = Σ_O 4 k_c(L_O)/|L_O|.
+
+*Klein kind* (ordered pairs, so that no normalizer of a marked group is needed; this
+derivation replaces an earlier one in terms of |N(K)|, as asked in the review of 2026-12-06,
+revision 6). For a fixed-point-free involution g and an involution s ∈ C(g) \ {1, g} with s and
+sg fixed-point-free, let F(g, s) be the number of cycles on which g acts as the half-turn and
+s as a reflection. For a cycle C, the pairs (g, s) with this property are: g the half-turn of
+C (the only rotation of order 2) and s any reflection in Stab(C), provided that Stab(C)
+contains the half-turn (the half-turn commutes with every reflection, and no element ≠ 1 of
+Stab(C) has a fixed vertex, Lemma Q0). Each reflection lies in exactly one Klein group with the
+half-turn, so there are 2 k_V(Stab(C)) such pairs. Hence
+Σ_(g,s) F(g, s) = Σ_O |B_n| · 2 k_V(L_O)/|L_O|, and grouping the pairs by the conjugacy class
+of g (of size |B_n|/|C(g)|; conjugation permutes the pairs and preserves F),
+Σ_[g] (2/|C(g)|) Σ_s F(g, s) = Σ_O 4 k_V(L_O)/|L_O|, where g is a fixed representative of its
+class and s runs over the involutions above. Each marked Klein group appears twice, as (g, s)
+and (g, sg).
+
+Together the two sums count every orbit with stabilizer L with weight
+w(L) = 4 (k_c(L) + k_V(L))/|L|: 1 for C4 and K, 1/2 for C8, 3/2 for D4, 5/4 for D8, and 0 if
+|L| ≤ 2. Hence
+
+    O_4 = Σ_[H cyclic] 4 F(H)/|N(H)| + Σ_[g] (2/|C(g)|) Σ_s F(g, s) − O_8^(C8)/2 − O_8^(D4)/2
           − O_16/4 − O_8^(D4) − O_16,
 
 the formula evaluated by `combine4.py` (`experiments/2026-12-05-order-four/README.md`).
@@ -271,13 +305,15 @@ Hence O_4 modulo 2^51 is determined by the residues: two integers that are both 
 Z_(2) to Σ_j q_j ℓ_j − R modulo 2^51 are congruent modulo 2^51. In particular O_4 is even,
 which is all that R5 uses.
 
-Much less suffices for R5. For n = 7, R = #O8(C8)/2 + 3 #O8(D4)/2 + 5 #O16/4 = 326191/2 +
-3 · 3840334/2 + 5 · 1326/4 = 5925254 is even, so O_4 ≡ Σ_j q_j F_j (mod 2) in Z_(2). The 46
-coefficients q_j have 2-adic valuation at least −9 (computed from the jobs; `combine4.py`
-prints the bound), so q_j 2^10 k_j ∈ 2Z_(2), and the counts F_j modulo 2^10 determine the
-parity of O_4. (The computed counts give O_4 = 5524199587634, which is even.) An independent
-check of R5 therefore needs the 46 counts only modulo 2^10. This reduction was pointed out in
-the review of 2026-12-06 (`research-log.md`).
+Much less suffices for R5, which needs only the parity of T = Σ_j q_j F_j (proof of R5). The
+46 coefficients q_j have 2-adic valuation at least −9 (computed from the jobs; `combine4.py`
+prints the bound), so if r_j = F_j mod 2^10, then T − Σ_j q_j r_j = Σ_j q_j (F_j − r_j) ∈
+2Z_(2), and the counts modulo 2^10 determine the parity of T. For n = 7,
+Σ_j q_j r_j = 154 (`certificate.py`, output `certificate_n7.txt`, which lists every q_j and
+r_j), so T is even. An independent check of R5 therefore needs the 46 counts only modulo
+2^10. (Before the review of revision 6, the argument went through O_4: for n = 7,
+R = #O8(C8)/2 + 3 #O8(D4)/2 + 5 #O16/4 = 5925254 is even, so O_4 ≡ T (mod 2) and O_4 is even;
+the reduction to residues modulo 2^10 was pointed out in the review of 2026-12-06.)
 
 <a id="zero-counts"></a>
 **Zero counts.** Let H = ⟨h⟩ be cyclic of order 4 acting freely, h(x) = P(x) ⊕ t. If t has

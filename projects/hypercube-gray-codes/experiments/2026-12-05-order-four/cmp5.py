@@ -6,14 +6,21 @@
 P jobs, or, with -DMODP, modulo the prime 65521) with the counts of count4.c.
 
 Usage: cmp5.py count4_n<n>.txt outdir
-Exit status 0 only if every job has an output, all outputs use the expected modulus (the same
-kind for all jobs) and all agree. For the 2-adic residues it also prints the certificate
+Exit status 0 only if every job has an output recorded by run5.sh (a key file job_XXX.key with
+the SHA-256 of outdir/elements.txt, of outdir/count5 if that binary is present, and of the
+output), all outputs use the expected modulus (the same kind for all jobs) and all agree. For the 2-adic residues it also prints the certificate
 sum_j q_j (F_j mod 2^10) of README.md, "Parity", computed from count5.c alone, when every
 coefficient q_j has 2-adic valuation at least -9 (as for n = 7).
 """
+import hashlib
 import os
 import sys
 from fractions import Fraction
+
+
+def sha(fn):
+    return hashlib.sha256(open(fn, "rb").read()).hexdigest()
+
 
 A = [line.split() for line in open(sys.argv[1]) if line.strip()]
 agree, missing, bad, mods = 0, [], [], set()
@@ -30,10 +37,19 @@ def v2(q):
     return e
 
 
+d = sys.argv[2]
+el = sha(os.path.join(d, "elements.txt")) if os.path.exists(os.path.join(d, "elements.txt")) else None
+prog = sha(os.path.join(d, "count5")) if os.path.exists(os.path.join(d, "count5")) else None
 for i, a in enumerate(A):
-    fn = os.path.join(sys.argv[2], f"job_{i:03d}.out")
+    fn = os.path.join(d, f"job_{i:03d}.out")
     if not os.path.exists(fn):
         missing.append(i)
+        continue
+    kfn = os.path.join(d, f"job_{i:03d}.key")
+    key = open(kfn).read().split() if os.path.exists(kfn) else []
+    if (len(key) != 3 or el is None or key[0] != el or key[2] != sha(fn)
+            or (prog is not None and key[1] != prog)):
+        bad.append((i, "output not recorded for these elements (and program)"))
         continue
     b = open(fn).read().split()
     if len(b) != 5 or b[:3] != a[:3]:
