@@ -235,8 +235,17 @@ by adding a new entry that references the earlier one, not by rewriting history.
   - *Novelty updates:* `R6` lowered from `NO_PRIOR_RESULT_FOUND` to `KNOWN` (published in Haanpää and
     Östergård 2014, Table 4 and p. 992); `R1`, `R2`, `R4` updated to `PARTIALLY_KNOWN` (their $n = 6$
     values and R1 parts 1–2 are in Haanpää and Östergård 2014; all $n \ge 7$ results remain new).
-  - *Proved (written proofs in `proof.md`, not yet reviewed by the researcher):* Self-contained proof
-    of R1 part 4; Theorem R7; Theorem R9.
+  - *Proved and formalized in Lean 4.36.0 (`Research.Projects.HypercubeGrayCodes`, `Findings: none`,
+    `leanchecker` and `scripts/verify` passing; statement correspondences drafted in
+    `verification.md` and awaiting researcher review):* R1 part 4 (`card_R_dvd_clog`,
+    `card_stabilizer_dvd_sharp`, `two_pow_mul_factorial_dvd_sharp`, `forty_eight_dvd_a_four`,
+    `sixteen_mul_factorial_eight_dvd_a_eight`), general non-vacuity `a_pos` (`0 < a(n)` for all
+    `n >= 1`), R7 part 1 and part 2 zero-count law (`no_fixed_vertex_of_involution_mem_stabilizer`,
+    `stabilizer_acts_freely`, `parityV_eq_zero_of_mem_R`), R9 part 1 and part 3
+    (`a_seven_div_factorial_eight_mod_sixteen`, `card_B_seven_dvd_a_seven_iff`,
+    `consistent_cuts_card_mod_two`), and conditional orbit-sum proofs of R3 and R5
+    (`a_seven_eq_orbit_sum`, `four_mul_factorial_eight_dvd_a_seven`,
+    `eight_mul_factorial_eight_dvd_a_seven`). Written proofs of all of R7 and R9 in `proof.md`.
   - *Computational (R8):* $O_{16}(8) = O_{16}^{D_8}(8) = 22{,}122{,}320$ (triple-verified);
     $O_8^{C_8}(8) = 88{,}261{,}561{,}764{,}984$ (CRT-verified); $O_{32}(9) = O_{32}^{D_{16}}(9) = 36{,}777{,}920$
     (triple-verified); $O_{16}^{C_{16}}(9) = 4{,}114{,}368{,}379{,}228{,}704$ (CRT-verified).
@@ -254,14 +263,13 @@ by adding a new entry that references the earlier one, not by rewriting history.
     apparent $5\sigma$ discrepancy on $Q_4$ (`1334.7` vs `1344`); exact tree-expectation verification
     on $Q_4$ confirmed $\mathbb{E}[W] = 1344.0$ and replacing the RNG with $2^{128}$-jumped
     `xoshiro256**` eliminated the overlap ($< 0.9\sigma$ across $Q_3..Q_6$).
-  - Lean toolchain `v4.36.0` could not be downloaded in the offline sandbox (`releases.lean-lang.org`
-    unreachable) and TeX (`latexmk`/`pdflatex`) is not installed locally, so R7/R9 are left at
-    `formalization.state: NOT_STARTED` and `main.pdf` was not rebuilt locally.
+  - TeX (`latexmk`/`pdflatex`) is not installed locally, so `main.pdf` was not rebuilt locally.
 - **Statement changes:** R1 part 4 no longer depends on quoting Lemma 3.2 of Gregor, Merino and Mütze
-   as an unproved assumption (its statement is unchanged). Novelty classifications of R1, R2, R4, R6
-  updated as above. Added R7, R8, R9, R10.
+  as an unproved assumption and is now formalized in Lean (`Research.Projects.HypercubeGrayCodes`,
+  statement unchanged). Novelty classifications of R1, R2, R4, R6 updated as above. Added R7, R8,
+  R9, R10.
 - **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
-- **Next steps:** Researcher review of `proof.md` (R1 part 4, R7, R9) and `verification.md`;
-  evaluation of the 10 active $Q_7$ involution quotients modulo $2^8..2^{11}$ (or symmetry-broken
-  meet-in-the-middle $\bmod\, 2$) to decide $v_2(a(7)) = 10$ vs $\ge 11$; Lean formalization of R1
-  part 4, R7, and R9 once `v4.36.0` is available.
+- **Next steps:** Researcher review of `proof.md` and `verification.md`; evaluation of the 10
+  active $Q_7$ involution quotients modulo $2^8..2^{11}$ (or symmetry-broken meet-in-the-middle
+  $\bmod\, 2$) to decide $v_2(a(7)) = 10$ vs $\ge 11$; Lean formalization of the remaining
+  quotient-graph bijections and wreath normalizers of R7 and parts 2 and 4 of R9.

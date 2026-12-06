@@ -6,9 +6,9 @@ Precise statements of the results of this project. Each result has an HTML ancho
 
 The status of each result is recorded in `metadata.yaml`; it is not repeated here. Notation
 is fixed in [`problem.md`](problem.md): a(n) is the number of Hamiltonian cycles of Q_n,
-B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 has a Lean formalization whose
-statement correspondence has not yet been reviewed (`verification.md`); the other results are
-not formalized.
+B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 (all four parts and general non-vacuity) and parts of R3, R5, R7, and R9 have Lean
+formalizations whose statement correspondence has not yet been reviewed (`verification.md`);
+the computational results are not formalized.
 
 <a id="r1"></a>
 ## Theorem R1: stabilizers of Hamiltonian cycles and a divisibility of a(n)
@@ -40,18 +40,17 @@ elementary bipartition proof of the exclusion of rotation order 2n when n = 2^m 
 divisibility statements of parts 3 and 4 follow immediately from those stabilizer bounds and the
 orbit-counting identity (Eq. (8) of [`HaanpaaOstergard2014`]); we did not find them written out
 explicitly in the literature we consulted (`background.md`), where OEIS A066037 records only
-divisibility by n!/2. The form formalized in Lean covers parts 1 to 3.
+divisibility by n!/2. All four parts are formalized in Lean (`verification.md`).
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** Parts 1 to 3 are in progress (part 4 is not formalized): formalized in
-`Research.Projects.HypercubeGrayCodes` (`card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`,
-`factorial_eight_dvd_a_seven`, and `a_seven_pos` for non-vacuity); the build and the axiom
-audit pass, the statement
-correspondence awaits the researcher's review. The formal statements cover the divisibility
-|Stab(C)| ∣ 2^(⌊log₂ n⌋ + 2) (which gives the 2-group property of part 1 and the bound of
-part 2) and part 3; the embedding into the dihedral group and the order bound for the
-rotations are proved inside the formal proof but not stated separately. The group is the
+**Formal verification.** In progress: all four parts (1 to 4) and non-vacuity for all n ≥ 1 are
+formalized in `Research.Projects.HypercubeGrayCodes` (`card_stabilizer_dvd`,
+`two_pow_mul_factorial_dvd`, `factorial_eight_dvd_a_seven`, `card_R_dvd_clog`,
+`card_stabilizer_dvd_sharp`, `two_pow_mul_factorial_dvd_sharp`, `forty_eight_dvd_a_four`,
+`sixteen_mul_factorial_eight_dvd_a_eight`, `a_seven_pos`, and `a_pos`); `lake build Research`,
+`scripts/audit`, `leanchecker`, and `scripts/verify` pass locally with zero errors; the statement
+correspondence awaits the researcher's review (`verification.md`). The group is the
 group of maps x ↦ t + x∘π⁻¹, not Aut(Q_n) defined abstractly (`verification.md`).
 
 **Dependencies.** |B_n| = 2^n n! and the description of B_n (quoted).
@@ -125,7 +124,11 @@ literature we consulted (`background.md`).
 
 **Proof.** See [proof.md](proof.md#proof-of-r3).
 
-**Formal verification.** Not formalized.
+**Formal verification.** In progress (conditional on R2): `a_seven_eq_orbit_sum` and
+`four_mul_factorial_eight_dvd_a_seven` in `Research.Projects.HypercubeGrayCodes` formalize the
+orbit-stabilizer deduction `4 · 8! ∣ a(7)` from the explicit premises
+`orbitsWithStabCard 7 16 = 1326` and `orbitsWithStabCard 7 8 = 4166525`; statement correspondence
+awaits review (`verification.md`).
 
 **Dependencies.** Theorem R1, Computation R2 (n = 7).
 
@@ -225,7 +228,10 @@ literature we consulted (`background.md`).
 
 **Proof.** See [proof.md](proof.md#proof-of-r5).
 
-**Formal verification.** Not formalized.
+**Formal verification.** In progress (conditional on R2 and R4): `a_seven_eq_orbit_sum` and
+`eight_mul_factorial_eight_dvd_a_seven` in `Research.Projects.HypercubeGrayCodes` formalize the
+orbit-stabilizer deduction `8 · 8! ∣ a(7)` from the explicit premises of R2 and R4 (`n = 7`);
+statement correspondence awaits review (`verification.md`).
 
 **Dependencies.** Theorem R1, Computations R2 and R4 (n = 7).
 
@@ -317,7 +323,11 @@ orbits were developed for this project.
 
 **Proof.** See [proof.md](proof.md#proof-of-r7).
 
-**Formal verification.** Not formalized.
+**Formal verification.** In progress (partial): part 1 (`stabilizer_acts_freely` and Lemma Q0
+`no_fixed_vertex_of_involution_mem_stabilizer`) and the odd-translation zero-count law of part 2
+(`parityV_eq_zero_of_mem_R`) are formalized in `Research.Projects.HypercubeGrayCodes` (`verification.md`);
+the quotient-multigraph bijections, wreath-product centralizer counts, and Möbius recurrences are
+not yet formalized.
 
 **Dependencies.** Theorem R1; Lemmas Q0 and Q1 (`proof.md#quotients`).
 
@@ -408,7 +418,11 @@ for connectivity matrices to hypercube layer/separator gluing.
 
 **Proof.** See [proof.md](proof.md#proof-of-r9).
 
-**Formal verification.** Not formalized.
+**Formal verification.** In progress (partial): part 1 (`a_seven_div_factorial_eight_mod_sixteen`
+and `card_B_seven_dvd_a_seven_iff`, conditional on explicit premises from R2 and R4) and the
+combinatorial Cut-and-Count parity cancellation of part 3 (`consistent_cuts_card_mod_two`) are
+formalized in `Research.Projects.HypercubeGrayCodes` (`verification.md`); parts 2 and 4 are not yet
+formalized.
 
 **Dependencies.** Theorem R1; Lemmas Q0–Q2 and `zero-counts` (`proof.md`); Computations R2 and R4
 (for part 1 only).

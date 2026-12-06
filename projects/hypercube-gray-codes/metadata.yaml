@@ -43,10 +43,22 @@ results:
           role: main
         - name: Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.card_R_dvd_clog
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd_sharp
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_sharp
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.forty_eight_dvd_a_four
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_eight_dvd_a_eight
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.a_pos
+          role: auxiliary
       additional_axioms: []
-      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, self-contained proof added in proof.md on 2026-12-06) is not formalized. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05). The statement correspondence drafted in verification.md awaits the researcher's review."
+      notes: "Covers all four parts (1 to 4) of R1 together with non-vacuity 0 < a(n) for every n >= 1 (a_pos). lake build Research, scripts/audit, leanchecker, and scripts/verify pass locally (2026-12-06). The statement correspondence drafted in verification.md awaits the researcher's review."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -105,9 +117,14 @@ results:
     assumptions:
       - "Computation R2 for n = 7"
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven
+          role: main
       additional_axioms: []
+      notes: "Formalizes the exact orbit-stabilizer decomposition of a(7) and the deduction 4 * 8! | a(7) conditionally on explicit hypotheses orbitsWithStabCard 7 16 = 1326 and orbitsWithStabCard 7 8 = 4166525 (Computation R2). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -121,7 +138,7 @@ results:
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-6"]
   - id: R4
     title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 4 are 3, 90, 220165, 5524199587634"
     kind: computation
@@ -160,9 +177,14 @@ results:
     assumptions:
       - "Computations R2 and R4 for n = 7"
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven
+          role: main
       additional_axioms: []
+      notes: "Formalizes the deduction 8 * 8! | a(7) from the exact orbit-stabilizer sum conditionally on explicit hypotheses from R2 and R4 (n = 7). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -176,7 +198,7 @@ results:
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5", "ai-contributions.md#ai-6"]
   - id: R6
     title: "The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20"
     kind: computation
@@ -215,9 +237,16 @@ results:
     proof_ref: proof.md#proof-of-r7
     assumptions: []
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.no_fixed_vertex_of_involution_mem_stabilizer
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.stabilizer_acts_freely
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.parityV_eq_zero_of_mem_R
+          role: main
       additional_axioms: []
+      notes: "Partial formalization covering part 1 (free vertex action of all stabilizer elements for n >= 3, including Lemma Q0) and the odd-translation zero-count law of part 2 (every rotation in R c hc has even translation weight for n >= 3). Quotient-multigraph bijections, wreath-product centralizer counts, and Mobius recurrences (parts 2-5) remain to be formalized."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -271,9 +300,16 @@ results:
     assumptions:
       - "Part 1 assumes Computations R2 and R4 for n = 7; parts 2, 3, and 4 have no computational assumptions"
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.consistent_cuts_card_mod_two
+          role: main
       additional_axioms: []
+      notes: "Partial formalization covering part 1 (exact modulo-16 bifurcation of a(7)/8! and |B_7| | a(7) <-> Even O_2(7), conditional on explicit premises from R2 and R4) and the combinatorial Cut-and-Count parity cancellation of part 3. Part 2 (B_7 involution class reduction) and part 4 (F_2 matching-gluing rank bound) remain to be formalized."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -319,7 +355,7 @@ results:
 open_questions:
   - "The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9 and Computation R10, this reduces to 10 active 64-vertex quotient jobs (9 of palindromic layer width 20, 1 of width 24) evaluated modulo 2^8 to 2^11, or symmetry-broken meet-in-the-middle Cut-and-Count modulo 2."
   - "Exact enumeration of a(7): direct Hamming-weight Level-3 DP faces >10^17 canonical states (attempts/2026-12-06-q7-hamming-layer-explosion.md); rank-compressed gluing across B_s (rank C(2s-2, s-1) < s!) or distributed partition-based DP remains open."
-  - "Review of the statement correspondence of the Lean formalization of R1 (verification.md), and Lean formalization of R1 part 4, R7, and R9."
+  - "Review of the statement correspondence of the Lean formalizations of R1 (all four parts and general non-vacuity a_pos), R3, R5, R7 (parts 1-2), and R9 (parts 1 and 3) in verification.md, and completion of Lean formalizations for the quotient-graph bijections and wreath normalizers of R7 and parts 2 and 4 of R9."
 known_limitations:
   - "R2, R4, R8, and R10 (and therefore R3, R5, and R9 part 1) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
   - "The SIS value a(7) approx (1.652 +- 0.026) * 10^53 in R10(5) is a statistical Monte Carlo estimate, not a rigorous interval."

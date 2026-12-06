@@ -64,15 +64,17 @@ is, the number of cyclic $n$-bit Gray codes; $a(7)$ is not known. We study the a
 automorphism group $B_n$ of $Q_n$, of order $2^n n!$, on the Hamiltonian cycles. The
 stabilizer of a Hamiltonian cycle embeds in the dihedral group of the cycle, so it is a
 $2$-group, and its rotations form a cyclic group of order at most $2^{\lfloor\log_2
-n\rfloor+1}$ (by a lemma of Gregor, Merino and M\"utze, at most $2^{\lceil\log_2
+n\rfloor+1}$ (for $n\ge 3$, at most $2^{\lceil\log_2
 n\rceil}$). Hence $2^{n-\lceil\log_2 n\rceil-1}\, n!$ divides $a(n)$ for $n\ge 3$; for $n=7$
 this is $8!$. By counting, in quotients of $Q_7$ with $32$ vertices, the Hamiltonian cycles
 with a stabilizer of order $4$, $8$ or $16$, we show that $8\cdot 8! = 322560$ divides
 $a(7)$. The same method, combined with Burnside's lemma, reproduces the known number of
-equivalence classes of Hamiltonian cycles of $Q_6$ and gives their distribution by the order
-of the stabilizer. The divisibility $8!\mid a(7)$ has a proof in Lean, whose correspondence
-with the informal statement has yet to be reviewed; the other results rest on computations,
-whose programs and outputs are public.
+equivalence classes of Hamiltonian cycles of $Q_6$ and their distribution by the order
+of the stabilizer. All four parts of the general divisibility theorem, non-vacuity for every
+$n\ge 1$, free vertex action of stabilizers for $n\ge 3$, and the orbit-sum deduction of
+$8\cdot 8!\mid a(7)$ from the three orbit counts have proofs in Lean~4, whose correspondence
+with the informal statements has yet to be reviewed; the quotient counts themselves rest on
+computations, whose programs and outputs are public.
 \end{abstract}
 
 \maketitle
@@ -541,27 +543,38 @@ the divisibility of $a(n)$ by the odd part of $n!$.
 \section{Formal verification and reproducibility}\label{sec:verification}
 % ===========================================================================
 
-Parts (1)--(3) of \cref{thm:stab} are proved in Lean~4 (version 4.36.0) with Mathlib
-(v4.36.0) in the module \lean{Research.Projects.HypercubeGrayCodes} of the repository
-\url{https://github.com/tgergo1/research}:
+All four parts of \cref{thm:stab}, \cref{lem:fixedvertex}, and the orbit-sum deductions of
+\cref{thm:main} and the modulo-$16$ valuation bifurcation are proved in Lean~4 (version
+4.36.0) with Mathlib (v4.36.0) in the module \lean{Research.Projects.HypercubeGrayCodes} of
+the repository \url{https://github.com/tgergo1/research}:
 \begin{itemize}[leftmargin=*]
-  \item \lean{card_stabilizer_dvd}: $|\Stab(C)|$ divides $2^{\lfloor\log_2n\rfloor+2}$ for
-    $n\ge2$;
-  \item \lean{two_pow_mul_factorial_dvd}: part (3) in the form
-    $2^nn!\mid a(n)\cdot2^{\lfloor\log_2n\rfloor+2}$;
-  \item \lean{factorial_eight_dvd_a_seven}: $8!\mid a(7)$;
-  \item \lean{a_seven_pos}: $a(7)>0$, by the reflected Gray code, so that the statements are
-    not vacuous.
+  \item \lean{card_stabilizer_dvd} and \lean{two_pow_mul_factorial_dvd}: parts (1)--(3) for
+    $n\ge2$, with \lean{factorial_eight_dvd_a_seven} ($8!\mid a(7)$);
+  \item \lean{card_R_dvd_clog}, \lean{card_stabilizer_dvd_sharp}, and
+    \lean{two_pow_mul_factorial_dvd_sharp}: part (4) for $n\ge3$ in the form
+    $2^nn!\mid a(n)\cdot2^{\lceil\log_2n\rceil+1}$ (with instances
+    \lean{forty_eight_dvd_a_four} and \lean{sixteen_mul_factorial_eight_dvd_a_eight});
+  \item \lean{a_pos} (and \lean{a_seven_pos}): $a(n)>0$ for every $n\ge1$ by inductive
+    reflected Gray-code doubling, so that the statements are non-vacuous in every dimension;
+  \item \lean{no_fixed_vertex_of_involution_mem_stabilizer}, \lean{stabilizer_acts_freely},
+    and \lean{parityV_eq_zero_of_mem_R}: \cref{lem:fixedvertex}, free vertex action of all
+    stabilizer elements for $n\ge3$, and the even-translation rotation law;
+  \item \lean{a_seven_eq_orbit_sum}, \lean{eight_mul_factorial_eight_dvd_a_seven},
+    \lean{a_seven_div_factorial_eight_mod_sixteen}, \lean{card_B_seven_dvd_a_seven_iff}, and
+    \lean{consistent_cuts_card_mod_two}: the exact orbit-stabilizer decomposition of $a(7)$,
+    the deduction of \cref{thm:main} and of the modulo-$16$ bifurcation from the explicit
+    premises $\#O_{16}=1326$, $\#O_8=4166525$, $\#O_4=5524199587634$, and Cut-and-Count
+    parity cancellation modulo $2$.
 \end{itemize}
 The proofs use only the axioms \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. In the formalization the group is the group of
 maps $x\mapsto t+x\circ\pi^{-1}$; that these are all automorphisms of $Q_n$ is not
 formalized. The divisibility statements need only that this group of order $2^nn!$ acts on
 the Hamiltonian cycles; the fact that it is the whole automorphism group matters only for
-reading \lean{card_stabilizer_dvd} as a statement about the full stabilizer. The correspondence between the formal statements and \cref{thm:stab} has not yet
-been reviewed by the author, so no result of this paper is recorded as formally verified.
-Part (4), \cref{lem:fixedvertex,lem:rot,lem:refl,lem:klein}, \cref{thm:main} and all
-computations are not formalized.
+reading \lean{card_stabilizer_dvd} and \lean{card_stabilizer_dvd_sharp} as statements about
+the full stabilizer. The correspondence between the formal statements and the informal ones
+has not yet been reviewed by the author, so no result of this paper is recorded as formally
+verified. \Cref{lem:rot,lem:refl,lem:klein} and all quotient computations are not formalized.
 
 The programs (Python and C), their inputs and outputs, and the records of the runs are in the
 directory \texttt{projects/hypercube-gray-codes} of the same repository. No archived version
