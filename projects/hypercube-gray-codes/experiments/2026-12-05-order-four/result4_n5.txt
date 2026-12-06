@@ -1,0 +1,21 @@
+C                                 1+1+1+2-          384 F =                0  contribution 0
+C                                 1+1+1-2-          128 F =               96  contribution 3
+C                                 1+1-1-2-          128 F =                0  contribution 0
+C                                   1+2+2-           64 F =                0  contribution 0
+C                                   1+2-2-          128 F =              144  contribution 9/2
+C                                 1-1-1-2-          384 F =              240  contribution 5/2
+C                                   1-2+2-           64 F =              136  contribution 17/2
+C                                   1-2-2-          128 F =                0  contribution 0
+P         1+1+1+1-1-/1+1+1+1+1-/1+1+1+1+1-        2/384 F =              144  contribution 3/2
+P             1+1+1+1-1-/1+1+1-2+/1+1+1-2+       12/384 F =              184  contribution 23/2
+P             1+1+1+1-1-/1+1+1-2+/1+1+1-2+        6/384 F =              224  contribution 7
+P                 1+1+1+1-1-/1-2+2+/1-2+2+       12/384 F =              160  contribution 10
+P             1+1-1-1-1-/1+1+1-2+/1+1+1-2+       24/768 F =              224  contribution 14
+P                 1+1-1-1-1-/1-2+2+/1-2+2+       12/768 F =              192  contribution 6
+P             1+1-1-2+/1+1+1+1+1-/1+1+1-2+         4/64 F =              168  contribution 21
+P                 1+1-1-2+/1+1+1-2+/1-2+2+         4/64 F =              208  contribution 26
+sum of contributions: 231/2
+orbits with |Stab| = 16: 2; |Stab| = 8: 16 (1 rotation, 15 dihedral)
+orbits with |Stab| = 4: 90
+C jobs with odd translation weight: 4, all with F = 0 as they must be
+a(5) / 240 == 2 == 4 (T - #O8(D4) - #O16) (mod 8)

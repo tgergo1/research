@@ -1,0 +1,5 @@
+sum of Fix(g): 912672000
+  identity 906545760; involutions as half-turn 1645920, as reflection 4440960; order 4 35520; order 8 3840
+number of orbits = sum / 3840 = 237675
+orbits with |Stab| = 2: 3024
+orbits with |Stab| = 1: 234543

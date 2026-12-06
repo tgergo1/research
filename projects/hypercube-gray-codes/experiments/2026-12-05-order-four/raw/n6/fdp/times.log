@@ -1,0 +1,15 @@
+job_000.in ok 38s
+job_003.in ok 47s
+job_002.in ok 78s
+job_006.in ok 47s
+job_007.in ok 9s
+job_004.in ok 402s
+job_009.in ok 41s
+job_010.in ok 20s
+job_001.in ok 710s
+job_011.in ok 749s
+job_013.in ok 496s
+job_014.in ok 127s
+job_008.in ok 2196s
+job_005.in FAIL 143
+job_012.in FAIL 143

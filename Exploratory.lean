@@ -8,6 +8,7 @@ module
 public import Research
 public import Exploratory.HamiltonianCyclesMod4
 public import Exploratory.HamiltonianCycleCount
+public import Exploratory.HypercubeGrayCodes
 
 /-!
 # Exploratory library

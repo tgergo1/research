@@ -1,0 +1,241 @@
+# Authoritative metadata for this project. Validated by scripts/verify against
+# schemas/project-metadata.schema.json. Status values and the evidence they require
+# are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
+# evidence does not support.
+schema_version: 1
+id: hypercube-gray-codes
+title: "Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes"
+lean_namespace: Research.Projects.HypercubeGrayCodes
+created: 2026-12-05
+researchers:
+  - name: "Gergely Várhelyi-Tóth"
+    orcid: 0009-0008-5899-6484
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    role: "principal investigator"
+field: "combinatorics"
+msc2020:
+  primary: ["05C45"]
+  secondary: ["05C30", "05E18", "94B25"]
+keywords:
+  - "hypercube"
+  - "Hamiltonian cycle"
+  - "Gray code"
+  - "automorphism group"
+  - "orbit counting"
+research_question: "What can be proved about the unknown number a(7) of Hamiltonian cycles of the 7-cube from the action of the automorphism group of the cube on its Hamiltonian cycles?"
+origin: original-question
+status: ACTIVE
+ai_involvement: material
+results:
+  - id: R1
+    title: "Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n); with Lemma 3.2 of Gregor-Merino-Mütze (quoted), 2^(n-ceil(log2 n)-1) n! divides a(n) for n >= 3"
+    kind: theorem
+    status: FORMALIZATION_IN_PROGRESS
+    statement_ref: results.md#r1
+    proof_ref: proof.md#proof-of-r1
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd
+          role: main
+          statement_fingerprint: sha256:aaa83d1bd303889e685c61f7c17e52ddbabf86be188ff0450169a6ede3327f29
+          definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "For n >= 2 and every Hamiltonian cycle C of Q_n (an edge set of a cyclic vertex sequence through all of V n = Fin n -> ZMod 2), Nat.card of the stabilizer of C in B n divides 2^(Nat.log 2 n + 2), Nat.log 2 n = floor(log2 n). This gives the 2-group property of R1 part 1 and the bound of part 2. B n is the group of maps x -> t + x o pi^-1; that it is all of Aut(Q_n) is not formalized. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
+        - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd
+          role: main
+          statement_fingerprint: sha256:703ed86ca44524daad980bed91bc626d8c9f913293b60b416811464a4aad33a4
+          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "For n >= 2, 2^n n! divides a(n) * 2^(floor(log2 n) + 2), where a n is the number of Hamiltonian cycles of Q_n as edge sets. Equivalent to R1 part 3 since 2^(floor(log2 n)+2) divides 2^n n! for n >= 2; the form avoids natural-number division. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
+        - name: Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven
+          role: main
+          statement_fingerprint: sha256:7fd5dffedf03ac971f60a9d6f018ea560ca3102b726eef386d564f69d8fc22e4
+          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "8! divides a 7: the case n = 7 of R1 part 3. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
+        - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
+          role: auxiliary
+          statement_fingerprint: sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d
+          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "0 < a 7, by the binary reflected Gray code: the divisibility statements for n = 7 are not vacuous. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
+      additional_axioms: []
+      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, rests on a quoted lemma) is not formalized, so the formalization of R1 as a whole stays IN_PROGRESS although the statement correspondence of the declarations (parts 1 to 3) was reviewed by the researcher on 2026-12-06. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05); scripts/verify runs in CI."
+    novelty:
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
+          - "OEIS A066037, A159344, A091302"
+          - "arXiv:2205.08126 (Gregor, Merino, Mütze), section 3"
+          - "arXiv:2610.11941 (Perezhogin, Potapov), abstract"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "Parts 1 and 2 are in Haanpää and Östergård (2014): Lemma 1 and Corollary 1 (the stabilizer is a 2-group, embedded in the dihedral group) and Lemma 5 and Corollary 3 (order of an automorphism at most 2^(1+log2 n), of the group at most 2^(2+log2 n)). Part 4 is Lemma 3.2 of Gregor, Merino and Mütze combined with orbit counting. The divisibility of parts 3 and 4 was not found stated (Haanpää and Östergård use the orbit-stabilizer theorem, their eq. (8), but state no divisibility; OEIS records only n!/2); as an immediate consequence of known facts it may be folklore. MathSciNet and zbMATH were not consulted."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Lemmas 1, 2, 5 and Corollaries 1, 3 (2-group, order bounds)"
+        - "arXiv:2205.08126, Lemma 3.2 and Theorem 3.8 (rotational symmetry of Hamiltonian cycles of Q_n)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
+  - id: R2
+    title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r2
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-05-symmetric-cycles and of the machine that ran them"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
+          - "OEIS A066037, A159344"
+          - "arXiv:2205.08126, arXiv:1003.4391 (abstract)"
+          - "Chebiryak and Kroening, ETH Zürich technical report 601 (2008)"
+        notes: "The values for n = 6 (R2: 20 and 568; R4: 220165) are in Table 4 of Haanpää and Östergård (2014), which classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms by the order of the automorphism group; our computation reproduces them by a different method. No such counts for n = 7 were found (that paper treats n <= 6 and tabulates only n = 6). Not a systematic search; see background.md."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+  - id: R3
+    title: "a(7) is divisible by 4 · 8! = 161280"
+    kind: corollary
+    status: PROOF_CANDIDATE
+    statement_ref: results.md#r3
+    proof_ref: proof.md#proof-of-r3
+    assumptions:
+      - "Computation R2 for n = 7"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
+          - "OEIS A066037, A091302"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+  - id: R4
+    title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 4 are 3, 90, 220165, 5524199587634"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r4
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-05-order-four and of the compilers and machines that ran them"
+      - "Computation R2"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
+          - "OEIS A066037, A159344"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "The values for n = 6 (R2: 20 and 568; R4: 220165) are in Table 4 of Haanpää and Östergård (2014), which classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms by the order of the automorphism group; our computation reproduces them by a different method. No such counts for n = 7 were found (that paper treats n <= 6 and tabulates only n = 6). Not a systematic search; see background.md."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
+  - id: R5
+    title: "a(7) is divisible by 8 · 8! = 322560"
+    kind: corollary
+    status: PROOF_CANDIDATE
+    statement_ref: results.md#r5
+    proof_ref: proof.md#proof-of-r5
+    assumptions:
+      - "Computations R2 and R4 for n = 7"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
+          - "OEIS A066037, A091302"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5", "ai-contributions.md#ai-6"]
+  - id: R6
+    title: "The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r6
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-05-order-four and of the machines that ran them"
+      - "The value of a(6) (OEIS A066037, Haanpää and Östergård 2014)"
+      - "Computations R2 and R4 for n = 6"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
+          - "OEIS A066037, A159344"
+          - "Web searches of 2026-12-05 listed in background.md"
+        notes: "Known: Table 4 and eq. (8) of Haanpää and Östergård (2014) give exactly these numbers (2: 7001923981, 4: 220165, 8: 568, 16: 20; 1: 777739009575607980), obtained by classifying the cycles with nontrivial automorphisms via perfect matchings. Our computation, by Burnside's lemma and counts in quotients, reproduces all five independently; it is a check of our method, not a new result."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 and eq. (8)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-3"]
+open_questions:
+  - "The parity of the number of orbits with stabilizer of order 2, which decides whether 16 · 8! divides a(7). The cycles fixed by one involution correspond to Hamiltonian structures in a 64-vertex quotient, beyond the inclusion-exclusion used for R4."
+  - "An estimate of a(7) (for example by sequential importance sampling)."
+known_limitations:
+  - "R2 and R4, and therefore R3 and R5, rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
+  - "The proofs in proof.md were written by an AI system; the researcher reported on 2026-12-06 that they had checked them (research-log.md). No review by anyone other than the author."

@@ -1,0 +1,32 @@
+D4     1+1+1+1+1+2- |N(H)|= 30720 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4     1+1+1+1+1-2- |N(H)|=  6144 cycles with stabiliser <h,sigma>:  65266176  (triples 522129408)  orbits: 84982
+D4     1+1+1+1-1-2- |N(H)|=  3072 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4       1+1+1+2+2- |N(H)|=  1536 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4       1+1+1+2-2- |N(H)|=  3072 cycles with stabiliser <h,sigma>: 126311424  (triples 1013219328)  orbits: 328936
+C8         1+1+1+4- |N(H)|=  1536 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4     1+1+1-1-1-2- |N(H)|=  3072 cycles with stabiliser <h,sigma>:  80322816  (triples 642582528)  orbits: 209174
+D4       1+1+1-2+2- |N(H)|=   512 cycles with stabiliser <h,sigma>:  13887872  (triples 111102976)  orbits: 216998
+D4       1+1+1-2-2- |N(H)|=  1024 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8         1+1+1-4- |N(H)|=   512 cycles |Stab|=8:   2738688 |Stab|=16:      8448  orbits: 42792, 264
+D4     1+1-1-1-1-2- |N(H)|=  6144 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4       1+1-1-2+2- |N(H)|=   512 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4       1+1-1-2-2- |N(H)|=  1024 cycles with stabiliser <h,sigma>:  50996992  (triples 408424448)  orbits: 398414
+C8         1+1-1-4- |N(H)|=   512 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4         1+2+2+2- |N(H)|=   512 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4         1+2+2-2- |N(H)|=   512 cycles with stabiliser <h,sigma>:  29402112  (triples 235216896)  orbits: 459408
+C8           1+2+4- |N(H)|=   256 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+D4         1+2-2-2- |N(H)|=  1536 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+D4           1+2-4+ |N(H)|=   128 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8           1+2-4- |N(H)|=   256 cycles |Stab|=8:   4425312 |Stab|=16:      7008  orbits: 138291, 438
+D4     1-1-1-1-1-2- |N(H)|= 30720 cycles with stabiliser <h,sigma>: 342213120  (triples 2737704960)  orbits: 89118
+D4       1-1-1-2+2- |N(H)|=  1536 cycles with stabiliser <h,sigma>:  50535552  (triples 404284416)  orbits: 263206
+D4       1-1-1-2-2- |N(H)|=  3072 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8         1-1-1-4- |N(H)|=  1536 cycles |Stab|=8:   5314560 |Stab|=16:     26880  orbits: 27680, 280
+D4         1-2+2+2- |N(H)|=   512 cycles with stabiliser <h,sigma>:  26546560  (triples 212372480)  orbits: 414790
+D4         1-2+2-2- |N(H)|=   512 cycles with stabiliser <h,sigma>:         0  (triples 0)  orbits: 0
+C8           1-2+4- |N(H)|=   256 cycles |Stab|=8:   3757696 |Stab|=16:      5504  orbits: 117428, 344
+D4         1-2-2-2- |N(H)|=  1536 cycles with stabiliser <h,sigma>:  72735744  (triples 581885952)  orbits: 378832
+D4           1-2-4+ |N(H)|=   128 cycles with stabiliser <h,sigma>:  15943616  (triples 127548928)  orbits: 996476
+C8           1-2-4- |N(H)|=   256 cycles |Stab|=8:         0 |Stab|=16:         0  orbits: 0, 0
+orbits with |Stab| = 16: 1326   orbits with |Stab| = 8: 4166525
+a(7) is divisible by 40320; a(7)/40320 == 0 (mod 4)

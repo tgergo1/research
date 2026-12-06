@@ -1,0 +1,480 @@
+Raw outputs and logs of the order-4 runs for n = 6 and 7 on the researcher's computer
+========================================================================================
+
+Written 2026-12-06 by Claude (Claude Code, remote session on the researcher's computer),
+from the run directory ~/Work/fdp-run, which is left in place. Files were copied with
+`cp -p`, names and contents unchanged; compiled binaries are not committed (their SHA-256
+are below). Every file under raw/ is in MANIFEST.sha256.
+
+Layout
+------
+
+n7/jobs7.txt              `python3 prep4.py 7` (the 46 jobs, n = 7), input of both runs below
+n7/fdp/                   = ~/Work/fdp-run/out7: fdp.cpp on the 46 jobs (exact counter);
+                          job_*.in inputs, job_*.out outputs (13 jobs finished), job_*.err
+                          stderr of fdp/fdpw, times.log (per-job status and seconds),
+                          plus run7.log (stdout/stderr of runfd.sh), t7start (epoch start),
+                          diskguard.sh / diskguard.log (memory guard; log empty: it never fired)
+n7/modp/                  = ~/Work/fdp-run/outp7: count4.c -DMODP (residues mod 2^61 - 1);
+                          job_*.in, job_*.out (46 of 46), all.txt, times.log, plus runp7.log
+                          and tpstart
+n7/crt7.txt, crt7.err     stdout and stderr of `crt4.py 7 count4_n7.txt outp7/all.txt`
+n7/mod2_64/               the modulo 2^64 run (count4.c, run4.sh) that produced count4_n7.txt;
+                          see "The modulo 2^64 run" below: its raw files no longer exist
+n6/inv6.txt               `python3 prep2.py 6` (the 15 involution jobs, n = 6)
+n6/fdp/                   = ~/Work/fdp-run/out6: fdp.cpp on the 15 jobs (13 finished), same
+                          file kinds as n7/fdp, plus t6start
+
+Note on the brief: it named ~/Work/fdp-run/out7 as the modulo 2^64 run ("n7/mod2_64/").
+out7 is the fdp.cpp run (it holds the fdp/fdpw binaries and their .err logs), so it is
+stored as n7/fdp/; the modulo 2^64 count4 run was made elsewhere (below).
+
+Job inputs are named job_NNN.in; NNN is the 0-based job index = line NNN+1 of
+count4_n7.txt / fdp_n7.txt / inv_n6.txt.
+
+System (recorded 2026-12-06; the same machine, OS and compiler as for the runs of 2026-12-05:
+the session transcript of 2026-12-05 11:47 UTC shows Apple clang 21.0.0 (clang-2100.4.1.1),
+Python 3.15.2, Apple M5 Pro, 18 cores (6 + 12), 64 GB)
+------------------------------------------------------------------------------------------
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+
+$ uname -a
+Darwin Mac 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050 arm64
+
+$ clang --version
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+$ c++ --version
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+$ python3 --version
+Python 3.15.2
+
+$ sysctl -n machdep.cpu.brand_string hw.ncpu hw.perflevel0.physicalcpu hw.perflevel1.physicalcpu hw.memsize
+Apple M5 Pro
+18
+6
+12
+68719476736
+
+Sources
+-------
+
+Run directory checkout: ~/Work/fdp-run/research, a clone of branch
+claude/project-thread-bsmtas, made 2026-12-05 16:37 UTC (fdp runs) and moved to 0875ab2
+("count4 modulo 2^61 - 1 and CRT for exact counts", branch `tmp`) at 22:16 UTC, before the
+modulo-p run. Its files as of now, compared with the branch head this commit is based on:
+
+file       sha256 (run checkout)                                            same as branch file?
+count4.c   23557dca936a18b5c28f8fc91023c66a2336a123b958a7fd3cae2a8d5fed0f93 yes
+fdp.cpp    b6286de3db4b22e03a870ba74cbf1738552b44e65dba4e5a33d27f21b8465334 yes
+prep4.py   1a75c0fbc06c4f8a5b4213e1218a2b73d32868b6e8fd7fc35e595d71edf3810c yes
+prep2.py   b3b830b35e08840da8b6b45b63943b572c0e4aad37552c964088ca6bf7264cdc yes
+runfd.sh   79be865c439b511a1b005031854069f679c02bb9a90a2fa207a4287cb86a2212 yes
+runp.sh    d59e9a9a44c882d985d8bd2e354ad41ade73828018fe915c30190171f46a1c41 yes
+crt4.py    b2da498566ec3311dbded9ad3ac075c18c75d7c6d0f575484528fe63a60a7932 NO (branch: 830930f2359ce19a4dc02b76c5d9f2ad9fa2bbe67e8fd5163df5b7ede144c9f8)
+
+- crt4.py differs from the branch only in how the optional "(= fdp)" note is printed
+  (`print(*x2[:3], x, note)` then, `print(*x2[:3], x, *([note] if note else []))` now); this
+  is why crt7.txt has a trailing space on every line (crt4.py was run without an fdp file).
+- runfd.sh: during the fdp runs (from 16:39 UTC on 2026-12-05) the run checkout had a local
+  edit of runfd.sh (xargs -I{} replaced by xargs -n 1 ... sh) that was later committed; the
+  committed runfd.sh is the edited one (sha above).
+- fdp.cpp in the run checkout has mtime 2026-12-05 17:38:01 CET (the clone) and was not
+  rewritten since, so the fdp/fdpw binaries (built 17:39 and 18:41 CET) were compiled from
+  the file above.
+
+Binaries (not committed)
+------------------------
+
+$ shasum -a 256 (in ~/Work/fdp-run)
+ef027a7b0ba1a1b70c4c7f62e00d82ab42881b923fce6057506680a8c8664d38  out6/fdp
+b96ba1721125dd313b771cb351dea34f46e870a2e6894faa3785ce14d3cbb3ff  out6/fdpw
+ef027a7b0ba1a1b70c4c7f62e00d82ab42881b923fce6057506680a8c8664d38  out7/fdp
+b96ba1721125dd313b771cb351dea34f46e870a2e6894faa3785ce14d3cbb3ff  out7/fdpw
+83ac6c4aa293e9aab03f97339881d8407118e62c88b492ea7038d256d518d49f  outp7/count4p
+
+$ ls -lT (in ~/Work/fdp-run)
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54608 Dec  5 17:39:05 2026 out6/fdp
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54616 Dec  5 17:39:05 2026 out6/fdpw
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54608 Dec  5 18:41:52 2026 out7/fdp
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54616 Dec  5 18:41:53 2026 out7/fdpw
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  34536 Dec  5 23:16:28 2026 outp7/count4p
+
+out6/fdp = out7/fdp and out6/fdpw = out7/fdpw byte for byte.
+
+Check that the binaries come from the branch sources: rebuilding today with the same commands
+from this branch's fdp.cpp and count4.c (same machine and compiler) gives files whose
+__TEXT,__text sections are identical to those of the run binaries, and which, after
+`codesign --remove-signature`, have the same length and differ only inside the 16-byte
+LC_UUID field:
+
+count4p: sha256 of __text dump rebuilt 7f248ddb4a6ea8ea348adbc4c05faf41c83395ae8d22f962266885f7b61c25c6, original 7f248ddb4a6ea8ea348adbc4c05faf41c83395ae8d22f962266885f7b61c25c6; bytes that differ without signature: 16 (all in LC_UUID)
+fdp: sha256 of __text dump rebuilt 16c01160ae98ebe45a051a20427ec9fb0b9bbf8571a709f76e2cbd99ed54a99d, original 16c01160ae98ebe45a051a20427ec9fb0b9bbf8571a709f76e2cbd99ed54a99d; bytes that differ without signature: 15 (all in LC_UUID)
+fdpw: sha256 of __text dump rebuilt 55dde67211982d85f13596ed6ba54320d7c6560205952100ff0b7f51b2822552, original 55dde67211982d85f13596ed6ba54320d7c6560205952100ff0b7f51b2822552; bytes that differ without signature: 16 (all in LC_UUID)
+
+So count4p was built from a count4.c identical to the branch's count4.c (sha above).
+The modulo 2^64 binary `count4` is not on the machine any more (see below).
+
+Command lines
+-------------
+
+From the scripts (runfd.sh, runp.sh, run4.sh as committed) and the commands recorded in the
+Claude Code session transcripts of 2026-12-05 (times UTC):
+
+Job files (2026-12-05 16:38 UTC, in .../2026-12-05-order-four of the run checkout):
+  python3 prep4.py 7 > ~/Work/fdp-run/jobs7.txt
+  python3 prep2.py 6 > ~/Work/fdp-run/inv6.txt
+  (runfd.sh and runp.sh split a jobs file into job_NNN.in with:
+   awk -v n="$n" -v d="$out" 'NR == 1 { next } { i = int((NR - 2) / 4); f = sprintf("%s/job_%03d.in", d, i); if ((NR - 2) % 4 == 0) print n " 1" > f; print >> f }' "$jobs")
+
+n = 6, fdp (16:39 UTC; a first attempt at 16:38:53 UTC stopped at once with "xargs: command
+line cannot be assembled, too long" and ran no job; runfd.sh was then edited (below) and out6
+deleted with rm -rf before this run):
+  date +%s > ~/Work/fdp-run/t6start; ./runfd.sh ~/Work/fdp-run/inv6.txt ~/Work/fdp-run/out6 4
+  compile (runfd.sh): c++ -O3 -o out6/fdp fdp.cpp ; c++ -O3 -DWIDE -o out6/fdpw fdp.cpp
+  per job: out6/fdp < job_NNN.in > job_NNN.out.tmp 2> job_NNN.err, and on exit code 3
+  (frontier too wide) out6/fdpw < job_NNN.in > job_NNN.out.tmp 2>> job_NNN.err
+  Stopped by hand 21:17 UTC (kill of the two remaining processes, jobs 005 and 012:
+  "FAIL 143" = SIGTERM in times.log). n6/fdp/all.txt (13 lines) = the first 13 lines of
+  inv_n6.txt; the other two jobs of inv_n6.txt came from count4.c in the cloud container.
+
+n = 7, fdp (17:41 UTC):
+  date +%s > ~/Work/fdp-run/t7start && nohup ./runfd.sh ~/Work/fdp-run/jobs7.txt ~/Work/fdp-run/out7 4 > ~/Work/fdp-run/run7.log 2>&1 &
+  compile and per-job commands as for n = 6 (out7/fdp, out7/fdpw).
+  22:03 UTC: diskguard.sh started (nohup ./diskguard.sh); its log is empty.
+  22:04 UTC: job 013 killed by hand (memory; README: over 98 GB).
+  2026-12-06 01:16 UTC: run stopped by hand (pkill of diskguard.sh, runfd.sh, xargs and the
+  fdp processes), after the modulo-p run had given the exact counts. All "FAIL 143" lines in
+  times.log and the "Terminated: 15" lines in run7.log are these kills. runfd.sh therefore
+  never wrote out7/all.txt. 13 jobs finished: 000-006, 009-012, 014, 016.
+
+n = 7, modulo p = 2^61 - 1 (22:16 UTC, run checkout at 0875ab2):
+  date +%s > ~/Work/fdp-run/tpstart && nohup ./runp.sh ~/Work/fdp-run/jobs7.txt ~/Work/fdp-run/outp7 12 > ~/Work/fdp-run/runp7.log 2>&1 &
+  compile (runp.sh): cc -O3 -fopenmp -DMODP -o outp7/count4p count4.c   fails with Apple
+  clang (unsupported option '-fopenmp'), then
+                     cc -O3 -Wno-unknown-pragmas -DMODP -o outp7/count4p count4.c
+  per job: outp7/count4p < job_NNN.in > job_NNN.out.tmp, then mv to job_NNN.out
+  Finished 2026-12-06 (runp7.log: "done: 46 of 46 jobs").
+
+CRT (2026-12-06 01:15 UTC, in .../2026-12-05-order-four of the run checkout, crt4.py of 0875ab2):
+  python3 crt4.py 7 count4_n7.txt ~/Work/fdp-run/outp7/all.txt > ~/Work/fdp-run/crt7.txt 2> ~/Work/fdp-run/crt7.err
+  exit status 0.
+
+The modulo 2^64 run (count4_n7.txt)
+-----------------------------------
+
+Run 2026-12-05 from 11:47 UTC to 14:29 UTC in a separate git worktree
+~/Work/research-bsmtas at d4a7866 (branch claude/project-thread-bsmtas at the time), with
+count4.c of that commit (sha256 d27d5e421d195a53c0cdbb86454e759987c0a9ee6875803f9fd5f26cdb987cc4,
+not the branch's current count4.c: the -DMODP code was added in 0875ab2; prep4.py of d4a7866
+is identical to the branch's). Commands:
+  runner 1: OMP_NUM_THREADS=1 nohup caffeinate -i ./run4.sh 7 6 > run7_mac.log 2>&1 &
+    compile (run4.sh): cc -O3 -march=native -fopenmp -Wall -o output/count4 count4.c  fails
+    ("compiling without OpenMP"), then cc -O3 -march=native -Wall -Wno-unknown-pragmas -o output/count4 count4.c
+  runner 2 (from 12:22 UTC, jobs from the end of the list):
+    OMP_NUM_THREADS=1 nohup caffeinate -i sh -c 'date; ls output/7/in_*.txt | sort -r | xargs -P 12 -n 1 .../r2job.sh; echo "runner 2 finished"; date' > run7_mac_r2.log 2>&1 &
+    with n7/mod2_64/r2job.sh (the original file, still in that session's scratch folder).
+  then: cat output/7/job_*.txt > output/count4_n7.txt   (46 lines; equal to the committed
+  count4_n7.txt, checked with diff at 16:02 UTC before the worktree was removed).
+
+The worktree, with output/ (ignored by git: jobs_7.txt, in_*.txt, job_*.txt, the count4
+binary, run7_mac.log, run7_mac_r2.log), was removed at 16:02 UTC on 2026-12-05
+(`git worktree remove`), so those raw files no longer exist. What survives:
+- count4_n7.txt (committed in aa3186d), the concatenation of the 46 job outputs;
+- n7/mod2_64/run7_mac.log.from-transcript and run7_mac_r2.log.from-transcript: the text of
+  `cat run7_mac.log` and `cat run7_mac_r2.log` as printed at 14:59:39 UTC and stored in the
+  Claude Code session transcript (extracted programmatically, not retyped). These are not
+  the original files. run7_mac.log ends with a combine4.py traceback: run4.sh's last step
+  ran while runner 2's claim placeholders ("CLAIMED_BY_RUNNER2") were still in some job
+  files; combine4.py was rerun on the complete count4_n7.txt afterwards (result4_n7.txt).
+  The [N s] figures are per-job wall times;
+- the input files of that run can be regenerated: prep4.py 7 gives today the same 46 jobs
+  as jobs7.txt (check (b) below), and run4.sh writes in_NNN.txt with the same lines as
+  job_NNN.in (header "7 1" and the job's 4 lines).
+
+Checks
+------
+
+(a) Are the 46 job inputs of the fdp run (n7/fdp/job_*.in = out7) and of the modulo-p run
+    (n7/modp/job_*.in = outp7) byte-identical?
+    for f in n7/fdp/job_*.in; do cmp $f n7/modp/${f##*/}; done
+    Result: 46 pairs compared, 0 differ; n7/fdp has 46 and n7/modp 46 input files. YES, identical.
+
+(b) Are they byte-identical to the jobs that prep4.py 7 of this branch produces now?
+    In a temporary directory: python3 <branch>/prep4.py 7 > jobs7_now.txt, split with the awk line
+    of runfd.sh/runp.sh into job_NNN.in, then cmp with n7/fdp/job_NNN.in.
+    jobs7_now.txt vs n7/jobs7.txt: identical (sha256 7d11af851409fcd8242c99f60421d5812397a38b3320eb9617cbf937c658f29b)
+    Result: 46 job files compared, 0 differ. YES, identical.
+    Same for n = 6: prep2.py 6 now vs n6/inv6.txt: identical;
+    15 job files vs n6/fdp/job_*.in, 0 differ.
+
+(c) Does n7/crt7.txt equal the branch's count4_n7.txt, ignoring trailing spaces?
+    sed 's/ *$//' n7/crt7.txt | cmp - count4_n7.txt
+    Result: YES, identical. sha256 of both: 9437466fb85fe80bdb601a97c1100bab3886db4482294eb8a7b9522a4f17476d.
+    Without stripping they differ only in the trailing space that ends each of the 46 lines of crt7.txt.
+    crt7.err: # 46 counts, exact; 0 also computed exactly by fdp and equal
+
+Further checks
+(d) n7/modp/all.txt is the concatenation of n7/modp/job_*.out: yes. It is byte-identical to
+    count4_n7.txt: identical (every count is below p, so the residues modulo p are the counts).
+(e) The 13 finished fdp outputs n7/fdp/job_*.out equal the corresponding lines of count4_n7.txt
+    and of fdp_n7.txt: 0 differ.
+(f) n6/fdp/all.txt equals the first 13 lines of inv_n6.txt: yes.
+(g) The .err files (18 in n7/fdp, 15 in n6/fdp; one, n7/fdp/job_007.err, is empty) hold only
+    "frontier too wide" (fdp exited with code 3 and runfd.sh reran the job with fdpw) and/or the
+    line "<label> width W states S" that fdp/fdpw print for a finished job (33 lines in all).
+    Jobs with an .err file and no .out were killed by hand (FAIL 143 in times.log).
+
+Timestamps of the copied files (ls -lT in ~/Work/fdp-run, local time CET = UTC+1;
+the times in the sections above are UTC; the copies keep the mtimes, git does not)
+---------------------------------------------------------------------------------------------
+
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     61 Dec  6 02:15:37 2026 crt7.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2079 Dec  6 02:15:37 2026 crt7.txt
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff      0 Dec  5 23:16:56 2026 diskguard.log
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff    650 Dec  5 23:04:01 2026 diskguard.sh
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff  26582 Dec  5 17:38:50 2026 inv6.txt
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff  88383 Dec  5 17:38:50 2026 jobs7.txt
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff    448 Dec  6 02:16:48 2026 run7.log
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     32 Dec  6 02:15:33 2026 runp7.log
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     11 Dec  5 17:39:04 2026 t6start
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     11 Dec  5 18:41:51 2026 t7start
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     11 Dec  5 23:16:28 2026 tpstart
+
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54608 Dec  5 18:41:52 2026 fdp
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54616 Dec  5 18:41:53 2026 fdpw
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     37 Dec  5 18:42:37 2026 job_000.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1539 Dec  5 18:41:53 2026 job_000.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     23 Dec  5 18:42:37 2026 job_000.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     37 Dec  5 18:43:25 2026 job_001.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1570 Dec  5 18:41:53 2026 job_001.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     34 Dec  5 18:43:25 2026 job_001.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     38 Dec  5 18:45:33 2026 job_002.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1870 Dec  5 18:41:53 2026 job_002.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     22 Dec  5 18:45:33 2026 job_002.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 18:53:47 2026 job_003.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1724 Dec  5 18:41:53 2026 job_003.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     20 Dec  5 18:53:47 2026 job_003.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     35 Dec  5 18:42:56 2026 job_004.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1536 Dec  5 18:41:53 2026 job_004.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 18:42:56 2026 job_004.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     37 Dec  5 18:43:33 2026 job_005.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1870 Dec  5 18:41:53 2026 job_005.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     35 Dec  5 18:43:33 2026 job_005.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     35 Dec  5 18:43:34 2026 job_006.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1739 Dec  5 18:41:53 2026 job_006.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     32 Dec  5 18:43:34 2026 job_006.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff      0 Dec  5 18:43:33 2026 job_007.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2200 Dec  5 18:41:53 2026 job_007.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  5 19:05:23 2026 job_008.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1870 Dec  5 18:41:53 2026 job_008.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 18:46:15 2026 job_009.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1883 Dec  5 18:41:53 2026 job_009.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     19 Dec  5 18:46:15 2026 job_009.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 18:49:27 2026 job_010.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2200 Dec  5 18:41:53 2026 job_010.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 18:49:27 2026 job_010.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     34 Dec  5 18:54:01 2026 job_011.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1809 Dec  5 18:41:53 2026 job_011.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     17 Dec  5 18:54:01 2026 job_011.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 18:54:20 2026 job_012.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1877 Dec  5 18:41:53 2026 job_012.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     30 Dec  5 18:54:20 2026 job_012.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  5 20:45:32 2026 job_013.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2198 Dec  5 18:41:53 2026 job_013.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     32 Dec  5 18:59:41 2026 job_014.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2067 Dec  5 18:41:53 2026 job_014.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     15 Dec  5 18:59:41 2026 job_014.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  5 19:00:27 2026 job_015.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1871 Dec  5 18:41:53 2026 job_015.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 23:13:36 2026 job_016.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1884 Dec  5 18:41:53 2026 job_016.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 23:13:36 2026 job_016.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  5 23:15:12 2026 job_017.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2200 Dec  5 18:41:53 2026 job_017.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1817 Dec  5 18:41:53 2026 job_018.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2197 Dec  5 18:41:53 2026 job_019.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2198 Dec  5 18:41:53 2026 job_020.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2071 Dec  5 18:41:53 2026 job_021.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1741 Dec  5 18:41:53 2026 job_022.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1802 Dec  5 18:41:53 2026 job_023.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1831 Dec  5 18:41:53 2026 job_024.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1652 Dec  5 18:41:53 2026 job_025.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1759 Dec  5 18:41:53 2026 job_026.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1807 Dec  5 18:41:53 2026 job_027.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1952 Dec  5 18:41:53 2026 job_028.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2059 Dec  5 18:41:53 2026 job_029.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2055 Dec  5 18:41:53 2026 job_030.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2106 Dec  5 18:41:53 2026 job_031.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1846 Dec  5 18:41:53 2026 job_032.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1931 Dec  5 18:41:53 2026 job_033.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1858 Dec  5 18:41:53 2026 job_034.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1934 Dec  5 18:41:53 2026 job_035.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2055 Dec  5 18:41:53 2026 job_036.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2105 Dec  5 18:41:53 2026 job_037.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2003 Dec  5 18:41:53 2026 job_038.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2078 Dec  5 18:41:53 2026 job_039.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1893 Dec  5 18:41:53 2026 job_040.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1949 Dec  5 18:41:53 2026 job_041.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2007 Dec  5 18:41:53 2026 job_042.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1950 Dec  5 18:41:53 2026 job_043.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1978 Dec  5 18:41:53 2026 job_044.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2021 Dec  5 18:41:53 2026 job_045.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff    339 Dec  6 02:16:48 2026 times.log
+
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2033 Dec  6 02:15:33 2026 all.txt
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  34536 Dec  5 23:16:28 2026 count4p
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1539 Dec  5 23:16:28 2026 job_000.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     23 Dec  5 23:46:59 2026 job_000.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1570 Dec  5 23:16:28 2026 job_001.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     34 Dec  5 23:49:24 2026 job_001.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1870 Dec  5 23:16:28 2026 job_002.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     22 Dec  5 23:51:11 2026 job_002.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1724 Dec  5 23:16:28 2026 job_003.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     20 Dec  5 23:48:53 2026 job_003.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1536 Dec  5 23:16:28 2026 job_004.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 23:47:04 2026 job_004.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1870 Dec  5 23:16:28 2026 job_005.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     35 Dec  5 23:51:08 2026 job_005.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1739 Dec  5 23:16:28 2026 job_006.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     32 Dec  5 23:50:02 2026 job_006.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2200 Dec  5 23:16:28 2026 job_007.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     20 Dec  5 23:51:07 2026 job_007.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1870 Dec  5 23:16:28 2026 job_008.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     22 Dec  5 23:51:16 2026 job_008.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1883 Dec  5 23:16:28 2026 job_009.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     19 Dec  5 23:51:12 2026 job_009.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2200 Dec  5 23:16:28 2026 job_010.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 23:51:15 2026 job_010.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1809 Dec  5 23:16:28 2026 job_011.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     17 Dec  5 23:49:53 2026 job_011.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1877 Dec  5 23:16:28 2026 job_012.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     30 Dec  6 00:19:41 2026 job_012.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2198 Dec  5 23:16:28 2026 job_013.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  6 00:22:02 2026 job_013.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2067 Dec  5 23:16:28 2026 job_014.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     15 Dec  6 00:23:00 2026 job_014.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1871 Dec  5 23:16:28 2026 job_015.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  6 00:24:24 2026 job_015.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1884 Dec  5 23:16:28 2026 job_016.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  6 00:24:48 2026 job_016.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2200 Dec  5 23:16:28 2026 job_017.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     20 Dec  6 00:24:58 2026 job_017.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1817 Dec  5 23:16:28 2026 job_018.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     30 Dec  6 00:25:25 2026 job_018.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2197 Dec  5 23:16:28 2026 job_019.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     17 Dec  6 00:26:03 2026 job_019.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2198 Dec  5 23:16:28 2026 job_020.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     31 Dec  6 00:26:02 2026 job_020.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2071 Dec  5 23:16:28 2026 job_021.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     28 Dec  6 00:25:36 2026 job_021.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1741 Dec  5 23:16:28 2026 job_022.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     68 Dec  6 00:43:20 2026 job_022.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1802 Dec  5 23:16:28 2026 job_023.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     66 Dec  6 00:45:31 2026 job_023.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1831 Dec  5 23:16:28 2026 job_024.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     64 Dec  6 01:15:37 2026 job_024.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1652 Dec  5 23:16:28 2026 job_025.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     66 Dec  6 01:17:14 2026 job_025.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1759 Dec  5 23:16:28 2026 job_026.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     64 Dec  6 01:19:16 2026 job_026.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1807 Dec  5 23:16:28 2026 job_027.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     60 Dec  6 01:21:14 2026 job_027.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1952 Dec  5 23:16:28 2026 job_028.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     66 Dec  6 01:19:51 2026 job_028.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2059 Dec  5 23:16:28 2026 job_029.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     64 Dec  6 01:21:18 2026 job_029.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2055 Dec  5 23:16:28 2026 job_030.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     63 Dec  6 01:21:50 2026 job_030.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2106 Dec  5 23:16:28 2026 job_031.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     59 Dec  6 01:22:36 2026 job_031.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1846 Dec  5 23:16:28 2026 job_032.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     63 Dec  6 01:19:28 2026 job_032.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1931 Dec  5 23:16:28 2026 job_033.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     61 Dec  6 01:21:21 2026 job_033.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1858 Dec  5 23:16:28 2026 job_034.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     62 Dec  6 01:38:51 2026 job_034.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1934 Dec  5 23:16:28 2026 job_035.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     58 Dec  6 01:41:52 2026 job_035.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2055 Dec  5 23:16:28 2026 job_036.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     64 Dec  6 02:09:25 2026 job_036.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2105 Dec  5 23:16:28 2026 job_037.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     60 Dec  6 02:11:29 2026 job_037.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2003 Dec  5 23:16:28 2026 job_038.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     61 Dec  6 02:12:09 2026 job_038.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2078 Dec  5 23:16:28 2026 job_039.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     58 Dec  6 02:13:07 2026 job_039.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1893 Dec  5 23:16:28 2026 job_040.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     59 Dec  6 02:11:16 2026 job_040.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1949 Dec  5 23:16:28 2026 job_041.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     59 Dec  6 02:13:02 2026 job_041.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2007 Dec  5 23:16:28 2026 job_042.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     56 Dec  6 02:14:03 2026 job_042.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1950 Dec  5 23:16:28 2026 job_043.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     56 Dec  6 02:13:57 2026 job_043.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1978 Dec  5 23:16:28 2026 job_044.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     56 Dec  6 02:14:31 2026 job_044.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   2021 Dec  5 23:16:28 2026 job_045.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     52 Dec  6 02:15:33 2026 job_045.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff    920 Dec  6 02:15:33 2026 times.log
+
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff    320 Dec  5 22:18:01 2026 all.txt
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54608 Dec  5 17:39:05 2026 fdp
+-rwxr-xr-x@ 1 gergelyvarhelyi-toth  staff  54616 Dec  5 17:39:05 2026 fdpw
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     37 Dec  5 17:39:43 2026 job_000.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1535 Dec  5 17:39:05 2026 job_000.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     19 Dec  5 17:39:43 2026 job_000.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     38 Dec  5 17:50:55 2026 job_001.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1703 Dec  5 17:39:05 2026 job_001.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     30 Dec  5 17:50:55 2026 job_001.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     37 Dec  5 17:40:23 2026 job_002.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1536 Dec  5 17:39:05 2026 job_002.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     31 Dec  5 17:40:23 2026 job_002.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     38 Dec  5 17:39:52 2026 job_003.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1868 Dec  5 17:39:05 2026 job_003.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     20 Dec  5 17:39:52 2026 job_003.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 17:46:25 2026 job_004.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1723 Dec  5 17:39:05 2026 job_004.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     19 Dec  5 17:46:25 2026 job_004.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  5 17:39:56 2026 job_005.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1767 Dec  5 17:39:05 2026 job_005.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     37 Dec  5 17:41:10 2026 job_006.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1868 Dec  5 17:39:05 2026 job_006.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     31 Dec  5 17:41:10 2026 job_006.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     35 Dec  5 17:41:19 2026 job_007.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1723 Dec  5 17:39:05 2026 job_007.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     30 Dec  5 17:41:19 2026 job_007.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     57 Dec  5 18:17:55 2026 job_008.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1867 Dec  5 17:39:05 2026 job_008.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     19 Dec  5 18:17:55 2026 job_008.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 17:47:06 2026 job_009.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1883 Dec  5 17:39:05 2026 job_009.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     19 Dec  5 17:47:06 2026 job_009.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     34 Dec  5 17:47:26 2026 job_010.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1809 Dec  5 17:39:05 2026 job_010.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     17 Dec  5 17:47:26 2026 job_010.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     34 Dec  5 17:59:54 2026 job_011.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1797 Dec  5 17:39:05 2026 job_011.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     28 Dec  5 17:59:54 2026 job_011.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     18 Dec  5 18:12:46 2026 job_012.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1867 Dec  5 17:39:05 2026 job_012.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     36 Dec  5 18:08:11 2026 job_013.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1882 Dec  5 17:39:05 2026 job_013.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     29 Dec  5 18:08:11 2026 job_013.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     33 Dec  5 18:10:18 2026 job_014.err
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff   1809 Dec  5 17:39:05 2026 job_014.in
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff     28 Dec  5 18:10:18 2026 job_014.out
+-rw-r--r--@ 1 gergelyvarhelyi-toth  staff    280 Dec  5 22:18:01 2026 times.log
+
+Start times: t6start 1796488744 = 2026-12-05 17:39:04 CET; t7start 1796492511 = 2026-12-05 18:41:51 CET; tpstart 1796508988 = 2026-12-05 23:16:28 CET

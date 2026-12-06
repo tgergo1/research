@@ -23,5 +23,6 @@ project's `verification.md` links its documentation to those modules.
 |---|---|---|
 | [`hamiltonian-cycle-count`](hamiltonian-cycle-count/) | Counting Hamiltonian cycles through the grouping lemma of a formalised ETH development | see [`metadata.yaml`](hamiltonian-cycle-count/metadata.yaml) |
 | [`hamiltonian-cycles-mod4`](hamiltonian-cycles-mod4/) | The number of Hamiltonian cycles of a cubic bipartite graph modulo 4 | see [`metadata.yaml`](hamiltonian-cycles-mod4/metadata.yaml) |
+| [`hypercube-gray-codes`](hypercube-gray-codes/) | Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes | see [`metadata.yaml`](hypercube-gray-codes/metadata.yaml) |
 <!-- project-index:end -->
 

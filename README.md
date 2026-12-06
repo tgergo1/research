@@ -51,6 +51,11 @@ a journal, peer reviewed, or independently reviewed.
    in that development's definitions, which no person has reviewed. The running-time
    statement is not new: Wu and Wang (arXiv:2611.02548, Corollary 1) derive it from a
    different, unverified hypothesis.
+3. **Symmetric Hamiltonian cycles of the hypercube and divisibility of the number of 7-bit
+   cyclic Gray codes**: [PDF](papers/pdf/hypercube-gray-codes.pdf) (draft of 6 December 2026,
+   revised the same day after further reviews; proofs and Lean statements checked by the
+   author; [source and notes](papers/hypercube-gray-codes/)).
+   Not yet checked by the author; public only through this repository.
 
 The status of each result is recorded in the corresponding project's `metadata.yaml`;
 the paper directories list what remains before submission.

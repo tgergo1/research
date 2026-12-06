@@ -1,0 +1,5 @@
+sh: line 4: 90364 Terminated: 15          "$d/fdpw" < "$f" > "$o.tmp" 2>> "${o%.out}.err"
+sh: line 4:   929 Terminated: 15          "$d/fdpw" < "$f" > "$o.tmp" 2>> "${o%.out}.err"
+sh: line 3: 78887 Terminated: 15          "$d/fdp" < "$f" > "$o.tmp" 2> "${o%.out}.err"
+sh: line 4: 79675 Terminated: 15          "$d/fdpw" < "$f" > "$o.tmp" 2>> "${o%.out}.err"
+sh: line 4: 79820 Terminated: 15          "$d/fdpw" < "$f" > "$o.tmp" 2>> "${o%.out}.err"
