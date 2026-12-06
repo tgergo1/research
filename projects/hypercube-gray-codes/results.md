@@ -178,13 +178,20 @@ inversion over the stabilizer types, using R2.
 - Zero counts (proved): a cyclic group whose generator has a translation part of odd weight
   fixes no Hamiltonian cycle (`proof.md#zero-counts`). For n = 7 these are exactly the 11 of
   the 22 cyclic jobs with count 0; five of them are among the jobs `fdp.cpp` did not finish.
-  So 17 of the 46 n = 7 counts are confirmed by a second algorithm and 5 more by this
-  argument; the remaining 24, all non-zero, rest on `count4.c` alone (two moduli).
+  So 17 of the 46 n = 7 counts are confirmed exactly by a second algorithm and 5 more by this
+  argument.
+- Third algorithm (2026-12-06): `count5.c` builds the quotients itself from the group
+  elements of each job and counts by dynamic programming over vertex subsets. On all 46 n = 7
+  jobs its residues modulo 2^16 (2^14 for the cyclic kind) and modulo the prime 65521 equal
+  those of the counts. Since R5 needs the counts only modulo 2^10, R5 is established by two
+  programs that share no code or algorithm; they share the list of jobs (class
+  representatives and weights from `prep4.py`), which the Burnside check tests for n ≤ 6.
 - Parity (proved, `proof.md#exactness`): R5 uses only the parity of the n = 7 value, which the
   46 counts determine already modulo 2^10.
 - Bookkeeping: jobs carry identifiers (hashes of their input); the per-job inputs, outputs and
-  logs of the modulo-p run for n = 7 are committed (`experiments/2026-12-05-order-four/raw/`),
-  each output checked against its input; the per-job files of the modulo-2^64 run were not kept.
+  logs of the modulo-p run and of `count5.c` for n = 7 are in
+  `experiments/2026-12-05-order-four/raw/`, each modulo-p output checked against its input;
+  the per-job files of the modulo-2^64 run were not kept.
 - External review (2026-12-06, reviewer not identified; `research-log.md`): the reviewer
   reports an independent re-enumeration of the orbits with stabilizer of order 16 (n = 5, 6,
   7: 2, 20, 1326) and of order 8 for n = 7 (326191 cyclic, 3840334 dihedral), of the 22 cyclic and 24 Klein classes with their normalizer and
