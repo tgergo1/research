@@ -192,8 +192,18 @@ themselves.
 
 - n = 4, 5, 6: equal to `count4_n<n>.txt` modulo 2^14 or 2^16, and modulo 65521, on all 10,
   16 and 31 jobs (container, gcc 13.3.0).
-- n = 7: needs about 19 GB (C jobs) and 39 GB (P jobs); run on the researcher's computer
-  (results below when available).
+- n = 7 (researcher's computer, Apple M5 Pro, 18 threads, 2026-12-06): all 46 jobs, once
+  modulo 2^14 / 2^16 (commit 4ec0068, 04:57–05:53 UTC) and once modulo 65521 (commit 1286177,
+  05:54–06:49 UTC), 48 to 100 s per job, peak memory 23.6 GB (C jobs) and 40.4 GB (P jobs).
+  `cmp5.py`: in both passes 46 agree, 0 disagree. The 11 zero counts give residue 0 and the
+  35 non-zero counts have non-zero residues modulo 65521 that equal those of `count4_n7.txt`.
+  Outputs, logs and environment: `raw/n7/count5/`, `raw/n7/count5p/`.
+
+So every n = 7 count is now confirmed modulo 2^16 and modulo 65521 by a program that shares
+with `count4.c` neither code nor algorithm nor the construction of the quotients; what the
+two share is the list of jobs (the class representatives and weights of `prep4.py`), which
+the Burnside check (n ≤ 6) tests. Since the counts modulo 2^10 determine the parity of #O4,
+R5 rests on two independent computations.
 
 ## Exact counts by a second modulus (`count4.c -DMODP`, `crt4.py`)
 

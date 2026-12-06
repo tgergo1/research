@@ -47,7 +47,8 @@ The numbers are those of the PDF built from the present source.
   wording of the proof of Theorem 1.1(4) corrected, Table 2 (weights in equation (2)), the
   parity reduction, the zero counts, edges of quotient paths, the Lean remark, the journal
   version of Gregor–Merino–Mütze, and the title (formerly "... and the number of 7-bit cyclic
-  Gray codes").
+  Gray codes"). The same day a third counter confirmed all 46 n = 7 counts modulo 2^16 and
+  modulo 65521 (Section 5).
 - The draft claims novelty for nothing; it states where the literature consulted did not
   contain a result.
 
@@ -56,9 +57,7 @@ The numbers are those of the PDF built from the present source.
 1. The author's check of the proofs (Sections 2–4) and of the statement correspondence of
    the Lean formalization (`projects/hypercube-gray-codes/verification.md`); then update the
    verification statement and the AI declaration.
-2. An independent check of the 24 non-zero n = 7 counts that rest on one program (modulo
-   2^10 suffices for Theorem 1.2).
-3. A specialist's assessment of novelty (Theorem 1.1 may be folklore; the n = 6 distribution
+2. A specialist's assessment of novelty (Theorem 1.1 may be folklore; the n = 6 distribution
    may be in the full text of Haanpää and Östergård).
-4. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
-5. Choose a venue and follow its policy on AI use.
+3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
+4. Choose a venue and follow its policy on AI use.

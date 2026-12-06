@@ -442,6 +442,17 @@ the ends of open paths), using only additions of non-negative integers with an o
 check. It agrees with the first on every job for $n=4,5,6$ and on $17$ of the $46$ jobs for
 $n=7$; the remaining jobs needed more memory or time than were available to it.
 
+A third program shares neither code nor algorithm with the first two. It reads only the
+group elements of each job ($h$, or $g$ and $s$), checks them (automorphisms of $Q_n$ of the
+right orders, without fixed vertices, commuting, of the signed cycle types of the job),
+constructs the quotient, its holonomy signs and its sets of admissible ends itself, and
+counts by dynamic programming over vertex subsets, once modulo $2^{16}$ ($2^{14}$ for the
+cyclic kind, after the division by $4$) and once modulo the prime $65521$. On all jobs for
+$n=4,5,6$ and on all $46$ jobs for $n=7$ its residues agree with the counts. Since the counts
+modulo $2^{10}$ determine the parity of $\#O_4$ (\cref{sec:main}), \cref{thm:main} is
+established by two independent computations; they share only the list of jobs (class
+representatives and weights), which the Burnside check below tests for $n\le6$.
+
 \subsection*{Burnside's lemma}
 By \cref{lem:fixedvertex} and \cref{thm:stab}, an element $g\ne1$ of $B_n$ ($n\le7$) fixes a
 Hamiltonian cycle only if it is a fixed-point-free involution, acting as the half-turn

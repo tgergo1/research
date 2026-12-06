@@ -171,3 +171,23 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Next steps:** An independent count of the 24 remaining jobs modulo 2^10 by a different
   algorithm or implementation; the full text of Haanpää and Östergård; the researcher's
   check of the proofs and of the Lean statement correspondence.
+
+## 2026-12-06 — Third counter for the n = 7 order-4 counts
+
+- **Goal:** The researcher chose to have the 24 n = 7 counts not confirmed by `fdp.cpp` counted
+  independently ("Yes, write and run it").
+- **Work done:** `count5.c` (with `run5.sh`, `cmp5.py`, and `prep4.py --elements`): it reads
+  only the group elements of each job, checks them, builds the quotient itself and counts by
+  Held–Karp dynamic programming, modulo 2^16 and, with `-DMODP`, modulo 65521. Tested on all
+  jobs for n = 4, 5, 6 in the container; run on all 46 n = 7 jobs on the researcher's
+  computer (two passes of about 56 minutes, 18 threads, at most 40.4 GB).
+- **Results:** All 46 n = 7 counts agree in both passes. R5 now rests on two independent
+  programs. No value changed.
+- **Problems and failed approaches:** The first plan was a pass modulo 2^16 only; since the
+  n = 7 counts are divisible by 2^7 to 2^16, those residues carry few bits, so a pass modulo an
+  odd prime was added. The commit of the raw outputs on the researcher's computer needed the
+  researcher's approval.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
+- **Next steps:** The full text of Haanpää and Östergård; the researcher's check of the
+  proofs and of the Lean statement correspondence.
