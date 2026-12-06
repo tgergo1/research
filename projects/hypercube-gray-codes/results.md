@@ -6,7 +6,7 @@ Precise statements of the results of this project. Each result has an HTML ancho
 
 The status of each result is recorded in `metadata.yaml`; it is not repeated here. Notation
 is fixed in [`problem.md`](problem.md): a(n) is the number of Hamiltonian cycles of Q_n,
-B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 (all four parts and general non-vacuity) and parts of R3, R5, R7, and R9 have Lean
+B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 (all four parts and general non-vacuity) and parts of R3, R5, R7, R9, and R11 have Lean
 formalizations whose statement correspondence has not yet been reviewed (`verification.md`);
 the computational results are not formalized.
 
@@ -408,30 +408,35 @@ inclusion–exclusion (`dih_ie.c`) and independently by 128-bit Held–Karp dyna
    partner-matching labels; parallel edge bundles of even multiplicity cancel before elimination.
 4. *2-adic rank bound for matching gluing.* Across any separator carrying s open paths (2s
    endpoints), the single-cycle perfect-matching gluing matrix H_s (size (2s − 1)!! × (2s − 1)!!)
-   and its bipartite restriction B_s on K_(s,s) (size s! × s!) satisfy rank_(F_2)(H_s) ≤ 2^(s−1)
-   and rank_(F_2)(B_s) ≤ 2^(s−1).
+   and its bipartite restriction B_s on K_(s,s) (size s! × s!) factor modulo 2 across the 2^(2s−1)
+   cuts U ⊆ S′ \ {r_0}, giving rank_(F_2)(H_s) ≤ 2^(2s−1) unconditionally, and satisfy the sharper
+   bound rank_(F_2)(H_s) ≤ 2^(s−1) and rank_(F_2)(B_s) ≤ 2^(s−1) (verified directly for 1 ≤ s ≤ 5 in
+   Computation R10(1) and proved in general by the rank-based reduction of
+   Bodlaender–Cygan–Kratsch–Nederlof, *Inform. and Comput.* **243** (2015), 86–111).
 
-**Assumptions.** Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 have no unproved or
-computational assumptions; part 4 quotes Theorem 3.7 of Bodlaender–Cygan–Kratsch–Nederlof (*J. ACM*
-**62** (2015)) for the general 2^(s−1) matching-cut row-space bound (verified directly for 1 ≤ s ≤ 5
+**Assumptions.** Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3, and the 2^(2s−1)
+bilinear factorization of part 4, have no unproved or computational assumptions; the general 2^(s−1)
+sharpening in part 4 quotes Bodlaender–Cygan–Kratsch–Nederlof (*Inform. and Comput.* **243** (2015),
+86–111; bibliographic metadata checked, original text not consulted; verified directly for 1 ≤ s ≤ 5
 in Computation R10(1)).
 
 **Attribution.** Original to this project; part 3 adapts the Cut-and-Count parity principle of
-Cygan et al. (2011) to Z_2-holonomy quotient multigraphs, and part 4 combines Cut-and-Count bilinear
-gluing with the matching-cut rank theorem of Bodlaender–Cygan–Kratsch–Nederlof (2015).
+Cygan et al. (*ACM Trans. Algorithms* **18** (2022), Art. 17; FOCS 2011) to Z_2-holonomy quotient
+multigraphs, and part 4 combines Cut-and-Count bilinear gluing with the rank-based matching theorem
+of Bodlaender–Cygan–Kratsch–Nederlof (2015).
 
 **Proof.** See [proof.md](proof.md#proof-of-r9).
 
 **Formal verification.** In progress (partial): part 1 (`a_seven_div_factorial_eight_mod_sixteen`
-and `card_B_seven_dvd_a_seven_iff`, conditional on explicit premises from R2 and R4), the active/inactive
-involution classification of part 2 (`affine_involution_free_iff`,
-`involution_mem_stabilizer_negFixed_even_or_one`, `not_mem_stabilizer_of_odd_negFixed_ge_three`,
-and `antipodal_not_mem_stabilizer_of_odd`), the combinatorial Cut-and-Count parity cancellation of
-part 3 (`consistent_cuts_card_mod_two`), and the bilinear F_2 Cut-and-Count separator-gluing
-factorization of part 4 (`gluing_cut_bilinear_mod_two`) are formalized in
-`Research.Projects.HypercubeGrayCodes` (`verification.md`); the DP state bijection of part 3, the
-coordinate-projection formulas of part 2, and the 2^(s−1) matching-cut compression bound of part 4
-are not yet formalized.
+and `card_B_seven_dvd_a_seven_iff`, conditional on explicit premises from R2 and R4), the fixed-edge
+lemma and active/inactive involution classification of part 2 (`refl_fixed_edges_card_eq_two`,
+`affine_involution_free_iff`, `involution_mem_stabilizer_negFixed_even_or_one`,
+`not_mem_stabilizer_of_odd_negFixed_ge_three`, and `antipodal_not_mem_stabilizer_of_odd`), the
+combinatorial Cut-and-Count parity cancellation of part 3 (`consistent_cuts_card_mod_two`), and the
+bilinear F_2 Cut-and-Count separator-gluing factorization of part 4 (`gluing_cut_bilinear_mod_two`)
+are formalized in `Research.Projects.HypercubeGrayCodes` (`verification.md`); the DP state bijection
+of part 3, the coordinate-projection formulas of part 2, and the 2^(s−1) row-space compression bound
+of part 4 are not yet formalized.
 
 **Dependencies.** Theorem R1; Lemmas Q0–Q2 and `zero-counts` (`proof.md`); Computations R2 and R4
 (for part 1 only).
@@ -506,3 +511,34 @@ and [`attempts/2026-12-06-q7-hamming-layer-explosion.md`](attempts/2026-12-06-q7
 
 **Dependencies.** Theorem R9; Haanpää and Östergård [`HaanpaaOstergard2014`], Section 2 (for the
 level-structure representation in part 4).
+
+<a id="r11"></a>
+## Corollary R11: exact divisibility of a(8) and a(9) beyond the stabilizer bound
+
+**Statement.** Assuming Computation R8:
+
+1. **32 · 8! = 1,290,240 = 2^12 · 315 divides a(8)** (equivalently, 2^6 = 64 divides a(8) / (8!/2)),
+   improving Theorem R1(4)'s sharp stabilizer-order bound 16 · 8! | a(8) by a factor of 2 (and
+   Theorem R1(3)'s bound 8 · 8! | a(8) by a factor of 4). Moreover,
+   a(8) / (16 · 8!) ≡ 2 O_8(8) ≡ 2 O_8^(D_4)(8) (mod 4).
+2. **32 · 9! = 11,612,160 = 2^12 · 2835 divides a(9)** (equivalently, 2^6 = 64 divides a(9) / (9!/2)),
+   improving Theorem R1(3)–(4)'s sharp stabilizer-order bound 16 · 9! | a(9) by a factor of 2.
+   Moreover, a(9) / (16 · 9!) ≡ 2 O_16(9) ≡ 2 O_16^(D_8)(9) (mod 4).
+
+**Assumptions.** Computation R8 (specifically O_16(8) = 22,122,320 and O_32(9) = 36,777,920, each
+independently verified across modulo-2^64 IE, modulo-(2^61 − 1) IE, and exact 128-bit Held–Karp DP,
+plus O_8^(C_8)(8) = 88,261,561,764,984 and O_16^(C_16)(9) = 4,114,368,379,228,704 for the dihedral
+refinement).
+
+**Attribution.** Original to this project; no divisibility beyond n!/2 for a(8) or a(9) was found in
+OEIS A066037 / A091302 or the literature consulted.
+
+**Proof.** See [proof.md](proof.md#proof-of-r11).
+
+**Formal verification.** Complete conditional formalization in `Research.Projects.HypercubeGrayCodes`:
+`a_eight_eq_orbit_sum`, `thirty_two_mul_factorial_eight_dvd_a_eight`,
+`a_eight_div_sixteen_mul_factorial_eight_mod_four`, `a_nine_eq_orbit_sum`,
+`thirty_two_mul_factorial_nine_dvd_a_nine`, and `a_nine_div_sixteen_mul_factorial_nine_mod_four`
+(`verification.md`; statement correspondence awaits researcher review).
+
+**Dependencies.** Theorem R1 (part 4), Computation R8.

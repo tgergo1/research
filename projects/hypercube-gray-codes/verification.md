@@ -42,14 +42,16 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_sharp` | main | `sha256:be8fd8537dd414a7d694a55156dbc8ce0276b6c0e021cb50325f80e1568ba8f1` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.forty_eight_dvd_a_four` | auxiliary | `sha256:bfaff638f2791ceeabc3d3ca8211011b038e15824f2da7ac5777144a7092b093` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_eight_dvd_a_eight` | auxiliary | `sha256:af27fd7201b69308fe4310b0a4c5c4be961a81044cf9b9fb307da2c8a917d082` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
+| `Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_nine_dvd_a_nine` | auxiliary | `sha256:1ff4c7053f345451d715316815f745a588d08db2c5ddcf14dd71bcefbbe6253e` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.a_seven_pos` | auxiliary | `sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.a_pos` | auxiliary | `sha256:6fca3782db6e753309717dc604ce0932a5f7e9f06a664cf7406bc087606ebd80` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 
-### 2. Conditional Formalizations of Corollaries R3 and R5 (not yet reviewed) — 2026-12-06
+### 2. Conditional Formalizations of Corollaries R3, R5, and R11 (not yet reviewed) — 2026-12-06
 
 **Results.** Corollary R3 ([`results.md#r3`](results.md#r3), `4 · 8! ∣ a(7)` assuming R2 for
-`n = 7`) and Corollary R5 ([`results.md#r5`](results.md#r5), `8 · 8! ∣ a(7)` assuming R2 and R4
-for `n = 7`).
+`n = 7`), Corollary R5 ([`results.md#r5`](results.md#r5), `8 · 8! ∣ a(7)` assuming R2 and R4 for
+`n = 7`), and Corollary R11 ([`results.md#r11`](results.md#r11), `32 · 8! ∣ a(8)` and
+`32 · 9! ∣ a(9)` assuming R8 for `n = 8, 9`).
 
 **Formal declarations.**
 
@@ -59,6 +61,12 @@ for `n = 7`).
 | `Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum` | auxiliary | `sha256:fda047f8ad61c2e8a6dcd8b808b7ce77e36d71d14490b282dc6d17cecb188ec7` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven` | main | `sha256:c026f94e382c4fbbf88f398266d89c3e7b2dac42b9e4124e7aa7f807729f822b` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven` | main | `sha256:f92495a8e06a3c5fcf501e65037c712e7a88e31c31c530901677caacd1ef1767` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_eight_eq_orbit_sum` | auxiliary | `sha256:c228e9013bb78e46eea83c7eac7c7b4717cf8cc5c43fd1d3f3660ea59b407d93` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight` | main | `sha256:3f98cff48ca09a76fd3b98e9aee300c4c1720a1dd4773973dfd2586b269399a6` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four` | auxiliary | `sha256:dcaf7f40955c9a05ae02bfd1f3a66e30c7b1bddb17ac529fa6c6ef2f916d32b4` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_nine_eq_orbit_sum` | auxiliary | `sha256:14234ed56a2bf8e88a8b55380b23646ca75fa16e3e39b101c73338e8374242ad` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine` | main | `sha256:5e459af6ea9188f7e8597d13b56e91e079aede85202630109612cdfb48baad5b` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four` | auxiliary | `sha256:60a45b8ed9a56b32c5e478cdaa9aa2ba8afc88ae4671132f5342da06d8c9fc80` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 
 ### 3. Partial Formalizations of Theorems R7 and R9 (not yet reviewed) — 2026-12-06
 
@@ -88,6 +96,7 @@ for `n = 7`).
 | `Research.Projects.HypercubeGrayCodes.stabilizer_acts_freely` | main | `sha256:d97cf97b1f1ce7de4d6fbcf2dbaa4c92077b496c81c22772f70a9918758b8375` | `sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe` |
 | `Research.Projects.HypercubeGrayCodes.parityV_eq_zero_of_mem_R` | main | `sha256:a1ed4070623aef5b5aace097285253c1cfa79be099dc2dd9e4c0998c8475ffb9` | `sha256:86eb3fa30067a59850a4cb37383d1e1204f9ebe05744fccbfaeb92b070f0c23b` |
 | `Research.Projects.HypercubeGrayCodes.rotation_ne_succ` | main | `sha256:661963da561d6da31134544bd0a928b552ec529d715a5982c6a9c58f2a849d85` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
+| `Research.Projects.HypercubeGrayCodes.refl_fixed_edges_card_eq_two` | auxiliary | `sha256:7a838d7f72e22079ed04c5f4cbc372a82f626cb9f8e34710cf43b966678bad5f` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
 | `Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq` | main | `sha256:e198bb404aefeea2d4da8b339e6459fb705dd6c68b07484cfeb871e22666a9dc` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen` | main | `sha256:5ead34c01284c7cafd194194aa013a094a12735e2e8362c1dc2e9b2a80e036af` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff` | main | `sha256:291cd3d5294914e6f4d53b7c80d5e3b986f47fe13929c7949ea86e24001a3de6` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
@@ -141,22 +150,29 @@ not before.
   `two_pow_mul_factorial_dvd_sharp` proves `2^n * n! ∣ a n * 2^(Nat.clog 2 n + 1)` (again avoiding
   `ℕ`-subtraction in the exponent; since `Nat.clog 2 n + 1 ≤ n` for `n ≥ 3` by
   `clog_two_add_one_le`, `2^(Nat.clog 2 n + 1)` divides `2^n`, so this is equivalent to
-  `2^(n − ⌈log₂ n⌉ − 1) n! ∣ a(n)`). `forty_eight_dvd_a_four` and
-  `sixteen_mul_factorial_eight_dvd_a_eight` instantiate `n = 4` and `n = 8`.
+  `2^(n − ⌈log₂ n⌉ − 1) n! ∣ a(n)`). `forty_eight_dvd_a_four`,
+  `sixteen_mul_factorial_eight_dvd_a_eight`, and `sixteen_mul_factorial_nine_dvd_a_nine`
+  instantiate `n = 4`, `n = 8`, and `n = 9`.
 - *Non-vacuity:* `a_pos` proves `0 < a n` for every `1 ≤ n` by inductive reflected Gray-code
   doubling (`doubleHamSeq`), removing the previous `n = 7`-only restriction; `a_seven_pos` is
   retained unchanged.
-- *Corollaries R3, R5 and Theorem R9(1):* `orbitsWithStabCard n s` counts elements `ω` of
+- *Corollaries R3, R5, R11 and Theorem R9(1):* `orbitsWithStabCard n s` counts elements `ω` of
   `MulAction.orbitRel.Quotient (B n) (HamCycle n)` with `Nat.card (stabilizer (B n) ω.out) = s`
   (note: stabilizers along one orbit are conjugate and have identical cardinality, so this does not
-  depend on the choice of `ω.out`). `a_seven_eq_orbit_sum` proves unconditionally from `R1` and the
-  orbit-stabilizer theorem that
-  `a 7 = 8! * (O_16 + 2 O_8 + 4 O_4 + 8 O_2 + 16 O_1)`. The computational counts of `R2`
-  (`O_16 = 1326`, `O_8 = 4166525`) and `R4` (`O_4 = 5524199587634`) appear as explicit hypotheses
-  (not axioms!) in `four_mul_factorial_eight_dvd_a_seven` (`R3`),
-  `eight_mul_factorial_eight_dvd_a_seven` (`R5`), `a_seven_div_factorial_eight_mod_sixteen` (note:
-  `a 7 / 8!` uses exact division because `8! ∣ a 7` by `a_seven_eq_orbit_sum`), and
-  `card_B_seven_dvd_a_seven_iff` (`R9` part 1).
+  depend on the choice of `ω.out`). `a_seven_eq_orbit_sum`, `a_eight_eq_orbit_sum`, and
+  `a_nine_eq_orbit_sum` prove unconditionally from `R1` and the orbit-stabilizer theorem that
+  `a 7 = 8! * (O_16 + 2 O_8 + 4 O_4 + 8 O_2 + 16 O_1)`,
+  `a 8 = (16 * 8!) * (O_16 + 2 O_8 + 4 O_4 + 8 O_2 + 16 O_1)`, and
+  `a 9 = (16 * 9!) * (O_32 + 2 O_16 + 4 O_8 + 8 O_4 + 16 O_2 + 32 O_1)`. The computational counts of
+  `R2` (`O_16(7) = 1326`, `O_8(7) = 4166525`), `R4` (`O_4(7) = 5524199587634`), and `R8`
+  (`O_16(8) = 22122320`, `O_32(9) = 36777920`) appear as explicit hypotheses (not axioms!) in
+  `four_mul_factorial_eight_dvd_a_seven` (`R3`), `eight_mul_factorial_eight_dvd_a_seven` (`R5`),
+  `a_seven_div_factorial_eight_mod_sixteen` and `card_B_seven_dvd_a_seven_iff` (`R9` part 1),
+  `thirty_two_mul_factorial_eight_dvd_a_eight` and
+  `a_eight_div_sixteen_mul_factorial_eight_mod_four` (`R11` part 1), and
+  `thirty_two_mul_factorial_nine_dvd_a_nine` and
+  `a_nine_div_sixteen_mul_factorial_nine_mod_four` (`R11` part 2); in every exact quotient the
+  denominator is first proved to divide the numerator.
 - *Theorem R7(1), (2), (4) and R9(2), (3), (4):*
   - `stabilizer_acts_freely` proves `g.1.1 x ≠ x` for all `3 ≤ n`, `C : HamCycle n`,
     `g ∈ stabilizer (B n) C` with `g ≠ 1`, and `x : V n` (implying free vertex action of every
@@ -164,6 +180,8 @@ not before.
   - `parityV_eq_zero_of_mem_R` proves `parityV t = ∑ i, t i = 0` in `ZMod 2` whenever `r ∈ R c hc`
     has `r.1.1 = affine t π` and `3 ≤ n`, and `rotation_ne_succ` deduces `r (c i) ≠ c (i + 1)` (no
     cycle edge connects two vertices in the same rotation orbit).
+  - `refl_fixed_edges_card_eq_two` proves that for `3 ≤ n`, every reflection `g ∉ R c hc` in
+    `stabilizer (B n) (cyc c hc)` fixes exactly `2` unordered edges of `edgesOf c`.
   - `card_normalizer_zpowers_eq` proves in any `[Group G] [Finite G]` that if `orderOf h = 2 ^ r`
     (`1 ≤ r`, so `r - 1` is exact subtraction) and `h` is conjugate in `G` to `h ^ a` for every odd
     `a < 2 ^ r`, then `Nat.card (Subgroup.normalizer (Subgroup.zpowers h : Set G)) = 2 ^ (r - 1) *
@@ -185,7 +203,7 @@ not before.
 
 **Reviewer.** Not yet reviewed.
 
-**Limitations.** Computations R2, R4, R6, R8, R10 are not formally verified in Lean; R3, R5, and
-R9(1) formalize the deduction *from* explicit computational premises. R7's quotient-graph bijections,
+**Limitations.** Computations R2, R4, R6, R8, R10 are not formally verified in Lean; R3, R5, R9(1),
+and R11 formalize the deduction *from* explicit computational premises. R7's quotient-graph bijections,
 explicit wreath centralizer product, and Möbius recurrences, and R9's coordinate-projection counts
 and BCKN `2^(s−1)` matching-cut row-space compression are not yet formalized.

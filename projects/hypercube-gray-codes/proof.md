@@ -511,9 +511,43 @@ further incident edge can be chosen) is in bijection with consistent pairs (F, (
 Finally, for the (2s−1)!! × (2s−1)!! matching-gluing matrix H_s(M_1, M_2) = 1_[c(M_1 ∪ M_2) = 1] on
 S′ = {0, …, 2s−1} (r_0 = 0), applying the same identity modulo 2 expresses H_s mod 2 as
 
-    H_s(M_1, M_2) ≡ Σ_(U ⊆ S′ \ {0}) I(M_1 respects U) · I(M_2 respects U)   (mod 2).
+    H_s(M_1, M_2) ≡ Σ_(U ⊆ S′ \ {0}) I(M_1 respects U) · I(M_2 respects U)   (mod 2),
 
-Furthermore, by Bodlaender–Cygan–Kratsch–Nederlof (J. ACM 62 (2015), Theorem 3.7; quoted for the
-general bound and verified directly for 1 ≤ s ≤ 5 in `snf_gluing.py`), the row space of the
-matching-cut incidence matrix I(M respects U) over F_2 has dimension at most 2^(s−1); `snf_gluing.py`
-shows that rank_(F_2)(H_s) = 2^(s−1) and rank_Q(H_s) = (2s−1)!! for 1 ≤ s ≤ 5. ∎
+which immediately gives rank_(F_2)(H_s) ≤ 2^(2s−1) (and hence rank_(F_2)(B_s) ≤ 2^(2s−1) for its
+K_(s,s) submatrix). Moreover, the rank-based matching-connectivity reduction of
+Bodlaender–Cygan–Kratsch–Nederlof (*Inform. and Comput.* **243** (2015), 86–111,
+doi:10.1016/j.ic.2014.12.008; bibliographic details checked, full text not consulted; verified
+directly for 1 ≤ s ≤ 5 in `snf_gluing.py`) sharpens the F_2 row-space bound of I(M respects U) to
+2^(s−1), and `snf_gluing.py` shows that rank_(F_2)(H_s) = rank_(F_2)(B_s) = 2^(s−1) and
+rank_Q(H_s) = (2s−1)!! for 1 ≤ s ≤ 5. ∎
+
+<a id="proof-of-r11"></a>
+## Proof of Corollary R11 (divisibility of a(8) and a(9))
+
+*1. Case n = 8.* By Theorem R1, part 4 (`n = 8 ≥ 3`, `⌈log₂ 8⌉ = 3`), every Hamiltonian cycle C of
+Q_8 has stabilizer order dividing 2^(3 + 1) = 16, i.e. |Stab_(B_8)(C)| ∈ {1, 2, 4, 8, 16}. Since
+|B_8| = 2^8 · 8! = 16 · (16 · 8!), partitioning H(Q_8) into B_8-orbits gives
+
+    a(8) = (16 · 8!) · (O_16(8) + 2 O_8(8) + 4 O_4(8) + 8 O_2(8) + 16 O_1(8)).
+
+By Computation R8, O_16(8) = 22,122,320 = 16 · 1,382,645 ≡ 0 (mod 16). Therefore
+
+    a(8) / (16 · 8!) ≡ 2 O_8(8)   (mod 4),
+
+which is even regardless of O_8(8), so 2 · (16 · 8!) = 32 · 8! = 1,290,240 divides a(8). Moreover,
+since O_8^(C_8)(8) = 88,261,561,764,984 = 8 · 11,032,695,220,623 by Computation R8, we have
+2 O_8^(C_8)(8) ≡ 0 (mod 16), so a(8) / (16 · 8!) ≡ 2 O_8^(D_4)(8) (mod 4).
+
+*2. Case n = 9.* By Theorem R1, part 4 (`n = 9 ≥ 3`, `⌈log₂ 9⌉ = 4`), every Hamiltonian cycle C of
+Q_9 has stabilizer order dividing 2^(4 + 1) = 32, i.e. |Stab_(B_9)(C)| ∈ {1, 2, 4, 8, 16, 32}. Since
+|B_9| = 2^9 · 9! = 32 · (16 · 9!), partitioning H(Q_9) into B_9-orbits gives
+
+    a(9) = (16 · 9!) · (O_32(9) + 2 O_16(9) + 4 O_8(9) + 8 O_4(9) + 16 O_2(9) + 32 O_1(9)).
+
+By Computation R8, O_32(9) = 36,777,920 = 64 · 574,655 ≡ 0 (mod 64). Therefore
+
+    a(9) / (16 · 9!) ≡ 2 O_16(9)   (mod 4),
+
+which is even regardless of O_16(9), so 2 · (16 · 9!) = 32 · 9! = 11,612,160 divides a(9). Moreover,
+since O_16^(C_16)(9) = 4,114,368,379,228,704 = 512 · 8,035,875,740,681 by Computation R8, we have
+2 O_16^(C_16)(9) ≡ 0 (mod 32), so a(9) / (16 · 9!) ≡ 2 O_16^(D_8)(9) (mod 4). ∎

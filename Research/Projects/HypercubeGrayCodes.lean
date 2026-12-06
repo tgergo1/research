@@ -41,11 +41,12 @@ Main results:
 * `card_R_dvd_clog`, `card_stabilizer_dvd_sharp`, `two_pow_mul_factorial_dvd_sharp`: for `n ≥ 3`,
   the rotation subgroup has order dividing `2 ^ ⌈log₂ n⌉`, `|Stab(C)|` divides
   `2 ^ (⌈log₂ n⌉ + 1)`, and `2 ^ n * n! ∣ a n * 2 ^ (⌈log₂ n⌉ + 1)` (R1, part 4, with a
-  self-contained bipartition proof; instances `forty_eight_dvd_a_four` and
-  `sixteen_mul_factorial_eight_dvd_a_eight`).
-* `parityV_eq_zero_of_mem_R`, `rotation_ne_succ`, `stabilizer_acts_freely`, and
-  `card_normalizer_zpowers_eq`: for `n ≥ 3`, every rotation in the stabilizer has even translation
-  Hamming weight and consecutive cycle vertices lie in distinct rotation orbits (R7, part 2),
+  self-contained bipartition proof; instances `forty_eight_dvd_a_four`,
+  `sixteen_mul_factorial_eight_dvd_a_eight`, and `sixteen_mul_factorial_nine_dvd_a_nine`).
+* `parityV_eq_zero_of_mem_R`, `rotation_ne_succ`, `refl_fixed_edges_card_eq_two`,
+  `stabilizer_acts_freely`, and `card_normalizer_zpowers_eq`: for `n ≥ 3`, every rotation in the
+  stabilizer has even translation Hamming weight and consecutive cycle vertices lie in distinct
+  rotation orbits (R7, part 2), every reflection fixes exactly two edges of the cycle (Lemma Q2),
   every non-identity element of the stabilizer acts freely on `V n` (R7, part 1; via Lemma Q0
   `no_fixed_vertex_of_involution_mem_stabilizer`), and any element `h` of order `2 ^ r` conjugate
   to its odd powers satisfies `|N_G(⟨h⟩)| = 2 ^ (r - 1) * |C_G(h)|` (R7, part 4).
@@ -59,8 +60,9 @@ Main results:
   single-cycle separator/matching gluing (R9, part 4).
 * `a_seven_eq_orbit_sum`, `four_mul_factorial_eight_dvd_a_seven` (R3, conditional on R2),
   `eight_mul_factorial_eight_dvd_a_seven` (R5, conditional on R2 and R4),
-  `a_seven_div_factorial_eight_mod_sixteen`, and `card_B_seven_dvd_a_seven_iff` (R9, part 1,
-  conditional on R2 and R4).
+  `a_seven_div_factorial_eight_mod_sixteen`, `card_B_seven_dvd_a_seven_iff` (R9, part 1,
+  conditional on R2 and R4), `a_eight_eq_orbit_sum`, `thirty_two_mul_factorial_eight_dvd_a_eight`,
+  `a_nine_eq_orbit_sum`, and `thirty_two_mul_factorial_nine_dvd_a_nine` (R11, conditional on R8).
 
 Proof outline. An element of the stabilizer of the cycle `c` induces, by conjugation with `c`,
 a permutation of `ZMod (2 ^ n)` whose steps are all `+1` or all `-1` (`Φ_step_const`). The
@@ -2085,6 +2087,301 @@ theorem gluing_cut_bilinear_mod_two {α : Type*} [Fintype α] [DecidableEq α] (
   have hqcard : #K = Nat.card Q := by
     rw [Nat.card_congr eKQ.symm, Nat.card_eq_fintype_card, Fintype.card_coe]
   rw [hqcard]
+
+/-! ### Corollary R11 and Lemma Q2: Exact divisibility of `a 8` and `a 9` and reflection fixed edges -/
+
+/-- Instance of Theorem R1(4) for `n = 9`: `16 * 9! ∣ a 9`. -/
+theorem sixteen_mul_factorial_nine_dvd_a_nine : 16 * Nat.factorial 9 ∣ a 9 := by
+  have h := two_pow_mul_factorial_dvd_sharp (n := 9) (by norm_num)
+  have hclog : Nat.clog 2 9 = 4 := by decide
+  have hfac9 : Nat.factorial 9 = 362880 := by decide
+  rw [hclog] at h
+  rw [hfac9] at h ⊢
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, by omega⟩
+
+/-- Exact orbit-stabilizer decomposition of `a 8` across the five possible stabilizer orders
+`16, 8, 4, 2, 1` (by Theorem R1, part 4). -/
+theorem a_eight_eq_orbit_sum :
+    a 8 = (16 * Nat.factorial 8) *
+      (orbitsWithStabCard 8 16 + 2 * orbitsWithStabCard 8 8 +
+        4 * orbitsWithStabCard 8 4 + 8 * orbitsWithStabCard 8 2 +
+        16 * orbitsWithStabCard 8 1) := by
+  classical
+  let Q := MulAction.orbitRel.Quotient (B 8) (HamCycle 8)
+  let st : Q → ℕ := fun ω => Nat.card (stabilizer (B 8) ω.out)
+  have hX : a 8 = Fintype.card (HamCycle 8) := by
+    rw [Fintype.card_coe]; rfl
+  rw [hX, MulAction.card_eq_sum_card_group_div_card_stabilizer (B 8) (HamCycle 8)]
+  have hB8 : Fintype.card (B 8) = (16 * Nat.factorial 8) * 16 := by
+    rw [← Nat.card_eq_fintype_card, card_B 8]
+    ring
+  have hclog : Nat.clog 2 8 = 3 := by decide
+  have hcases : ∀ ω : Q, st ω = 1 ∨ st ω = 2 ∨ st ω = 4 ∨ st ω = 8 ∨ st ω = 16 := by
+    intro ω
+    have hd : st ω ∣ 2 ^ 4 := by
+      have h := card_stabilizer_dvd_sharp (n := 8) (by norm_num) ω.out
+      rwa [hclog] at h
+    obtain ⟨k, hk, hst⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
+    rcases k with _ | _ | _ | _ | _ | k
+    · left; simpa using hst
+    · right; left; simpa using hst
+    · right; right; left; simpa using hst
+    · right; right; right; left; simpa using hst
+    · right; right; right; right; simpa using hst
+    · omega
+  have hterm : ∀ ω : Q, Fintype.card (B 8) / Fintype.card (stabilizer (B 8) ω.out) =
+      (16 * Nat.factorial 8) *
+        ((if st ω = 16 then 1 else 0) + 2 * (if st ω = 8 then 1 else 0) +
+          4 * (if st ω = 4 then 1 else 0) + 8 * (if st ω = 2 then 1 else 0) +
+          16 * (if st ω = 1 then 1 else 0)) := by
+    intro ω
+    rw [hB8, ← Nat.card_eq_fintype_card]
+    change ((16 * Nat.factorial 8) * 16) / st ω = _
+    have hfac8 : Nat.factorial 8 = 40320 := by decide
+    rcases hcases ω with h | h | h | h | h <;> { rw [h, hfac8]; norm_num }
+  simp_rw [hterm, ← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hcnt : ∀ s : ℕ, (∑ ω : Q, if st ω = s then (1 : ℕ) else 0) = orbitsWithStabCard 8 s := by
+    intro s
+    rw [Finset.sum_boole, Nat.cast_id]
+    rfl
+  rw [hcnt 16, hcnt 8, hcnt 4, hcnt 2, hcnt 1]
+
+/-- Corollary R11(1) (conditional on R8 for `n = 8`): `32 * 8! = 1290240 ∣ a 8`. -/
+theorem thirty_two_mul_factorial_eight_dvd_a_eight
+    (h16 : orbitsWithStabCard 8 16 = 22122320) :
+    32 * Nat.factorial 8 ∣ a 8 := by
+  rw [a_eight_eq_orbit_sum, h16]
+  refine ⟨11061160 + orbitsWithStabCard 8 8 + 2 * orbitsWithStabCard 8 4 +
+    4 * orbitsWithStabCard 8 2 + 8 * orbitsWithStabCard 8 1, ?_⟩
+  ring
+
+/-- Corollary R11(1) residue form: `(a 8 / (16 * 8!)) % 4 = (2 * O_8(8)) % 4`. -/
+theorem a_eight_div_sixteen_mul_factorial_eight_mod_four
+    (h16 : orbitsWithStabCard 8 16 = 22122320) :
+    (a 8 / (16 * Nat.factorial 8)) % 4 = (2 * orbitsWithStabCard 8 8) % 4 := by
+  have hpos : 0 < 16 * Nat.factorial 8 := by positivity
+  rw [a_eight_eq_orbit_sum, Nat.mul_div_right _ hpos, h16]
+  omega
+
+/-- Exact orbit-stabilizer decomposition of `a 9` across the six possible stabilizer orders
+`32, 16, 8, 4, 2, 1` (by Theorem R1, part 4). -/
+theorem a_nine_eq_orbit_sum :
+    a 9 = (16 * Nat.factorial 9) *
+      (orbitsWithStabCard 9 32 + 2 * orbitsWithStabCard 9 16 +
+        4 * orbitsWithStabCard 9 8 + 8 * orbitsWithStabCard 9 4 +
+        16 * orbitsWithStabCard 9 2 + 32 * orbitsWithStabCard 9 1) := by
+  classical
+  let Q := MulAction.orbitRel.Quotient (B 9) (HamCycle 9)
+  let st : Q → ℕ := fun ω => Nat.card (stabilizer (B 9) ω.out)
+  have hX : a 9 = Fintype.card (HamCycle 9) := by
+    rw [Fintype.card_coe]; rfl
+  rw [hX, MulAction.card_eq_sum_card_group_div_card_stabilizer (B 9) (HamCycle 9)]
+  have hB9 : Fintype.card (B 9) = (16 * Nat.factorial 9) * 32 := by
+    rw [← Nat.card_eq_fintype_card, card_B 9]
+    ring
+  have hclog : Nat.clog 2 9 = 4 := by decide
+  have hcases : ∀ ω : Q, st ω = 1 ∨ st ω = 2 ∨ st ω = 4 ∨ st ω = 8 ∨ st ω = 16 ∨ st ω = 32 := by
+    intro ω
+    have hd : st ω ∣ 2 ^ 5 := by
+      have h := card_stabilizer_dvd_sharp (n := 9) (by norm_num) ω.out
+      rwa [hclog] at h
+    obtain ⟨k, hk, hst⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
+    rcases k with _ | _ | _ | _ | _ | _ | k
+    · left; simpa using hst
+    · right; left; simpa using hst
+    · right; right; left; simpa using hst
+    · right; right; right; left; simpa using hst
+    · right; right; right; right; left; simpa using hst
+    · right; right; right; right; right; simpa using hst
+    · omega
+  have hterm : ∀ ω : Q, Fintype.card (B 9) / Fintype.card (stabilizer (B 9) ω.out) =
+      (16 * Nat.factorial 9) *
+        ((if st ω = 32 then 1 else 0) + 2 * (if st ω = 16 then 1 else 0) +
+          4 * (if st ω = 8 then 1 else 0) + 8 * (if st ω = 4 then 1 else 0) +
+          16 * (if st ω = 2 then 1 else 0) + 32 * (if st ω = 1 then 0 else 0) +
+          32 * (if st ω = 1 then 1 else 0)) := by
+    intro ω
+    rw [hB9, ← Nat.card_eq_fintype_card]
+    change ((16 * Nat.factorial 9) * 32) / st ω = _
+    have hfac9 : Nat.factorial 9 = 362880 := by decide
+    rcases hcases ω with h | h | h | h | h | h <;> { rw [h, hfac9]; norm_num }
+  have hterm' : ∀ ω : Q, Fintype.card (B 9) / Fintype.card (stabilizer (B 9) ω.out) =
+      (16 * Nat.factorial 9) *
+        ((if st ω = 32 then 1 else 0) + 2 * (if st ω = 16 then 1 else 0) +
+          4 * (if st ω = 8 then 1 else 0) + 8 * (if st ω = 4 then 1 else 0) +
+          16 * (if st ω = 2 then 1 else 0) + 32 * (if st ω = 1 then 1 else 0)) := by
+    intro ω; simpa using hterm ω
+  simp_rw [hterm', ← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hcnt : ∀ s : ℕ, (∑ ω : Q, if st ω = s then (1 : ℕ) else 0) = orbitsWithStabCard 9 s := by
+    intro s
+    rw [Finset.sum_boole, Nat.cast_id]
+    rfl
+  rw [hcnt 32, hcnt 16, hcnt 8, hcnt 4, hcnt 2, hcnt 1]
+
+/-- Corollary R11(2) (conditional on R8 for `n = 9`): `32 * 9! = 11612160 ∣ a 9`. -/
+theorem thirty_two_mul_factorial_nine_dvd_a_nine
+    (h32 : orbitsWithStabCard 9 32 = 36777920) :
+    32 * Nat.factorial 9 ∣ a 9 := by
+  rw [a_nine_eq_orbit_sum, h32]
+  refine ⟨18388960 + orbitsWithStabCard 9 16 + 2 * orbitsWithStabCard 9 8 +
+    4 * orbitsWithStabCard 9 4 + 8 * orbitsWithStabCard 9 2 + 16 * orbitsWithStabCard 9 1, ?_⟩
+  ring
+
+/-- Corollary R11(2) residue form: `(a 9 / (16 * 9!)) % 4 = (2 * O_16(9)) % 4`. -/
+theorem a_nine_div_sixteen_mul_factorial_nine_mod_four
+    (h32 : orbitsWithStabCard 9 32 = 36777920) :
+    (a 9 / (16 * Nat.factorial 9)) % 4 = (2 * orbitsWithStabCard 9 16) % 4 := by
+  have hpos : 0 < 16 * Nat.factorial 9 := by positivity
+  rw [a_nine_eq_orbit_sum, Nat.mul_div_right _ hpos, h32]
+  omega
+
+/-- Lemma Q2 (fixed-edge count of a reflection): For `n ≥ 3`, every reflection
+`g ∈ stabilizer (B n) (cyc c hc)` (`g ∉ R c hc`) fixes **exactly two** edges of the Hamiltonian
+cycle `edgesOf c`. -/
+theorem refl_fixed_edges_card_eq_two {n : ℕ} (hn : 3 ≤ n) (c : ZMod (2 ^ n) ≃ V n)
+    (hc : IsHamSeq n c) (g : stabilizer (B n) (cyc c hc)) (hgR : g ∉ R c hc) :
+    #((edgesOf c).filter fun e => Sym2.map (g.1.1 : Equiv.Perm (V n)) e = e) = 2 := by
+  classical
+  have h2ne0 : (2 : ZMod (2 ^ n)) ≠ 0 := by
+    intro h0
+    have hcast : ((2 : ℕ) : ZMod (2 ^ n)) = 0 := by exact_mod_cast h0
+    rw [ZMod.natCast_eq_zero_iff] at hcast
+    have hle := Nat.le_of_dvd (by norm_num : 0 < 2) hcast
+    have h8 : 8 ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num : 0 < 2) hn
+    omega
+  have hg1 : g ≠ 1 := fun h1 => hgR (h1 ▸ (R c hc).one_mem)
+  have hfree : ∀ x : V n, g.1.1 x ≠ x := stabilizer_acts_freely hn (cyc c hc) g hg1
+  have hrefl : ∀ i, Φ c hc g (i + 1) = Φ c hc g i - 1 := by
+    rcases Φ_step_const c hc (by omega) g with hpos | hneg
+    · exfalso; exact hgR hpos
+    · exact hneg
+  have hform : ∀ z, Φ c hc g z = Φ c hc g 0 - z := fun z => by
+    have := eq_of_steps (Φ c hc g) (-1) (fun j => by rw [hrefl j]; ring) z
+    linear_combination this
+  let s := (Φ c hc g 0).val
+  let m := s / 2
+  have hodd : s = 2 * m + 1 := by
+    rcases (by omega : s = 2 * m ∨ s = 2 * m + 1) with hev | ho
+    · exfalso
+      have hs : Φ c hc g 0 = 2 * (m : ZMod (2 ^ n)) := by
+        rw [← ZMod.natCast_zmod_val (Φ c hc g 0)]
+        change (s : ZMod (2 ^ n)) = 2 * (m : ZMod (2 ^ n))
+        rw [hev]; push_cast; ring
+      have hfix_m : Φ c hc g (m : ZMod (2 ^ n)) = (m : ZMod (2 ^ n)) := by
+        rw [hform]; linear_combination hs
+      have hgc_m : g.1.1 (c (m : ZMod (2 ^ n))) = c (m : ZMod (2 ^ n)) := by
+        have := congrArg c hfix_m
+        simpa [Φ] using this
+      exact hfree _ hgc_m
+    · exact ho
+  have hs_zmod : Φ c hc g 0 = 2 * (m : ZMod (2 ^ n)) + 1 := by
+    rw [← ZMod.natCast_zmod_val (Φ c hc g 0)]
+    change (s : ZMod (2 ^ n)) = 2 * (m : ZMod (2 ^ n)) + 1
+    rw [hodd]; push_cast; ring
+  have hm_lt : m < 2 ^ (n - 1) := by
+    have hs_lt : s < 2 ^ n := (Φ c hc g 0).val_lt
+    have h2pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
+      conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ n), pow_succ']
+    omega
+  let k₁ : ZMod (2 ^ n) := (m : ZMod (2 ^ n))
+  let k₂ : ZMod (2 ^ n) := ((m + 2 ^ (n - 1) : ℕ) : ZMod (2 ^ n))
+  have hk_ne : k₁ ≠ k₂ := by
+    intro heq
+    have hval := congrArg ZMod.val heq
+    have h2pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
+      conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ n), pow_succ']
+    have hv1 : k₁.val = m := ZMod.val_natCast_of_lt (by omega)
+    have hv2 : k₂.val = m + 2 ^ (n - 1) := ZMod.val_natCast_of_lt (by omega)
+    rw [hv1, hv2] at hval
+    have hpos : 0 < 2 ^ (n - 1) := by positivity
+    omega
+  let e₁ : Sym2 (V n) := s(c k₁, c (k₁ + 1))
+  let e₂ : Sym2 (V n) := s(c k₂, c (k₂ + 1))
+  have edge_inj : ∀ i j : ZMod (2 ^ n), s(c i, c (i + 1)) = s(c j, c (j + 1)) → i = j := by
+    intro i j he
+    rcases Sym2.eq_iff.mp he with ⟨h1, _⟩ | ⟨h1, h2⟩
+    · exact c.injective h1
+    · exfalso
+      have hi := c.injective h1
+      have hj := c.injective h2
+      rw [hi] at hj
+      exact h2ne0 (by linear_combination hj)
+  have he_ne : e₁ ≠ e₂ := fun h => hk_ne (edge_inj k₁ k₂ h)
+  have hfilt_eq :
+      ((edgesOf c).filter fun e => Sym2.map (g.1.1 : Equiv.Perm (V n)) e = e) = {e₁, e₂} := by
+    ext e
+    simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨he_mem, he_fix⟩
+      simp only [edgesOf, Finset.mem_image, Finset.mem_univ, true_and] at he_mem
+      obtain ⟨k, rfl⟩ := he_mem
+      have hgk : g.1.1 (c k) = c (Φ c hc g k) := (Φ_apply c hc g k).symm
+      have hgk1 : g.1.1 (c (k + 1)) = c (Φ c hc g k - 1) := by
+        rw [← Φ_apply c hc g (k + 1), hrefl k]
+      change s(g.1.1 (c k), g.1.1 (c (k + 1))) = s(c k, c (k + 1)) at he_fix
+      rw [hgk, hgk1] at he_fix
+      have hfk : Φ c hc g k = k + 1 := by
+        rcases Sym2.eq_iff.mp he_fix with ⟨h1, h2⟩ | ⟨h1, _⟩
+        · exfalso
+          have a1 := c.injective h1
+          have a2 := c.injective h2
+          exact h2ne0 (by linear_combination a1 - a2)
+        · exact c.injective h1
+      rw [hform k, hs_zmod] at hfk
+      have h2eq : (2 : ZMod (2 ^ n)) * (k - k₁) = 0 := by
+        dsimp [k₁]
+        linear_combination -hfk
+      let d := k - k₁
+      have hcast : ((2 * d.val : ℕ) : ZMod (2 ^ n)) = 0 := by
+        push_cast; rw [ZMod.natCast_zmod_val]; exact h2eq
+      obtain ⟨q, hq⟩ := (ZMod.natCast_eq_zero_iff (2 * d.val) (2 ^ n)).mp hcast
+      have hd_lt : d.val < 2 ^ n := d.val_lt
+      have h2pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
+        conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ n), pow_succ']
+      rcases q with _ | _ | q
+      · left
+        have hd0 : d = 0 := by
+          rw [← ZMod.natCast_zmod_val d]
+          have : d.val = 0 := by omega
+          rw [this]; simp
+        have hk_eq : k = k₁ := by
+          dsimp [d] at hd0
+          linear_combination hd0
+        rw [hk_eq]
+      · right
+        have hd_half : d.val = 2 ^ (n - 1) := by omega
+        have hd_eq : d = ((2 ^ (n - 1) : ℕ) : ZMod (2 ^ n)) := by
+          rw [← ZMod.natCast_zmod_val d, hd_half]
+        have hk_eq : k = k₂ := by
+          dsimp [d, k₁, k₂] at hd_eq ⊢
+          push_cast at hd_eq ⊢
+          linear_combination hd_eq
+        rw [hk_eq]
+      · exfalso; nlinarith
+    · have hcheck : ∀ k : ZMod (2 ^ n), Φ c hc g k = k + 1 →
+          s(c k, c (k + 1)) ∈ edgesOf c ∧
+            Sym2.map (g.1.1 : Equiv.Perm (V n)) s(c k, c (k + 1)) = s(c k, c (k + 1)) := by
+        intro k hfk
+        refine ⟨Finset.mem_image.mpr ⟨k, Finset.mem_univ k, rfl⟩, ?_⟩
+        have hgk : g.1.1 (c k) = c (k + 1) := by rw [← Φ_apply c hc g k, hfk]
+        have hgk1 : g.1.1 (c (k + 1)) = c k := by
+          rw [← Φ_apply c hc g (k + 1), hrefl k, hfk]; ring_nf
+        change s(g.1.1 (c k), g.1.1 (c (k + 1))) = s(c k, c (k + 1))
+        rw [hgk, hgk1, Sym2.eq_swap]
+      rintro (rfl | rfl)
+      · apply hcheck k₁
+        rw [hform, hs_zmod]; dsimp [k₁]; ring
+      · apply hcheck k₂
+        rw [hform, hs_zmod]
+        dsimp [k₂]
+        have h2pow_zero : ((2 : ZMod (2 ^ n)) * ((2 ^ (n - 1) : ℕ) : ZMod (2 ^ n))) = 0 := by
+          have : 2 * 2 ^ (n - 1) = 2 ^ n := by
+            conv_rhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ n), pow_succ']
+          exact_mod_cast (by rw [this, ZMod.natCast_self] : ((2 * 2 ^ (n - 1) : ℕ) : ZMod (2 ^ n)) = 0)
+        push_cast at h2pow_zero ⊢
+        linear_combination -h2pow_zero
+  rw [hfilt_eq, Finset.card_pair he_ne]
 
 end Research.Projects.HypercubeGrayCodes
 

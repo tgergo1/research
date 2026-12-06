@@ -53,6 +53,8 @@ results:
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_eight_dvd_a_eight
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_nine_dvd_a_nine
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_pos
@@ -247,6 +249,8 @@ results:
           role: main
         - name: Research.Projects.HypercubeGrayCodes.rotation_ne_succ
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.refl_fixed_edges_card_eq_two
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq
           role: main
       additional_axioms: []
@@ -302,7 +306,7 @@ results:
     statement_ref: results.md#r9
     proof_ref: proof.md#proof-of-r9
     assumptions:
-      - "Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 have no unproved or computational assumptions; part 4 quotes Theorem 3.7 of Bodlaender-Cygan-Kratsch-Nederlof (J. ACM 62, 2015) for the general 2^(s-1) matching-cut row-space bound"
+      - "Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 and the 2^(2s-1) factorization of part 4 have no unproved assumptions; the general 2^(s-1) sharpening in part 4 quotes Bodlaender-Cygan-Kratsch-Nederlof (Inform. and Comput. 243, 2015, 86-111)"
     formalization:
       state: IN_PROGRESS
       declarations:
@@ -372,6 +376,46 @@ results:
           - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
           - "OEIS A066037, A091299, A159344"
         notes: "Haanpää and Östergård (2014) stop at n = 6; no Level-2 canonical count on Q_7, SIS estimate of a(7), or 2-adic SNF spectrum of B_s / H_s in this context was found in the literature consulted."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R11
+    title: "Exact divisibility beyond the stabilizer bound for Q_8 and Q_9: 32 · 8! = 1290240 divides a(8) and 32 · 9! = 11612160 divides a(9)"
+    kind: corollary
+    status: EXPLORATORY
+    statement_ref: results.md#r11
+    proof_ref: proof.md#proof-of-r11
+    assumptions:
+      - "Computation R8 (O_16(8) = 22122320 and O_32(9) = 36777920)"
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.a_eight_eq_orbit_sum
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.a_nine_eq_orbit_sum
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four
+          role: auxiliary
+      additional_axioms: []
+      notes: "Formalizes the exact orbit-stabilizer decompositions of a(8) and a(9) (using card_stabilizer_dvd_sharp for n = 8, 9) and deduces 32 * 8! | a(8) and 32 * 9! | a(9) conditionally on explicit hypotheses O_16(8) = 22122320 and O_32(9) = 36777920 from R8. Awaits researcher review of verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "OEIS A066037, A091302, A159344"
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437"
+        notes: "No divisibility beyond n!/2 for a(8) or a(9) was found in the literature consulted."
     review:
       state: NOT_REVIEWED
       reviews: []

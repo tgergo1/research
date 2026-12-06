@@ -21,15 +21,20 @@
   - $n = 7$: $2^3 \cdot 7! = 8! = 40{,}320 \mid a(7)$;
   - $n = 8$: $2^4 \cdot 8! = 645{,}120 \mid a(8)$.
 
-**Exact computational divisibility & bifurcation for $a(7)$ (`R5` and `R9(1)`):**
-- From exact enumeration of all $B_7$-orbits of Hamiltonian cycles of $Q_7$ with stabilizer order
-  $16$, $8$, and $4$ ($1{,}326$, $4{,}166{,}525$, and $5{,}524{,}199{,}587{,}634$ orbits),
-  $$8 \cdot 8! = 322{,}560 \mid a(7), \qquad \frac{a(7)}{8!} \equiv 8 \, O_2(7) \pmod{16},$$
-  where $O_2(7)$ is the number of $B_7$-orbits of Hamiltonian cycles of $Q_7$ with $|\mathrm{Stab}| = 2$.
+**Exact computational divisibilities for $a(7)$, $a(8)$, and $a(9)$ (`R5`, `R9(1)`, `R11`):**
+- $n = 7$: From exact enumeration of all $B_7$-orbits of Hamiltonian cycles of $Q_7$ with stabilizer
+  order $16$, $8$, and $4$ ($1{,}326$, $4{,}166{,}525$, and $5{,}524{,}199{,}587{,}634$ orbits),
+  $$8 \cdot 8! = 322{,}560 \mid a(7), \qquad \frac{a(7)}{8!} \equiv 8 \, O_2(7) \pmod{16}.$$
+- $n = 8$: From triple-verified enumeration of all $B_8$-orbits with maximum stabilizer order $16$
+  ($O_{16}(8) = 22{,}122{,}320 = 16 \cdot 1{,}382{,}645$),
+  $$32 \cdot 8! = 1{,}290{,}240 \mid a(8), \qquad \frac{a(8)}{16 \cdot 8!} \equiv 2 \, O_8^{D_4}(8) \pmod{4}.$$
+- $n = 9$: From triple-verified enumeration of all $B_9$-orbits with maximum stabilizer order $32$
+  ($O_{32}(9) = 36{,}777{,}920 = 64 \cdot 574{,}655$),
+  $$32 \cdot 9! = 11{,}612{,}160 \mid a(9), \qquad \frac{a(9)}{16 \cdot 9!} \equiv 2 \, O_{16}^{D_8}(9) \pmod{4}.$$
 
 **Draft OEIS `FORMULA` line (concise OEIS style):**
 ```text
-For n >= 3, 2^(n - ceiling(log_2(n)) - 1) * n! divides a(n) (since every stabilizer in Aut(Q_n) of order 2^n * n! has order dividing 2^(ceiling(log_2(n)) + 1)). For n = 7, 8 * 8! = 322560 divides a(7), and a(7)/8! == 8 * O_2(7) (mod 16).
+For n >= 3, 2^(n - ceiling(log_2(n)) - 1) * n! divides a(n) (since every stabilizer in Aut(Q_n) of order 2^n * n! has order dividing 2^(ceiling(log_2(n)) + 1)). Moreover, 8 * 8! = 322560 divides a(7), 32 * 8! = 1290240 divides a(8), and 32 * 9! = 11612160 divides a(9).
 ```
 
 **Statistical magnitude note (for `COMMENTS`, clearly labeled as Monte Carlo estimate, not exact):**
@@ -49,7 +54,7 @@ For n >= 3, 2^(n - ceiling(log_2(n)) - 1) * n! divides a(n) (since every stabili
 
 **Draft OEIS `FORMULA` line:**
 ```text
-For n >= 3, 2^(n - ceiling(log_2(n))) divides a(n). For n = 7, 2^7 = 128 divides a(7) (equivalently, 322560 divides A066037(7)).
+For n >= 3, 2^(n - ceiling(log_2(n))) divides a(n). In particular, 2^7 = 128 divides a(7), 2^6 = 64 divides a(8), and 2^6 = 64 divides a(9).
 ```
 
 ---
