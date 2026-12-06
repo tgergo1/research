@@ -28,7 +28,7 @@ status: ACTIVE
 ai_involvement: material
 results:
   - id: R1
-    title: "Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n); with Lemma 3.2 of Gregor-Merino-Mütze (quoted), 2^(n-ceil(log2 n)-1) n! divides a(n) for n >= 3"
+    title: "Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n); sharper form: for n >= 3, |Stab(C)| <= 2^(ceil(log2 n)+1) and 2^(n-ceil(log2 n)-1) n! divides a(n)"
     kind: theorem
     status: EXPLORATORY
     statement_ref: results.md#r1
@@ -46,25 +46,27 @@ results:
         - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
           role: auxiliary
       additional_axioms: []
-      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, rests on a quoted lemma) is not formalized. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05). The statement correspondence drafted in verification.md awaits the researcher's review."
+      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, self-contained proof added in proof.md on 2026-12-06) is not formalized. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05). The statement correspondence drafted in verification.md awaits the researcher's review."
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: PARTIALLY_KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2 (Lemmas 1, 5; Corollaries 1, 3; Eq. (8))"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437 (arXiv:2205.08126), Section 3"
           - "OEIS A066037, A159344, A091302"
-          - "arXiv:2205.08126 (Gregor, Merino, Mütze), section 3"
           - "arXiv:2610.11941 (Perezhogin, Potapov), abstract"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "Part 2 is a weaker form of Lemma 3.2 of arXiv:2205.08126, and part 4 is that lemma combined with orbit counting. The divisibility of parts 3 and 4 was not found; OEIS records only divisibility by n!/2. As an elementary consequence of known facts it may be folklore. MathSciNet and zbMATH were not consulted."
+        notes: "Parts 1 and 2 are proved in Haanpää and Östergård (2014), Lemma 1, Corollary 1, Lemma 5 and Corollary 3. Part 4 combines Lemma 3.2 of Gregor, Merino and Mütze with orbit counting. The divisibility statements of parts 3 and 4 follow immediately from those bounds and Eq. (8) of Haanpää and Östergård, though we did not find them written out explicitly; OEIS records only divisibility by n!/2. MathSciNet and zbMATH were not consulted."
       prior_work:
-        - "arXiv:2205.08126, Lemma 3.2 and Theorem 3.8 (rotational symmetry of Hamiltonian cycles of Q_n)"
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2, Lemmas 1 and 5, Corollaries 1 and 3, Eq. (8)"
+        - "Gregor, Merino and Mütze, Ann. Comb. 28 (2024) 379-437 (arXiv:2205.08126), Lemma 3.2 and Theorem 3.8"
     review:
       state: NOT_REVIEWED
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5", "ai-contributions.md#ai-6"]
   - id: R2
     title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)"
     kind: computation
@@ -77,20 +79,23 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: PARTIALLY_KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (p. 991) and p. 992"
           - "OEIS A066037, A159344"
           - "arXiv:2205.08126, arXiv:1003.4391 (abstract)"
           - "Chebiryak and Kroening, ETH Zürich technical report 601 (2008)"
-        notes: "No counts of Hamiltonian cycles of Q_n by stabilizer order were found. Not a systematic search; see background.md."
+        notes: "The n = 6 values (20 and 568, with 494 reflected) are published in Haanpää and Östergård (2014), Table 4, who also note on p. 992 that n < 6 was processed similarly without printing the stabilizer table. No values for n = 7 (1326 and 4166525) were found. Not a systematic database search; see background.md."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6: 20 orbits with |Aut| = 16 and 568 with |Aut| = 8)"
     review:
       state: NOT_REVIEWED
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1"]
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-6"]
   - id: R3
     title: "a(7) is divisible by 4 · 8! = 161280"
     kind: corollary
@@ -130,19 +135,22 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: PARTIALLY_KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (p. 991) and p. 992"
           - "OEIS A066037, A159344"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "No counts of Hamiltonian cycles of Q_n by stabilizer order were found. Not a systematic search; see background.md."
+        notes: "The n = 6 value (220165, with 195606 reflected) is published in Haanpää and Östergård (2014), Table 4. No value for n = 7 (5524199587634) was found. Not a systematic database search; see background.md."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6: 220165 orbits with |Aut| = 4)"
     review:
       state: NOT_REVIEWED
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5", "ai-contributions.md#ai-6"]
   - id: R5
     title: "a(7) is divisible by 8 · 8! = 322560"
     kind: corollary
@@ -183,24 +191,136 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (p. 991) and Eq. (8) (p. 992)"
           - "OEIS A066037, A159344"
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (abstract only)"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "The total is the published number of equivalence classes. The distribution by stabilizer order was not found, but the full text of Haanpää and Östergård, which classifies the cycles, was not read and may contain it."
+        notes: "Published in full in Haanpää and Östergård (2014), Table 4 (orders 2, 4, 8, 16) and p. 992 (order 1). Reproduced independently here via quotient counts and Burnside's lemma."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 and p. 992"
     review:
       state: NOT_REVIEWED
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-3"]
+    ai_contribution_refs: ["ai-contributions.md#ai-3", "ai-contributions.md#ai-6"]
+  - id: R7
+    title: "For all n >= 3 and r >= 1, free cyclic and dihedral 2-subgroups of B_n correspond bijectively to odd-holonomy quotient cycles (Lemma Q1') and central half-quotient walks (Lemma Q3'), with closed-form wreath-product centralizer/normalizer orders and recursive Möbius orbit formulas"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r7
+    proof_ref: proof.md#proof-of-r7
+    assumptions: []
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437, Section 3"
+        notes: "Conjugacy classes and centralizers in hyperoctahedral groups Z_2 wr S_n are classical; the central half-turn quotient bijection Lemma Q3' for arbitrary D_(2^r) and the coupled Möbius recurrences for hypercube Hamiltonian cycle orbits were not found in the literature consulted."
+      prior_work:
+        - "Classical wreath-product centralizer theory for hyperoctahedral groups B_n = Z_2 wr S_n"
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2 (stabilizer structure of hypercube Hamiltonian cycles)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R8
+    title: "Top two stabilizer tiers of Hamiltonian cycles of Q_8 and Q_9: O_16(8) = 22122320, O_8^(C_8)(8) = 88261561764984, O_32(9) = 36777920, O_16^(C_16)(9) = 4114368379228704"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r8
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-06-general-quotients and of the compilers and machine that ran them"
+      - "Theorems R1 (part 4) and R7"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437"
+          - "OEIS A066037, A159344"
+        notes: "No exact symmetry-class orbit counts of Hamiltonian cycles of Q_8 or Q_9 were found in the literature consulted."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R9
+    title: "Exact modulo-16 bifurcation a(7)/8! === 8 O_2(7) (mod 16), reduction of B_7 free involutions to 10 active 64-vertex quotient jobs, 2-bit-per-slot Cut-and-Count parity reduction, and F_2-rank bound 2^(s-1) for matching gluing"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r9
+    proof_ref: proof.md#proof-of-r9
+    assumptions:
+      - "Part 1 assumes Computations R2 and R4 for n = 7; parts 2, 3, and 4 have no computational assumptions"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "Cygan et al., FOCS 2011 / TALG 2022 (Cut-and-Count technique)"
+          - "OEIS A066037, A091299, A091302"
+        notes: "Cut-and-Count modulo 2 and F_2 connectivity-matrix rank bounds are known in parameterized algorithms (Cygan et al.); their specialization to Z_2-holonomy cube quotients, the modulo-16 valuation bifurcation of a(7), and the classification/reductions of the 10 active B_7 involution quotients are new to this project."
+      prior_work:
+        - "Cygan, Nederlof, Pilipczuk, Pilipczuk, van Rooij, Wojtaszczyk (2011), Cut-and-Count modulo 2 for connectivity constraints"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R10
+    title: "2-adic Smith Normal Form spectrum of H_s and B_s (1 <= s <= 5), 2-bit Cut-and-Count parity benchmarks, width-20 layerings of 9/10 active Q_7 involution quotients, exact 83267 S_7-canonical Level-2 structures on Q_7, and calibrated SIS estimate a(7) approx (1.652 +- 0.026) * 10^53"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r10
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-06-modular-gluing and experiments/2026-12-06-q7-feasibility and of the compilers and machine that ran them; part 5 is a Monte Carlo statistical estimate subject to sampling variance"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "OEIS A066037, A091299, A159344"
+        notes: "Haanpää and Östergård (2014) stop at n = 6; no Level-2 canonical count on Q_7, SIS estimate of a(7), or 2-adic SNF spectrum of B_s / H_s in this context was found in the literature consulted."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
 open_questions:
-  - "The parity of the number of orbits with stabilizer of order 2, which decides a(7) modulo 16 · 8!. The cycles fixed by one involution correspond to Hamiltonian structures in a 64-vertex quotient, beyond the inclusion-exclusion used for R4."
-  - "Review of the statement correspondence of the Lean formalization of R1 (verification.md)."
-  - "An estimate of a(7) (for example by sequential importance sampling)."
+  - "The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9 and Computation R10, this reduces to 10 active 64-vertex quotient jobs (9 of palindromic layer width 20, 1 of width 24) evaluated modulo 2^8 to 2^11, or symmetry-broken meet-in-the-middle Cut-and-Count modulo 2."
+  - "Exact enumeration of a(7): direct Hamming-weight Level-3 DP faces >10^17 canonical states (attempts/2026-12-06-q7-hamming-layer-explosion.md); rank-compressed gluing across B_s (rank C(2s-2, s-1) < s!) or distributed partition-based DP remains open."
+  - "Review of the statement correspondence of the Lean formalization of R1 (verification.md), and Lean formalization of R1 part 4, R7, and R9."
 known_limitations:
-  - "R2 and R4, and therefore R3 and R5, rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
-  - "The proofs in proof.md were written by an AI system and have not been checked by the researcher."
+  - "R2, R4, R8, and R10 (and therefore R3, R5, and R9 part 1) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
+  - "The SIS value a(7) approx (1.652 +- 0.026) * 10^53 in R10(5) is a statistical Monte Carlo estimate, not a rigorous interval."
+  - "The proofs in proof.md were written by AI systems and have not been checked by the researcher."

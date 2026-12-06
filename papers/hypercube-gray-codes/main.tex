@@ -109,7 +109,7 @@ Let $n\ge2$ and let $C$ be a Hamiltonian cycle of $Q_n$.
   \item The rotations of $C$ in $\Stab(C)$ form a cyclic group of order at most
     $2^{\lfloor\log_2 n\rfloor+1}$, so $|\Stab(C)|\le 2^{\lfloor\log_2 n\rfloor+2}$.
   \item $2^n n!/2^{\lfloor\log_2 n\rfloor+2}$ divides $a(n)$; for $n=7$ this number is $8!$.
-  \item \textup{(With \cite[Lemma~3.2]{GregorMerinoMutze2022}.)} If $n\ge3$, the rotations in
+  \item If $n\ge3$, the rotations in
     $\Stab(C)$ form a group of order at most $2^{\lceil\log_2 n\rceil}$, so
     $|\Stab(C)|\le 2^{\lceil\log_2 n\rceil+1}$ and $2^{n-\lceil\log_2 n\rceil-1}\,n!$
     divides $a(n)$.
@@ -119,11 +119,14 @@ Let $n\ge2$ and let $C$ be a Hamiltonian cycle of $Q_n$.
 Parts (3) and (4) differ only when $n$ is a power of $2$; for $n=8$, part (4) gives
 $16\cdot 8!\mid a(8)$. Part (4) fails for $n=2$: the only Hamiltonian cycle of $Q_2$ is
 fixed by all of $B_2$, of order $8$. Compared with the divisibility by $n!/2$, part (3)
-gains the factor $2^{n-1-\lfloor\log_2 n\rfloor}$, which is $16$ for $n=7$. Gregor, Merino and
-M\"utze~\cite{GregorMerinoMutze2022} study the rotational symmetry of Hamiltonian cycles of
-$Q_n$ in detail (their \emph{Hamilton compression}); part (4) is their Lemma~3.2 combined
-with orbit counting, and we did not find parts (3) and (4) stated in the literature we
-consulted. Since they follow quickly from known facts, they may well be known.
+gains the factor $2^{n-1-\lfloor\log_2 n\rfloor}$, which is $16$ for $n=7$. Parts (1) and (2)
+appear in Haanp\"a\"a and \"Osterg\aa rd~\cite[Section~3.2]{HaanpaaOstergard2014}, and the
+sharper rotation bound of part (4) is due to Gregor, Merino and
+M\"utze~\cite[Lemma~3.2]{GregorMerinoMutze2022} (who study rotational symmetry of Hamiltonian
+cycles of $Q_n$ under the name \emph{Hamilton compression}); we give a short self-contained
+bipartition proof of part (4) in \cref{sec:stab}. The divisibility statements (3) and (4)
+follow immediately from those bounds and the orbit decomposition~\cite[Eq.~(8)]{HaanpaaOstergard2014},
+though we did not find them written out explicitly in the literature we consulted.
 
 Our main result goes three factors of $2$ further for $n=7$.
 
@@ -141,9 +144,9 @@ stabilizer has order at most $16$,
 \end{equation}
 where $\#O_s$ is the number of orbits with stabilizer of order $s$. \Cref{tab:orbits} lists
 these numbers. The rows $n\le 6$ serve as checks: for $n=4$ and $5$ they agree with a brute
-force over all Hamiltonian cycles, and for $n=6$ the total, obtained by Burnside's lemma from
-the numbers of cycles fixed by each element of $B_6$, is the number published
-in~\cite{HaanpaaOstergard2014}.
+force over all Hamiltonian cycles, and for $n=6$ every entry (orders $1$, $2$, $4$, $8$, $16$
+and the total) agrees digit-for-digit with Table~4 and Eq.~(8)
+of~\cite{HaanpaaOstergard2014}.
 
 \begin{table}[ht]
 \centering
@@ -201,11 +204,20 @@ $|R|\le 2^{r+1}\le 2^{\lfloor\log_2n\rfloor+1}$ and $|\Stab(C)|\le 2|R|$.
 $2^nn!/2^{\lfloor\log_2n\rfloor+2}$, because $|\Stab(C_O)|$ is a power of $2$ that is at most
 $2^{\lfloor\log_2n\rfloor+2}$. For $n=7$: $2^7\cdot7!/2^4=8!$.
 
-(4) Restricted to $C$, $R$ is the subgroup of order $|R|$ of the cyclic group of rotations
-of $C$, so it contains an element acting as the rotation by $N/|R|$ positions (a given
-generator of $R$ may act as the rotation by $kN/|R|$ positions with $k$ odd). Hence $C$ is
-$|R|$-symmetric in the sense of~\cite{GregorMerinoMutze2022}. By Lemma~3.2 there, for
-$n\ge3$ this forces $|R|=2^i<2n$, that is, $i\le\lceil\log_2n\rceil$. The rest is as in (3).
+(4) Suppose $n\ge 3$. When $n$ is not a power of $2$, $\lceil\log_2 n\rceil=\lfloor\log_2 n\rfloor+1$
+and (4) coincides with (2)--(3). Suppose therefore $n=2^m$ with $m\ge 2$ ($n\ge 4$), so
+$\lfloor\log_2 n\rfloor+1=m+1$ and $\lceil\log_2 n\rceil=m$; it suffices to rule out
+$|R|=2^{m+1}=2n$ (compare~\cite[Lemma~3.2]{GregorMerinoMutze2022}). Let $h(x)=P(x)\oplus t$
+generate $R$, and suppose $\operatorname{ord}(h)=2^{m+1}$. By (2), the cycle lengths of $P$ are
+powers of $2$ summing to $n=2^m$; if every cycle of $P$ had length at most $2^{m-1}$, then
+$P^{2^{m-1}}=1$, making $h^{2^{m-1}}$ a translation and forcing $h^{2^m}=1$. Thus $P$ consists of
+a single cycle of length $2^m=n$. Writing $h^{2^m}(x)=x\oplus s$, each coordinate of $s$ equals
+$t_1\oplus\dots\oplus t_n$, the Hamming-weight parity of $t$. Since $\operatorname{ord}(h)=2^{m+1}$,
+$s\ne 0$, so $t$ has odd Hamming weight and $h$ swaps the two bipartition classes of $Q_n$
+(even and odd weight). On the other hand, $h$ rotates $C$ by an odd multiple of
+$N/(2n)=2^{n-m-1}$ steps; since $m\ge 2$ implies $n-m-1=2^m-m-1\ge 1$, this shift is even and
+preserves the bipartition class of every vertex of $C$, a contradiction. Thus $|R|\le 2^m=n$,
+and the divisibility follows as in (3).
 \end{proof}
 
 \begin{remark}
@@ -464,24 +476,64 @@ reproduces the known numbers of orbits $9$, $237675$ and $777739016577752714$, a
 the full distributions found by brute force (the brute force for $n=5$ runs through all
 $906545760$ Hamiltonian cycles). For $n=6$ the involutions give quotients with $32$ vertices;
 the $15$ counts were computed exactly by the two programs above. This yields the row $n=6$ of
-\cref{tab:orbits}. As far as we know, the distribution by stabilizer order is new, but we have
-read only the abstract of~\cite{HaanpaaOstergard2014}, whose classification may contain it.
+\cref{tab:orbits}, reproducing independently the stabilizer distribution published in
+\cite[Table~4 and p.~992]{HaanpaaOstergard2014} (including the cyclic/reflected splits
+$74+494=568$ at order $8$ and $24559+195606=220165$ at order $4$).
 
 The check of the total for $n=6$ uses the counts for the cyclic groups of order $4$ and $8$,
 but not those for the Klein groups; the Klein counts are checked by the brute force for $n=4,5$
 and by the agreement of \eqref{eq:class} modulo $8$ with the known $a(n)$ for $n=4,5,6$.
 
 % ===========================================================================
-\section{Remarks}\label{sec:remarks}
+\section{Remarks and extensions}\label{sec:remarks}
 % ===========================================================================
 
-The residue of $a(7)$ modulo $16\cdot8!$ is $8\,\#O_2$ modulo $16$ plus known terms, so it
-depends on the parity of $\#O_2$. By the Burnside argument of \cref{sec:computations},
-$\#O_2$ would follow from the numbers of Hamiltonian cycles fixed by the fixed-point-free
-involutions of $B_7$. These live in quotients with $64$ vertices, where a heuristic vertex
-order gives frontiers of $25$ to $33$ vertices, against $17$ for the corresponding quotients
-of $Q_6$, which already needed hours and tens of gigabytes; inclusion--exclusion over $2^{64}$
-subsets is out of reach as well. A new idea is needed. Since $|\Stab(C)|$ is always a power of
+\subsection*{Higher dimensions ($Q_8$ and $Q_9$)}
+\Cref{lem:rot} extends verbatim to every cyclic rotation subgroup $H\cong C_{2^r}$ ($r\ge1$,
+$M=N/2^r\ge3$), because the generators of $\Z_{2^r}$ are still the odd residues; similarly,
+for any free dihedral subgroup $D=\langle h,s\rangle\cong D_{2^r}$ ($r\ge2$, $M=N/2^{r+1}\ge2$)
+with central half-turn $z=h^{2^{r-1}}$, cycles on which $h$ acts as a rotation of order $2^r$
+correspond bijectively to walks visiting every $D$-orbit once in $\widetilde{Q}=Q_n/\langle z\rangle$
+from $\{[x]_z:x\adj s(x)\}$ to $\{[y]_z:y\adj (hs)(y)\}$. Combined with the closed-form wreath
+orders $|C_{B_n}(h)|=\prod_{(L,s)}(2L)^{\mu_{L,s}}\mu_{L,s}!$ and
+$|N_{B_n}(\langle h\rangle)|=2^{r-1}|C_{B_n}(h)|$, this eliminates enumeration of $B_n$ and
+yields the top two stabilizer tiers of $Q_8$ (maximum stabilizer order $16$) and $Q_9$
+(maximum stabilizer order $32$):
+\begin{align*}
+  \#O_{16}(Q_8) &= 22\,122\,320, &
+  \#O_8^{C_8}(Q_8) &= 88\,261\,561\,764\,984,\\
+  \#O_{32}(Q_9) &= 36\,777\,920, &
+  \#O_{16}^{C_{16}}(Q_9) &= 4\,114\,368\,379\,228\,704,
+\end{align*}
+where the dihedral counts agree across modulo-$2^{64}$, modulo-$(2^{61}-1)$, and $128$-bit
+Held--Karp computations on $16$-vertex half-quotients, and the cyclic counts agree across
+modulo-$2^{64}$ and modulo-$(2^{61}-1)$ inclusion--exclusion on $32$-vertex quotients.
+
+\subsection*{Exact $2$-adic valuation of $a(7)$ and $64$-vertex involution quotients}
+Notice that in the proof of \cref{thm:main},
+\[
+  \#O_{16}+2\,\#O_8+4\,\#O_4 = 22\,096\,806\,684\,912 = 16\cdot 1\,381\,050\,417\,807 \equiv 0 \pmod{16},
+\]
+so $a(7)/8! \equiv 8\,\#O_2 \pmod{16}$. Thus $\#O_2$ odd implies $v_2(a(7))=10$ exactly, whereas
+$\#O_2$ even implies $v_2(a(7))\ge 11$ ($|B_7|=645\,120\mid a(7)$). Among the $16$ free involution
+conjugacy classes of $B_7$, bipartition parity and reflection adjacency eliminate $6$ classes,
+leaving $10$ active $64$-vertex quotient jobs ($6$ half-turn cycle jobs and $4$ reflection path
+jobs); $9$ of the $10$ admit palindromic BFS layerings of maximum width $20$ (and one has width
+$24$), requiring counts modulo $2^8$ to $2^{11}$. While Cut-and-Count frontier dynamic programming
+reduces parity ($\bmod\,2$) to $2$ bits per frontier slot (and the single-cycle perfect-matching
+gluing matrix $H_s$ collapses from rank $(2s-1)!!$ over $\Q$ to rank $2^{s-1}$ over $\F_2$), its
+Smith Normal Form attains $2$-adic valuation $(s-1)+v_2((s-1)!)$ for $1\le s\le 5$, so raw
+modulo-$2^{11}$ quotient evaluation does not enjoy the same rank collapse without first factoring
+out quotient automorphisms.
+
+\subsection*{Magnitude of $a(7)$ and Hamming-layer obstruction}
+Extending the $S_n$-canonical Hamming-weight level representation of~\cite[Section~2]{HaanpaaOstergard2014}
+to $Q_7$ yields $1$ canonical structure on $V_1$ and $83\,267$ canonical structures on $V_2$
+($|V_2|=21$, total multiplicity $549\,262\,770$), before encountering a storage barrier on $V_3$
+($|V_3|=35$, Burnside upper bound $\approx 1.53\times 10^{19}$ structures). An unbiased
+Warnsdorff sequential importance sampler ($5\times 10^6$ trials, calibrated within $0.9$ standard
+errors of exact $a(3),\dots,a(6)$) estimates
+$a(7) \approx (1.652 \pm 0.026) \times 10^{53}$ ($\log_{10} a(7) \approx 53.218 \pm 0.007$). Since $|\Stab(C)|$ is always a power of
 $2$, the orbit decomposition $a(n)=\sum_O|B_n|/|\Stab(C_O)|$ gives, modulo odd primes, only
 the divisibility of $a(n)$ by the odd part of $n!$.
 
@@ -518,9 +570,10 @@ with a persistent identifier exists yet.
 \section*{Declaration on the use of artificial intelligence}
 
 This work is part of a line of research that the author has pursued for about fifteen years.
-An AI system (Claude, Anthropic; model identifier claude-opus-5-5) was used as a tool for the
+AI systems (Claude, Anthropic, model identifier claude-opus-5-5; and Gemini, Google DeepMind,
+model identifier not available) were used as tools for the
 Lean formalization, the programs and computations, the literature search, and drafting the
-proofs and this manuscript; among its suggestions was the use of the symmetry group of the cube
+proofs and this manuscript; among their suggestions was the use of the symmetry group of the cube
 to obtain residues of $a(7)$. These contributions are recorded in detail in the repository. At
 the time of this draft the proofs had not yet been checked by the author. AI systems are not
 authors of this work.

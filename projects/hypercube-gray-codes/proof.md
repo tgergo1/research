@@ -42,15 +42,30 @@ Hamiltonian cycles of |B_n| / |Stab(C_O)| for any C_O ∈ O. Each |Stab(C_O)| is
 term is divisible by 2^n n! / 2^(⌊log₂ n⌋ + 2). For n = 7: 2^7 · 7! / 2^4 = 8 · 5040 = 40320
 = 8!. ∎
 
-*Part 4 (using a quoted lemma).* Let n ≥ 3 and let R be the group of rotations in Stab(C)
-(part 2); restricted to C it is the subgroup of order k of the cyclic group of rotations of
-C, so it contains the rotation by N/k positions (a given generator of R may act as the
-rotation by jN/k positions with j odd), and C is k-symmetric in the sense of [`GregorMerinoMutze2022`]. By their Lemma 3.2
-(quoted, `background.md`, item 4), k = 2^i < 2n, that is, i < 1 + log₂ n, which for an integer
-i means i ≤ ⌈log₂ n⌉. So |Stab(C)| ≤ 2|R| ≤ 2^(⌈log₂ n⌉ + 1), and, as in part 3, every term
-|B_n|/|Stab(C_O)| is divisible by 2^n n!/2^(⌈log₂ n⌉ + 1) = 2^(n − ⌈log₂ n⌉ − 1) n!. For n = 2,
-B_2 has order 8 and fixes the unique Hamiltonian cycle (the whole of Q_2), so the bound of
-part 4 does not hold there. ∎
+*Part 4 (self-contained proof; bound first proved by [`GregorMerinoMutze2022`], Lemma 3.2).* Let
+n ≥ 3 and let R be the group of rotations in Stab(C), of order |R| = 2^k (part 2). By part 2,
+k ≤ ⌊log₂ n⌋ + 1. If n is not a power of 2, then ⌊log₂ n⌋ + 1 = ⌈log₂ n⌉ and there is nothing
+more to prove. Suppose therefore that n = 2^m with m ≥ 2 (since n ≥ 3), so ⌊log₂ n⌋ + 1 = m + 1
+and ⌈log₂ n⌉ = m; we must rule out k = m + 1, that is, |R| = 2^(m+1) = 2n.
+
+Assume for a contradiction that R contains a generator g(x) = P(x) ⊕ t of order 2^(m+1) = 2n.
+Every cycle of the coordinate permutation P has a 2-power length l_i ≤ n = 2^m. If every cycle of
+P had length at most 2^(m−1), then P^(2^(m−1)) = 1, so g^(2^(m−1)) would be a pure translation
+and g^(2^m) = 1, contradicting ord(g) = 2^(m+1). Since Σ l_i = n = 2^m, P must consist of a single
+cycle of length n = 2^m. Because P permutes all n coordinates transitively in one cycle, every
+coordinate of g^n(x) equals the corresponding coordinate of x plus Σ_(j=1)^n t_j (modulo 2). If
+t had even Hamming weight, g^n would be the identity, again contradicting ord(g) = 2^(m+1); hence
+t has odd Hamming weight, so g reverses the Hamming-weight parity of every vertex of Q_n.
+
+On the other hand, g acts on C = (c_0, …, c_(N−1)) as a rotation by jN/(2n) = j · 2^(n − m − 1)
+positions for some odd integer j. Because m ≥ 2, n = 2^m ≥ m + 2 > m + 1, so 2^(n − m − 1) is an
+even integer. Along any Hamiltonian cycle of the bipartite graph Q_n, consecutive vertices have
+opposite Hamming-weight parity, so c_i and c_(i + s) have the same Hamming-weight parity whenever
+s is even. Thus c_0 and g(c_0) = c_(j · 2^(n − m − 1)) have the same Hamming-weight parity,
+contradicting that g reverses Hamming-weight parity. Therefore k ≤ ⌈log₂ n⌉, |Stab(C)| ≤ 2|R| ≤
+2^(⌈log₂ n⌉ + 1), and as in part 3 every orbit size |B_n|/|Stab(C_O)| is divisible by
+2^n n! / 2^(⌈log₂ n⌉ + 1) = 2^(n − ⌈log₂ n⌉ − 1) n!. For n = 2 (m = 1), n − m − 1 = 0 so N/(2n) = 1
+is odd, and indeed B_2 of order 8 fixes the unique 4-cycle Q_2. ∎
 
 <a id="proof-of-r3"></a>
 ## Proof of Corollary R3
@@ -330,3 +345,175 @@ powers, since they have the same signed cycle type, so a class of cyclic subgrou
 stabilizers of order 4, 8 and 16, the same sum also gives the number of orbits with
 stabilizer of order 2, since Σ_(g ≠ 1) Fix(g) = |B_n| Σ_O (|Stab(O)| − 1)/|Stab(O)|.
 `burnside.py` evaluates this.
+
+<a id="proof-of-r7"></a>
+## Proof of Theorem R7: general quotient correspondences, wreath-product normalizers, and Möbius recurrences
+
+Throughout, let n ≥ 3 and N = 2^n.
+
+*1. Free vertex action of stabilizers.* Let C be a Hamiltonian cycle of Q_n and H ≤ Stab(C). By
+Theorem R1, part 1, H is a 2-group. Suppose h ∈ H \ {1} fixed a vertex x ∈ V(Q_n). Since ord(h) =
+2^a with a ≥ 1, the element g = h^(2^(a−1)) ∈ H has order 2 and also fixes x, contradicting
+Lemma Q0. Hence every subgroup H ≤ Stab(C) acts freely on V(Q_n).
+
+*2. Arbitrary cyclic rotation subgroups (Lemma Q1′).* Let H = ⟨h⟩ ≤ B_n be cyclic of order m = 2^r
+(r ≥ 1) acting freely on V(Q_n), with M = N/m = 2^(n−r) ≥ 3. The proof of Lemma Q1 uses about m
+only that N/m ≥ 2, M ≥ 3, and that the generators of Z_m are the odd residues (since m = 2^r is a
+power of 2, u ∈ Z_(2^r) generates Z_(2^r) if and only if gcd(u, 2^r) = 1, that is, u ≡ 1 (mod 2)).
+Hence C ↦ {H-orbits of edges of C} is a bijection from the Hamiltonian cycles C of Q_n with
+H ≤ Stab(C) on which h acts as a rotation, onto the Hamiltonian cycles of Q_n/H whose Z_(2^r)-
+holonomy is odd. Because parity in Z_(2^r) is detected by the single character χ(e) = (−1)^(λ(e)),
+the identity F(C_(2^r); H) = (W_1 − W_χ)/4 holds unchanged for every r ≥ 1 with M ≥ 3. Moreover, by
+Theorem R1, part 4, if H ≤ Stab(C) then r ≤ ⌈log₂ n⌉ ≤ n − 1 (as n ≥ 3), so N/m = 2^(n−r) is always
+even; the bipartition argument of `zero-counts` therefore implies F(C_(2^r); H) = 0 whenever the
+translation part t of h has odd Hamming weight.
+
+*3. Arbitrary dihedral subgroups (Lemma Q3′).* Let r ≥ 2 and let h, s ∈ B_n satisfy ord(h) = 2^r,
+s² = 1, shs = h^(−1), such that D = ⟨h, s⟩ has order 2^(r+1), all involutions of D (namely
+z = h^(2^(r−1)) and sh^j for 0 ≤ j < 2^r) have no fixed vertex in V(Q_n), and M = N/2^(r+1) ≥ 2.
+First, every non-identity element of D has an involution power, so D acts freely on V(Q_n). Next,
+let C be an unoriented Hamiltonian cycle of Q_n such that D ≤ Stab(C) with h acting as a rotation
+of order 2^r by ±2M positions (2M = N/2^r). Because r ≥ 2, 2M ≢ −2M (mod N), so a unique
+orientation C = (c_0, …, c_(N−1)) satisfies h(c_i) = c_(i + 2M). In that orientation, s reverses
+exactly two opposite edges of C, exchanged by the central half-turn z = h^(2^(r−1)) (which shifts
+indices by N/2). Choosing {c_0, c_1} to be either of those two edges with s(c_0) = c_1 gives
+s(c_i) = c_(1−i) for all i, and therefore (hs)(c_M) = h(c_(1−M)) = c_(M+1). Thus (v_1, …, v_M) =
+(c_1, …, c_M) is a walk in Q_n visiting each of the M D-orbits once, with v_1 ~ s(v_1) and
+v_M ~ (hs)(v_M); the two choices of s-reversed edge give two such walks (v_1, …, v_M) and
+(zv_1, …, zv_M).
+
+Conversely, for any walk (v_1, …, v_M) in Q_n visiting each D-orbit once with v_1 ~ s(v_1) and
+v_M ~ (hs)(v_M), concatenating the 2^r blocks
+
+    h^j(v_1), …, h^j(v_M), (h^(j+1) s)(v_M), …, (h^(j+1) s)(v_1)    (0 ≤ j < 2^r)
+
+produces a closed walk of length 2^r · 2M = N: consecutive entries within each half-block are
+adjacent because h^j, h^(j+1) s ∈ B_n; the middle step joins h^j(v_M) to h^j((hs)(v_M)), adjacent
+since v_M ~ (hs)(v_M); the step from block j to block j + 1 joins h^(j+1)(s(v_1)) to h^(j+1)(v_1),
+adjacent since s(v_1) ~ v_1; and the N vertices are the disjoint D-orbits D · v_i (1 ≤ i ≤ M),
+hence distinct. On the resulting cycle C, h shifts by +2M and s maps position i to 1 − i. Passing
+to the central half-turn quotient Q̃ = Q_n/⟨z⟩ (whose vertices have size 2, since z is central in D:
+szs = sh^(2^(r−1))s = h^(−2^(r−1)) = z) identifies each pair (v_1, …, v_M) and (zv_1, …, zv_M) into
+a single walk of the multigraph Q̃ from {[x]_z : x ~ s(x)} to {[y]_z : y ~ (hs)(y)} visiting each
+D-orbit once. Note that x ~ s(x) forces dist(x, s(x)) = 1, so s (and likewise hs) must have
+signed cycle type with exactly one `(1−)` cycle (and zero `(L−)` cycles for L ≥ 2).
+
+*4. Wreath-product centralizers and normalizers.* Identify B_n ≅ Z_2 ≀ S_n. Every element h ∈ B_n
+decomposes the coordinate set {1, …, n} into disjoint signed cycles of types (L, s) ∈ Z_+ × {0, 1},
+with multiplicity μ_(L,s). Two elements are conjugate in B_n if and only if they have the same
+multiset of signed cycle types. Any b ∈ C_(B_n)(h) must map each cycle of type (L, s) of h to a
+cycle of the same type (L, s). On a single positive cycle (L, 0), the centralizer in B_L consists
+of the L powers of the cycle permutation together with the L compositions with the all-ones bit
+flip on that cycle, of order 2L; on a single negative cycle (L, 1), h restricted to the block has
+order 2L and generates its own centralizer in B_L, again of order 2L. Across μ_(L,s) blocks of
+type (L, s), C_(B_n)(h) acts as the wreath product of that block centralizer with S_(μ_(L,s)),
+giving
+
+    |C_(B_n)(h)| = Π_(L,s) (2L)^(μ_(L,s)) · (μ_(L,s))!.
+
+If ord(h) = 2^r (r ≥ 1), every odd power h^u (u ∈ (Z/2^r Z)^×, 2^(r−1) choices) has the same
+signed cycle type as h (raising a cycle (L, s) with L = 2^a to an odd power u preserves both its
+length L and its sign s·u mod 2 = s), so h is conjugate in B_n to all 2^(r−1) generators of ⟨h⟩.
+The conjugation homomorphism N_(B_n)(⟨h⟩) → Aut(⟨h⟩) ≅ (Z/2^r Z)^× is therefore surjective with
+kernel C_(B_n)(h), yielding |N_(B_n)(⟨h⟩)| = 2^(r−1) |C_(B_n)(h)|.
+
+*5. Recursive Möbius formulas.* Let r ≥ 2. Define
+
+    Σ_(C_(2^r))(n) = Σ_([H] ≅ C_(2^r)) 2^r F(C_(2^r); H) / |N_(B_n)(H)|,
+    Σ_(D_(2^r))(n) = Σ_([h] : ord(h) = 2^r) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W_Q̃(h, s),
+
+where β_(−1) h β_(−1)^(−1) = h^(−1) and W_Q̃(h, s) is the walk count of part 3 in Q̃ = Q_n/⟨z⟩.
+Fix an orbit O of B_n on Hamiltonian cycles with stabilizer L.
+- In Σ_(C_(2^r))(n): if L is cyclic C_(2^t) (t ≥ r, |L| = 2^t) or dihedral D_(2^t) (t ≥ r,
+  |L| = 2^(t+1)), L contains a unique cyclic rotation subgroup of order 2^r, so O is counted with
+  weight 2^r / |L| (namely 2^(r−t) for C_(2^t) and 2^(r−t−1) for D_(2^t)), and 0 otherwise.
+  Comparing the coefficients at r and r + 1 gives
+
+      Σ_(C_(2^r))(n) − (1/2) Σ_(C_(2^(r+1)))(n) = O_(2^r)^(C_(2^r))(n) + (1/2) O_(2^(r+1))^(D_(2^r))(n).
+
+- In Σ_(D_(2^r))(n): if L is cyclic or |L| ≤ 2^r, no reflection or rotation of order 2^r exists in
+  L, so weight is 0. If L ≅ D_(2^t) with t ≥ r (|L| = 2^(t+1)), then for each C ∈ O there are
+  exactly 2 elements h̃ ∈ L shifting C by ±2M (one for each orientation of C) and 2^t reflections
+  s̃ ∈ L, hence 2 · 2^t = |L| pairs (h̃, s̃) in L. Across all |B_n|/|L| cycles C ∈ O, there are
+  (|B_n|/|L|) · |L| = |B_n| triples (C, h̃, s̃). All elements h̃ fall into one conjugacy class [h]
+  of size |B_n|/|C_(B_n)(h)|, so a fixed representative h participates in |C_(B_n)(h)| pairs
+  (C, s), contributing |C_(B_n)(h)| / |C_(B_n)(h)| = 1 to Σ_(D_(2^r))(n). Thus
+
+      Σ_(D_(2^r))(n) = Σ_(t ≥ r) O_(2^(t+1))^(D_(2^t))(n),
+
+  and subtracting at r + 1 gives O_(2^(r+1))^(D_(2^r))(n) = Σ_(D_(2^r))(n) − Σ_(D_(2^(r+1)))(n). ∎
+
+<a id="proof-of-r9"></a>
+## Proof of Theorem R9: valuation bifurcation of a(7), Q_7 involution reductions, and modular Cut-and-Count compression
+
+*1. Exact modulo-16 bifurcation of a(7)/8!.* By Theorem R1, |Stab(C)| = 2^s with 0 ≤ s ≤ 4 for
+every Hamiltonian cycle C of Q_7, and |B_7| = 2^7 · 7! = 16 · 8!. Grouping orbits by stabilizer
+order gives
+
+    a(7) / 8! = O_16(7) + 2 O_8(7) + 4 O_4(7) + 8 O_2(7) + 16 O_1(7).
+
+Substituting the values O_16(7) = 1326 (R2), O_8(7) = 4166525 (R2), and O_4(7) = 5524199587634 (R4)
+yields
+
+    O_16(7) + 2 O_8(7) + 4 O_4(7) = 1326 + 8333050 + 22096798350536
+                                  = 22096806684912 = 16 · 1381050417807 ≡ 0 (mod 16).
+
+Hence a(7)/8! ≡ 8 O_2(7) (mod 16). Since v_2(8!) = 7:
+- if O_2(7) is odd, then a(7)/8! ≡ 8 (mod 16), so v_2(a(7)) = 7 + 3 = 10 (exact valuation);
+- if O_2(7) is even, then 16 · 8! = |B_7| = 645120 divides a(7), so v_2(a(7)) ≥ 11, and
+  a(7)/|B_7| ≡ 1381050417807 + O_2(7)/2 + O_1(7) (mod 2).
+
+*2. Classification and structural reductions of the Q_7 involution classes.* An involution g ∈ B_n
+has signed cycles only of types `1+`, `1−`, and `2+` (since `(2−)` has order 4); write f, k, c for
+their multiplicities, with f + k + 2c = n. By Lemma Q0, g fixes a vertex of Q_n if and only if
+k = 0; for n = 7 there are 16 classes with k ≥ 1.
+- *Half-turn (`C`) jobs:* By `zero-counts` (m = 2, n ≥ 3), F_half(g) = 0 unless k is even. For
+  n = 7, k ∈ {2, 4, 6} leaves 6 classes: `(5,2,0)`, `(3,4,0)`, `(1,6,0)`, `(3,2,1)`, `(1,4,1)`,
+  `(1,2,2)`.
+- *Reflection (`P`) jobs:* By Lemma Q2, F_refl(g) = 0 unless x ~ g(x) for some x ∈ V(Q_n). On each
+  `1−` coordinate x and g(x) differ, so dist(x, g(x)) ≥ k; hence k = 1 is necessary (and
+  sufficient, taking equal bits on each `2+` pair). For n = 7, f + 2c = 6 leaves 4 classes:
+  `(6,1,0)`, `(4,1,1)`, `(2,1,2)`, `(0,1,3)`. The remaining 6 free involution classes (`k ∈ {3,5,7}`,
+  including the antipodal map `(0,7,0)`) have F_half(g) = F_refl(g) = 0.
+
+For `(n−2, 2, 0)` (type `(1+)^(n−2)(1−)^2`, n ≥ 3), taking orbit representatives with last bit 0
+identifies V(Q_n/⟨g⟩) with V(Q_(n−1)); every edge along coordinate n − 1 is doubled into one even-
+holonomy and one odd-holonomy edge, while all other edges of Q_(n−1) are single with even holonomy.
+Any Hamiltonian cycle of Q_n/⟨g⟩ (M = 2^(n−1) ≥ 4, excluding 2-cycles) projects to a unique
+Hamiltonian cycle D of Q_(n−1) crossing the coordinate-(n−1) cut an even number m(D) ≥ 2 times, and
+of the 2^(m(D)) choices of parallel edges along D, half (2^(m(D)−1)) have odd total holonomy. Thus
+
+    F_half((1+)^(n−2)(1−)^2) = Σ_(D ∈ H(Q_(n−1))) 2^(m(D) − 1),
+
+and every cycle with m(D) ≥ 12 contributes a multiple of 2^11. For `(n−1, 1, 0)` (type
+`(1+)^(n−1)(1−)`), V(Q_n/⟨g⟩) = V(Q_(n−1)) is the simple (n−1)-cube with A = V(Q_(n−1)), so the `P`
+count equals the number of directed Hamiltonian paths of Q_(n−1) (OEIS A091299(n−1)); for n = 7,
+fixing the initial 2-edge path (0, 1, 3) under B_6 gives A091299(6) = 64 · 6 · 5 · h_(0→1→3)(Q_6) =
+2^7 · 15 · h_(0→1→3)(Q_6), so F_refl = 2^6 · 15 · h_(0→1→3)(Q_6).
+
+*3. 2-bit Cut-and-Count parity reduction and F_2 rank of H_s.* Let G = (V, E) be a multigraph on
+M ≥ 3 vertices with root r_0 ∈ V and edge parities λ(e) ∈ {0, 1}. For any 2-factor F ⊆ E with c(F)
+connected components, a cut (V_0, V_1) of V with r_0 ∈ V_0 is consistent with F (no edge of F joins
+V_0 to V_1) if and only if every component of F lies wholly in V_0 or wholly in V_1. Since the
+component of r_0 must lie in V_0 and each of the remaining c(F) − 1 components has 2 choices, there
+are 2^(c(F)−1) consistent cuts for F: 1 if c(F) = 1 (F is a Hamiltonian cycle) and an even number
+if c(F) ≥ 2. Summing (−1)^0 = 1 modulo 2 over pairs (F, (V_0, V_1)) with odd total holonomy
+Σ_(e ∈ F) λ(e) ≡ 1 (mod 2) therefore yields the exact parity of odd-holonomy Hamiltonian cycles.
+
+In dynamic programming over an edge elimination order, an active frontier vertex v needs only 4
+states (2 bits): `0` (degree 0 so far), `1` (degree 1 in V_0), `2` (degree 1 in V_1), and `3`
+(degree 2, saturated). Indeed, every vertex must leave the frontier in state `3`, so it takes two
+incident edges; choosing v's cut side at the moment of its first chosen edge (forced to V_0 if
+v = r_0, forced to match its partner if the partner already has degree 1, and branching over V_0,
+V_1 if both endpoints have degree 0) and discarding the cut side upon reaching degree 2 (since no
+further incident edge can be chosen) is in bijection with consistent pairs (F, (V_0, V_1)).
+
+Finally, for the (2s−1)!! × (2s−1)!! matching-gluing matrix H_s(M_1, M_2) = 1_[c(M_1 ∪ M_2) = 1] on
+S′ = {0, …, 2s−1} (r_0 = 0), applying the same identity modulo 2 expresses H_s mod 2 as
+
+    H_s(M_1, M_2) ≡ Σ_(U ⊆ S′ \ {0}) I(M_1 respects U) · I(M_2 respects U)   (mod 2).
+
+Furthermore, by Bodlaender–Cygan–Kratsch–Nederlof (J. ACM 62 (2015), Theorem 3.7; quoted for the
+general bound and verified directly for 1 ≤ s ≤ 5 in `snf_gluing.py`), the row space of the
+matching-cut incidence matrix I(M respects U) over F_2 has dimension at most 2^(s−1); `snf_gluing.py`
+shows that rank_(F_2)(H_s) = 2^(s−1) and rank_Q(H_s) = (2s−1)!! for 1 ≤ s ≤ 5. ∎

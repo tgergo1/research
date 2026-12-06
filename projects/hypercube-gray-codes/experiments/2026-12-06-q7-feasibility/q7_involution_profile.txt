@@ -1,0 +1,38 @@
+=== Modulo-16 Valuation Bifurcation of a(7) ===
+O_16(7) = 1326
+O_8(7)  = 4166525
+O_4(7)  = 5524199587634
+O_16(7) + 2*O_8(7) + 4*O_4(7) = 22096806684912 = 16 * 1381050417807 + 0
+=> a(7) / 8! === 8 * O_2(7) (mod 16):
+   * O_2(7) odd  <=> v_2(a(7)) = 10  (a(7)/8! === 8 mod 16)
+   * O_2(7) even <=> v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7))
+
+=== All 16 Free Involution Conjugacy Classes of B_7 ===
+  1+1+1+1+1+1+1-   (1+:6, 1-:1, 2+:0) | |Cl|=    7 | |C_B7(g)|= 92160 (v_2=11) | P (reflection)
+  1+1+1+1+1+1-1-   (1+:5, 1-:2, 2+:0) | |Cl|=   21 | |C_B7(g)|= 30720 (v_2=11) | C (half-turn)
+  1+1+1+1+1-1-1-   (1+:4, 1-:3, 2+:0) | |Cl|=   35 | |C_B7(g)|= 18432 (v_2=11) | INACTIVE (F_half=0 by parity, F_refl=0 since 2^(7-2p-k)!=2)
+  1+1+1+1+1-2+     (1+:4, 1-:1, 2+:1) | |Cl|=  210 | |C_B7(g)|=  3072 (v_2=10) | P (reflection)
+  1+1+1+1-1-1-1-   (1+:3, 1-:4, 2+:0) | |Cl|=   35 | |C_B7(g)|= 18432 (v_2=11) | C (half-turn)
+  1+1+1+1-1-2+     (1+:3, 1-:2, 2+:1) | |Cl|=  420 | |C_B7(g)|=  1536 (v_2= 9) | C (half-turn)
+  1+1+1-1-1-1-1-   (1+:2, 1-:5, 2+:0) | |Cl|=   21 | |C_B7(g)|= 30720 (v_2=11) | INACTIVE (F_half=0 by parity, F_refl=0 since 2^(7-2p-k)!=2)
+  1+1+1-1-1-2+     (1+:2, 1-:3, 2+:1) | |Cl|=  420 | |C_B7(g)|=  1536 (v_2= 9) | INACTIVE (F_half=0 by parity, F_refl=0 since 2^(7-2p-k)!=2)
+  1+1+1-2+2+       (1+:2, 1-:1, 2+:2) | |Cl|= 1260 | |C_B7(g)|=   512 (v_2= 9) | P (reflection)
+  1+1-1-1-1-1-1-   (1+:1, 1-:6, 2+:0) | |Cl|=    7 | |C_B7(g)|= 92160 (v_2=11) | C (half-turn)
+  1+1-1-1-1-2+     (1+:1, 1-:4, 2+:1) | |Cl|=  210 | |C_B7(g)|=  3072 (v_2=10) | C (half-turn)
+  1+1-1-2+2+       (1+:1, 1-:2, 2+:2) | |Cl|= 1260 | |C_B7(g)|=   512 (v_2= 9) | C (half-turn)
+  1-1-1-1-1-1-1-   (1+:0, 1-:7, 2+:0) | |Cl|=    1 | |C_B7(g)|=645120 (v_2=11) | INACTIVE (F_half=0 by parity, F_refl=0 since 2^(7-2p-k)!=2)
+  1-1-1-1-1-2+     (1+:0, 1-:5, 2+:1) | |Cl|=   42 | |C_B7(g)|= 15360 (v_2=10) | INACTIVE (F_half=0 by parity, F_refl=0 since 2^(7-2p-k)!=2)
+  1-1-1-2+2+       (1+:0, 1-:3, 2+:2) | |Cl|=  420 | |C_B7(g)|=  1536 (v_2= 9) | INACTIVE (F_half=0 by parity, F_refl=0 since 2^(7-2p-k)!=2)
+  1-2+2+2+         (1+:0, 1-:1, 2+:3) | |Cl|=  840 | |C_B7(g)|=   768 (v_2= 8) | P (reflection)
+
+=== Active M=64 Quotient Jobs for Q_7 Involutions ===
+  P 1+1+1+1+1+1+1-   | |Cl|=   7 | |C|= 92160 -> need F mod 2^11 | edges=192 (mult>1: 0) |A|=64 | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  C 1+1+1+1+1+1-1-   | |Cl|=  21 | |C|= 30720 -> need F mod 2^11 | edges=192 (mult>1:32)        | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  P 1+1+1+1+1-2+     | |Cl|= 210 | |C|=  3072 -> need F mod 2^10 | edges=208 (mult>1: 0) |A|=32 | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  C 1+1+1+1-1-1-1-   | |Cl|=  35 | |C|= 18432 -> need F mod 2^11 | edges=224 (mult>1: 0)        | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  C 1+1+1+1-1-2+     | |Cl|= 420 | |C|=  1536 -> need F mod 2^9  | edges=208 (mult>1:16)        | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  P 1+1+1-2+2+       | |Cl|=1260 | |C|=   512 -> need F mod 2^9  | edges=216 (mult>1: 0) |A|=16 | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  C 1+1-1-1-1-1-1-   | |Cl|=   7 | |C|= 92160 -> need F mod 2^11 | edges=224 (mult>1: 0)        | max_layer_width=24 [2, 12, 24, 20, 6]
+  C 1+1-1-1-1-2+     | |Cl|= 210 | |C|=  3072 -> need F mod 2^10 | edges=224 (mult>1: 0)        | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  C 1+1-1-2+2+       | |Cl|=1260 | |C|=   512 -> need F mod 2^9  | edges=216 (mult>1: 8)        | max_layer_width=20 [2, 10, 20, 20, 10, 2]
+  P 1-2+2+2+         | |Cl|= 840 | |C|=   768 -> need F mod 2^8  | edges=220 (mult>1: 0) |A|= 8 | max_layer_width=20 [2, 10, 20, 20, 10, 2]

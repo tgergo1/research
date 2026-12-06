@@ -191,3 +191,77 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
 - **Next steps:** The full text of Haanpää and Östergård; the researcher's check of the
   proofs and of the Lean statement correspondence.
+
+## 2026-12-06 — Full-text audit of Haanpää and Östergård (2014) and five-stage research roadmap
+
+- **Goal:** Audit the full text of Haanpää and Östergård (*Math. Comp.* **83** (2014), 979–995,
+  provided by the researcher) against R1–R6, and execute the five-stage research roadmap:
+  (1) generalize the mathematical quotient/Möbius framework to arbitrary dimensions $n \ge 3$,
+  (2) compute high-order symmetry classes of $Q_8$ and $Q_9$, (3) develop a specialized modular
+  counting algorithm and analyze $2$-adic matching-gluing rank compression, (4) analyze the exact
+  $2$-adic valuation of $a(7)$ via the remaining involution classes of $B_7$, and (5) evaluate
+  exact enumeration of $a(7)$ alongside an unbiased calibrated SIS estimate.
+- **Work done:**
+  1. *Literature audit:* Read all 17 pages of Haanpää and Östergård (2014). Confirmed digit-for-digit
+     agreement of all $n = 6$ numbers in R2, R4, and R6 (including the cyclic/reflected splits
+     `74/494` at order 8 and `24559/195606` at order 4) with their Table 4 (p. 991) and Eq. (8)
+     (p. 992), and of R1 parts 1–2 with their Section 3.2 (Lemmas 1 and 5, Corollaries 1 and 3).
+     Updated `background.md`, `references.bib`, `results.md`, and `metadata.yaml` accordingly.
+  2. *Generalized framework (Theorem R7 and R1 part 4):* Wrote a self-contained elementary
+     bipartition proof of R1 part 4 (excluding rotation order $2n$ when $n = 2^m \ge 4$ because
+     elements of order $2^{m+1}$ in $B_{2^m}$ are negative $n$-cycles of odd translation weight while
+     $N/(2n)$ is even), and proved Theorem R7 (`proof.md#proof-of-r7`): free vertex action for
+     $n \ge 3$, arbitrary cyclic rotation bijection Lemma Q1′, arbitrary dihedral central half-turn
+     quotient bijection Lemma Q3′, closed-form wreath-product centralizers and normalizers, and
+     coupled recursive Möbius formulas.
+  3. *High-order symmetry classes of $Q_8$ and $Q_9$ (Computation R8):* Implemented `prep_gen.py`
+     (verified against brute-force $B_n$ enumeration for $n = 4, 5, 6$), 18-thread SIMD dihedral
+     half-quotient inclusion–exclusion `dih_ie.c` (`mod 2^64` and `mod (2^61-1)`), independent
+     128-bit Held–Karp DP `dih_hk.c`, and 18-thread bipartite-accelerated cyclic inclusion–exclusion
+     `count_cyc_mt.c` (`mod 2^64` and `mod (2^61-1)`) in `experiments/2026-12-06-general-quotients/`.
+  4. *Modular counting & $2$-adic valuation of $a(7)$ (Theorem R9, Computation R10):* Proved the
+     modulo-16 bifurcation $a(7)/8! \equiv 8 O_2(7) \pmod{16}$, reduced the 16 free involution
+     classes of $B_7$ to 10 active 64-vertex quotient jobs (9 of palindromic BFS layer width 20, 1 of
+     width 24), proved the doubled-cut and `OEIS A091299(6)` reductions, proved and implemented the
+     2-bit-per-slot Cut-and-Count parity solver (`cc_mod2.cpp`), and computed the exact $2$-adic
+     Smith Normal Form rank spectrum of $H_s$ and $B_s$ for $1 \le s \le 5$ (`snf_gluing.py`).
+  5. *Feasibility and statistical study of $a(7)$ (Computation R10, `attempts/`):* Implemented
+     18-thread $S_n$-canonical Hamming-weight level census `level_census.cpp` (with exhaustive
+     $S_n$-orbit distinctness verification for $n = 4, 5, 6, 7$), recorded the Level-3 storage
+     barrier ($>10^{17}$ canonical states) in `attempts/2026-12-06-q7-hamming-layer-explosion.md`,
+     and implemented unbiased Warnsdorff Sequential Importance Sampling `sis_q7.c` with
+     `xoshiro256**` $2^{128}$-jumped thread streams.
+- **Results:**
+  - *Novelty updates:* `R6` lowered from `NO_PRIOR_RESULT_FOUND` to `KNOWN` (published in Haanpää and
+    Östergård 2014, Table 4 and p. 992); `R1`, `R2`, `R4` updated to `PARTIALLY_KNOWN` (their $n = 6$
+    values and R1 parts 1–2 are in Haanpää and Östergård 2014; all $n \ge 7$ results remain new).
+  - *Proved (written proofs in `proof.md`, not yet reviewed by the researcher):* Self-contained proof
+    of R1 part 4; Theorem R7; Theorem R9.
+  - *Computational (R8):* $O_{16}(8) = O_{16}^{D_8}(8) = 22{,}122{,}320$ (triple-verified);
+    $O_8^{C_8}(8) = 88{,}261{,}561{,}764{,}984$ (CRT-verified); $O_{32}(9) = O_{32}^{D_{16}}(9) = 36{,}777{,}920$
+    (triple-verified); $O_{16}^{C_{16}}(9) = 4{,}114{,}368{,}379{,}228{,}704$ (CRT-verified).
+  - *Computational & statistical (R10):* $\mathrm{rank}_{\mathbb{F}_2}(H_s) = \mathrm{rank}_{\mathbb{F}_2}(B_s) = 2^{s-1}$
+    and $\mathrm{rank}_{\mathbb{Q}}(B_s) = \binom{2s-2}{s-1}$ ($1 \le s \le 5$); exact $Q_7$ Level-2
+    census = `83,267` $S_7$-canonical structures (multiplicity `549,262,770`); calibrated SIS estimate
+    $a(7) \approx (1.652 \pm 0.026) \times 10^{53}$ ($\log_{10} a(7) \approx 53.218 \pm 0.007$,
+    calibrated within $+0.08\sigma$ of exact $a(6)$).
+- **Problems and failed approaches:**
+  - Direct Hamming-weight DP on $Q_7$ hits a combinatorially proved Level-3 memory obstruction
+    ($\approx 1.53 \times 10^{19}$ Burnside upper bound; recorded in
+    `attempts/2026-12-06-q7-hamming-layer-explosion.md`).
+  - An initial `splitmix64` thread-seeding stride (`base_seed + (t+1)*GAMMA`) in `sis_q7.c` collided
+    with `splitmix64`'s internal Weyl increment `GAMMA`, overlapping thread streams and causing an
+    apparent $5\sigma$ discrepancy on $Q_4$ (`1334.7` vs `1344`); exact tree-expectation verification
+    on $Q_4$ confirmed $\mathbb{E}[W] = 1344.0$ and replacing the RNG with $2^{128}$-jumped
+    `xoshiro256**` eliminated the overlap ($< 0.9\sigma$ across $Q_3..Q_6$).
+  - Lean toolchain `v4.36.0` could not be downloaded in the offline sandbox (`releases.lean-lang.org`
+    unreachable) and TeX (`latexmk`/`pdflatex`) is not installed locally, so R7/R9 are left at
+    `formalization.state: NOT_STARTED` and `main.pdf` was not rebuilt locally.
+- **Statement changes:** R1 part 4 no longer depends on quoting Lemma 3.2 of Gregor, Merino and Mütze
+   as an unproved assumption (its statement is unchanged). Novelty classifications of R1, R2, R4, R6
+  updated as above. Added R7, R8, R9, R10.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+- **Next steps:** Researcher review of `proof.md` (R1 part 4, R7, R9) and `verification.md`;
+  evaluation of the 10 active $Q_7$ involution quotients modulo $2^8..2^{11}$ (or symmetry-broken
+  meet-in-the-middle $\bmod\, 2$) to decide $v_2(a(7)) = 10$ vs $\ge 11$; Lean formalization of R1
+  part 4, R7, and R9 once `v4.36.0` is available.

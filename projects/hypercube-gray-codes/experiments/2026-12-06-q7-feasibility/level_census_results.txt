@@ -1,0 +1,31 @@
+=== Q_4 (|S_4| = 24) ===
+  Level 1 (|V_1|=4): 6 raw states -> 1 canonical structures, total multiplicity = 6
+  Level 2 (|V_2|=6): 63 raw states -> 12 canonical structures, total multiplicity = 384
+  [Check] Glued a(4) = 1344 (expected 1344)
+=== Q_5 (|S_5| = 120) ===
+  Level 1 (|V_1|=5): 10 raw states -> 1 canonical structures, total multiplicity = 10
+  Level 2 (|V_2|=10): 3042 raw states -> 170 canonical structures, total multiplicity = 30750
+  Q_5 Level 2 breakdown by open paths s:
+    s=1: 16 canonical structures (multiplicity 2280)
+    s=2: 74 canonical structures (multiplicity 13140)
+    s=3: 67 canonical structures (multiplicity 12900)
+    s=4: 13 canonical structures (multiplicity 2430)
+=== Q_6 (|S_6| = 720) ===
+  Level 1 (|V_1|=6): 15 raw states -> 1 canonical structures, total multiplicity = 15
+  Level 2 (|V_2|=15): 232062 raw states -> 3446 canonical structures, total multiplicity = 3502620
+  Q_6 Level 2 breakdown by open paths s:
+    s=1: 38 canonical structures (multiplicity 29880)
+    s=2: 469 canonical structures (multiplicity 441720)
+    s=3: 1383 canonical structures (multiplicity 1418580)
+    s=4: 1260 canonical structures (multiplicity 1302660)
+    s=5: 296 canonical structures (multiplicity 309780)
+=== Q_7 (|S_7| = 5040) ===
+  Level 1 (|V_1|=7): 21 raw states -> 1 canonical structures, total multiplicity = 21
+  Level 2 (|V_2|=21): 26062800 raw states -> 83267 canonical structures, total multiplicity = 549262770
+  Q_7 Level 2 breakdown by open paths s:
+    s=1: 69 canonical structures (multiplicity 388080)
+    s=2: 1895 canonical structures (multiplicity 11566800)
+    s=3: 13033 canonical structures (multiplicity 84442050)
+    s=4: 31750 canonical structures (multiplicity 210423360)
+    s=5: 28737 canonical structures (multiplicity 190232070)
+    s=6: 7783 canonical structures (multiplicity 52210410)
