@@ -320,3 +320,18 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Next steps (the researcher's):** an archived release with a DOI before any submission;
   a specialist's assessment of novelty.
 
+## 2026-12-06 — Independent count of the orbits with stabilizer of order 8 and 16
+
+- **Goal:** The researcher forwarded the reviewer's verification program for R2; the listing
+  was incomplete (it stops inside its order-16 function and has no order-8 dihedral part), so
+  it could not be run. An independent check was written here instead.
+- **Work done:** `experiments/2026-12-06-dihedral-check/`: counts of pairs (rotation,
+  reflection) by dynamic programming over dihedral quotients, combined by double counting;
+  no cycle is enumerated and no stabilizer computed. Shares no code with the earlier programs.
+- **Results:** n = 5, 6, 7: C8, D4, D8 = 1, 15, 2; 74, 494, 20; 326191, 3840334, 1326, equal to
+  R2. All three inputs of R5 are now each confirmed by two independent programs. No result
+  changed.
+- **Problems and failed approaches:** None.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+

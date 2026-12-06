@@ -1,0 +1,21 @@
+# order 4       1+1+1+1+2- |C(h)| =   1536 involutions    304 orbits   18 weighted G = 0
+# order 4       1+1+1+1-2- |C(h)| =    384 involutions    160 orbits   24 weighted G = 16896
+# order 4       1+1+1-1-2- |C(h)| =    256 involutions    144 orbits   32 weighted G = 0
+# order 4         1+1+2+2- |C(h)| =    128 involutions     96 orbits   32 weighted G = 0
+# order 4         1+1+2-2- |C(h)| =    256 involutions    120 orbits   16 weighted G = 29696
+# order 8           1+1+4- |C(h)| =     64 involutions     48 orbits    8 weighted G = 0
+# order 4       1+1-1-1-2- |C(h)| =    384 involutions    160 orbits   24 weighted G = 22272
+# order 4         1+1-2+2- |C(h)| =     64 involutions     64 orbits   32 weighted G = 4096
+# order 4         1+1-2-2- |C(h)| =    128 involutions     80 orbits   16 weighted G = 0
+# order 8           1+1-4- |C(h)| =     32 involutions     32 orbits    8 weighted G = 192
+# order 4       1-1-1-1-2- |C(h)| =   1536 involutions    304 orbits   18 weighted G = 0
+# order 4         1-1-2+2- |C(h)| =    128 involutions     96 orbits   32 weighted G = 0
+# order 4         1-1-2-2- |C(h)| =    256 involutions    120 orbits   16 weighted G = 27648
+# order 8           1-1-4- |C(h)| =     64 involutions     48 orbits    8 weighted G = 0
+# order 4           2+2+2- |C(h)| =    128 involutions     80 orbits   22 weighted G = 0
+# order 4           2+2-2- |C(h)| =    128 involutions     80 orbits   16 weighted G = 15872
+# order 8             2+4- |C(h)| =     32 involutions     32 orbits    8 weighted G = 0
+# order 4           2-2-2- |C(h)| =    384 involutions    112 orbits    6 weighted G = 0
+# order 4             2-4+ |C(h)| =     32 involutions     32 orbits    8 weighted G = 0
+# order 8             2-4- |C(h)| =     32 involutions     32 orbits    4 weighted G = 448
+n = 6: orbits with stabilizer C8: 74, D4: 494, D8: 20

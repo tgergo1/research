@@ -475,8 +475,22 @@ $H$ form a single orbit of $N(H)$, with stabilizer $\Stab(C)$.
 Two independent implementations (Python and C) agree job by job for
 $n\le6$. For $n=7$ the C implementation was run twice, with identical results; the Python
 implementation reproduced the numbers of cycles found by its searches for cyclic groups of
-order $8$, from which $\#O_{16}$ is obtained, but not its searches for dihedral groups, from
-which $\#O_8^{D_4}$ is obtained.
+order $8$, but not its searches for dihedral groups.
+
+A third program, sharing no code with these, computes the three numbers without enumerating
+cycles or determining stabilizers. For $h$ of order $m\in\{4,8\}$ and an involution $s$ with
+$shs=h^{-1}$ such that $D=\langle h,s\rangle$ acts freely, let $G(h,s)$ be the number of
+Hamiltonian cycles on which $h$ acts as the rotation by $N/m$ positions and $s$ as a
+reflection. Numbering such a cycle so that $h(c_i)=c_{i+N/m}$ and $s(c_i)=c_{1-i}$ (two ways),
+$c_1,\dots,c_{N/2m}$ are adjacent vertices in distinct $D$-orbits with $c_1\adj s(c_1)$ and
+$c_{N/2m}\adj sh^{-1}(c_{N/2m})$, and conversely every such sequence extends to such a cycle;
+these sequences are counted by dynamic programming over the subsets of the $N/2m$ orbits. A
+cycle with stabilizer $D_4$ or $D_8$ is counted for $m=4$ by $2\cdot4$ or $2\cdot8$ pairs
+$(h,s)$, and one with stabilizer $D_8$ for $m=8$ by $2\cdot8$ pairs, so, as in
+\cref{sec:main}, $\sum_{[h]}|C(h)|^{-1}\sum_sG(h,s)$ equals $\#O_8^{D_4}+\#O_{16}$ for $m=4$
+and $\#O_{16}$ for $m=8$; a similar count of rotations alone gives $\#O_8^{C_8}$. For
+$n=5,6,7$ this program gives the same numbers as the first two ($1$, $15$, $2$; $74$, $494$,
+$20$; $326\,191$, $3\,840\,334$, $1326$ for $C_8$, $D_4$, $D_8$).
 
 \subsection*{Order 4}
 The counts $F(H)$ of \cref{lem:rot} ($m=4$) and $F(g,s)$ of \cref{lem:klein}
@@ -532,8 +546,8 @@ $n=4,5,6$ and on all $46$ jobs for $n=7$ its residues agree with the counts. Sin
 modulo $2^{10}$ determine the parity of $T$ (\cref{sec:main}), this input of \cref{thm:main}
 is established by two independent computations; they share only the list of jobs (class
 representatives and coefficients), which the Burnside check below tests for $n\le6$. The other
-two inputs, the parities of $\#O_8^{D_4}$ and $\#O_{16}$, rest on the computation for orders
-$8$ and $16$ described above, with the cross-checks stated there.
+two inputs, the parities of $\#O_8^{D_4}$ and $\#O_{16}$, are likewise given by two
+independent programs (the C implementation and the third program above).
 
 \subsection*{Burnside's lemma}
 By \cref{lem:fixedvertex} and \cref{thm:stab}, an element $g\ne1$ of $B_n$ ($3\le n\le7$) fixes a
@@ -598,8 +612,7 @@ formalization of \cref{thm:stab} as a whole as incomplete.
 Part (4), \cref{lem:fixedvertex,lem:rot,lem:refl,lem:klein}, \cref{thm:main} and all
 computations are not formalized. In summary, $8!\mid a(7)$ has a written proof and a Lean
 proof; \cref{thm:main} has a computer-assisted proof, in which the parity of $T$ is confirmed
-by two independent programs and the parities of $\#O_8^{D_4}$ and $\#O_{16}$ by the checks of
-\cref{sec:computations}; the numbers of \cref{tab:orbits} for $n=7$ are computational results,
+by two independent programs, and so are the parities of $\#O_8^{D_4}$ and $\#O_{16}$; the numbers of \cref{tab:orbits} for $n=7$ are computational results,
 those for orders $4$ exact by the Chinese remainder theorem.
 
 The programs (Python and C), their inputs and outputs, and the records of the runs are in the
