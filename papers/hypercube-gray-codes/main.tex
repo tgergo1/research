@@ -173,7 +173,7 @@ total & 9 & 237675 & 777739016577752714 & ? \\
 Since the stabilizers are $2$-groups, every orbit has size divisible by the odd part of
 $n!$, which therefore divides $a(n)$ (for $n=7$ it is $315$, and this is contained in
 $8!\mid a(7)$). Beyond this, the methods of this paper concern only the power of $2$
-dividing $a(n)$. The next residue, $a(7)$ modulo $16\cdot8!$, depends on the parity of
+dividing $a(n)$. Whether $16\cdot8!$ divides $a(7)$ depends on the parity of
 $\#O_2$; we discuss in \cref{sec:remarks} why the present methods do not reach it.
 
 The computations behind \cref{tab:orbits} count (and for orders $8$ and $16$ enumerate)
@@ -453,7 +453,26 @@ group $\langle h,\sigma\rangle$ of order $8$ with $h$ the rotation by $N/4$. For
 such groups the invariant cycles were enumerated through a fundamental segment of length
 $N/8$, the full stabilizer of each was determined, and the orbits were counted by the mass
 formula $\#\{C:\text{rotation part }H,\ |\Stab(C)|=2^s\}\cdot2^s/|N(H)|$, which must be an
-integer for every class. Two independent implementations (Python and C) agree job by job for
+integer for every class.
+
+In more detail, for a cyclic group $H=\langle h\rangle$ of order $8$ acting freely and for
+$g\in\{h,h^3\}$, a path $c_0=0,c_1,\dots,c_{N/8-1}$ with vertices in distinct $H$-orbits and
+$c_{N/8-1}\adj g(c_0)$ extends by $c_{i+kN/8}=g^k(c_i)$ to a Hamiltonian cycle on which $g$ is
+the forward rotation by $N/8$ positions. Each $H$-invariant cycle arises exactly once: it
+passes through $0$, and in exactly one of its two directions the forward rotation by $N/8$ is
+$h$ or $h^3$, since the other generators are $h^5=(h^3)^{-1}$ and $h^7=h^{-1}$. For each such
+cycle the $2N$ reflections of the cycle are tested for being induced by an automorphism, which
+gives $|\Stab(C)|\in\{8,16\}$. For the dihedral kind, with $H=\langle h\rangle$ of order $4$
+and $\sigma$ running over the involutions of $N(H)\setminus H$ with $\sigma h\sigma=h^{-1}$, the
+cycles invariant under $D=\langle h,\sigma\rangle$, with $h$ the rotation by $N/4$ and
+$\sigma$ a reflection, are parametrized by a segment of length $N/8$ between two reflection
+axes. A cycle is kept if the rotation by $N/8$ positions is not induced by an automorphism,
+that is, if its stabilizer is exactly $D$; such a cycle is produced twice for each of the four
+reflections of $D$, all of which occur among the $\sigma$, so $8$ times, and the count is
+divided by $8$. In the mass formula, the cycles of one orbit whose rotation part is exactly
+$H$ form a single orbit of $N(H)$, with stabilizer $\Stab(C)$.
+
+Two independent implementations (Python and C) agree job by job for
 $n\le6$. For $n=7$ the C implementation was run twice, with identical results; the Python
 implementation reproduced the numbers of cycles found by its searches for cyclic groups of
 order $8$, from which $\#O_{16}$ is obtained, but not its searches for dihedral groups, from
@@ -538,8 +557,12 @@ the Klein counts as well.
 \section{Remarks}\label{sec:remarks}
 % ===========================================================================
 
-The residue of $a(7)$ modulo $16\cdot8!$ is $8\,\#O_2$ modulo $16$ plus known terms, so it
-depends on the parity of $\#O_2$. By the Burnside argument of \cref{sec:computations},
+By \eqref{eq:class} with all orbits, $a(7)/8!=16\#O_1+8\#O_2+4\#O_4+2\#O_8+\#O_{16}$, and by
+\cref{tab:orbits}
+\[
+  \frac{a(7)}{8!}\equiv 8\#O_2+22\,096\,806\,684\,912\equiv 8\#O_2\pmod{16},
+\]
+so $16\cdot8!=645120$ divides $a(7)$ if and only if $\#O_2$ is even. By the Burnside argument of \cref{sec:computations},
 $\#O_2$ would follow from the numbers of Hamiltonian cycles fixed by the fixed-point-free
 involutions of $B_7$. These live in quotients with $64$ vertices, where a heuristic vertex
 order gives frontiers of $25$ to $33$ vertices, against $17$ for the corresponding quotients

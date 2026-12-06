@@ -60,7 +60,9 @@ The numbers are those of the PDF built from the present source.
   then the proof of Theorem 1.2 shortened to three parities (the reviewer's reduction, credited
   in Section 4), the Klein-group term derived by counting ordered pairs (g, s), "at most 32
   vertices" in the abstract, a statement of which computations each input of Theorem 1.2
-  rests on, and Table 3 (appendix) with the 46 coefficients and residues.
+  rests on, and Table 3 (appendix) with the 46 coefficients and residues. After the review
+  of revision 7: the residue modulo 16 stated for a(7)/8! (16 · 8! divides a(7) if and only if
+  #O2 is even), and the multiplicities of the order-8/16 enumeration explained in Section 5.
 - The draft claims novelty for nothing; it states where the literature consulted did not
   contain a result.
 

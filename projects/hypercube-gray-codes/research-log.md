@@ -276,3 +276,24 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Next steps (the researcher's):** check of the proofs and of the Lean statement
   correspondence; an archived release with a DOI before any submission.
 
+## 2026-12-06 — Review of revision 7
+
+- **Goal:** The researcher forwarded a fifth assessment (same unidentified reviewer;
+  "acceptable subject to minor corrections and author verification"). It reports extracting
+  the 46 rows of the appendix table from the PDF (sum 154; cyclic part 116/3, Klein part
+  346/3), that each term q_j r_j lies in 2Z_(2), and a rerun of its own enumeration of the
+  stabilizers of order 8 and 16 for n = 5, 6, 7 that agrees with R2 (including the dihedral
+  order-8 orbits for n = 7, which our Python implementation did not reproduce). It asks for
+  the residue modulo 16 to be stated for a(7)/8! and for the multiplicity argument of the
+  order-8/16 enumeration in the draft.
+- **Work done:** Checked here: 116/3 + 346/3 = 154, every term q_j r_j in 2Z_(2), and
+  1326 + 2 · 4166525 + 4 · 5524199587634 = 22096806684912 ≡ 0 (mod 16), so a(7)/8! ≡ 8 #O2
+  (mod 16) and 16 · 8! divides a(7) if and only if #O2 is even. Draft: Remarks corrected
+  accordingly; Section 5 now explains the enumeration and its multiplicities. The reviewer's
+  enumeration program was mentioned but not provided, so it is recorded in R2 as reported,
+  not as checked.
+- **Results:** No result changed.
+- **Problems and failed approaches:** None.
+- **Statement changes:** None.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+

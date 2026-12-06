@@ -111,6 +111,11 @@ the full stabilizer of each is computed, and the orbits are counted by the mass 
 - n ≤ 6: two implementations (Python, and C with a reduction by conjugation) agree job by job.
 - n = 7: the cycle counts of the order-8 rotation searches agree with the Python
   implementation; every mass-formula quotient is an integer, job by job.
+- External review (2026-12-06, revision 7; reviewer not identified, `research-log.md`): the
+  reviewer reports a separate implementation (signed permutations, quotient dynamic
+  programming, reflection counting) giving, for n = 5, 6, 7, the orbits with stabilizer C8:
+  1, 74, 326191; D4: 15, 494, 3840334; D8: 2, 20, 1326, equal to ours. The program was not
+  made available here, and these reports were not checked.
 
 **Formal verification.** Not formalized; this is a computational result.
 
@@ -239,8 +244,9 @@ the reviewer of 2026-12-06 (revision 6).
 
 **Dependencies.** Theorem R1, Computations R2 and R4 (n = 7; parities only).
 
-**Remarks.** The next residue, a(7) modulo 16 · 8!, depends on the parity of the number of
-orbits with stabilizer of order 2. The fixed points of a single involution form a quotient
+**Remarks.** Modulo 16, a(7)/8! ≡ 8 #O2 + 1326 + 2 · 4166525 + 4 · 5524199587634 ≡ 8 #O2,
+since the last three terms add up to 22096806684912 ≡ 0 (mod 16). So 16 · 8! = 645120 divides
+a(7) if and only if the number #O2 of orbits with stabilizer of order 2 is even. The fixed points of a single involution form a quotient
 with 64 vertices, beyond the inclusion–exclusion used for R4.
 
 <a id="r6"></a>

@@ -111,7 +111,8 @@ T − B − D ∈ 2Z_(2). `combine4.py` checks this identity for n = 4 to 7. For
 and D = 1326 are even. Every coefficient q_j has 2-adic valuation at least −9, so the counts
 modulo 2^10 determine the parity of T, and an independent check of R5 needs the 46 counts only
 modulo 2^10. Certificate: with r_j = F_j mod 2^10, Σ_j q_j r_j = 154 (an integer), so T is
-even. `combine4.py` and `certificate.py` print it from `count4_n7.txt` (the latter with every
+even; in fact each term q_j r_j lies in 2Z_(2) (observed in the review of revision 7, checked
+here). `combine4.py` and `certificate.py` print it from `count4_n7.txt` (the latter with every
 q_j and r_j, `certificate_n7.txt`), and `cmp5.py` prints the same value from the residues of
 `count5.c` alone. (Before that review the argument went through #O4: the correction term
 A/2 + 3B/2 + 5D/4 = 5925254 is even, so #O4 ≡ T (mod 2).)
