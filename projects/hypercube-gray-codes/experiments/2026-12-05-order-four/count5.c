@@ -21,6 +21,11 @@
  *     to a vertex [y] with y ~ sg(y), oriented (Lemma Q3); printed modulo 2^16.
  *
  * Output per job: kind label weight residue bits   (residue = F mod 2^bits).
+ *
+ * Compiled with -DMODP, all arithmetic is modulo the prime p = 65521 instead (still 16-bit
+ * storage), and the output is: kind label weight residue p65521   (residue = F mod p). The
+ * 2-adic residues carry little information when F is divisible by a high power of 2; the
+ * residues modulo p test the counts themselves.
  * Usage: count5 elements.txt [threads [first_job [last_job]]]
  * Memory: about 2 * C(U, U/2) * U/2 * 2 bytes, U = number of free vertices (31 for a C job
  * and 32 for a P job of n = 7: about 19 and 39 GB).
@@ -36,6 +41,12 @@
 #define MAXM 33
 
 static int n, N;
+#ifdef MODP
+#define P 65521u
+#define RED(x) ((uint16_t)((x) % P))
+#else
+#define RED(x) ((uint16_t)(x))
+#endif
 static uint64_t binom[65][65];
 
 static void die(const char *msg, int job) {
@@ -157,14 +168,14 @@ static void *work(void *arg) {
             int w = el[j];
             uint64_t rr = pre[j] + suf[j + 1]; /* rank of T \ {w} (size k - 1) */
             const uint16_t *in = prev + rr * (uint64_t)(k - 1);
-            uint32_t acc = 0;
+            uint64_t acc = 0;
             for (int q = 0; q < nnb[w]; q++) {
                 int v = nb[w][q];
                 if (!(T >> v & 1) || v == w) continue;
                 int idx = __builtin_popcountll(T & ((1ULL << v) - 1)) - (w < v);
-                acc += (uint32_t)W[v][w] * in[idx];
+                acc += (uint64_t)W[v][w] * in[idx];
             }
-            out[j] = (uint16_t)acc;
+            out[j] = RED(acc);
         }
     }
     return NULL;
@@ -191,6 +202,14 @@ static uint16_t *run_dp(const uint16_t *init, int job) {
         prev = cur;
     }
     return prev;
+}
+
+static uint16_t wt(int x) { /* an integer weight as a residue */
+#ifdef MODP
+    return (uint16_t)(((x % (int)P) + (int)P) % (int)P);
+#else
+    return (uint16_t)x;
+#endif
 }
 
 static void set_neighbours(void) {
@@ -298,20 +317,26 @@ int main(int argc, char **argv) {
                 uint16_t init[MAXM];
                 for (int v = 0; v < U; v++)
                     for (int w = 0; w < U; w++)
-                        W[v][w] = (uint16_t)(pass ? chi[v + 1][w + 1] : mult[v + 1][w + 1]);
-                for (int b = 0; b < U; b++) init[b] = (uint16_t)(pass ? chi[0][b + 1] : mult[0][b + 1]);
+                        W[v][w] = wt(pass ? chi[v + 1][w + 1] : mult[v + 1][w + 1]);
+                for (int b = 0; b < U; b++) init[b] = wt(pass ? chi[0][b + 1] : mult[0][b + 1]);
                 set_neighbours();
                 uint16_t *full = run_dp(init, job);
-                uint32_t acc = 0;
+                uint64_t acc = 0;
                 for (int b = 0; b < U; b++)
-                    acc += (uint32_t)full[b] * (uint16_t)(pass ? chi[b + 1][0] : mult[b + 1][0]);
-                D[pass] = (uint16_t)acc;
+                    acc += (uint64_t)full[b] * wt(pass ? chi[b + 1][0] : mult[b + 1][0]);
+                D[pass] = RED(acc);
                 free(full);
             }
+#ifdef MODP
+            /* (D_1 - D_chi) / 4 modulo p: multiply by the inverse of 4 */
+            res = (uint64_t)(D[0] + P - D[1]) % P * ((3 * P + 1) / 4) % P;
+            bits = 0;
+#else
             uint16_t diff = (uint16_t)(D[0] - D[1]);
             if (diff & 3) die("D_1 - D_chi not divisible by 4", job);
             res = diff >> 2;
             bits = 14;
+#endif
         } else {
             U = M;
             uint16_t init[MAXM];
@@ -320,13 +345,18 @@ int main(int argc, char **argv) {
             for (int b = 0; b < U; b++) init[b] = (uint16_t)As[b];
             set_neighbours();
             uint16_t *full = run_dp(init, job);
-            uint32_t acc = 0;
+            uint64_t acc = 0;
             for (int b = 0; b < U; b++) if (Asg[b]) acc += full[b];
-            res = (uint16_t)acc;
+            res = RED(acc);
             bits = 16;
             free(full);
         }
+#ifdef MODP
+        (void)bits;
+        printf("%s %s %s %" PRIu64 " p%u\n", kind, label, weight, res, P);
+#else
         printf("%s %s %s %" PRIu64 " %d\n", kind, label, weight, res, bits);
+#endif
         fflush(stdout);
     }
     return 0;

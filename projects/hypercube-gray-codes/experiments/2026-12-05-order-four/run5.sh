@@ -7,14 +7,14 @@
 # with T threads, in the order given (default: all jobs in order); resumable: a job is
 # skipped only if its output is recorded (jobs.py stamp) as produced by the same program from
 # the same elements file. Then compare with count4_n<n>.txt (cmp5.py).
-# Usage: run5.sh n outdir [T [job ...]]
+# Usage: run5.sh n outdir [T [job ...]]     (CFLAGS5=-DMODP for the residues modulo 65521)
 set -eu
 n=$1; out=$2; T=${3:-4}
 [ $# -ge 3 ] && shift 3 || shift $#
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$out"
 CC=${CC:-cc}
-$CC -O3 -Wall -o "$out/count5" "$here/count5.c" -lpthread
+$CC -O3 -Wall ${CFLAGS5:-} -o "$out/count5" "$here/count5.c" -lpthread
 python3 "$here/prep4.py" "$n" --elements > "$out/elements.tmp"
 if [ -f "$out/elements.txt" ] && ! cmp -s "$out/elements.tmp" "$out/elements.txt"; then
     echo "elements changed; outputs in $out are stale" >&2; exit 1

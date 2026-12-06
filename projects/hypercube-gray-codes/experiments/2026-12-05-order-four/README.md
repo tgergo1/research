@@ -185,8 +185,13 @@ Both moduli exceed 2^10, which suffices for R5 (see "Parity"). `run5.sh n outdir
 runs the jobs one at a time with T threads (resumable, as above) and `cmp5.py` compares the
 residues with `count4_n<n>.txt`.
 
-- n = 4, 5, 6: equal to `count4_n<n>.txt` modulo 2^14 or 2^16 on all 10, 16 and 31 jobs
-  (container, gcc 13.3.0).
+The n = 7 counts are divisible by 2^7 to 2^16, so their residues modulo 2^16 carry few
+informative bits. Compiled with `-DMODP` (`CFLAGS5=-DMODP run5.sh ...`), `count5.c` computes
+the same counts modulo the prime 65521 (still with 16-bit storage), which tests the counts
+themselves.
+
+- n = 4, 5, 6: equal to `count4_n<n>.txt` modulo 2^14 or 2^16, and modulo 65521, on all 10,
+  16 and 31 jobs (container, gcc 13.3.0).
 - n = 7: needs about 19 GB (C jobs) and 39 GB (P jobs); run on the researcher's computer
   (results below when available).
 
