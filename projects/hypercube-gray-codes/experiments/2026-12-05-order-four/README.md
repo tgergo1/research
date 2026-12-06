@@ -113,9 +113,33 @@ checked for overflow, so the counts are exact. Frontiers wider than 16 vertices 
 keys (`-DWIDE`, chosen automatically by `runfd.sh`).
 
 - n = 4, 5, 6: identical to `count4.c` on every job (prep4 jobs: 10, 16 and 31).
-- n = 7: 15 jobs run in the cloud container (000–006, 009, 011, 012, 014, 018, 021 and
-  others listed in the results section once complete) agree with `count4_n7.txt`; the
-  remaining jobs need more memory and run on the researcher's computer.
+- n = 7: 17 of the 46 jobs were completed (000–006, 009–012, 014, 016, 018, 021, 022, 024;
+  15 in the cloud container, 2 on the researcher's computer), and all agree with
+  `count4_n7.txt` (`fdp_n7.txt`, "-" for jobs not completed). The others need frontiers of
+  width 16 to 20 or more, hundreds of millions of states and, for some, more memory than
+  the 64 GB of the researcher's computer (job 013 exceeded 98 GB); the run was stopped after
+  about 9 hours, since the exact values were obtained otherwise (next section).
+
+## Exact counts by a second modulus (`count4.c -DMODP`, `crt4.py`)
+
+Compiled with `-DMODP`, `count4.c` computes the same inclusion–exclusion modulo the prime
+p = 2^61 − 1. `crt4.py` combines these residues with those of `count4_n<n>.txt` (modulo 2^62
+for C jobs, 2^64 for P jobs) by the Chinese remainder theorem, which determines each count
+modulo more than 2^122. A count cannot exceed the number of walks that could realize it:
+d^M for a C job and M d^(M−1) for a P job, where M ≤ 32 is the number of vertices of the
+quotient and d ≤ n its largest degree with multiplicities; for n ≤ 7 this is below 2^93. So the
+results are the exact counts.
+
+- n = 4, 5, 6 (container): the residues modulo p equal the counts of `count4_n<n>.txt`, and
+  `crt4.py` agrees with `fdp.cpp` on all 10, 16 and 31 jobs.
+- n = 7: run with `runp.sh` on the researcher's computer (Apple M5 Pro, Apple clang 21.0.0
+  without OpenMP, 12 single-threaded processes, 2 h 59 min, 2026-12-05/06; 30 to 57 minutes
+  per job). `crt4.py 7 count4_n7.txt <residues modulo p>` reproduced `count4_n7.txt` line by
+  line (compared there, apart from trailing spaces that `crt4.py` then printed: SHA-256 of
+  both 9437466fb85fe80bdb601a97c1100bab3886db4482294eb8a7b9522a4f17476d). Hence every
+  count in `count4_n7.txt` is the exact count, and so is the value of R4 for n = 7. The
+  residues modulo p are not committed separately; since every count is below p, they are
+  the same numbers.
 
 ## Burnside check (`prep2.py`, `burnside.py`)
 
@@ -132,8 +156,9 @@ Lemma Q2; the count is twice the number of cycles). Counts: `inv_n<n>.txt` (fdp.
 n = 4, 5; for n = 6, 13 jobs by fdp.cpp on the researcher's computer and the two widest,
 `P 1+1+1+1-2+` and `C 1-1-1-1-1-1-`, by count4.c in the container; count4.c agreed with fdp.cpp
 on all n = 5 involution jobs and on the one other n = 6 involution job compared,
-`C 1+1+1-1-2+`). The count4.c values are residues modulo 2^64; the identity holds exactly
-with them. Output: `burnside_n<n>.txt`.
+`C 1+1+1-1-2+`). For these two jobs count4.c was also run modulo p = 2^61 − 1 (`-DMODP`) in the
+container, with the same results, so by `crt4.py` (bound 32 · 6^31) they are exact as
+well. Output: `burnside_n<n>.txt`.
 
 | n | orbits from Burnside | known | orbits with \|Stab\| = 2 | with \|Stab\| = 1 |
 |---|---|---|---|---|

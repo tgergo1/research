@@ -164,11 +164,14 @@ inversion over the stabilizer types, using R2.
   92160, minus R2 terms with denominators 2 and 4); this holds only if the counts are
   consistent.
 - Exactness: `count4.c` computes the counts modulo 2^64 (the cyclic ones modulo 2^62, after a
-  division by 4), and that the true counts are below 2^62 is not proved by the computation
-  itself. R5 does not need it: the residues determine the number of orbits with |Stab| = 4
-  modulo 2^51 (`proof.md#exactness`). For the exact values, a second program (`fdp.cpp`,
-  frontier dynamic programming, non-negative additions with an overflow check, so exact)
-  agrees with `count4.c` on every job for n = 4, 5, 6; for n = 7 see below.
+  division by 4). R5 needs only these residues: they determine the number of orbits with
+  |Stab| = 4 modulo 2^51 (`proof.md#exactness`). For the exact values, the counts were also
+  computed modulo the prime 2^61 − 1; by the Chinese remainder theorem this fixes them modulo
+  more than 2^122, above the trivial bound 32 · n^31 < 2^93 on any count, so the counts in
+  `count4_n7.txt` are exact (for n = 4 to 7).
+- Second algorithm: `fdp.cpp` (frontier dynamic programming, non-negative additions with an
+  overflow check) gives the same exact counts on every job for n = 4, 5, 6 and on 17 of the
+  46 jobs for n = 7; the other n = 7 jobs exceeded the memory or time available to it.
 - Burnside check (R6): for n = 4, 5, 6 the fixed-point counts of all elements of B_n,
   including the order-4 counts of the cyclic kind used here and the order-8 counts of R2,
   reproduce the known total numbers of orbits exactly (9, 237675, 777739016577752714).
@@ -235,8 +238,8 @@ with order 1. See [`experiments/2026-12-05-order-four/`](experiments/2026-12-05-
   the cyclic kind, R2's order-8 counts and the group computations together.
 - The same computation for n = 4 and 5 gives the full distributions found by brute force
   (1, 3, 3, 2, 0 and 234543, 3024, 90, 16, 2 for orders 1, 2, 4, 8, 16).
-- 13 of the 15 involution counts for n = 6 are exact (`fdp.cpp`); the two others are
-  residues modulo 2^64 from `count4.c`, which agreed with `fdp.cpp` wherever both were run.
+- The 15 involution counts for n = 6 are exact: 13 by `fdp.cpp`, the two others by `count4.c`
+  modulo 2^64 and modulo 2^61 − 1 combined with the trivial bound (as for R4).
 
 **Formal verification.** Not formalized; this is a computational result.
 

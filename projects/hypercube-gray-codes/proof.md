@@ -270,9 +270,19 @@ Hence O_4 modulo 2^51 is determined by the residues: two integers that are both 
 Z_(2) to Σ_j q_j ℓ_j − R modulo 2^51 are congruent modulo 2^51. In particular O_4 is even,
 which is all that R5 uses.
 
-The exact value of O_4 in R4 needs the counts themselves. `fdp.cpp` computes them as sums of
-non-negative integers with a check on every addition, so its results are exact; where both
-programs have run, the exact counts agree with the residues of `count4.c` (`results.md#r4`).
+The exact value of O_4 in R4 needs the counts themselves. They are determined by a second
+residue and a trivial bound. Let d ≤ n be the largest degree of the quotient multigraph,
+counted with multiplicities (a vertex orbit is joined to other orbits by at most n edges at
+its representative) and M ≤ 32 its number of vertices. A C count is at most the number of
+Hamiltonian cycles of the quotient, which is at most the number of closed walks of length M
+from vertex 0, at most d^M; a P count is at most the number of walks of length M − 1 from the
+start set, at most M d^(M−1). For n = 7 both are below 32 · 7^31 < 2^93. `count4.c` compiled
+with `-DMODP` gives the counts modulo the prime p = 2^61 − 1 (the division by 4 becomes
+multiplication by the inverse of 4); together with the residues modulo 2^62 or 2^64 the
+Chinese remainder theorem gives each count modulo 2^62 p > 2^122 > 2^93, hence exactly
+(`crt4.py`). Independently, `fdp.cpp` computes counts as sums of non-negative integers with a
+check on every addition, so its results are exact; where it completed, it agrees
+(`results.md#r4`).
 
 <a id="burnside"></a>
 ## The Burnside check

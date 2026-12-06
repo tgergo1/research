@@ -91,18 +91,23 @@ by adding a new entry that references the earlier one, not by rewriting history.
   Lemmas Q0–Q3 (`proof.md#quotients`) and a check that signed cycle types are conjugacy
   classes for n ≤ 7. (4) R1 part 4.
 - **Results:** R1 part 4 (with a quoted lemma). R6: the n = 6 orbits by stabilizer order. The
-  n = 7 recount by `fdp.cpp` is recorded in the experiment README as it completes.
+  46 counts behind R4 for n = 7 are exact: recomputed modulo 2^61 − 1 (2 h 59 min on the
+  researcher's computer) and combined with the earlier residues and a trivial bound; the
+  value 5,524,199,587,634 is unchanged. `fdp.cpp` confirmed 17 of the 46 counts.
 - **Problems and failed approaches:** The first version of `fdp.cpp` sized its hash tables
   generously and was killed for memory on the heavier n = 7 jobs in the 15 GB cloud
   container; compacting the tables helped, but several n = 7 jobs still need more memory,
   and some need frontiers wider than 16 (128-bit keys). They run on the researcher's
-  computer and take hours each. BSD `xargs` on macOS rejected the original `runfd.sh`.
+  computer and take hours each; one (job 013) exceeded 98 GB and was stopped, and the
+  `fdp.cpp` run was ended after about 9 hours with 17 of 46 jobs done, once the exact values
+  were available by the second modulus. BSD `xargs` on macOS rejected the original
+  `runfd.sh`.
 - **Statement changes:** R1 gained part 4 (2026-12-05), a sharper divisibility for n ≥ 3 that
   rests on Lemma 3.2 of Gregor, Merino and Mütze; parts 1–3, which are formalized, are
   unchanged. Reason: the review recommended adopting the known sharper bound with
   attribution.
 - **AI involvement:** [`ai-contributions.md#ai-3`](ai-contributions.md#ai-3).
-- **Next steps:** Finish the exact n = 7 recount. The researcher's review of the proofs and of
+- **Next steps:** The researcher's review of the proofs and of
   the Lean correspondence; contacting specialists and the OEIS remain the researcher's
   decision. Whether the involution quotients of Q_7 (64 vertices) are within reach of
   `fdp.cpp`, which would give a(7) modulo 16 · 8! through R6's method.

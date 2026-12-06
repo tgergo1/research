@@ -45,7 +45,7 @@ for i, (x2, xp) in enumerate(zip(A, B)):
     note = ""
     if FD is not None and FD[i][3] != "-":
         assert int(FD[i][3]) == x, (i, FD[i], x)
-        note = "  (= fdp)"
+        note = "(= fdp)"
         agree += 1
-    print(*x2[:3], x, note)
+    print(*x2[:3], x, *([note] if note else []))
 print(f"# {len(A)} counts, exact; {agree} also computed exactly by fdp and equal", file=sys.stderr)
