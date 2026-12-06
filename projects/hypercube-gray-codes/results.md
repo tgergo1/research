@@ -6,9 +6,9 @@ Precise statements of the results of this project. Each result has an HTML ancho
 
 The status of each result is recorded in `metadata.yaml`; it is not repeated here. Notation
 is fixed in [`problem.md`](problem.md): a(n) is the number of Hamiltonian cycles of Q_n,
-B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 has a Lean formalization whose
-statement correspondence has not yet been reviewed (`verification.md`); the other results are
-not formalized.
+B_n = Aut(Q_n), N = 2^n, and |Stab(C)| = 2^s(C). Theorem R1 has a Lean formalization of parts 1
+to 3, whose statement correspondence the researcher reviewed on 2026-12-06
+(`verification.md`); the other results are not formalized.
 
 <a id="r1"></a>
 ## Theorem R1: stabilizers of Hamiltonian cycles and a divisibility of a(n)
@@ -55,8 +55,8 @@ an immediate consequence of known facts it may well be folklore.
 **Formal verification.** Parts 1 to 3 are in progress (part 4 is not formalized): formalized in
 `Research.Projects.HypercubeGrayCodes` (`card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`,
 `factorial_eight_dvd_a_seven`, and `a_seven_pos` for non-vacuity); the build and the axiom
-audit pass, the statement
-correspondence awaits the researcher's review. The formal statements cover the divisibility
+audit pass, and the researcher
+reviewed the statement correspondence on 2026-12-06. The formal statements cover the divisibility
 |Stab(C)| ∣ 2^(⌊log₂ n⌋ + 2) (which gives the 2-group property of part 1 and the bound of
 part 2) and part 3; the embedding into the dihedral group and the order bound for the
 rotations are proved inside the formal proof but not stated separately. The group is the

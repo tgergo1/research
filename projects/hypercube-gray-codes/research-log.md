@@ -297,3 +297,26 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Statement changes:** None.
 - **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
 
+## 2026-12-06 — The researcher's review of the proofs and of the Lean statements
+
+- **Goal:** Record the author's check.
+- **Work done:** The researcher wrote, at the end of the forwarded review of revision 7, "I
+  completed my personal review of the mathematical proofs and Lean statement
+  correspondence", and confirmed on a decision card that this was their own statement and a
+  full review. Recorded: `statement_review` (reviewer Gergely Várhelyi-Tóth, 2026-12-06) with
+  the statement and definitions fingerprints of the four declarations of R1 in
+  `metadata.yaml`; `verification.md`, "Statement review of 2026-12-06".
+- **Results:** Status changes: R1 EXPLORATORY → FORMALIZATION_IN_PROGRESS (proof checked by
+  the researcher; formalization of parts 1 to 3 complete and reviewed, part 4 not
+  formalized, so the formalization state stays IN_PROGRESS); R3 and R5 EXPLORATORY →
+  PROOF_CANDIDATE (written proofs checked by the researcher; they rest on the computations R2
+  and R4, which are listed as assumptions). R2, R4 and R6 are computations and stay
+  EXPLORATORY. Review state unchanged (NOT_REVIEWED): a review by the author is not an
+  independent review, and the external assessments are by an unidentified reviewer.
+- **Problems and failed approaches:** No notes per item were given, so the record cannot say
+  which steps were checked in what detail.
+- **Statement changes:** None.
+- **AI involvement:** the records were updated by an AI system at the researcher's request.
+- **Next steps (the researcher's):** an archived release with a DOI before any submission;
+  a specialist's assessment of novelty.
+

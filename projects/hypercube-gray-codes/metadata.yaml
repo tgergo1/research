@@ -30,7 +30,7 @@ results:
   - id: R1
     title: "Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n); with Lemma 3.2 of Gregor-Merino-Mütze (quoted), 2^(n-ceil(log2 n)-1) n! divides a(n) for n >= 3"
     kind: theorem
-    status: EXPLORATORY
+    status: FORMALIZATION_IN_PROGRESS
     statement_ref: results.md#r1
     proof_ref: proof.md#proof-of-r1
     assumptions: []
@@ -39,14 +39,38 @@ results:
       declarations:
         - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd
           role: main
+          statement_fingerprint: sha256:aaa83d1bd303889e685c61f7c17e52ddbabf86be188ff0450169a6ede3327f29
+          definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "For n >= 2 and every Hamiltonian cycle C of Q_n (an edge set of a cyclic vertex sequence through all of V n = Fin n -> ZMod 2), Nat.card of the stabilizer of C in B n divides 2^(Nat.log 2 n + 2), Nat.log 2 n = floor(log2 n). This gives the 2-group property of R1 part 1 and the bound of part 2. B n is the group of maps x -> t + x o pi^-1; that it is all of Aut(Q_n) is not formalized. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
         - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd
           role: main
+          statement_fingerprint: sha256:703ed86ca44524daad980bed91bc626d8c9f913293b60b416811464a4aad33a4
+          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "For n >= 2, 2^n n! divides a(n) * 2^(floor(log2 n) + 2), where a n is the number of Hamiltonian cycles of Q_n as edge sets. Equivalent to R1 part 3 since 2^(floor(log2 n)+2) divides 2^n n! for n >= 2; the form avoids natural-number division. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
         - name: Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven
           role: main
+          statement_fingerprint: sha256:7fd5dffedf03ac971f60a9d6f018ea560ca3102b726eef386d564f69d8fc22e4
+          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "8! divides a 7: the case n = 7 of R1 part 3. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
         - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
           role: auxiliary
+          statement_fingerprint: sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d
+          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2026-12-06
+            correspondence: "0 < a 7, by the binary reflected Gray code: the divisibility statements for n = 7 are not vacuous. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
       additional_axioms: []
-      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, rests on a quoted lemma) is not formalized. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05). The statement correspondence drafted in verification.md awaits the researcher's review."
+      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, rests on a quoted lemma) is not formalized, so the formalization of R1 as a whole stays IN_PROGRESS although the statement correspondence of the declarations (parts 1 to 3) was reviewed by the researcher on 2026-12-06. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05); scripts/verify runs in CI."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -99,7 +123,7 @@ results:
   - id: R3
     title: "a(7) is divisible by 4 · 8! = 161280"
     kind: corollary
-    status: EXPLORATORY
+    status: PROOF_CANDIDATE
     statement_ref: results.md#r3
     proof_ref: proof.md#proof-of-r3
     assumptions:
@@ -155,7 +179,7 @@ results:
   - id: R5
     title: "a(7) is divisible by 8 · 8! = 322560"
     kind: corollary
-    status: EXPLORATORY
+    status: PROOF_CANDIDATE
     statement_ref: results.md#r5
     proof_ref: proof.md#proof-of-r5
     assumptions:
@@ -210,9 +234,8 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-3"]
 open_questions:
-  - "The parity of the number of orbits with stabilizer of order 2, which decides a(7) modulo 16 · 8!. The cycles fixed by one involution correspond to Hamiltonian structures in a 64-vertex quotient, beyond the inclusion-exclusion used for R4."
-  - "Review of the statement correspondence of the Lean formalization of R1 (verification.md)."
+  - "The parity of the number of orbits with stabilizer of order 2, which decides whether 16 · 8! divides a(7). The cycles fixed by one involution correspond to Hamiltonian structures in a 64-vertex quotient, beyond the inclusion-exclusion used for R4."
   - "An estimate of a(7) (for example by sequential importance sampling)."
 known_limitations:
   - "R2 and R4, and therefore R3 and R5, rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
-  - "The proofs in proof.md were written by an AI system and have not been checked by the researcher."
+  - "The proofs in proof.md were written by an AI system; the researcher reported on 2026-12-06 that they had checked them (research-log.md). No review by anyone other than the author."

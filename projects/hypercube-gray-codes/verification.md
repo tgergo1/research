@@ -15,10 +15,11 @@ Formal verification record for this project, following
 ## Reports
 
 No result of this project is `VERIFIED`. The formalization of Theorem R1 below is complete
-as a Lean proof, but its statement correspondence has not been reviewed, so its
-formalization state is `IN_PROGRESS`.
+as a Lean proof of parts 1 to 3, and the researcher reviewed its statement correspondence on
+2026-12-06 (below); since part 4 of R1 is not formalized, the formalization state of R1 as a
+whole remains `IN_PROGRESS`.
 
-### Formalization of R1 (not yet reviewed) — 2026-12-05
+### Formalization of R1 — 2026-12-05 (statements reviewed 2026-12-06)
 
 **Result.** Theorem R1 (`results.md#r1`): for n ≥ 2 the stabilizer of a Hamiltonian cycle
 of Q_n in B_n is a 2-group of order at most 2^(⌊log₂ n⌋ + 2); hence 2^n n!/2^(⌊log₂ n⌋ + 2)
@@ -33,8 +34,9 @@ divides a(n), and 8! divides a(7).
 | `Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven` | main | `sha256:7fd5dffedf03ac971f60a9d6f018ea560ca3102b726eef386d564f69d8fc22e4` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.a_seven_pos` | auxiliary | `sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 
-The fingerprints are those printed by `scripts/audit` on 2026-12-05; they are to be recorded
-in `metadata.yaml` together with the researcher's review, not before.
+The fingerprints are those printed by `scripts/audit` on 2026-12-05 (the Lean file has not
+changed since, commit d4a7866); they were recorded in `metadata.yaml` with the researcher's
+review on 2026-12-06, and `scripts/verify` in CI compares them with the current ones.
 
 **Environment.** Lean 4.36.0, Mathlib v4.36.0 (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`),
 cloud container. Mathlib was built from source for the imported modules only, so the full
@@ -85,6 +87,17 @@ Mathlib) was not run locally; it runs in CI on the pull request.
   `Nat.card` of a finite type is its cardinality.
 - *Not covered.* Computation R2 and Corollary R3 (4 · 8! ∣ a(7)) are not formalized.
 
-**Reviewer.** Not yet reviewed.
+**Reviewer.** Gergely Várhelyi-Tóth, 2026-12-06 (see below).
 
 **Limitations.** As listed under "Not covered"; and the description of B_n as Aut(Q_n).
+
+### Statement review of 2026-12-06
+
+On 2026-12-06 the researcher reported that they had completed their personal review of the
+mathematical proofs and of the Lean statement correspondence; asked whether this covered all
+of it, they confirmed a full review (as opposed to a partial one). The basis of the review is
+the correspondence above, prepared by an AI system. No notes per item were given. The review
+is recorded in `metadata.yaml` (`statement_review` of the four declarations, with their
+statement and definitions fingerprints). It is a review by the author, not an independent
+review.
+

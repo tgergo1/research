@@ -41,8 +41,8 @@ As of 2026-12-05 (statuses in [`metadata.yaml`](metadata.yaml)):
 - **Computed:** R2, the numbers of orbits with stabilizer of order 16 and 8 for n = 4 to 7;
   for n = 7 they are 1326 and 4,166,525.
 - **Proved from the computation:** R3, 4 · 8! = 161280 divides a(7).
-- **Formalized, not yet reviewed:** R1 is proved in Lean (`verification.md`); the statement
-  correspondence awaits the researcher's review (parts 1 to 3). R2 to R6 are not formalized.
+- **Formalized:** parts 1 to 3 of R1 are proved in Lean (`verification.md`); the researcher
+  reviewed the statement correspondence on 2026-12-06. Part 4 and R2 to R6 are not formalized.
 - **Computed:** R4, the numbers of orbits with stabilizer of order 4 for n = 4 to 7; for
   n = 7 it is 5,524,199,587,634.
 - **Proved from the computations:** R5, 8 · 8! = 322560 divides a(7). It needs only the
