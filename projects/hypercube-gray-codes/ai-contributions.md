@@ -77,3 +77,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | The PDF builds without warnings; the numbers in the text were compared with the committed outputs. The draft has not been checked by the researcher. |
 | Known limitations | Same as AI-1 to AI-3; the frontier widths come from a greedy heuristic and are upper bounds for that heuristic only. |
+
+<a id="ai-5"></a>
+## AI-5: response to the second review
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R4, R5 (evidence and exposition; no statement changed) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project; a remote session on the researcher's computer copied the raw files) |
+| Date(s) of use | 2026-12-06 |
+| Purpose | The researcher forwarded an adversarial review of the draft. |
+| Nature of contribution | proof, computation bookkeeping, literature check, exposition |
+| Prompts or workflow | The system checked the review's claims against the repository, corrected the draft (odd primes, Theorem 1.1(4), weights table, quotient edges, Lean remark, reference, title), proved the zero-count lemma and the reduction modulo 2^10, wrote `jobs.py` and changed the run and combination scripts to use job identifiers and completeness checks, and had the raw run files copied from the researcher's computer into `raw/`. |
+| Human modifications | None. |
+| Verification performed | Pipeline tests on n = 4, 5 (fresh runs equal the committed counts; deleted, copied, corrupted and reordered outputs are detected); `jobs.py check` on the committed counts for n = 4 to 7; regenerated jobs files for n = 6, 7 byte-identical to those of the runs; the 46 raw modulo-p inputs and outputs matched to their jobs by identifier, and `crt4.py --jobs` reproduces `count4_n7.txt` from them; `combine4.py` zero-count and parity checks for n = 4 to 7; the PDF builds. |
+| Known limitations | The 24 non-zero n = 7 counts not finished by `fdp.cpp` still rest on one program; the raw files of the modulo-2^64 run are lost; Haanpää and Östergård not read in full. |

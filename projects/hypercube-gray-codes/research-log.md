@@ -129,3 +129,45 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Next steps:** The researcher's check of the draft, the proofs and the Lean statement
   correspondence; a specialist's view on novelty; archiving and a venue are the researcher's
   decisions.
+
+## 2026-12-06 — Second external review
+
+- **Goal:** The researcher forwarded an adversarial review of the manuscript draft (reviewer
+  not identified to the system; the text cites web sources in the style of an AI research
+  tool, so it is not recorded as a review by a qualified person). Its verdict: Theorem 1.1
+  and Lemmas 3.1–3.4 correct, equation (2) correct, Table 1 consistent; Theorem 1.2
+  plausible but resting on 24 n = 7 counts confirmed only by one algorithm; two errors of
+  wording; reproducibility to be hardened; novelty unresolved without the full text of
+  Haanpää and Östergård.
+- **Work done:** Each claim was checked against the repository. Confirmed: the reported
+  numbers equal ours; the odd-prime sentence (draft, pages 2 and 8) was false as written,
+  since the odd part of n! divides a(n) (contained in R1, part 3); the proof of Theorem 1.1(4)
+  spoke of "the generator" of R acting by N/|R| positions, whereas only some generator does;
+  the 11 zero cyclic counts follow from a bipartition argument; the counts modulo 2^10
+  suffice for R5. Changes: draft corrected on these points, plus a table of the weights in
+  (2), the remark that quotient paths are sequences of edges, the Lean remark that the
+  divisibility needs only the action of the group of order 2^n n!, the journal version of
+  Gregor–Merino–Mütze (Ann. Comb. 28 (2024) 379–437, checked on the publisher's page), and the
+  title "... and divisibility of the number of 7-bit cyclic Gray codes" (the review noted
+  that the old title could suggest that a(7) had been computed). Pipeline: `jobs.py` (job
+  identifiers, resumption only for outputs recorded as produced from the same input and
+  program, completeness checks), used by `run4.sh`, `runp.sh`, `runfd.sh`, `combine4.py`
+  and `crt4.py`; tested on n = 4, 5 by deleting, copying, corrupting and reordering outputs;
+  `jobs_n<n>.ids`; `combine4.py` now checks the zero counts and prints the parity bound.
+  The raw files of the runs on the researcher's computer were committed (`raw/`, 390 KB) with
+  an environment record and checksums.
+- **Results:** No result changed. New proved facts: the zero-count lemma
+  (`proof.md#zero-counts`) and the reduction of R5 to the counts modulo 2^10.
+- **Problems and failed approaches:** The per-job files of the modulo-2^64 run of n = 7
+  (2026-12-05) no longer exist: they were in an ignored folder of a temporary checkout that
+  was removed after `count4_n7.txt` had been committed; only that collected file and the run
+  logs as reconstructed from the session transcript remain. The full text of Haanpää and
+  Östergård could not be obtained: the publisher's site refuses the cloud container's proxy
+  (HTTP 403) and answers the researcher's computer with a bot check. Not done: an independent
+  check of the 24 non-zero counts not confirmed by `fdp.cpp`.
+- **Statement changes:** None to R1–R6. The manuscript's sentence on odd primes was corrected
+  (it claimed that symmetry gives no information modulo odd primes).
+- **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
+- **Next steps:** An independent count of the 24 remaining jobs modulo 2^10 by a different
+  algorithm or implementation; the full text of Haanpää and Östergård; the researcher's
+  check of the proofs and of the Lean statement correspondence.

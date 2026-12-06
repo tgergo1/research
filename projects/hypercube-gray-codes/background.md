@@ -51,6 +51,8 @@ The following statements are known and are not results of this project.
 | 2026-12-05 | arXiv:2205.08126, arXiv:2610.11941, arXiv:1003.4391 (abstracts; the relevant section of 2205.08126) | — | Rotational symmetry bounded as in item 4; no counting by stabilizer, no residues of a(n). |
 | 2026-12-05 | Web search (standard mode) | Gregor Merino Mütze "rotation" Gray codes hypercube symmetric Hamilton cycles arXiv 2205.08126 | arXiv:2205.08126; section 3 of the PDF re-read: Lemma 3.2 and Theorem 3.8 as in item 4 (adopted in R1, part 4). |
 | 2026-12-05 | Web search (standard mode) | Haanpää Östergård "Counting Hamiltonian cycles in bipartite graphs" Mathematics of Computation hypercube | Abstract and metadata of [`HaanpaaOstergard2014`] (via unpaywall.org); arXiv:2610.11941 checked again: asymptotic bounds only, no value or residue for n = 7. |
+| 2026-12-06 | Web search (standard mode); publisher page | Gregor Merino Mütze "Hamilton compression" hypercube Annals of Combinatorics | Journal version: Ann. Comb. 28 (2024), no. 2, 379–437, doi 10.1007/s00026-023-00674-y (Springer page; Lemma 3.2 as in arXiv v2). |
+| 2026-12-06 | Web search (standard mode); ams.org | Haanpää Östergård "Counting Hamiltonian cycles in bipartite graphs" Mathematics of Computation 2014 pdf | Full text not obtained (proxy 403 in the container; bot check from the researcher's computer). |
 
 **Limits of the search.** Web searches and OEIS only; MathSciNet and zbMATH were not
 consulted; of the Haanpää–Östergård paper only the abstract was read, and the Mütze survey was

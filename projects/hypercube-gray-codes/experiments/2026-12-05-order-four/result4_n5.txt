@@ -17,4 +17,5 @@ P                 1+1-1-2+/1+1+1-2+/1-2+2+         4/64 F =              208  co
 sum of contributions: 231/2
 orbits with |Stab| = 16: 2; |Stab| = 8: 16 (1 rotation, 15 dihedral)
 orbits with |Stab| = 4: 90
+C jobs with odd translation weight: 4, all with F = 0 as they must be
 a(5) / 240 == 2 (mod 8)

@@ -64,7 +64,7 @@ results:
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-3"]
+    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
   - id: R2
     title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)"
     kind: computation
@@ -142,7 +142,7 @@ results:
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
   - id: R5
     title: "a(7) is divisible by 8 · 8! = 322560"
     kind: corollary
@@ -168,7 +168,7 @@ results:
       reviews: []
     publication:
       state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3"]
+    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
   - id: R6
     title: "The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20"
     kind: computation

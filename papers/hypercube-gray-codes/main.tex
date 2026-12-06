@@ -44,7 +44,7 @@
 \newcommand{\lean}[1]{\nolinkurl{#1}}
 
 \title[Symmetric Hamiltonian cycles of the hypercube]{Symmetric Hamiltonian cycles of
-the hypercube and the number of \texorpdfstring{$7$}{7}-bit cyclic Gray codes}
+the hypercube and divisibility of the number of \texorpdfstring{$7$}{7}-bit cyclic Gray codes}
 
 \author{Gergely V\'arhelyi-T\'oth}
 \address{Independent Researcher, Budapest, Hungary}
@@ -70,8 +70,9 @@ this is $8!$. By counting, in quotients of $Q_7$ with $32$ vertices, the Hamilto
 with a stabilizer of order $4$, $8$ or $16$, we show that $8\cdot 8! = 322560$ divides
 $a(7)$. The same method, combined with Burnside's lemma, reproduces the known number of
 equivalence classes of Hamiltonian cycles of $Q_6$ and gives their distribution by the order
-of the stabilizer. The divisibility $8!\mid a(7)$ is proved in Lean; the other results rest
-on computations, whose programs and outputs are public.
+of the stabilizer. The divisibility $8!\mid a(7)$ has a proof in Lean, whose correspondence
+with the informal statement has yet to be reviewed; the other results rest on computations,
+whose programs and outputs are public.
 \end{abstract}
 
 \maketitle
@@ -163,8 +164,10 @@ total & 9 & 237675 & 777739016577752714 & ? \\
 \end{tabular}
 \end{table}
 
-Since the stabilizers are $2$-groups, symmetry alone gives no information on $a(7)$ modulo
-an odd prime. The next residue, $a(7)$ modulo $16\cdot8!$, depends on the parity of
+Since the stabilizers are $2$-groups, every orbit has size divisible by the odd part of
+$n!$, which therefore divides $a(n)$ (for $n=7$ it is $315$, and this is contained in
+$8!\mid a(7)$). Beyond this, the methods of this paper concern only the power of $2$
+dividing $a(n)$. The next residue, $a(7)$ modulo $16\cdot8!$, depends on the parity of
 $\#O_2$; we discuss in \cref{sec:remarks} why the present methods do not reach it.
 
 The computations behind \cref{tab:orbits} count (and for orders $8$ and $16$ enumerate)
@@ -198,7 +201,9 @@ $|R|\le 2^{r+1}\le 2^{\lfloor\log_2n\rfloor+1}$ and $|\Stab(C)|\le 2|R|$.
 $2^nn!/2^{\lfloor\log_2n\rfloor+2}$, because $|\Stab(C_O)|$ is a power of $2$ that is at most
 $2^{\lfloor\log_2n\rfloor+2}$. For $n=7$: $2^7\cdot7!/2^4=8!$.
 
-(4) The generator of $R$ acts on $C$ as the rotation by $N/|R|$ positions, so $C$ is
+(4) Restricted to $C$, $R$ is the subgroup of order $|R|$ of the cyclic group of rotations
+of $C$, so it contains an element acting as the rotation by $N/|R|$ positions (a given
+generator of $R$ may act as the rotation by $kN/|R|$ positions with $k$ odd). Hence $C$ is
 $|R|$-symmetric in the sense of~\cite{GregorMerinoMutze2022}. By Lemma~3.2 there, for
 $n\ge3$ this forces $|R|=2^i<2n$, that is, $i\le\lceil\log_2n\rceil$. The rest is as in (3).
 \end{proof}
@@ -242,7 +247,10 @@ them) and whose edges are the $H$-orbits of those edges of $Q_n$ that join diffe
 orbits. If such an edge $\{x,y\}$ is mapped to itself by $h\in H$, then $hx=x$ (as $hx=y$
 is impossible), so $h=1$; every such edge orbit has $m$ edges, and every vertex of the orbit
 of $x$ lies on exactly one of them. A vertex of the quotient has degree at most $n$, counted
-with multiplicities. We fix a representative $r_i$ of each vertex orbit $i$.
+with multiplicities. Paths and cycles of $Q_n/H$ are sequences of edges, not only of
+vertices: two paths through the same vertices that use different parallel edges are
+different, and they lift to different cycles of $Q_n$. We fix a representative $r_i$ of each
+vertex orbit $i$.
 
 \begin{lemma}[rotations]\label{lem:rot}
 Let $H=\langle h\rangle$ be cyclic of order $m\in\{2,4\}$, acting freely on the vertices, with
@@ -338,7 +346,26 @@ with stabilizer $L$ and a subgroup $H$, the number of cycles of the orbit whose 
 contains a given conjugate of $H$ in the prescribed way is $|N(H)|\,k/|L|$, where $k$ is the
 number of such subgroups of $L$ conjugate to $H$. Summing $4F(H)/|N(H)|$ over the conjugacy
 classes of $H$ therefore counts each orbit with stabilizer $L$ with weight $4k(L)/|L|$.
-Counting the subgroups of each type in $C_4$, $V_4$, $C_8$, $D_4$, $D_8$ gives
+The subgroups of each type in $C_4$, $V_4$, $C_8$, $D_4$, $D_8$ are counted in
+\cref{tab:weights}: a dihedral group of order $2^{j+1}$ ($j\ge1$) has $2^j$ reflections
+and $2^{j-1}$ Klein groups containing the half-turn, each consisting of $1$, the half-turn and
+two reflections, and for $j\ge2$ one cyclic subgroup of order $4$, consisting of rotations. So the two
+sums together count an orbit with stabilizer $L$ with the weight $w(L)$ of the table, and
+\begin{table}[ht]
+\centering
+\caption{Subgroups of a stabilizer $L$ counted in \eqref{eq:mobius}: cyclic subgroups of
+order $4$, Klein groups containing the half-turn (marked by it), and the resulting weight
+$w(L)=4(\text{cyclic}+\text{Klein})/|L|$.}\label{tab:weights}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$L$ & $C_4$ & $V_4$ & $C_8$ & $D_4$ & $D_8$ \\
+\midrule
+cyclic subgroups of order $4$ & $1$ & $0$ & $1$ & $1$ & $1$ \\
+Klein groups with the half-turn & $0$ & $1$ & $0$ & $2$ & $4$ \\
+$w(L)$ & $1$ & $1$ & $1/2$ & $3/2$ & $5/4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 \begin{multline}\label{eq:mobius}
   \#O_4 = \sum_{[H]\text{ cyclic}}\frac{4F(H)}{|N(H)|}
   + \sum_{[g]}\frac{2}{|C(g)|}\sum_{s}F(\langle g,s\rangle)
@@ -357,12 +384,14 @@ By \cref{tab:orbits} and \eqref{eq:class},
 \end{align*}
 \end{proof}
 
-Only the parity of $\#O_4$ enters. In \eqref{eq:mobius} every $|N(H)|$ and $|C(g)|$ divides
-$|B_7|=2^{11}\cdot315$, so the coefficients have denominators $2^e\cdot(\text{odd})$ with
-$e\le11$. If the $46$ counts $F$ are known only modulo $2^{62}$, then $\#O_4$ is still
-determined modulo $2^{51}$, because $\#O_4$ minus the value computed from the residues lies in
-$2^{62-11}\Z_{(2)}$. So \cref{thm:main} needs only the residues; the exact values were
-nevertheless determined as well (\cref{sec:computations}).
+Only the parity of $\#O_4$ enters. For $n=7$ the computation of \cref{sec:computations}
+gives $\#O_8^{C_8}=326\,191$ and $\#O_8^{D_4}=3\,840\,334$, so the correction terms in
+\eqref{eq:mobius} add up to $\#O_8^{C_8}/2+3\#O_8^{D_4}/2+5\#O_{16}/4=5\,925\,254$, an even
+number, so $\#O_4$ has the parity of the two sums. In these sums every $|N(H)|$ and
+$|C(g)|$ divides $|B_7|=2^{11}\cdot315$, and for the $46$ terms of $n=7$ the coefficients of
+the counts $F$ have $2$-adic valuation at least $-9$. Hence the counts modulo $2^{10}$
+determine the parity of $\#O_4$: \cref{thm:main} needs only these residues, while the
+computation gave the exact values (\cref{sec:computations}).
 
 % ===========================================================================
 \section{Computations}\label{sec:computations}
@@ -393,6 +422,19 @@ again modulo the prime $p=2^{61}-1$. A count is at most $n^M$ (cycles) or $Mn^{M
 less than $2^{93}$ for $n=7$, and the two residues determine it modulo
 $2^{62}p>2^{122}$; so all $46$ counts are exact. They are between $0$ and about
 $2.3\cdot10^{13}$.
+
+Eleven of the $22$ cyclic counts are $0$, as they must be: if $h=(P,t)$ and $t$ has odd
+weight, then $F(\langle h\rangle)=0$. Indeed the positions of a Hamiltonian cycle alternate
+between the two colour classes of $Q_n$ (vertices of even and of odd weight); $h$ maps each
+class to the other, since $P$ preserves weight, but it would act as the rotation by an odd
+multiple of $N/4$ positions, an even number, which preserves the colour of each position.
+The parity of the weight of $t$ is that of the number of negative cycles in the signed cycle
+type of $h$, and the $11$ zero counts are exactly those of the classes where this number is
+odd.
+
+Each job (a quotient with its holonomy data and the sets of admissible ends) is identified by
+a hash of its description. The per-job inputs, outputs and logs of the run modulo $p$ are
+published, and each of its outputs was checked against its input by this identifier.
 
 A second program counts the same Hamiltonian cycles and paths by dynamic programming over the
 edges of the quotient (states record the degrees of the frontier vertices and the pairing of
@@ -429,7 +471,8 @@ involutions of $B_7$. These live in quotients with $64$ vertices, where a heuris
 order gives frontiers of $25$ to $33$ vertices, against $17$ for the corresponding quotients
 of $Q_6$, which already needed hours and tens of gigabytes; inclusion--exclusion over $2^{64}$
 subsets is out of reach as well. A new idea is needed. Since $|\Stab(C)|$ is always a power of
-$2$, the action of $B_n$ says nothing about $a(n)$ modulo odd primes.
+$2$, the orbit decomposition $a(n)=\sum_O|B_n|/|\Stab(C_O)|$ gives, modulo odd primes, only
+the divisibility of $a(n)$ by the odd part of $n!$.
 
 % ===========================================================================
 \section{Formal verification and reproducibility}\label{sec:verification}
@@ -450,7 +493,9 @@ Parts (1)--(3) of \cref{thm:stab} are proved in Lean~4 (version 4.36.0) with Mat
 The proofs use only the axioms \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. In the formalization the group is the group of
 maps $x\mapsto t+x\circ\pi^{-1}$; that these are all automorphisms of $Q_n$ is not
-formalized. The correspondence between the formal statements and \cref{thm:stab} has not yet
+formalized. The divisibility statements need only that this group of order $2^nn!$ acts on
+the Hamiltonian cycles; the fact that it is the whole automorphism group matters only for
+reading \lean{card_stabilizer_dvd} as a statement about the full stabilizer. The correspondence between the formal statements and \cref{thm:stab} has not yet
 been reviewed by the author, so no result of this paper is recorded as formally verified.
 Part (4), \cref{lem:fixedvertex,lem:rot,lem:refl,lem:klein}, \cref{thm:main} and all
 computations are not formalized.

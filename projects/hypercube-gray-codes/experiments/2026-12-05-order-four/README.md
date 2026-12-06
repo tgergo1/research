@@ -49,11 +49,60 @@ fractions and checks that the result is a non-negative integer.
   2^64 is checked).
 - `fdp.cpp`, `runfd.sh jobs out [P]`: the exact second counter (below).
 - `prep2.py n`, `burnside.py`, `classcheck.py n`: the Burnside check (below).
-- `combine4.py n out ../2026-12-05-symmetric-cycles/result_n<n>.txt`: the formula above.
+- `combine4.py n out ../2026-12-05-symmetric-cycles/result_n<n>.txt [jobs]`: the formula
+  above, with two checks described below (zero counts, parity).
+- `jobs.py`: job identifiers, resumable runs and completeness checks (below).
 - `run4.sh n [P]`: all of it, P jobs at a time; resumable.
 
-Committed outputs: `count4_n<n>.txt` (the counts F, one line per job) and `result4_n<n>.txt`
-(the output of `combine4.py`) for n = 4 to 7.
+Committed outputs: `count4_n<n>.txt` (the counts F, one line per job), `result4_n<n>.txt`
+(the output of `combine4.py`) and `jobs_n<n>.ids` (index, identifier, kind, label and weight
+of each job) for n = 4 to 7. Raw per-job files of the runs on the researcher's computer are in
+`raw/` (see "Raw outputs" below).
+
+`prep4.py` splits the involutions s of each Klein-group class into pieces using 12
+centralizer elements chosen by a seeded pseudo-random generator. The result does not depend on
+whether these generate the centralizer: F(g, s) is constant on each piece, since the pieces
+lie in orbits of the centralizer, and each piece is weighted by its size, so a finer split
+only adds jobs. For n = 7 the split gives 24 pieces.
+
+## Job identifiers and resumable runs
+
+Several jobs share a kind, label and weight (for n = 7, for example, jobs 024 and 026), so
+outputs must not be matched to jobs by their label. `jobs.py` gives each job an identifier,
+the first 16 hexadecimal digits of the SHA-256 of its four lines in the jobs file (quotient
+multigraph with its holonomy data, start and end sets). The run scripts (`run4.sh`, `runp.sh`,
+`runfd.sh`) write `job_XXX.in`, `job_XXX.out` and a key file `job_XXX.key` with the SHA-256 of
+input, program and output. A job is skipped on resumption only if its key matches; otherwise
+it is run again. The collected file has every job exactly once, in job order, with its
+identifier appended, and the scripts stop with an error if an output is missing, belongs to
+another job, or is not recorded as produced from that job's input. `run4.sh` always regenerates
+the jobs file. `combine4.py ... jobs` and `crt4.py ... --jobs jobs` first check that each counts
+file has one line per job, in job order (and the right identifier, where a line has one). These
+checks were tested on n = 4, 5 by deleting, copying, corrupting and reordering outputs.
+
+The committed `count4_n<n>.txt` predate these identifiers; they pass `jobs.py check` against
+the regenerated jobs files (`prep4.py` is deterministic: for n = 6, 7 the regenerated files are
+byte-identical to those of the runs). Jobs with equal label and weight enter `combine4.py`
+with the same coefficient, so an exchange of two of them would not change the result; between
+the two moduli it would almost surely violate the bound checked by `crt4.py`.
+
+## Zero counts
+
+For a cyclic group H = ⟨h⟩, F(H) = 0 whenever the translation part t of h = (P, t) has odd
+weight: positions along a Hamiltonian cycle alternate between the two colour classes of Q_n
+(even and odd weight), h maps each class to the other because P preserves weight and t is
+odd, but h would act as a rotation by an odd multiple of N/4 positions, an even number,
+which preserves the colour of every position. The parity of the weight of t is the parity of
+the number of negative cycles in the signed cycle type (a conjugacy invariant). `combine4.py`
+checks that every such job has F = 0; for n = 7 these are 11 of the 22 cyclic jobs, and the
+other 11 have F > 0.
+
+## Parity
+
+Theorem R5 needs only the parity of #O4. For n = 7 the correction term in the formula above,
+#O8(C8)/2 + 3 #O8(D4)/2 + 5 #O16/4 = 5925254, is even, and every coefficient of a count F has 2-adic valuation at least −9. So the counts F
+modulo 2^10 determine the parity of #O4 (`combine4.py` prints this). An independent check of R5
+needs the 46 counts only modulo 2^10.
 
 ## Validation
 
@@ -137,9 +186,28 @@ results are the exact counts.
   per job). `crt4.py 7 count4_n7.txt <residues modulo p>` reproduced `count4_n7.txt` line by
   line (compared there, apart from trailing spaces that `crt4.py` then printed: SHA-256 of
   both 9437466fb85fe80bdb601a97c1100bab3886db4482294eb8a7b9522a4f17476d). Hence every
-  count in `count4_n7.txt` is the exact count, and so is the value of R4 for n = 7. The
-  residues modulo p are not committed separately; since every count is below p, they are
-  the same numbers.
+  count in `count4_n7.txt` is the exact count, and so is the value of R4 for n = 7. Since
+  every count is below p, the residues modulo p are the same numbers.
+
+## Raw outputs (`raw/`)
+
+`raw/` holds the per-job inputs, outputs and logs of the runs on the researcher's computer,
+copied unchanged on 2026-12-06, with `raw/ENVIRONMENT.txt` (system, compilers, command lines,
+times, SHA-256 of the binaries, file timestamps) and `raw/MANIFEST.sha256`:
+
+- `raw/n7/modp/`: the modulo-p run (46 of 46 jobs). Its `all.txt` is byte-identical to
+  `count4_n7.txt`, and `crt4.py 7 count4_n7.txt raw/n7/modp/all.txt fdp_n7.txt --jobs
+  output/jobs_7.txt` reproduces `count4_n7.txt`.
+- `raw/n7/fdp/`, `raw/n6/fdp/`: the fdp.cpp runs there (13 of 46 and 13 of 15 jobs finished;
+  the others were stopped).
+- The 46 job inputs in `raw/n7/` are byte-identical to the jobs of `prep4.py 7` today; each
+  input has the identifier of its index in `jobs_n7.ids`, and each output names the kind,
+  label and weight of its job (checked 2026-12-06).
+- The raw per-job files of the modulo-2^64 run of n = 7 (2026-12-05) were not kept: they were
+  in an ignored `output/` folder of a temporary checkout that was removed after
+  `count4_n7.txt`, the collected output of that run, had been committed.
+  `raw/n7/mod2_64/` has the runner script and the two run logs as reconstructed from the
+  session transcript (marked `.from-transcript`; not the original files).
 
 ## Burnside check (`prep2.py`, `burnside.py`)
 

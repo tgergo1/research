@@ -1,4 +1,4 @@
-# Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit cyclic Gray codes
+# Symmetric Hamiltonian cycles of the hypercube and divisibility of the number of 7-bit cyclic Gray codes
 
 Manuscript draft for the project
 [`projects/hypercube-gray-codes`](../../projects/hypercube-gray-codes/). **Draft of
@@ -19,8 +19,10 @@ Manuscript draft for the project
 | Table 1, n = 4, 5 | brute force (R2, R4 evidence) |
 | Equation (1) modulo 4 | R3 |
 | Lemmas 3.1–3.4 | `proof.md#quotients` (Lemmas Q0–Q3) |
-| Equation (2) | `proof.md#proof-of-r5`, "The formula behind R4" |
+| Equation (2), Table 2 | `proof.md#proof-of-r5`, "The formula behind R4" |
+| Section 4, parity (counts modulo 2^10) | `proof.md#exactness` |
 | Section 5, exactness | `proof.md#exactness` |
+| Section 5, zero counts | `proof.md#zero-counts` |
 | Section 5, Burnside's lemma | `proof.md#burnside` |
 
 The numbers are those of the PDF built from the present source.
@@ -40,6 +42,12 @@ The numbers are those of the PDF built from the present source.
 - The bibliography contains only entries checked against the source (see the project's
   `references.bib`). Of Haanpää and Östergård only the abstract was read; the draft says so
   where it matters (the novelty of the distribution for n = 6).
+- Revised on 2026-12-06 after a second (adversarial) review forwarded by the researcher
+  (project `research-log.md`, "Second external review"): odd-prime sentences corrected,
+  wording of the proof of Theorem 1.1(4) corrected, Table 2 (weights in equation (2)), the
+  parity reduction, the zero counts, edges of quotient paths, the Lean remark, the journal
+  version of Gregor–Merino–Mütze, and the title (formerly "... and the number of 7-bit cyclic
+  Gray codes").
 - The draft claims novelty for nothing; it states where the literature consulted did not
   contain a result.
 
@@ -48,7 +56,9 @@ The numbers are those of the PDF built from the present source.
 1. The author's check of the proofs (Sections 2–4) and of the statement correspondence of
    the Lean formalization (`projects/hypercube-gray-codes/verification.md`); then update the
    verification statement and the AI declaration.
-2. A specialist's assessment of novelty (Theorem 1.1 may be folklore; the n = 6 distribution
+2. An independent check of the 24 non-zero n = 7 counts that rest on one program (modulo
+   2^10 suffices for Theorem 1.2).
+3. A specialist's assessment of novelty (Theorem 1.1 may be folklore; the n = 6 distribution
    may be in the full text of Haanpää and Östergård).
-3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
-4. Choose a venue and follow its policy on AI use.
+4. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
+5. Choose a venue and follow its policy on AI use.

@@ -12,12 +12,22 @@ closed walks of length M from vertex 0, at most d^M, and a P count at most M d^(
 d <= n is the largest vertex degree of the quotient (with multiplicities) and M <= 32 its
 number of vertices; for n <= 7 both are below 2^93. So the result is the exact count.
 
-Usage: crt4.py n count4_n<n>.txt count4p_n<n>.txt [fdp results]  (prints the exact counts;
-lines of the optional fdp file, in the same order, are compared unless their count is "-")
+Usage: crt4.py n count4_n<n>.txt count4p_n<n>.txt [fdp results] [--jobs jobs.txt]
+(prints the exact counts; lines of the optional fdp file, in the same order, are compared
+unless their count is "-"). With --jobs, every input file is first checked with jobs.py to
+have exactly one line for each job of the jobs file, in job order. Without it, the files are
+matched by position and by kind, label and weight; a line paired with the wrong job of the
+same label and weight would almost surely violate the bound below.
 """
 import sys
 
-n = int(sys.argv[1])
+args = sys.argv[1:]
+jobsfile = None
+if "--jobs" in args:
+    i = args.index("--jobs")
+    jobsfile = args[i + 1]
+    del args[i:i + 2]
+n = int(args[0])
 p = (1 << 61) - 1
 
 
@@ -25,9 +35,14 @@ def read(fn):
     return [line.split() for line in open(fn) if line.strip()]
 
 
-A = read(sys.argv[2])
-B = read(sys.argv[3])
-FD = read(sys.argv[4]) if len(sys.argv) > 4 else None
+if jobsfile is not None:
+    import subprocess
+    for fn in args[1:]:
+        subprocess.run([sys.executable, __file__.replace("crt4.py", "jobs.py"), "check",
+                        jobsfile, fn], check=True, stdout=sys.stderr)
+A = read(args[1])
+B = read(args[2])
+FD = read(args[3]) if len(args) > 3 else None
 assert len(A) == len(B) and all(x[:3] == y[:3] for x, y in zip(A, B)), "different job lists"
 if FD is not None:
     assert len(FD) == len(A) and all(x[:3] == y[:3] for x, y in zip(A, FD)), "different job lists"
