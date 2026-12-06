@@ -87,21 +87,28 @@ establish quotient-multigraph bijections for cyclic rotation subgroups $C_{2^r}$
 $2$-power order and for dihedral subgroups $D_{2^r}$ via walks in the central half-turn
 quotient $Q_n/\langle z\rangle$, together with closed-form wreath-product normalizer orders
 and coupled M\"obius recurrences. Using multi-algorithm and Chinese-remainder-verified quotient
-computations on $16$- and $32$-vertex multigraphs, we determine the exact orbit counts for
-$|\Stab|\in\{4,8,16\}$ on $Q_7$ and the top two stabilizer tiers on $Q_8$ and $Q_9$. These
-counts imply that $8\cdot 8! = 322\,560$ divides $a(7)$ with
-$a(7)/8! \equiv 8\,\#O_2(Q_7)\pmod{16}$, that $32\cdot 8! = 1\,290\,240$ divides $a(8)$, and
-that $32\cdot 9! = 11\,612\,160$ divides $a(9)$. For the remaining $2$-adic valuation problem
-on $Q_7$, we classify the ten active $64$-vertex involution quotients, prove a $2$-bit-per-slot
-Cut-and-Count parity reduction and a bilinear $\F_2$ matching-gluing factorization, compute
+computations on $16$- and $32$-orbit multigraphs, we determine the exact orbit counts for
+$|\Stab|\in\{4,8,16\}$ on $Q_7$, the top two stabilizer tiers on $Q_8$ and $Q_9$, and the
+maximal-symmetry tier $\#O_{32}(Q_{10}) = 186\,477\,274\,069\,155\,456$ on the $1\,024$-vertex
+$10$-cube $Q_{10}$ (governed by a universal dihedral non-self-duality theorem for all
+non-power-of-$2$ dimensions). These counts imply that $8\cdot 8! = 322\,560$ divides $a(7)$ with
+$a(7)/8! \equiv 8\,\#O_2(Q_7)\pmod{16}$, that $32\cdot 8! = 1\,290\,240$ divides $a(8)$, that
+$32\cdot 9! = 11\,612\,160$ divides $a(9)$, and that $64\cdot 10! = 232\,243\,200$ divides
+$a(10)$. For the remaining $2$-adic valuation problem
+on $Q_7$, we classify the ten active $64$-vertex involution quotients, prove a constructive
+facet bijection between $(1^+)^{n-1}(1^-)$ reflection cycles and hypercube Hamiltonian paths,
+establish a $2$-bit-per-slot Cut-and-Count parity reduction and a bilinear $\F_2$
+matching-gluing factorization, compute
 the exact $2$-adic Smith Normal Form spectrum of the separator gluing matrices for $s\le 5$
-open paths, extend the $S_7$-canonical Hamming-layer census to $83\,267$ Level-$2$ structures,
+open paths, extend the $S_n$-canonical Hamming-layer census to Level-$2$ cycle and path
+structures on $Q_6$ and $Q_7$,
 and obtain calibrated sequential importance sampling estimates
 $a(7)\approx (1.652\pm 0.026)\times 10^{53}$ and
 $\#O_2(Q_7)\approx (4.390\pm 0.019)\times 10^{24}$. The general stabilizer and divisibility
-theorems, free vertex action, active-involution classification, orbit-sum divisibility
-deductions for $n=7,8,9$, and combinatorial Cut-and-Count identities have machine-checked
-proofs in Lean~4, whose statement correspondence awaits the author's review.
+theorems, free vertex action, active-involution classification, path-reflection bijection,
+dihedral reflection dichotomy, orbit-sum divisibility deductions for $n=7,8,9,10$, and
+combinatorial Cut-and-Count identities have machine-checked proofs in Lean~4, whose statement
+correspondence awaits the author's review.
 \end{abstract}
 
 \maketitle
@@ -125,7 +132,7 @@ and the sequence of first coordinate steps gives $a(n) = \tfrac{1}{2}n!\,\mathrm
 for $n\ge 2$~\cite{OEIS-A066037,OEIS-A091302}, so $n!/2$ divides $a(n)$. Asymptotic bounds
 for $\log a(n)$ have recently been improved by Perezhogin and
 Potapov~\cite{PerezhoginPotapov2026}, without yielding arithmetic information on $a(7)$,
-$a(8)$ or $a(9)$.
+$a(8)$, $a(9)$ or $a(10)$.
 
 The automorphism group $B_n$ of $Q_n$ is the hyperoctahedral group $\Z_2 \wr S_n$, consisting
 of the maps $x \mapsto P(x)\oplus t$ where $P$ permutes the $n$ coordinates and
@@ -164,7 +171,7 @@ gains an extra factor of $2$, giving $48\mid a(4)$ instead of $24\mid a(4)$ and
 $16\cdot 8!\mid a(8)$ instead of $8\cdot 8!\mid a(8)$. Part (4) fails at $n=2$, where the
 unique Hamiltonian cycle of $Q_2$ has $|\Stab(C)|=|B_2|=8 > 2^{\lceil\log_2 2\rceil+1}=4$
 and $a(2)=1$. Compared with $n!/2\mid a(n)$, part (4) gains a power-of-$2$ factor
-$2^{n-\lceil\log_2 n\rceil}$, equal to $16$, $32$, $32$ for $n=7,8,9$. Parts (1) and (2)
+$2^{n-\lceil\log_2 n\rceil}$, equal to $16$, $32$, $32$, $64$ for $n=7,8,9,10$. Parts (1) and (2)
 appear in Haanp\"a\"a and \"Osterg\aa rd~\cite[Section~3.2]{HaanpaaOstergard2014}, and the
 sharper rotation bound of part (4) is due to Gregor, Merino and
 M\"utze~\cite[Lemma~3.2]{GregorMerinoMutze2022}, who also construct Hamiltonian cycles
@@ -176,11 +183,11 @@ $a(n)$ by the odd part of $n!$.
 
 By developing general cyclic and dihedral quotient correspondences valid for arbitrary
 $2$-power stabilizer orders (\cref{sec:quotients}) and evaluating the resulting $16$- and
-$32$-vertex quotient multigraphs for $n=7$, $8$ and $9$ (\cref{sec:main,sec:computations}),
-we go strictly beyond the universal bound of \cref{thm:stab}(4) in all three dimensions.
+$32$-orbit quotient multigraphs for $n=7$, $8$, $9$ and $10$ (\cref{sec:main,sec:computations}),
+we go strictly beyond the universal bound of \cref{thm:stab}(4) in all four dimensions.
 
 \begin{theorem}\label{thm:main}
-The numbers $a(7)$, $a(8)$ and $a(9)$ satisfy the following exact divisibilities and
+The numbers $a(7)$, $a(8)$, $a(9)$ and $a(10)$ satisfy the following exact divisibilities and
 modular relations:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item $8\cdot 8! = 322\,560 = 2^{10}\cdot 315$ divides $a(7)$ (equivalently,
@@ -201,41 +208,57 @@ modular relations:
     \begin{equation}\label{eq:mod4-q9}
       \frac{a(9)}{16\cdot 9!} \equiv 2\,\#O_{16}(Q_9) \equiv 2\,\#O_{16}^{D_8}(Q_9) \pmod{4}.
     \end{equation}
+  \item $64\cdot 10! = 232\,243\,200 = 2^{14}\cdot 14\,175$ divides $a(10)$ (equivalently,
+    $2^7 = 128$ divides $\mathrm{A091302}(10) = a(10)/1\,814\,400$), and
+    \begin{equation}\label{eq:mod4-q10}
+      \frac{a(10)}{32\cdot 10!} \equiv 2\,\#O_{16}(Q_{10}) \pmod{4}.
+    \end{equation}
 \end{enumerate}
 \end{theorem}
 
 \Cref{tab:orbits} collects all exact orbit counts computed or reproduced in this work across
-$4\le n\le 9$. For $n=4$ and $n=5$, the values agree with exhaustive enumeration of all
+$4\le n\le 10$. For $n=4$ and $n=5$, the values agree with exhaustive enumeration of all
 $1\,344$ and $906\,545\,760$ Hamiltonian cycles; for $n=6$, every entry reproduces
 independently Table~4 and Eq.~(8) of~\cite{HaanpaaOstergard2014}, including the splits into
 purely rotational and reflected stabilizers ($74+494=568$ at order $8$, and
-$24\,559+195\,606=220\,165$ at order $4$). For $n=8$ and $n=9$, the top stabilizer tier
-($D_8$ of order $16$ on $Q_8$; $D_{16}$ of order $32$ on $Q_9$) and the cyclic part of the
-next tier ($C_8$ on $Q_8$; $C_{16}$ on $Q_9$) are listed; here $\#O_{16}(Q_8)$ is
-divisible by $16$ and $\#O_{32}(Q_9)$ is divisible by $64$, which immediately forces the
-extra factor of $2$ in \cref{thm:main}(2)--(3) without needing the dihedral counts
-$\#O_8^{D_4}(Q_8)$ or $\#O_{16}^{D_8}(Q_9)$.
+$24\,559+195\,606=220\,165$ at order $4$). For $n=8$, $9$ and $10$, the top stabilizer tier
+($D_8$ of order $16$ on $Q_8$; $D_{16}$ of order $32$ on $Q_9$ and $Q_{10}$) and, for
+$n\in\{8,9\}$, the cyclic part of the next tier ($C_8$ on $Q_8$; $C_{16}$ on $Q_9$) are listed;
+here $\#O_{16}(Q_8)$, $\#O_{32}(Q_9)$ and $\#O_{32}(Q_{10})$ are divisible by $16$, $64$ and
+$128$, respectively, immediately forcing the extra factor of $2$ in \cref{thm:main}(2)--(4).
 
 \begin{table}[ht]
 \centering
 \caption{Exact numbers of $B_n$-orbits on Hamiltonian cycles of $Q_n$ by stabilizer order
-$|\Stab|$ for $4\le n\le 9$. Entries marked ${}^\dagger$ give the cyclic-stabilizer component
-$\#O_s^{C_s}$ alone (the dihedral component $\#O_s^{D_{s/2}}$ is not computed); ``---''
-indicates that no stabilizer of order $32$ exists by \cref{thm:stab}(4).}\label{tab:orbits}
-\scriptsize
-\setlength{\tabcolsep}{1.8pt}
-\begin{tabular}{@{}rrrrrrr@{}}
+$|\Stab|$ for $4\le n\le 10$. Entries marked ${}^\dagger$ give the cyclic-stabilizer component
+$\#O_s^{C_s}$ alone (the dihedral component $\#O_s^{D_{s/2}}$ is not computed); for $n\le 8$, no
+stabilizer of order $32$ exists by \cref{thm:stab}(4).}\label{tab:orbits}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-$|\Stab|$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ & $n=8$ & $n=9$ \\
+$|\Stab|$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ \\
 \midrule
-$1$  & $1$ & $234543$ & $777739009575607980$ & ? & ? & ? \\
-$2$  & $3$ & $3024$ & $7001923981$ & ? & ? & ? \\
-$4$  & $3$ & $90$ & $220165$ & $5524199587634$ & ? & ? \\
-$8$  & $2$ & $16$ & $568$ & $4166525$ & $88261561764984^\dagger$ & ? \\
-$16$ & $0$ & $2$ & $20$ & $1326$ & $22122320$ & $4114368379228704^\dagger$ \\
-$32$ & --- & --- & --- & --- & --- & $36777920$ \\
+$1$  & $1$ & $234\,543$ & $777\,739\,009\,575\,607\,980$ & ? \\
+$2$  & $3$ & $3\,024$ & $7\,001\,923\,981$ & ? \\
+$4$  & $3$ & $90$ & $220\,165$ & $5\,524\,199\,587\,634$ \\
+$8$  & $2$ & $16$ & $568$ & $4\,166\,525$ \\
+$16$ & $0$ & $2$ & $20$ & $1\,326$ \\
 \midrule
-total & $9$ & $237675$ & $777739016577752714$ & ? & ? & ? \\
+total & $9$ & $237\,675$ & $777\,739\,016\,577\,752\,714$ & ? \\
+\bottomrule
+\end{tabular}
+
+\medskip
+
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$|\Stab|$ & $n=8$ & $n=9$ & $n=10$ \\
+\midrule
+$\le 4$ & ? & ? & ? \\
+$8$  & $88\,261\,561\,764\,984^\dagger$ & ? & ? \\
+$16$ & $22\,122\,320$ & $4\,114\,368\,379\,228\,704^\dagger$ & ? \\
+$32$ & --- & $36\,777\,920$ & $186\,477\,274\,069\,155\,456$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -447,7 +470,7 @@ bipartition classes when $\wt(t)$ is odd, a contradiction.
 For $r\ge 2$ every cyclic subgroup of order $2^r$ of a dihedral group consists solely of
 rotations, so $F(C_{2^r}; H)$ counts all Hamiltonian cycles $C$ of $Q_n$ with $H\le\Stab(C)$.
 
-\begin{lemma}[reflections and coordinate-projection identities]\label{lem:refl}
+\begin{proposition}[Hamiltonian path identities and coordinate-reflection bijection]\label{lem:refl}
 Let $n\ge 3$, let $g\in B_n$ be a fixed-point-free involution, and let
 $A=\{[x]\in V(Q_n/\langle g\rangle) : x\adj g(x)\}$.
 \begin{enumerate}[label=\textup{(\arabic*)}]
@@ -461,16 +484,25 @@ $A=\{[x]\in V(Q_n/\langle g\rangle) : x\adj g(x)\}$.
     \]
     summed over all Hamiltonian cycles $D$ of $Q_{n-1}$, where $m(D)\ge 2$ is the \textup{(}even\textup{)}
     number of edges of $D$ along a fixed coordinate direction of $Q_{n-1}$.
-  \item If $g$ has signed cycle type $(1^+)^{n-1}(1^-)$, then the reflection count $F_{\mathrm{refl}}(g)$
-    of \textup{(1)} equals the number $\mathrm{A284673}(n-1) = \tfrac{1}{2}\mathrm{A091299}(n-1)$
-    of undirected Hamiltonian paths of $Q_{n-1}$~\cite{OEIS-A284673,OEIS-A091299}, and
-    \[
-      F_{\mathrm{refl}}(g) = 2^{n-2}(n-1)(n-2)\,h_{0\to 1\to 3}(Q_{n-1}),
-    \]
-    where $h_{0\to 1\to 3}(Q_{n-1})$ is the number of directed Hamiltonian paths of $Q_{n-1}$
-    starting with the two-edge prefix $(0\dots 00,\, 0\dots 01,\, 0\dots 11)$.
+  \item For every $m\ge 2$, let $\mathrm{A091299}(m)$, $\mathrm{A284673}(m)$, and
+    $\mathrm{A006070}(m)$ denote the numbers of directed, undirected, and non-cycle directed
+    Hamiltonian paths of $Q_m$~\cite{OEIS-A091299,OEIS-A284673,OEIS-A006070}, and let
+    $h_{0\to *}(Q_m)$ be the number of directed Hamiltonian paths starting at $0$. Every path in
+    $h_{0\to *}(Q_m)$ ends at odd Hamming weight,
+    \begin{align}
+      \mathrm{A091299}(m) &= 2^m\,h_{0\to *}(Q_m) = 2\,\mathrm{A284673}(m)
+        = \mathrm{A006070}(m) + 2^{m+1}a(m), \label{eq:path-cycle}\\
+      h_{0\to *}(Q_m) &= m(m-1)\,h_{0\to 1\to 3}(Q_m), \label{eq:path-prefix}
+    \end{align}
+    and zero-facet projection defines an explicit bijection from the Hamiltonian cycles of
+    $Q_{m+1}$ fixed by $(1^+)^m(1^-)$ onto the undirected Hamiltonian paths of $Q_m$, so for
+    $g\in B_n$ of type $(1^+)^{n-1}(1^-)$,
+    \begin{multline*}
+      F_{\mathrm{refl}}(g) = \mathrm{A284673}(n-1) = \tfrac{1}{2}\mathrm{A091299}(n-1) \\
+      = 2^{n-2}(n-1)(n-2)\,h_{0\to 1\to 3}(Q_{n-1}).
+    \end{multline*}
 \end{enumerate}
-\end{lemma}
+\end{proposition}
 
 \begin{proof}
 (1) If $g$ acts on $C$ as a reflection, \cref{prop:active-inv}(2) gives a cyclic numbering with
@@ -493,13 +525,17 @@ $Q_n/\langle g\rangle$ projects to a unique Hamiltonian cycle $D$ of $Q_{n-1}$ w
 number $m(D)\ge 2$ of edges along coordinate $n-1$, and among the $2^{m(D)}$ choices of
 parallel edges along $D$, half ($2^{m(D)-1}$) have odd total holonomy.
 
-(3) Conjugating $g$ to flip coordinate $n$ alone identifies $Q_n/\langle g\rangle$ with the
-simple cube $Q_{n-1}$ and $A$ with all of $V(Q_{n-1})$, so (1) gives
-$F_{\mathrm{refl}}(g)=\mathrm{A284673}(n-1)=\tfrac{1}{2}\mathrm{A091299}(n-1)$. In any directed
-Hamiltonian path $(v_0,v_1,\dots,v_{2^{n-1}-1})$ of $Q_{n-1}$ ($n\ge 3$), $v_1$ differs from
-$v_0$ in one of $n-1$ coordinates and $v_2\ne v_0$ differs from $v_1$ in one of the remaining
-$n-2$ coordinates; $B_{n-1}$ acts transitively on the $2^{n-1}(n-1)(n-2)$ such two-edge
-prefixes, giving $\mathrm{A091299}(n-1)=2^{n-1}(n-1)(n-2)\,h_{0\to 1\to 3}(Q_{n-1})$.
+(3) Each of the $2^m-1$ steps of a Hamiltonian path of $Q_m$ flips Hamming-weight parity, so a
+path starting at $0$ ends at odd weight. Vertex translations give $\mathrm{A091299}(m)=2^m h_{0\to *}(Q_m)$,
+path reversal gives $\mathrm{A091299}(m)=2\,\mathrm{A284673}(m)$, and partitioning directed paths
+according to whether their endpoints are adjacent in $Q_m$ identifies the adjacent-endpoint paths
+with the $2^{m+1}a(m)$ pointed oriented Hamiltonian cycles of $Q_m$, proving~\eqref{eq:path-cycle}.
+The coordinate-stabilizer $S_m\le B_m$ of $0$ acts transitively on the $m(m-1)$ two-edge prefixes
+$(0, e_{i_1}, e_{i_1}\oplus e_{i_2})$ ($i_1\ne i_2$), proving~\eqref{eq:path-prefix}. Finally,
+taking $g\in B_n$ to flip coordinate $1$ ($n=m+1\ge 3$), reflected Gray-code doubling sends each
+undirected Hamiltonian path of $Q_{n-1}$ to a $g$-fixed Hamiltonian cycle of $Q_n$ whose
+$x_1=0$ facet edges recover the path, and every $g$-fixed cycle arises uniquely in this way
+because its two $g$-fixed edges are the sole coordinate-$1$ transitions.
 \end{proof}
 
 \begin{lemma}[Klein four-groups]\label{lem:klein}
@@ -581,6 +617,82 @@ $V(Q_n)$, all $N$ vertices are distinct, yielding a Hamiltonian cycle $C$ indepe
 choice between $v_1$ and $z(v_1)$ and satisfying $h(c_i)=c_{i+2M}$ and $s(c_i)=c_{1-i}$. The
 two maps are inverse, and \cref{prop:active-inv}(2) forces $k=1$ for both $s$ and $hs$ whenever
 a cycle exists.
+\end{proof}
+
+We next analyze the pairing between the two reflection cosets represented by $s$ and $hs$ in
+\cref{lem:dih}, establishing an exact structural dichotomy between power-of-$2$ and
+non-power-of-$2$ dimensions.
+
+\begin{theorem}[dihedral reflection dichotomy and universal non-self-duality]\label{thm:dichotomy}
+Let $n\ge 3$ and $r\ge 2$, and let $h(x)=P_h(x)\oplus t_h$ and $s(x)=P_s(x)\oplus t_s$ in $B_n$
+satisfy $\ord(h)=2^r$, $s^2=1$, and $shs=h^{-1}$, such that $D=\langle h,s\rangle\cong D_{2^r}$
+acts freely on $V(Q_n)$ and both $s$ and $hs$ have a single $1^-$ coordinate, say $i_0$ for $s$
+and $i_1$ for $hs$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Coordinate dichotomy.)} Either $i_0\ne i_1$ and $i_0,i_1$ lie in disjoint
+    $\langle P_h\rangle$-orbits on $\{1,\dots,n\}$, or $i_0=i_1$ is a $1^+$ fixed coordinate of
+    $h$ \textup{(}$P_h(i_0)=i_0$ and $(t_h)_{i_0}=0$\textup{)}. Moreover, if $h$ has at least
+    one negative cycle $L^-$ of length $L=2^b\ge 2$ preserved setwise by $P_s$, then $i_0\ne i_1$.
+  \item \emph{(Dual walk equality.)} For every such pair $(h,s)$,
+    $W_{\widetilde{Q}}(h,hs) = W_{\widetilde{Q}}(h,s)$ and
+    $|[hs]_{C_{B_n}(h)}| = |[s]_{C_{B_n}(h)}|$.
+  \item \emph{(Universal non-self-duality outside powers of $2$.)} Whenever
+    $2^{r-1} < n < 2^r$ \textup{(}so $2^r = 2^{\lceil\log_2 n\rceil}$ is the maximum rotation
+    order of \cref{thm:stab}(4)\textup{)}, $P_h$ has a unique orbit $O_{\max}$ of cardinality
+    $2^{r-1}$, which is negative and $P_s$-invariant; exactly one of $i_0,i_1$ lies in $O_{\max}$
+    and the other lies outside $O_{\max}$; and no $g\in N_{B_n}(\langle h\rangle)$ conjugates $s$
+    to $hs$. Consequently, all active $C_{B_n}(h)$-conjugacy classes of reflections partition
+    into distinct dual pairs $\{[s],[hs]\}$ contributing equal terms to $\Sigma_{D_{2^r}}(n)$,
+    whereas at $n=2^r$ \textup{(}for example $(2^-)^2$ on $Q_4$ and $(4^-)^2$ on $Q_8$\textup{)}
+    self-dual classes under $N_{B_n}(\langle h\rangle)$ do occur.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Note that $hs$ has coordinate permutation $P_h P_s$ (in composition order). If $i_0=i_1$,
+then $P_s(i_0)=i_0$ and $(P_h P_s)(i_0)=i_0$ imply $P_h(i_0)=i_0$, and $(t_s)_{i_0}=1$ together
+with $(t_{hs})_{i_0} = (t_h)_{i_0}\oplus (t_s)_{P_h^{-1}(i_0)} = 1$ gives $(t_h)_{i_0}=0$.
+Suppose instead $i_0\ne i_1$, and assume for contradiction that $i_1 = P_h^k(i_0)$ for some
+$k\in\Z$. Since $P_s P_h^k P_s^{-1} = P_h^{-k}$ and $P_s(i_0)=i_0$, we have
+$(P_h P_s)(i_1) = P_h(P_s(P_h^k(i_0))) = P_h^{1-k}(i_0)$. Because $(P_h P_s)(i_1)=i_1=P_h^k(i_0)$,
+it follows that $P_h^{2k-1}(i_0)=i_0$. Since $\ord(P_h)$ is a power of $2$ and $2k-1$ is odd,
+$\gcd(|2k-1|,\ord(P_h))=1$, whence $P_h(i_0)=i_0$ and $i_1=P_h^k(i_0)=i_0$, a contradiction.
+
+Now suppose $h$ has a negative cycle $O\cong \Z/2^b\Z$ ($b\ge 1$, $\sum_{j\in O}(t_h)_j = 1$)
+with $P_s(O)=O$ and $P_h(j)=j+1$ on $O$. Because $P_s$ inverts $P_h$, $P_s(j)=c-j$ and
+$(P_h P_s)(j)=(c+1)-j$ on $O$ for some $c\in\Z/2^b\Z$. Exactly one of $c,c+1$ is even, say
+$2m\bmod 2^b$, corresponding to $u\in\{s,hs\}$ with fixed points $m$ and $m+2^{b-1}$ on $O$.
+Expanding $huh=u$ at $j\in O$ gives $(t_u)_j \oplus (t_u)_{j-1} = (t_h)_j \oplus (t_h)_{2m+1-j}$.
+Summing over $j=m+1,\dots,m+2^{b-1}$ telescopes the left-hand side to
+$(t_u)_{m+2^{b-1}}\oplus (t_u)_m$, while $j$ and $2m+1-j$ partition $O$, so the right-hand side
+equals $\sum_{k\in O}(t_h)_k = 1$. Thus $u$ already has a $1^-$ coordinate inside $O$, ruling
+out $i_0=i_1\notin O$.
+
+(2) Put $s''=h^{-1}s=sh$, so $hs''=s$ and $hs = h s'' h^{-1}$ with $h\in C_{B_n}(h)$. On
+$\widetilde{Q}=Q_n/\langle z\rangle$, the involution $\psi([x]_z)=[s(x)]_z$ preserves every
+$D$-orbit and is a graph automorphism. Since $s(x)\adj (hs)(s(x))=h(x)$ if and only if
+$x\adj (sh)(x)=s''(x)$, $\psi$ maps $\widetilde{A}_{s''}$ onto $\widetilde{A}_{hs}$ and
+$\widetilde{A}_s$ onto $\widetilde{A}_s$. Reversing a walk from $\widetilde{A}_s$ to
+$\widetilde{A}_{hs}$ and applying $\psi$ produces a bijection onto walks from
+$\widetilde{A}_{s''}$ to $\widetilde{A}_s=\widetilde{A}_{hs''}$, so
+$W_{\widetilde{Q}}(h,s'')=W_{\widetilde{Q}}(h,s)$. Conjugation by $h\in C_{B_n}(h)$ carries
+$(h,s'')$ to $(h,hs)$, giving $W_{\widetilde{Q}}(h,hs)=W_{\widetilde{Q}}(h,s)$ and
+$|[hs]_{C_{B_n}(h)}|=|[s]_{C_{B_n}(h)}|$.
+
+(3) Assume $2^{r-1}<n<2^r$. Because every cycle length of $P_h$ is a power of $2$ at most
+$n<2^r$ and $\ord(h)=2^r\le 2\,\ord(P_h)$, we have $\ord(P_h)=2^{r-1}$, with a unique orbit
+$O_{\max}$ of size $2^{r-1}$ (as $2\cdot 2^{r-1}=2^r>n$). In $h^{2^{r-1}}$, every shorter orbit
+of size $2^b\le 2^{r-2}$ is traversed $2^{r-1-b}$ (even) times and contributes $0$ to the
+translation; since $h^{2^{r-1}}\ne 1$, $O_{\max}$ is negative. Because $P_s P_h P_s^{-1}=P_h^{-1}$,
+$P_s$ preserves orbit sizes, so $P_s(O_{\max})=O_{\max}$. By the proof of (1) on $O=O_{\max}$,
+the even-shift reflection in $\{s,hs\}$ has its unique $1^-$ coordinate in $O_{\max}$ (orbit
+size $2^{r-1}$) while the odd-shift reflection has no fixed point on $O_{\max}$, so its $1^-$
+coordinate lies outside $O_{\max}$ (orbit size $\le n-2^{r-1}<2^{r-1}$). Any
+$g(x)=P_g(x)\oplus t_g\in N_{B_n}(\langle h\rangle)$ conjugating $s$ to $hs$ satisfies
+$P_g(i_0)=i_1$ and normalizes $\langle P_h\rangle$, forcing the $\langle P_h\rangle$-orbits of
+$i_0$ and $i_1$ to have equal size $2^{r-1}$, impossible since $i_0\ne i_1$ have disjoint orbits
+by (1) and $2^{r-1}+2^{r-1}>n$. At $n=2^r$, $(2^{r-1,-})^2$ has two negative $2^{r-1}$-cycles
+whose swap in $N_{B_n}(\langle h\rangle)$ conjugates $s$ to $hs$.
 \end{proof}
 
 To turn the quotient counts of \cref{lem:rot,lem:dih} into orbit counts without enumerating
@@ -710,36 +822,43 @@ Subtracting the overcounted orbits of orders $8$ and $16$ gives, for $n\le 7$,
 where $[g]$ runs over conjugacy classes of fixed-point-free involutions and $s$ runs over
 involutions in $C_{B_n}(g)\setminus\{1,g\}$ for which $s$ and $sg$ act freely on $V(Q_n)$.
 
-For $n=8$ and $n=9$, \cref{thm:stab}(4) gives maximum stabilizer orders $2^{\lceil\log_2 8\rceil+1}
-=16$ and $2^{\lceil\log_2 9\rceil+1}=32$, realized solely by $D_8$ on $Q_8$ and $D_{16}$ on
-$Q_9$ (since rotation orders are bounded by $8$ and $16$, respectively). Hence
-$\Sigma_{D_{16}}(8)=0$, $\Sigma_{C_{16}}(8)=0$, $\Sigma_{D_{32}}(9)=0$, and
-$\Sigma_{C_{32}}(9)=0$, so \cref{prop:wreath}(2) simplifies to
+For $n=8$, $9$ and $10$, \cref{thm:stab}(4) gives maximum stabilizer orders
+$2^{\lceil\log_2 8\rceil+1}=16$, $2^{\lceil\log_2 9\rceil+1}=32$, and
+$2^{\lceil\log_2 10\rceil+1}=32$, realized solely by $D_8$ on $Q_8$ and $D_{16}$ on $Q_9$ and
+$Q_{10}$ (since rotation orders are bounded by $8$, $16$ and $16$, respectively). Hence
+$\Sigma_{D_{16}}(8)=0$, $\Sigma_{C_{16}}(8)=0$, $\Sigma_{D_{32}}(9)=\Sigma_{D_{32}}(10)=0$, and
+$\Sigma_{C_{32}}(9)=\Sigma_{C_{32}}(10)=0$, so \cref{prop:wreath}(2) simplifies to
 \begin{align*}
   \#O_{16}(Q_8) &= \Sigma_{D_8}(8), &
   \#O_8^{C_8}(Q_8) &= \Sigma_{C_8}(8) - \tfrac{1}{2}\,\#O_{16}(Q_8), \\
   \#O_{32}(Q_9) &= \Sigma_{D_{16}}(9), &
-  \#O_{16}^{C_{16}}(Q_9) &= \Sigma_{C_{16}}(9) - \tfrac{1}{2}\,\#O_{32}(Q_9).
+  \#O_{16}^{C_{16}}(Q_9) &= \Sigma_{C_{16}}(9) - \tfrac{1}{2}\,\#O_{32}(Q_9), \\
+  \#O_{32}(Q_{10}) &= \Sigma_{D_{16}}(10). & &
 \end{align*}
 \Cref{tab:q8q9} records the exact per-conjugacy-class contributions to $\Sigma_{D_8}(8)$,
-$\Sigma_{C_8}(8)$, $\Sigma_{D_{16}}(9)$ and $\Sigma_{C_{16}}(9)$ computed as described in
-\cref{sec:computations}. On $Q_9$, only two signed cycle types of order $16$ act freely on
-$V(Q_9)$, namely $(1^+)(8^-)$ and $(1^-)(8^-)$; the former has odd translation weight and
-contributes $0$ by \cref{lem:rot}(3), so all $36\,777\,920$ maximal-symmetry orbits and all
-$4\,114\,368\,379\,228\,704$ cyclic order-$16$ orbits of $Q_9$ arise from the single class
-$(1^-)(8^-)$.
+$\Sigma_{C_8}(8)$, $\Sigma_{D_{16}}(9)$, $\Sigma_{C_{16}}(9)$ and $\Sigma_{D_{16}}(10)$ computed
+as described in \cref{sec:computations}. On $Q_9$, only two signed cycle types of order $16$ act
+freely on $V(Q_9)$, namely $(1^+)(8^-)$ and $(1^-)(8^-)$; the former has odd translation weight
+and contributes $0$ by \cref{lem:rot}(3), so all $36\,777\,920$ maximal-symmetry orbits and all
+$4\,114\,368\,379\,228\,704$ cyclic order-$16$ orbits of $Q_9$ arise from $(1^-)(8^-)$. On
+$Q_{10}$, only two even-weight classes of order $16$ admit active free dihedral extensions,
+namely $(1^+)(1^-)(8^-)$ and $(2^-)(8^-)$; in accordance with \cref{thm:dichotomy}(3)
+($2^3<10<2^4$), each has a single non-self-dual reflection pair $\{[s],[hs]\}$ ($W_{\widetilde{Q}}
+= 86\,651\,939\,515\,547\,264$ with weight $2\cdot(8/64)=1/4$ on $(1^+)(1^-)(8^-)$, and
+$W_{\widetilde{Q}} = 329\,628\,578\,380\,537\,280$ with weight $2\cdot(16/64)=1/2$ on
+$(2^-)(8^-)$).
 
 \begin{table}[ht]
 \centering
-\caption{Exact per-class contributions to the top two symmetry tiers of $Q_8$ ($r=3$) and
-$Q_9$ ($r=4$), aggregated over the active even-weight rotation classes $[h]$; for dihedral
-tiers, the reflection sum runs over all admissible $s$ in~\eqref{eq:sigma-dih}.}\label{tab:q8q9}
+\caption{Exact per-class contributions to the top symmetry tiers of $Q_8$ ($r=3$), $Q_9$ ($r=4$),
+and $Q_{10}$ ($r=4$), aggregated over the active even-weight rotation classes $[h]$; for
+$Q_{10}$, cyclic order-$16$ ($M=64$) counts are omitted.}\label{tab:q8q9}
 \scriptsize
-\setlength{\tabcolsep}{3.8pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-$n$ & cycle type of $h$ & $|N_{B_n}(\langle h\rangle)|$ &
-  $\Sigma_{D_{2^r}}$ & $F(C_{2^r}; \langle h\rangle)$ & $\Sigma_{C_{2^r}}$ \\
+$n$ & cycle type of $h$ & $|N(\langle h\rangle)|$ &
+  $\Sigma_{D_{2^r}}$ & $F(C_{2^r};\langle h\rangle)$ & $\Sigma_{C_{2^r}}$ \\
 \midrule
 $8$ & $(1^+)^3(1^-)(4^-)$ & $3\,072$ & $806\,960$ & $661\,821\,461\,403\,648$ & $1\,723\,493\,389\,072$ \\
 $8$ & $(1^+)^2(2^-)(4^-)$ & $1\,024$ & $3\,803\,196$ & $1\,149\,156\,530\,113\,536$ & $8\,977\,785\,391\,512$ \\
@@ -752,6 +871,11 @@ $8$ & $(4^-)^2$ & $512$ & $7\,387\,712$ & $1\,610\,709\,965\,668\,352$ & $25\,16
 $8$ & total ($r=3$) & --- & $22\,122\,320$ & --- & $88\,261\,572\,826\,144$ \\
 \midrule
 $9$ & $(1^-)(8^-)$ & $256$ & $36\,777\,920$ & $65\,829\,894\,361\,882\,624$ & $4\,114\,368\,397\,617\,664$ \\
+\midrule
+$10$ & $(1^+)(1^-)(8^-)$ & $512$ & $21\,662\,984\,878\,886\,816$ & --- & --- \\
+$10$ & $(2^-)(8^-)$ & $512$ & $164\,814\,289\,190\,268\,640$ & --- & --- \\
+\cmidrule{2-6}
+$10$ & total ($r=4$) & --- & $186\,477\,274\,069\,155\,456$ & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -800,6 +924,20 @@ From \cref{tab:orbits,tab:q8q9}, $\#O_{32}(Q_9)=36\,777\,920 = 64\cdot 574\,655 
 $32\cdot 9! = 11\,612\,160 \mid a(9)$ ($64\mid\mathrm{A091302}(9)$); since
 $\#O_{16}^{C_{16}}(Q_9)=4\,114\,368\,379\,228\,704 = 512\cdot 8\,035\,875\,740\,681$ is even,
 \eqref{eq:mod4-q9} follows as well.
+
+(4) By \cref{thm:stab}(4), every stabilizer on $Q_{10}$ has order dividing
+$2^{\lceil\log_2 10\rceil+1}=32$, while $|B_{10}|=2^{10}\cdot 10! = 32\cdot (32\cdot 10!)$. Thus
+\begin{multline*}
+  \frac{a(10)}{32\cdot 10!} = \#O_{32}(Q_{10}) + 2\,\#O_{16}(Q_{10}) + 4\,\#O_8(Q_{10}) \\
+    + 8\,\#O_4(Q_{10}) + 16\,\#O_2(Q_{10}) + 32\,\#O_1(Q_{10}).
+\end{multline*}
+From \cref{tab:orbits,tab:q8q9},
+\begin{multline*}
+  \#O_{32}(Q_{10}) = 186\,477\,274\,069\,155\,456 \\
+  = 128\cdot 1\,456\,853\,703\,665\,277 \equiv 0\pmod{128},
+\end{multline*}
+giving~\eqref{eq:mod4-q10} and proving
+$64\cdot 10! = 232\,243\,200 \mid a(10)$ ($128\mid\mathrm{A091302}(10)$).
 \end{proof}
 
 \begin{remark}[modular sufficiency for $8\cdot 8!\mid a(7)$]\label{rem:mod10}
@@ -991,15 +1129,24 @@ $20$, $36$, $65$ and $110$ signed cycle types forms a single conjugacy class.
     \cref{tab:orbits} for $n=6$, matching~\cite[Table~4 and p.~992]{HaanpaaOstergard2014}.
 \end{itemize}
 
-\subsection*{Top-tier counts for \texorpdfstring{$Q_8$}{Q8} and \texorpdfstring{$Q_9$}{Q9}, and Cut-and-Count benchmarks}
-For $Q_8$ and $Q_9$, analytical job generation via \cref{prop:wreath}(1) (self-tested against
+\subsection*{Top-tier counts for \texorpdfstring{$Q_8$}{Q8}, \texorpdfstring{$Q_9$}{Q9}, and \texorpdfstring{$Q_{10}$}{Q10}, and Cut-and-Count benchmarks}
+For $Q_8$, $Q_9$ and $Q_{10}$, analytical job generation via \cref{prop:wreath}(1) (self-tested against
 full enumeration of $B_4,B_5,B_6$ and reproducing all $n\le 7$ counts of orders $8$ and $16$)
 produces $21$ dihedral half-quotient jobs ($M=16$ orbits in $\widetilde{Q}$ of $128$ vertices)
-and $7$ even-weight cyclic jobs ($M=32$ vertices) on $Q_8$, and $2$ dihedral half-quotient jobs
-($M=16$) and $2$ cyclic jobs ($M=32$, one odd-weight) on $Q_9$. Every dihedral job was
+and $7$ even-weight cyclic jobs ($M=32$ vertices) on $Q_8$, $2$ dihedral half-quotient jobs
+($M=16$) and $2$ cyclic jobs ($M=32$, one odd-weight) on $Q_9$, and $4$ dihedral half-quotient
+jobs ($M=32$ orbits in $\widetilde{Q}$ of $512$ vertices, forming two non-self-dual pairs by
+\cref{thm:dichotomy}(3)) across the two active even-weight order-$16$ classes $(1^+)(1^-)(8^-)$
+and $(2^-)(8^-)$ on $Q_{10}$. Every $Q_8$ and $Q_9$ dihedral job was
 evaluated by three methods: $18$-thread SIMD inclusion--exclusion modulo $2^{64}$, the same
 modulo $p=2^{61}-1$, and exact $128$-bit Held--Karp subset dynamic programming (walk counts lie
-below $16\cdot 9^{15}<2^{57}$); all three agree identically on all $23$ jobs. Every cyclic job
+below $16\cdot 9^{15}<2^{57}$); all three agree identically on all $23$ jobs. On $Q_{10}$, walk
+counts lie strictly below $64\cdot 9^{31}<2^{105}<2^{127}$: one job of each pair was evaluated in
+exact $128$-bit arithmetic via an $18$-thread bipartite two-step transfer-matrix inclusion--exclusion
+solver (\texttt{dih\_fast\_mt.c}), and the dual partner job of each pair was evaluated independently
+modulo $2^{32}$ by a $16$-lane $32$-bit SIMD solver (\texttt{dih\_v16\_crt.c}), matching both
+residues ($3\,656\,138\,368$ and $305\,159\,616$) identically and confirming \cref{thm:dichotomy}(2)
+simultaneously with both implementations. Every $Q_8$ and $Q_9$ cyclic job
 was evaluated by $18$-thread bipartite-accelerated SIMD inclusion--exclusion modulo $2^{64}$
 and modulo $p=2^{61}-1$, agreeing via Chinese remainder reconstruction ($2^{62}p>2^{122}$,
 strictly above the walk bounds $8^{32}=2^{96}$ for $Q_8$ and $9^{32}<2^{102}$ for $Q_9$), with
@@ -1096,8 +1243,18 @@ states compress under $S_7$ ($|S_7|=5\,040$) to $83\,267$ canonical structures o
 multiplicity $549\,262\,770$. Advancing to the middle layer $V_3$ ($|V_3|=35$) encounters a
 combinatorial storage barrier: the number of raw valid degree-sequence matchings between $V_2$
 and $V_3$ exceeds $10^{20}$ (Burnside upper bound $\approx 1.53\times 10^{19}$ $S_7$-orbits;
-even at $10^{-2}$ validity survival, $>10^{17}$ canonical structures, more than nine orders of
-magnitude above the $13\,135\,252$ Level-$3$ canonical structures of $Q_6$~\cite[Table~2]{HaanpaaOstergard2014}).
+even at $10^{-2}$ validity survival, $>10^{17}$ canonical structures, more than eight orders of
+magnitude above the $424\,087\,628$ Level-$3$ canonical structures of
+$Q_6$~\cite[Table~1, p.~985]{HaanpaaOstergard2014}). Extending the same $S_n$-canonical
+middle-cut engine to Hamiltonian paths (\texttt{q6\_paths.cpp}, introducing an unpaired terminal
+role alongside paired open-path labels) reproduces exact $a(n)$, $\mathrm{A091299}(n)$,
+$\mathrm{A284673}(n)$ and $\mathrm{A006070}(n)$ for $2\le n\le 5$, and yields exact Level-$2$
+path-structure counts $(|T_1|,|T_{V_1,\mathrm{end}}|) = (4\,102,\,6\,145)$ on $Q_6$ (vs.\
+$3\,446$ for $T_0$) and $(94\,970,\,154\,994)$ on $Q_7$ (vs.\ $83\,267$ for $T_0$); on $Q_6$
+Level~$3$, breaking $S_6$-symmetry at the free path terminal expands the boundary tables beyond
+$2\times 10^9$ canonical states ($\sim 50+$ core-years), explaining why exact
+$\mathrm{A091299}(6)$ requires a distributed cluster run whereas modulo-$2$ parity compresses to
+$2$ bits per slot by \cref{thm:cutcount}.
 
 Finally, an $18$-thread Warnsdorff sequential importance sampler on $Q_n$ itself
 (\texttt{sis\_q7.c}, $\alpha=1.2$, checked for exact tree expectation $\mathbb{E}[W]=1\,344$ on
@@ -1164,7 +1321,8 @@ Paper statement & Lean declarations in \lean{Research.Projects.HypercubeGrayCode
 \Cref{thm:stab}(4) & \lean{card_R_dvd_clog}, \lean{card_stabilizer_dvd_sharp},
   \lean{two_pow_mul_factorial_dvd_sharp}, \lean{forty_eight_dvd_a_four},
   \lean{sixteen_mul_factorial_eight_dvd_a_eight},
-  \lean{sixteen_mul_factorial_nine_dvd_a_nine} \\
+  \lean{sixteen_mul_factorial_nine_dvd_a_nine},
+  \lean{thirty_two_mul_factorial_ten_dvd_a_ten} \\
 Non-vacuity ($a(n)>0$) & \lean{a_pos} (for all $n\ge 1$), \lean{a_seven_pos} \\
 \Cref{lem:fixedvertex}(1)--(2) & \lean{no_fixed_vertex_of_involution_mem_stabilizer},
   \lean{stabilizer_acts_freely} \\
@@ -1174,15 +1332,26 @@ Non-vacuity ($a(n)>0$) & \lean{a_pos} (for all $n\ge 1$), \lean{a_seven_pos} \\
   \lean{not_mem_stabilizer_of_odd_negFixed_ge_three},
   \lean{antipodal_not_mem_stabilizer_of_odd} \\
 \Cref{lem:rot} (loop-freeness, (3)) & \lean{rotation_ne_succ}, \lean{parityV_eq_zero_of_mem_R} \\
+\Cref{lem:refl}(3) & \lean{parityV_end_eq_one_of_start_zero},
+  \lean{dirPaths_eq_two_pow_mul_from_zero}, \lean{dirPaths_eq_two_mul_undirPaths},
+  \lean{dirPaths_eq_nonCycleDirPaths_add}, \lean{mul_pred_dvd_dirPathsFromZero},
+  \lean{two_pow_mul_pred_dvd_dirPaths}, \lean{card_fixed_reflZero_eq_undirPaths},
+  \lean{two_mul_card_fixed_reflZero_eq_dirPaths} \\
+\Cref{thm:dichotomy}(1), (3) & \lean{same_negFixedCoord_imp_posFixed_of_mul},
+  \lean{disjoint_orbit_of_ne_fixed_dihedral}, \lean{orbit_card_eq_of_conj_dihedral},
+  \lean{non_self_dual_maximal_dihedral} \\
 \Cref{prop:wreath}(1), eq.~\eqref{eq:normalizer} & \lean{card_normalizer_zpowers_eq} \\
 \Cref{thm:main}(1) & \lean{a_seven_eq_orbit_sum}, \lean{four_mul_factorial_eight_dvd_a_seven},
   \lean{eight_mul_factorial_eight_dvd_a_seven}, \lean{a_seven_div_factorial_eight_mod_sixteen},
   \lean{card_B_seven_dvd_a_seven_iff} (with orbit counts as explicit premises) \\
-\Cref{thm:main}(2)--(3) & \lean{a_eight_eq_orbit_sum},
+\Cref{thm:main}(2)--(4) & \lean{a_eight_eq_orbit_sum},
   \lean{thirty_two_mul_factorial_eight_dvd_a_eight},
   \lean{a_eight_div_sixteen_mul_factorial_eight_mod_four}, \lean{a_nine_eq_orbit_sum},
   \lean{thirty_two_mul_factorial_nine_dvd_a_nine},
-  \lean{a_nine_div_sixteen_mul_factorial_nine_mod_four} (with top-tier counts as premises) \\
+  \lean{a_nine_div_sixteen_mul_factorial_nine_mod_four}, \lean{a_ten_eq_orbit_sum},
+  \lean{sixty_four_mul_factorial_ten_dvd_a_ten_iff},
+  \lean{sixty_four_mul_factorial_ten_dvd_a_ten},
+  \lean{a_ten_div_thirty_two_mul_factorial_ten_mod_four} (with top-tier counts as premises) \\
 \Cref{thm:cutcount}(1), (3) & \lean{consistent_cuts_card_mod_two},
   \lean{gluing_cut_bilinear_mod_two} \\
 \bottomrule
@@ -1211,10 +1380,12 @@ denominator is proved first.
   \item All computational orbit counts (\cref{tab:orbits,tab:q8q9,tab:snf,tab:q7inv,tab:census})
     are unformalized; in \cref{thm:main}, the Lean theorems prove the orbit-stabilizer
     decompositions unconditionally and take the numerical counts $\#O_{16}(Q_7)$, $\#O_8(Q_7)$,
-    $\#O_4(Q_7)$, $\#O_{16}(Q_8)$ and $\#O_{32}(Q_9)$ as explicit hypotheses (never as axioms).
-  \item The quotient-multigraph bijections of \cref{lem:rot}(1)--(2), \cref{lem:refl},
-    \cref{lem:klein} and \cref{lem:dih}, the explicit centralizer product~\eqref{eq:centralizer}
-    and M\"obius recurrences~\eqref{eq:mobius-dih}--\eqref{eq:mobius-cyc} of \cref{prop:wreath},
+    $\#O_4(Q_7)$, $\#O_{16}(Q_8)$, $\#O_{32}(Q_9)$ and $\#O_{32}(Q_{10})$ as explicit hypotheses
+    (never as axioms).
+  \item The quotient-multigraph bijections of \cref{lem:rot}(1)--(2), \cref{lem:refl}(1)--(2),
+    \cref{lem:klein} and \cref{lem:dih}, the dual walk equality of \cref{thm:dichotomy}(2), the
+    explicit centralizer product~\eqref{eq:centralizer} and M\"obius
+    recurrences~\eqref{eq:mobius-dih}--\eqref{eq:mobius-cyc} of \cref{prop:wreath},
     the frontier DP state bijection of \cref{thm:cutcount}(2), and the $2^{s-1}$ rank sharpening
     of \cref{thm:cutcount}(3) are proved in the conventional text above and are not formalized
     in Lean.
@@ -1239,7 +1410,7 @@ Bodlaender, Cygan, Kratsch and Nederlof~\cite{BodlaenderCyganKratschNederlof2015
 
 \subsection*{A note on the bibliography of this draft}
 The full texts of~\cite{HaanpaaOstergard2014,GregorMerinoMutze2022,PerezhoginPotapov2026} and
-the OEIS entries~\cite{OEIS-A066037,OEIS-A159344,OEIS-A091299,OEIS-A284673,OEIS-A091302} were
+the OEIS entries~\cite{OEIS-A066037,OEIS-A159344,OEIS-A091299,OEIS-A284673,OEIS-A091302,OEIS-A006070} were
 consulted directly. For~\cite{BodlaenderCyganKratschNederlof2015,CyganEtAl2022}, bibliographic
 details and abstracts were verified against the publisher and arXiv pages, while our proof of
 \cref{thm:cutcount}(1)--(2) and~\eqref{eq:bilinear} is self-contained and the $2^{s-1}$ rank
@@ -1249,10 +1420,11 @@ any journal submission.
 
 \subsection*{What we did not find in the literature}
 In the sources above and in searches of OEIS and the Gray-code literature, we found no residue
-or divisibility of $a(7)$, $a(8)$ or $a(9)$ beyond $n!/2\mid a(n)$ (\cref{thm:main}, nor the
-explicit divisibility form of \cref{thm:stab}(3)--(4)), no orbit counts of symmetric Hamiltonian
-cycles on $Q_7$, $Q_8$ or $Q_9$ (\cref{tab:orbits,tab:q8q9}), no dihedral central half-quotient
-reduction (\cref{lem:dih}), no exact $2$-adic Smith Normal Form spectrum for $H_s$ and $B_s$
+or divisibility of $a(7)$, $a(8)$, $a(9)$ or $a(10)$ beyond $n!/2\mid a(n)$ (\cref{thm:main}, nor
+the explicit divisibility form of \cref{thm:stab}(3)--(4)), no orbit counts of symmetric
+Hamiltonian cycles on $Q_7$, $Q_8$, $Q_9$ or $Q_{10}$ (\cref{tab:orbits,tab:q8q9}), no dihedral
+central half-quotient reduction or non-power-of-$2$ non-self-duality theorem
+(\cref{lem:dih,thm:dichotomy}), no exact $2$-adic Smith Normal Form spectrum for $H_s$ and $B_s$
 (\cref{tab:snf}), and no Level-$2$ census or calibrated importance-sampling estimates for
 $a(7)$ and $\#O_2(Q_7)$ (\cref{tab:q7inv,tab:census}). Because this was a targeted search rather
 than an exhaustive survey of all Gray-code literature, we make no claim of novelty where an
@@ -1271,13 +1443,14 @@ elementary observation could exist elsewhere.
     the bipartite rank drop $\rk_\Q(B_s)=\binom{2s-2}{s-1}<s!$ of \cref{tab:snf} makes modular
     middle-cut gluing substantially smaller than naive frontier dynamic programming, whereas the
     $3$ non-bipartite reflection quotients encounter full rank $(2s-1)!!$ modulo $2^8$--$2^{10}$.
-  \item \emph{Sub-maximal dihedral tiers of $Q_8$ and $Q_9$.} By~\eqref{eq:mod4-q8}
-    and~\eqref{eq:mod4-q9}, $64\cdot 8!\mid a(8)$ holds if and only if $\#O_8^{D_4}(Q_8)$ is
-    even, and $64\cdot 9!\mid a(9)$ holds if and only if $\#O_{16}^{D_8}(Q_9)$ is even. By
-    \cref{lem:dih}, both tiers reduce to $M=32$-orbit walks inside $128$- and $256$-vertex
-    central half-quotients $\widetilde{Q}$ ($N/2^{r+1}=32$ both for $D_4$ on $Q_8$ and for
-    $D_8$ on $Q_9$), so $32$-orbit SIMD inclusion--exclusion modulo $2^{16}$ can reach both
-    parities without touching $64$-orbit quotients.
+  \item \emph{Universal top-tier evenness and sub-maximal dihedral tiers.} Across all six
+    dimensions $5\le n\le 10$, the number of orbits attaining the maximum stabilizer order
+    $2^{\lceil\log_2 n\rceil+1}$ is even ($2$, $20$, $1\,326$, $22\,122\,320$, $36\,777\,920$,
+    $186\,477\,274\,069\,155\,456$), giving $2^{n-\lceil\log_2 n\rceil}n!\mid a(n)$. Whether
+    $\#O_{\max}(Q_n)$ is even for every $n\ge 5$ remains open. At the next tier,
+    by~\eqref{eq:mod4-q8} and~\eqref{eq:mod4-q9}, $64\cdot 8!\mid a(8)$ holds if and only if
+    $\#O_8^{D_4}(Q_8)$ is even, and $64\cdot 9!\mid a(9)$ holds if and only if
+    $\#O_{16}^{D_8}(Q_9)$ is even ($M=32$-orbit walks in $128$- and $256$-vertex half-quotients).
   \item \emph{Exact enumeration of $\mathrm{A091299}(6)$ and $a(7)$.} While direct $S_7$-canonical
     tabulation at Hamming layer $V_3$ of $Q_7$ faces a $>10^{17}$-state memory barrier,
     exact enumeration of directed Hamiltonian paths of $Q_6$ ($\mathrm{A091299}(6)\approx
@@ -1343,6 +1516,35 @@ theorem thirty_two_mul_factorial_nine_dvd_a_nine
     (h32 : orbitsWithStabCard 9 32 = 36777920) :
     32 * Nat.factorial 9 \(\mid\) a 9
 
+theorem sixty_four_mul_factorial_ten_dvd_a_ten
+    (h32 : orbitsWithStabCard 10 32 = 186477274069155456) :
+    64 * Nat.factorial 10 \(\mid\) a 10
+
+theorem card_fixed_reflZero_eq_undirPaths \{n : \(\N\)\} (hn : 2 \(\le\) n) :
+    #((hamCycles (n + 1)).filter
+        fun C => C.image (Sym2.map (reflZero n)) = C) = undirPaths n
+
+theorem non_self_dual_maximal_dihedral \{n r a : \(\N\)\}
+    (hr : 1 \(\le\) r) (hn_lo : 2 ^ (r - 1) < n) (hn_hi : n < 2 ^ r)
+    (t_h t_s : V n) (\(\pi\)_h \(\pi\)_s : Equiv.Perm (Fin n))
+    (hord : orderOf \(\pi\)_h = 2 ^ a)
+    (hs2 : affine t_s \(\pi\)_s * affine t_s \(\pi\)_s = 1)
+    (hhs2 : affine (t_h + t_s \(\circ\) \(\pi\)_h.symm) (\(\pi\)_h * \(\pi\)_s) *
+      affine (t_h + t_s \(\circ\) \(\pi\)_h.symm) (\(\pi\)_h * \(\pi\)_s) = 1)
+    (\(i\sb{0}\) \(i\sb{1}\) : Fin n)
+    (hs_uniq : negFixedCoords t_s \(\pi\)_s = \{\(i\sb{0}\)\})
+    (hhs_uniq : negFixedCoords (t_h + t_s \(\circ\) \(\pi\)_h.symm)
+      (\(\pi\)_h * \(\pi\)_s) = \{\(i\sb{1}\)\})
+    (horb_max :
+      Nat.card (MulAction.orbit (Subgroup.zpowers \(\pi\)_h) \(i\sb{0}\)) = 2 ^ (r - 1) \(\vee\)
+      Nat.card (MulAction.orbit (Subgroup.zpowers \(\pi\)_h) \(i\sb{1}\)) = 2 ^ (r - 1))
+    (g : B n)
+    (hnorm : g \(\in\) Subgroup.normalizer
+      (Subgroup.zpowers
+        (\(\langle\)affine t_h \(\pi\)_h, t_h, \(\pi\)_h, rfl\(\rangle\) : B n) : Set (B n))) :
+    g * \(\langle\)affine t_s \(\pi\)_s, t_s, \(\pi\)_s, rfl\(\rangle\) * \(g\sp{-1}\) \(\ne\)
+      \(\langle\)affine (t_h + t_s \(\circ\) \(\pi\)_h.symm) (\(\pi\)_h * \(\pi\)_s), _, _, rfl\(\rangle\)
+
 theorem gluing_cut_bilinear_mod_two \{\(\alpha\) : Type*\} [Fintype \(\alpha\)] [DecidableEq \(\alpha\)]
     (\(r\sb{0}\) : \(\alpha\)) (\(m\sb{1}\) \(m\sb{2}\) : Equiv.Perm \(\alpha\)) :
     (\(\sum\) U \(\in\) (Finset.univ.erase \(r\sb{0}\)).powerset,
@@ -1367,7 +1569,8 @@ In the repository \url{https://github.com/tgergo1/research}:
   \item \emph{Computations:} Each experiment directory under
     \path{projects/hypercube-gray-codes/experiments/} (\path{2026-12-05-symmetric-cycles},
     \path{2026-12-05-order-four}, \path{2026-12-06-general-quotients},
-    \path{2026-12-06-modular-gluing}, and \path{2026-12-06-q7-feasibility}) contains a
+    \path{2026-12-06-modular-gluing}, \path{2026-12-06-q7-feasibility}, and
+    \path{2026-12-06-q6-paths}) contains a
     \path{README.md} with exact compiler flags, seeds, and commands reproducing
     \cref{tab:orbits,tab:q8q9,tab:snf,tab:q7inv,tab:census} using Python~3 and a C11/C++17
     compiler.

@@ -269,13 +269,37 @@ by adding a new entry that references the earlier one, not by rewriting history.
   - Corrected two wording slips in `results.md` under R9(2) to match `proof.md` and `inv_n4.txt` / `burnside.py` (`m(D) >= 2` is the even number of coordinate-(n-1) edges of `D`, not half the number; and `F_refl((1+)^(n-1)(1-)) = A284673(n-1) = A091299(n-1)/2 = 960 * h_{0->1->3}(Q_6)` for `n = 7`, while the directed `P`-job count is `W_P = 2 F_refl = 1920 * h_{0->1->3}(Q_6) = A091299(6)`).
   - Refined `q7_involution_profile.py` to distinguish the 7 bipartite pure-independent-layer quotients (`0` intra-layer edges) from the 3 non-bipartite `P` quotients (`16, 24, 28` intra-layer edges), and wrote/ran 18-thread `sis_q7_inv.c` (`1,000,000` trials/job on `Q_7`, calibrated within `1.2σ` across all 15 active `Q_5`/`Q_6` involution jobs and `-0.46σ` on the `Q_6` Burnside sum), obtaining `A091299(6) ≈ (2.409 ± 0.022) × 10^25` (`A284673(6) ≈ (1.204 ± 0.011) × 10^25`) and `O_2(7) ≈ (4.390 ± 0.019) × 10^24`.
   - Drafted local OEIS notes in `oeis-notes.md`, added Corollary R11 (`32 · 8! = 1,290,240 ∣ a(8)` and `32 · 9! = 11,612,160 ∣ a(9)` from R8's top-tier orbit counts `O_16(8) = 22,122,320` and `O_32(9) = 36,777,920`, together with `a_eight_eq_orbit_sum`, `thirty_two_mul_factorial_eight_dvd_a_eight`, `a_eight_div_sixteen_mul_factorial_eight_mod_four`, `a_nine_eq_orbit_sum`, `thirty_two_mul_factorial_nine_dvd_a_nine`, `a_nine_div_sixteen_mul_factorial_nine_mod_four`, `sixteen_mul_factorial_nine_dvd_a_nine`, and `refl_fixed_edges_card_eq_two` in `Research/Projects/HypercubeGrayCodes.lean`), verified bibliographic entries for Bodlaender–Cygan–Kratsch–Nederlof (*Inform. and Comput.* **243** (2015), 86–111) and Cygan et al. (*ACM Trans. Algorithms* **18** (2022), Art. 17), and expanded `papers/hypercube-gray-codes/main.tex` into a full 26-page self-contained research article covering R1–R11, compiled cleanly to `papers/pdf/hypercube-gray-codes.pdf` via `tectonic`.
+  - Added Theorem R12, Computation R13, and Corollary R14 (same date, 2026-12-06):
+    - *Theorem R12 (`proof.md#proof-of-r12`, `Research/Projects/HypercubeGrayCodes.lean`):* proved and
+      machine-checked in Lean 4 the exact path-cycle and prefix-divisibility identities for `OEIS A091299`,
+      `A284673`, and `A006070` (`dirPaths_eq_two_pow_mul_from_zero`, `dirPaths_eq_two_mul_undirPaths`,
+      `dirPaths_eq_nonCycleDirPaths_add`, `mul_pred_dvd_dirPathsFromZero`, `two_pow_mul_pred_dvd_dirPaths`),
+      the constructive zero-facet bijection `|Fix_(H(Q_(n+1)))((1+)^n(1-))| = A284673(n)` for all `n >= 2`
+      (`card_fixed_reflZero_eq_undirPaths`, `two_mul_card_fixed_reflZero_eq_dirPaths`), and the dihedral
+      reflection dichotomy and universal non-self-duality across all non-power-of-2 dimensions
+      `2^(r-1) < n < 2^r` (`same_negFixedCoord_imp_posFixed_of_mul`, `disjoint_orbit_of_ne_fixed_dihedral`,
+      `orbit_card_eq_of_conj_dihedral`, `non_self_dual_maximal_dihedral`).
+    - *Computation R13 & Corollary R14 (`experiments/2026-12-06-general-quotients/`, `experiments/2026-12-06-q6-paths/`):*
+      computed and dual-verified the exact number of maximal-symmetry (`|Stab| = 32`, `D_16`) Hamiltonian
+      cycle orbits on the 10-cube `Q_10` (`1,024` vertices), `O_32(10) = 186,477,274,069,155,456 = 128 * 1,456,853,703,665,277`,
+      via 18-thread exact 128-bit `dih_fast_mt.c` (`Jobs 0, 2`) cross-checked modulo `2^32` against an
+      independent 16-lane SIMD solver `dih_v16_crt.c` on the dual reflection partner jobs (`Jobs 1, 3`),
+      proving `64 * 10! = 232,243,200 | a(10)` (`128 | A091302(10)`) and formalizing `thirty_two_mul_factorial_ten_dvd_a_ten`,
+      `a_ten_eq_orbit_sum`, `sixty_four_mul_factorial_ten_dvd_a_ten_iff`, `sixty_four_mul_factorial_ten_dvd_a_ten`,
+      and `a_ten_div_thirty_two_mul_factorial_ten_mod_four` in Lean 4; implemented `q6_paths.cpp` to verify
+      exact middle-cut path gluing on `Q_2..Q_5`, compute the exact `S_6`- and `S_7`-canonical Level-2
+      path-structure censuses (`4,102` and `6,145` states on `Q_6`; `94,970` and `154,994` states on `Q_7`),
+      and document the `Q_6` Level-3 cluster barrier (`attempts/2026-12-06-q6-paths-level3-barrier.md`, while
+      correcting a stale `13,135,252` figure in `main.tex` to Haanpää–Östergård's `424,087,628`, Table 1, p. 985).
 - **Statement changes:** R1 part 4 no longer depends on quoting Lemma 3.2 of Gregor, Merino and Mütze
   as an unproved assumption and is now formalized in Lean (`Research.Projects.HypercubeGrayCodes`,
-  statement unchanged). Novelty classifications of R1, R2, R4, R6 updated as above. Added R7, R8,
-  R9, R10, R11 (with R9(2) wording in `results.md` aligned to `proof.md` and R9(4) citation corrected
-  to *Inform. and Comput.* **243** (2015), 86–111).
+  statement unchanged, with `thirty_two_mul_factorial_ten_dvd_a_ten` added as an `n = 10` instance).
+  Novelty classifications of R1, R2, R4, R6 updated as above. Added R7, R8, R9, R10, R11, R12, R13, R14
+  (with R9(2) wording in `results.md` aligned to `proof.md` and R9(4) citation corrected to *Inform. and
+  Comput.* **243** (2015), 86–111).
 - **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
 - **Next steps:** Researcher review of `proof.md` and `verification.md` (to authorize `statement_review`
   and promotion of R1 to `FORMALLY_VERIFIED`); exact evaluation of the 10 active $Q_7$ involution
   quotients modulo $2^8..2^{11}$ (starting with bidirectional layer DP on the 6 width-20 bipartite
-  quotients) to decide $v_2(a(7)) = 10$ vs $\ge 11$; optional manual submission of `oeis-notes.md`.
+  quotients) to decide $v_2(a(7)) = 10$ vs $\ge 11$; investigation of the empirical top-tier orbit
+  evenness law `Even O_max(n)` (`5 <= n <= 10`); optional manual submission of `oeis-notes.md`.

@@ -19,9 +19,11 @@
   - $n = 5$: $2^1 \cdot 5! = 240 \mid 906{,}545{,}760$ ($= 3{,}777{,}274 \cdot 240$);
   - $n = 6$: $2^2 \cdot 6! = 2880 \mid 35{,}838{,}213{,}722{,}570{,}883{,}870{,}720$;
   - $n = 7$: $2^3 \cdot 7! = 8! = 40{,}320 \mid a(7)$;
-  - $n = 8$: $2^4 \cdot 8! = 645{,}120 \mid a(8)$.
+  - $n = 8$: $2^4 \cdot 8! = 645{,}120 \mid a(8)$;
+  - $n = 9$: $2^4 \cdot 9! = 5{,}806{,}080 \mid a(9)$;
+  - $n = 10$: $2^5 \cdot 10! = 116{,}121{,}600 \mid a(10)$.
 
-**Exact computational divisibilities for $a(7)$, $a(8)$, and $a(9)$ (`R5`, `R9(1)`, `R11`):**
+**Exact computational divisibilities for $a(7)$, $a(8)$, $a(9)$, and $a(10)$ (`R5`, `R9(1)`, `R11`, `R14`):**
 - $n = 7$: From exact enumeration of all $B_7$-orbits of Hamiltonian cycles of $Q_7$ with stabilizer
   order $16$, $8$, and $4$ ($1{,}326$, $4{,}166{,}525$, and $5{,}524{,}199{,}587{,}634$ orbits),
   $$8 \cdot 8! = 322{,}560 \mid a(7), \qquad \frac{a(7)}{8!} \equiv 8 \, O_2(7) \pmod{16}.$$
@@ -31,10 +33,13 @@
 - $n = 9$: From triple-verified enumeration of all $B_9$-orbits with maximum stabilizer order $32$
   ($O_{32}(9) = 36{,}777{,}920 = 64 \cdot 574{,}655$),
   $$32 \cdot 9! = 11{,}612{,}160 \mid a(9), \qquad \frac{a(9)}{16 \cdot 9!} \equiv 2 \, O_{16}^{D_8}(9) \pmod{4}.$$
+- $n = 10$: From dual-verified enumeration of all $B_{10}$-orbits with maximum stabilizer order $32$
+  ($O_{32}(10) = 186{,}477{,}274{,}069{,}155{,}456 = 128 \cdot 1{,}456{,}853{,}703{,}665{,}277$),
+  $$64 \cdot 10! = 232{,}243{,}200 \mid a(10), \qquad \frac{a(10)}{32 \cdot 10!} \equiv 2 \, O_{16}(10) \pmod{4}.$$
 
 **Draft OEIS `FORMULA` line (concise OEIS style):**
 ```text
-For n >= 3, 2^(n - ceiling(log_2(n)) - 1) * n! divides a(n) (since every stabilizer in Aut(Q_n) of order 2^n * n! has order dividing 2^(ceiling(log_2(n)) + 1)). Moreover, 8 * 8! = 322560 divides a(7), 32 * 8! = 1290240 divides a(8), and 32 * 9! = 11612160 divides a(9).
+For n >= 3, 2^(n - ceiling(log_2(n)) - 1) * n! divides a(n) (since every stabilizer in Aut(Q_n) of order 2^n * n! has order dividing 2^(ceiling(log_2(n)) + 1)). Moreover, 8 * 8! = 322560 divides a(7), 32 * 8! = 1290240 divides a(8), 32 * 9! = 11612160 divides a(9), and 64 * 10! = 232243200 divides a(10).
 ```
 
 **Statistical magnitude note (for `COMMENTS`, clearly labeled as Monte Carlo estimate, not exact):**
@@ -54,7 +59,7 @@ For n >= 3, 2^(n - ceiling(log_2(n)) - 1) * n! divides a(n) (since every stabili
 
 **Draft OEIS `FORMULA` line:**
 ```text
-For n >= 3, 2^(n - ceiling(log_2(n))) divides a(n). In particular, 2^7 = 128 divides a(7), 2^6 = 64 divides a(8), and 2^6 = 64 divides a(9).
+For n >= 3, 2^(n - ceiling(log_2(n))) divides a(n). In particular, 2^7 = 128 divides a(7), 2^6 = 64 divides a(8), 2^6 = 64 divides a(9), and 2^7 = 128 divides a(10).
 ```
 
 ---
@@ -75,13 +80,14 @@ For n >= 3, 2^(n - ceiling(log_2(n))) divides a(n). In particular, 2^7 = 128 div
     $O_8^{C_8}(8) = 88{,}261{,}561{,}764{,}984$.
   - $n = 9$ ($\max |\mathrm{Stab}| = 32$, all dihedral $D_{16}$): $O_{32}(9) = 36{,}777{,}920$,
     $O_{16}^{C_{16}}(9) = 4{,}114{,}368{,}379{,}228{,}704$.
+  - $n = 10$ ($\max |\mathrm{Stab}| = 32$, all dihedral $D_{16}$): $O_{32}(10) = 186{,}477{,}274{,}069{,}155{,}456$.
 - Calibrated Monte Carlo estimates for $n = 7$ (`sis_q7.c`, `sis_q7_inv.c`):
   $O_2(7) \approx (4.390 \pm 0.019) \times 10^{24}$ and
   $\mathrm{A159344}(7) \approx O_1(7) \approx (2.561 \pm 0.040) \times 10^{47}$.
 
 **Draft OEIS `COMMENTS` block:**
 ```text
-For n = 7, the numbers of equivalence classes with automorphism stabilizer of order 16, 8, and 4 are 1326, 4166525, and 5524199587634 (maximum stabilizer order 16). For n = 8 (maximum stabilizer order 16), there are 22122320 classes with |Stab| = 16 and 88261561764984 classes with cyclic stabilizer of order 8. For n = 9 (maximum stabilizer order 32), there are 36777920 classes with |Stab| = 32 and 4114368379228704 classes with cyclic stabilizer of order 16.
+For n = 7, the numbers of equivalence classes with automorphism stabilizer of order 16, 8, and 4 are 1326, 4166525, and 5524199587634 (maximum stabilizer order 16). For n = 8 (maximum stabilizer order 16), there are 22122320 classes with |Stab| = 16 and 88261561764984 classes with cyclic stabilizer of order 8. For n = 9 (maximum stabilizer order 32), there are 36777920 classes with |Stab| = 32 and 4114368379228704 classes with cyclic stabilizer of order 16. For n = 10 (maximum stabilizer order 32), there are 186477274069155456 classes with |Stab| = 32.
 ```
 
 ---

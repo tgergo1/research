@@ -2,10 +2,12 @@
 # Copyright (c) 2026 Gergely Várhelyi-Tóth.
 # Licensed under the Apache License, Version 2.0 (see LICENSE and LICENSING.md).
 # SPDX-License-Identifier: Apache-2.0
-"""Verify CRT exactness (mod 2^64 vs mod 2^61 - 1, plus Held-Karp DP where available) and
-compute the exact high-order orbit counts for Q_8 and Q_9 via the generalized Möbius formulas:
-  - Q_8: O_16(8) (= O_16^{D_8}(8)) and O_8^{C_8}(8)
-  - Q_9: O_32(9) (= O_32^{D_16}(9)) and O_16^{C_16}(9)
+"""Verify CRT exactness (mod 2^64 vs mod 2^61 - 1, Held-Karp DP where available, and exact 128-bit
+IE on Q_10 cross-checked against independent 16-lane 32-bit SIMD on the dual reflection jobs) and
+compute the exact high-order orbit counts for Q_8, Q_9, and Q_10 via the generalized Möbius formulas:
+  - Q_8:  O_16(8)  (= O_16^{D_8}(8))  and O_8^{C_8}(8)
+  - Q_9:  O_32(9)  (= O_32^{D_16}(9)) and O_16^{C_16}(9)
+  - Q_10: O_32(10) (= O_32^{D_16}(10))
 """
 from __future__ import annotations
 from fractions import Fraction
@@ -84,6 +86,30 @@ def verify_cyc(n: int, c_ord: int, mod64_file: str, modp_file: str) -> int:
     return int(tot)
 
 
+def verify_dih_q10() -> int:
+    M32 = (1 << 32) - 1
+    r_i128 = read_rows(HERE / "dih_n10_r16_i128.txt")
+    r_dual = read_rows(HERE / "dih_n10_r16_dual_mod32.txt")
+    assert len(r_i128) == 2 and len(r_dual) == 2
+    bound = 64 * (9 ** 31)
+    print(f"\n=== Q_10 Dihedral D_16 (|Stab| = 32, M = 32, exact i128 bound 64*9^31 < 2^{bound.bit_length()} < 2^127) ===")
+    tot = Fraction(0)
+    for (_, lbl, wstr, F), (_, dlbl, dwstr, v32) in zip(r_i128, r_dual):
+        assert wstr == dwstr, f"Weight mismatch {wstr} != {dwstr}"
+        assert 0 <= F < bound, f"i128 value {F} out of range on {lbl}"
+        assert (F & M32) == v32, f"Dual mod 2^32 mismatch: {lbl} ({F & M32}) != {dlbl} ({v32})"
+        w_num, c_ord = map(int, wstr.split("/"))
+        c_single = Fraction(w_num * F, c_ord)
+        assert c_single.denominator == 1
+        c_pair = 2 * c_single
+        tot += c_pair
+        print(f"  D {lbl:<40} weight={wstr:>6}  F={F:>20}  single={c_single}")
+        print(f"  D {dlbl:<40} weight={dwstr:>6}  F={F:>20}  [verified == F mod 2^32 = {v32}]")
+    print(f"  Sigma_D_16(10) = {tot}")
+    assert tot.denominator == 1 and tot >= 0
+    return int(tot)
+
+
 def main():
     # 1. Q_8: O_16(8) and O_8^{C_8}(8)
     o16_q8 = verify_dih(8, 8, "dih_n8_r8_mod64.txt", "dih_n8_r8_modp.txt", "dih_n8_r8_hk.txt")
@@ -102,6 +128,11 @@ def main():
     print(f"\n==> Q_9 Summary:")
     print(f"    O_32(9) [all D_16]      = {o32_q9}")
     print(f"    O_16^{{C_16}}(9) [cyclic] = {o16_c16_q9}")
+
+    # 3. Q_10: O_32(10)
+    o32_q10 = verify_dih_q10()
+    print(f"\n==> Q_10 Summary:")
+    print(f"    O_32(10) [all D_16]     = {o32_q10} (mod 64 = {o32_q10 % 64})")
 
 
 if __name__ == "__main__":

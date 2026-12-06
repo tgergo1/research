@@ -551,3 +551,101 @@ By Computation R8, O_32(9) = 36,777,920 = 64 · 574,655 ≡ 0 (mod 64). Therefor
 which is even regardless of O_16(9), so 2 · (16 · 9!) = 32 · 9! = 11,612,160 divides a(9). Moreover,
 since O_16^(C_16)(9) = 4,114,368,379,228,704 = 512 · 8,035,875,740,681 by Computation R8, we have
 2 O_16^(C_16)(9) ≡ 0 (mod 32), so a(9) / (16 · 9!) ≡ 2 O_16^(D_8)(9) (mod 4). ∎
+
+<a id="proof-of-r12"></a>
+## Proof of Theorem R12 (Hamiltonian path identities, reflection bijection, and dihedral dichotomy)
+
+*1. Path-cycle and prefix-divisibility identities.* Every edge of Q_n changes Hamming-weight parity by 1
+modulo 2; since a Hamiltonian path of Q_n (`n ≥ 1`) has `2^n − 1` edges (an odd integer), `wt(p(2^n − 1)) ≡
+wt(p(0)) + 1 (mod 2)`, so paths starting at `0` end at odd Hamming weight (`parityV_end_eq_one_of_start_zero`).
+The translation subgroup `{x ↦ x ⊕ v : v ∈ F_2^n}` of order `2^n` acts freely and transitively on starting
+vertices while preserving cube adjacency, giving `A091299(n) = 2^n h_{0 -> *}(Q_n)`
+(`dirPaths_eq_two_pow_mul_from_zero`). Two bijections `p_1, p_2 : Fin(2^n) ≃ V(Q_n)` determine the same
+unordered path edge set iff `p_1⁻¹ ∘ p_2` has steps constantly `+1` or constantly `−1` (`pathEdgesOf_eq_iff`),
+i.e., `p_2 = p_1` or `p_2 = p_1 ∘ rev` (distinct since `2^n ≥ 2`), giving `A091299(n) = 2 · A284673(n)`
+(`dirPaths_eq_two_mul_undirPaths`). Partitioning `dirHamPaths(n)` (`n ≥ 2`) according to whether
+`p(2^n − 1)` and `p(0)` are adjacent identifies adjacent-endpoint directed paths bijectively with cyclic
+Hamiltonian sequences `c : ZMod(2^n) ≃ V(Q_n)`, of which each undirected cycle `C ∈ hamCycles(n)` admits
+`2^(n+1)` (`2^n` starting vertices times `2` orientations since `2^n ≥ 4`, `card_isHamSeq_eq_two_pow_succ_mul_a`),
+giving `A091299(n) = A006070(n) + 2^(n+1) a(n)` (`dirPaths_eq_nonCycleDirPaths_add`). Finally, for `n ≥ 2`
+(`2^n ≥ 4`), the first two edges `(0, p(1))` and `(p(1), p(2))` flip distinct coordinates `(i_1, i_2)`
+(`i_1 ≠ i_2` since `p(2) ≠ 0`), and coordinate permutations `S_n ≤ B_n` fixing `0` act transitively on the
+`n(n − 1)` ordered pairs of distinct coordinates, partitioning `h_{0 -> *}(Q_n)` into `n(n − 1)` fibers of
+equal cardinality (`mul_pred_dvd_dirPathsFromZero`).
+
+*2. Universal `(1+)^n(1−)` coordinate-reflection bijection.* Let `n ≥ 2` (`n + 1 ≥ 3`) and let
+`reflZero(n) : (b, x) ↦ (1 + b, x)` on `V(Q_(n+1))`. For any directed Hamiltonian path `p` of `Q_n`,
+reflected Gray-code doubling `doubleHamSeq(p)` traverses `(0, p(0)), …, (0, p(2^n − 1)), (1, p(2^n − 1)), …,
+(1, p(0))`, which is a valid Hamiltonian cycle of `Q_(n+1)` (`doubleDirHamPath_isHamSeq`) stabilized by
+`reflZero(n)` (`edgesOf_doubleHamSeq_fixed_reflZero`), whose `x_0 = 0` facet edges equal `pathEdgesOf(p)`
+(`zeroFacetEdges_doubleHamSeq`), and reversing `p` yields the same cycle edge set (`edgesOf_doubleHamSeq_rev`).
+Conversely, if `C ∈ hamCycles(n + 1)` is fixed by `reflZero(n)`, then `reflZero(n)` has odd translation
+parity (`wt = 1`), so it acts on `C` as a fixed-point-free reflection `c(z) ↦ c(2m + 1 − z)`
+(`exists_dirHamPath_of_fixed_reflZero`). Shifting indices so `reflZero(n)(c_2(z)) = c_2(−1 − z)` and
+`(c_2(0))_0 = 0`, no step `j -> j + 1` with `j + 1 < 2^n` can flip coordinate `0`: otherwise `c_2(j + 1)` and
+`c_2(j)` agree on `Fin.tail` and differ in coordinate `0`, forcing `c_2(j + 1) = reflZero(n)(c_2(j)) =
+c_2(−1 − j)` and hence `2(j + 1) ≡ 0 (mod 2^(n+1))`, impossible for `0 < 2(j + 1) < 2^(n+1)`. Thus `c_2(0), …,
+c_2(2^n − 1)` stay in the `x_0 = 0` facet and form `(0, p(0)), …, (0, p(2^n − 1))` for a directed Hamiltonian
+path `p` of `Q_n` with `C = edgesOf(doubleHamSeq(p))`, proving `card_fixed_reflZero_eq_undirPaths`.
+
+*3. Dihedral reflection dichotomy and dual walk equality.* Write `h = affine(t_h, π_h)` (`ord(π_h) = 2^a`) and
+`s = affine(t_s, π_s)` with `s² = (hs)² = 1`, `negFixedCoords(s) = {i_0}`, `negFixedCoords(hs) = {i_1}`.
+- If `i_0 = i_1`, then `π_s(i_0) = i_0` and `(π_h π_s)(i_0) = i_0` give `π_h(i_0) = i_0`, while `t_s(i_0) = 1`
+  and `t_h(i_0) + t_s(π_h⁻¹(i_0)) = 1` in `ZMod 2` give `t_h(i_0) = 0` (`same_negFixedCoord_imp_posFixed_of_mul`).
+- If `i_0 ≠ i_1` and `i_1 = π_h^k(i_0)` for some `k ∈ Z`, then `π_s π_h^k π_s⁻¹ = π_h^(−k)` and `π_s(i_0) = i_0`
+  give `(π_h π_s)(i_1) = π_h^(1−k)(i_0)`. Equating with `i_1 = π_h^k(i_0)` gives `π_h^(2k−1)(i_0) = i_0`. Since
+  `2k − 1` is odd and `ord(π_h) = 2^a`, `gcd(|2k − 1|, 2^a) = 1`, so Bézout's identity yields `π_h(i_0) = i_0`
+  and hence `i_1 = π_h^k(i_0) = i_0`, contradicting `i_0 ≠ i_1` (`disjoint_orbit_of_ne_fixed_dihedral`).
+- Suppose further that `h` has a negative cycle `O` of length `2^b ≥ 2` (`Σ_(j ∈ O) t_h(j) = 1`) preserved by
+  `π_s`. Identifying `O ≅ Z / 2^b Z` so `π_h(j) = j + 1`, `π_s` acts as `j ↦ c − j` and `π_h π_s` as
+  `j ↦ (c + 1) − j`. Exactly one of `c, c + 1` is even (`= 2m mod 2^b`); let `u ∈ {s, hs}` be that reflection,
+  fixing `m` and `m + 2^(b−1)` on `O`. From `h u h = u`, evaluating translations at `j ∈ O` gives
+  `t_u(j) − t_u(j − 1) = t_h(j) + t_h(2m + 1 − j)` in `ZMod 2`. Summing over `j = m + 1, …, m + 2^(b−1)`
+  telescopes the left-hand side to `t_u(m + 2^(b−1)) + t_u(m)` while `j` and `2m + 1 − j` partition `O`, so the
+  right-hand side equals `Σ_(k ∈ O) t_h(k) = 1`. Hence `u` has a `(1−)` coordinate inside `O`, ruling out
+  `i_0 = i_1 ∉ O`.
+- For the dual walk identity, consider first `s'' = h⁻¹ s = s h`, which satisfies `h s'' = s` and
+  `hs = h s'' h⁻¹` (`h ∈ C_(B_n)(h)`). Since `s` commutes with `z = h^(2^(r−1))` and belongs to `D`,
+  `ψ([x]_z) = [s(x)]_z` is a `D`-orbit-preserving graph automorphism of `Q̃ = Q_n/⟨z⟩`. For any `x ∈ V(Q_n)`,
+  `s(x) ~ (hs)(s(x)) = h(x)` holds iff `x ~ (sh)(x) = s''(x)`, so `ψ` maps `Ã_(s'')` bijectively onto `Ã_(hs)`
+  and `Ã_s` onto `Ã_s`. Reversing a walk `(u_1, …, u_M)` from `Ã_s` to `Ã_(hs)` and applying `ψ` yields
+  `(ψ(u_M), …, ψ(u_1))` from `Ã_(s'')` to `Ã_s = Ã_(h s'')`, proving `W_Q̃(h, s'') = W_Q̃(h, s)`. Conjugating by
+  `h ∈ C_(B_n)(h)` carries `(h, s'')` to `(h, hs)` via the `D`-orbit-preserving cube automorphism `[x]_z ↦ [h(x)]_z`,
+  giving `W_Q̃(h, hs) = W_Q̃(h, s'') = W_Q̃(h, s)` and `|[hs]_(C_(B_n)(h))| = |[s]_(C_(B_n)(h))|`.
+
+*4. Universal non-self-duality in non-power-of-2 dimensions.* Let `2^(r−1) < n < 2^r` (`r ≥ 2`) and `ord(h) = 2^r`.
+Since every cycle of `π_h` has 2-power length `≤ n < 2^r` and `ord(h) ≤ 2 ord(π_h)`, `ord(π_h) = 2^(r−1)` and
+`π_h` has a unique orbit `O_max` of cardinality `2^(r−1)` (as `2 · 2^(r−1) = 2^r > n`). Every orbit of size
+`2^b ≤ 2^(r−2)` is traversed an even number `2^(r−1−b)` of times in `h^(2^(r−1))`, contributing `0` to its
+translation; since `h^(2^(r−1)) ≠ 1`, `O_max` must be a negative cycle (`Σ_(j ∈ O_max) t_h(j) = 1`). Because
+`π_s π_h π_s⁻¹ = π_h⁻¹`, `π_s` permutes `⟨π_h⟩`-orbits preserving cardinality, hence `π_s(O_max) = O_max`. By
+the telescoping calculation of part 3 on `O = O_max`, the even-shift reflection among `{s, hs}` has its unique
+`(1−)` coordinate in `O_max` (`|orb| = 2^(r−1)`), while the odd-shift reflection has no fixed point on `O_max`,
+so its `(1−)` coordinate lies outside `O_max` (`|orb| ≤ n − 2^(r−1) < 2^(r−1)`). By
+`orbit_card_eq_of_conj_dihedral` and `non_self_dual_maximal_dihedral`, any `g ∈ N_(B_n)(⟨h⟩)` conjugating `s`
+to `hs` maps `i_0` to `i_1` and normalizes `⟨π_h⟩`, forcing `|orb(i_0)| = |orb(i_1)| = 2^(r−1)` on two disjoint
+orbits, contradicting `2^(r−1) + 2^(r−1) = 2^r > n`. ∎
+
+<a id="proof-of-r14"></a>
+## Proof of Corollary R14 (divisibility of a(10) beyond the stabilizer bound)
+
+By Theorem R1, part 4 (`n = 10 ≥ 3`, `⌈log₂ 10⌉ = 4`), every Hamiltonian cycle C of Q_10 has stabilizer order
+dividing 2^(4 + 1) = 32, i.e., |Stab_(B_10)(C)| ∈ {1, 2, 4, 8, 16, 32} (and no cycle has a cyclic rotation
+subgroup of order 32 since |R| divides 2^4 = 16). Since |B_10| = 2^10 · 10! = 32 · (32 · 10!), partitioning
+H(Q_10) into B_10-orbits gives (`a_ten_eq_orbit_sum`)
+
+    a(10) = (32 · 10!) · (O_32(10) + 2 O_16(10) + 4 O_8(10) + 8 O_4(10) + 16 O_2(10) + 32 O_1(10)).
+
+In particular, 32 · 10! = 116,121,600 divides a(10) unconditionally (`thirty_two_mul_factorial_ten_dvd_a_ten`),
+and 64 · 10! divides a(10) if and only if O_32(10) is even (`sixty_four_mul_factorial_ten_dvd_a_ten_iff`). By
+Computation R13,
+
+    O_32(10) = O_32^(D_16)(10) = 21,662,984,878,886,816 + 164,814,289,190,268,640
+             = 186,477,274,069,155,456 = 128 · 1,456,853,703,665,277 ≡ 0 (mod 128).
+
+Therefore (`a_ten_div_thirty_two_mul_factorial_ten_mod_four`)
+
+    a(10) / (32 · 10!) ≡ 2 O_16(10)   (mod 4),
+
+which is even regardless of O_16(10), so 2 · (32 · 10!) = 64 · 10! = 232,243,200 divides a(10) (equivalently,
+2^7 = 128 divides A091302(10) = a(10) / (10!/2)). ∎

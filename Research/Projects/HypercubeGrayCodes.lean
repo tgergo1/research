@@ -63,6 +63,20 @@ Main results:
   `a_seven_div_factorial_eight_mod_sixteen`, `card_B_seven_dvd_a_seven_iff` (R9, part 1,
   conditional on R2 and R4), `a_eight_eq_orbit_sum`, `thirty_two_mul_factorial_eight_dvd_a_eight`,
   `a_nine_eq_orbit_sum`, and `thirty_two_mul_factorial_nine_dvd_a_nine` (R11, conditional on R8).
+* `parityV_end_eq_one_of_start_zero`, `dirPaths_eq_two_pow_mul_from_zero`,
+  `dirPaths_eq_two_mul_undirPaths`, `dirPaths_eq_nonCycleDirPaths_add`,
+  `mul_pred_dvd_dirPathsFromZero`, `two_pow_mul_pred_dvd_dirPaths`,
+  `card_fixed_reflZero_eq_undirPaths`, `two_mul_card_fixed_reflZero_eq_dirPaths`,
+  `same_negFixedCoord_imp_posFixed_of_mul`, `disjoint_orbit_of_ne_fixed_dihedral`, and
+  `non_self_dual_maximal_dihedral`: exact path-cycle and prefix-divisibility identities for
+  `OEIS A091299`, `A284673`, `A006070`, constructive bijection between `(1^+)^n(1^-)` reflection
+  cycles of `Q_{n+1}` and undirected Hamiltonian paths of `Q_n`, and dihedral reflection dichotomy
+  and non-self-duality across non-power-of-`2` dimensions (R12, parts 1–4).
+* `thirty_two_mul_factorial_ten_dvd_a_ten`, `a_ten_eq_orbit_sum`,
+  `sixty_four_mul_factorial_ten_dvd_a_ten_iff`, `sixty_four_mul_factorial_ten_dvd_a_ten`, and
+  `a_ten_div_thirty_two_mul_factorial_ten_mod_four`: unconditional `32 * 10! ∣ a 10` bound, orbit
+  sum, parity criterion, and `64 * 10! = 232243200 ∣ a 10` on `Q_10` (R1, part 4 and R14,
+  conditional on R13).
 
 Proof outline. An element of the stabilizer of the cycle `c` induces, by conjugation with `c`,
 a permutation of `ZMod (2 ^ n)` whose steps are all `+1` or all `-1` (`Φ_step_const`). The
@@ -2382,6 +2396,1703 @@ theorem refl_fixed_edges_card_eq_two {n : ℕ} (hn : 3 ≤ n) (c : ZMod (2 ^ n) 
         push_cast at h2pow_zero ⊢
         linear_combination -h2pow_zero
   rw [hfilt_eq, Finset.card_pair he_ne]
+
+/-! ### Theorem R12(1)–(2): Directed and undirected Hamiltonian paths (`A091299`, `A284673`, `A006070`)
+and universal `(1^+)^n(1^-)` coordinate-reflection bijection -/
+
+/-- Canonical equivalence `ZMod N ≃ Fin N` via `.val`. -/
+def zmodEquivFin (N : ℕ) [NeZero N] : ZMod N ≃ Fin N where
+  toFun z := ⟨z.val, z.val_lt⟩
+  invFun i := (i.val : ZMod N)
+  left_inv z := ZMod.natCast_zmod_val z
+  right_inv i := Fin.ext (ZMod.val_natCast_of_lt i.isLt)
+
+/-- A directed Hamiltonian path of `Q_n`: a bijection `p : Fin (2 ^ n) ≃ V n` in which
+consecutive vertices `p k` and `p (k + 1)` (`k + 1 < 2 ^ n`) are adjacent in `cube n`. -/
+def IsDirHamPath (n : ℕ) (p : Fin (2 ^ n) ≃ V n) : Prop :=
+  ∀ k : ℕ, (hk : k + 1 < 2 ^ n) →
+    (cube n).Adj (p ⟨k, Nat.lt_of_succ_lt hk⟩) (p ⟨k + 1, hk⟩)
+
+/-- The finite set of directed Hamiltonian paths of `Q_n`. -/
+def dirHamPaths (n : ℕ) : Finset (Fin (2 ^ n) ≃ V n) := by
+  classical exact univ.filter (IsDirHamPath n)
+
+/-- Number of directed Hamiltonian paths of `Q_n` (OEIS A091299 for `1 ≤ n`). -/
+def dirPaths (n : ℕ) : ℕ := (dirHamPaths n).card
+
+/-- Number of directed Hamiltonian paths of `Q_n` starting at `0 : V n`. -/
+def dirPathsFromZero (n : ℕ) : ℕ := by
+  classical exact #((dirHamPaths n).filter fun p => p 0 = 0)
+
+/-- Last index `2 ^ n - 1` in `Fin (2 ^ n)`. -/
+def lastFinTwoPow (n : ℕ) : Fin (2 ^ n) :=
+  ⟨2 ^ n - 1, Nat.sub_lt (by positivity) one_pos⟩
+
+/-- Number of directed Hamiltonian paths of `Q_n` whose endpoints are not adjacent
+(OEIS A006070 for `1 ≤ n`). -/
+def nonCycleDirPaths (n : ℕ) : ℕ := by
+  classical
+  exact #((dirHamPaths n).filter fun p => ¬ (cube n).Adj (p (lastFinTwoPow n)) (p 0))
+
+/-- Edge set of a vertex ordering `p : Fin (2 ^ n) ≃ V n` along consecutive path steps. -/
+def pathEdgesOf {n : ℕ} (p : Fin (2 ^ n) ≃ V n) : Finset (Sym2 (V n)) := by
+  classical
+  exact (univ : Finset (Fin (2 ^ n - 1))).image fun i =>
+    s(p ⟨i.val, by have := i.isLt; omega⟩, p ⟨i.val + 1, by have := i.isLt; omega⟩)
+
+/-- Undirected Hamiltonian paths of `Q_n` as edge sets, and their count (OEIS A284673 for `1 ≤ n`). -/
+def undirHamPaths (n : ℕ) : Finset (Finset (Sym2 (V n))) := by
+  classical exact (dirHamPaths n).image pathEdgesOf
+
+def undirPaths (n : ℕ) : ℕ := (undirHamPaths n).card
+
+/-- Endpoint parity law: every directed Hamiltonian path of `Q_n` (`1 ≤ n`) flips vertex parity
+between its start vertex `p 0` and its end vertex `p (lastFinTwoPow n)`. -/
+theorem parityV_end_of_dirHamPath {n : ℕ} (hn : 1 ≤ n) {p : Fin (2 ^ n) ≃ V n}
+    (hp : IsDirHamPath n p) :
+    parityV (p (lastFinTwoPow n)) = parityV (p 0) + 1 := by
+  have hstep : ∀ m : ℕ, (hm : m < 2 ^ n) →
+      parityV (p ⟨m, hm⟩) = parityV (p 0) + (m : ZMod 2) := by
+    intro m
+    induction m with
+    | zero =>
+      intro hm
+      have h0 : (⟨0, hm⟩ : Fin (2 ^ n)) = 0 := Fin.ext rfl
+      rw [h0]; simp
+    | succ m ih =>
+      intro hm
+      have hadj := hp m hm
+      have hp_adj : parityV (p ⟨m + 1, hm⟩) = parityV (p ⟨m, Nat.lt_of_succ_lt hm⟩) + 1 :=
+        parityV_of_adj hadj
+      rw [hp_adj, ih (Nat.lt_of_succ_lt hm), Nat.cast_succ, add_assoc]
+  rw [lastFinTwoPow, hstep (2 ^ n - 1) (Nat.sub_lt (by positivity) one_pos)]
+  congr 1
+  have h2pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
+    conv_lhs => rw [← Nat.sub_add_cancel hn, pow_succ']
+  have hpos : 0 < 2 ^ (n - 1) := by positivity
+  have hodd : (2 ^ n - 1) % 2 = 1 := by omega
+  rw [← (ZMod.val_injective 2).eq_iff]
+  have hv : ((2 ^ n - 1 : ℕ) : ZMod 2).val = (2 ^ n - 1) % 2 := ZMod.val_natCast _ _
+  rw [hv, hodd]
+  rfl
+
+/-- Every directed Hamiltonian path of `Q_n` (`1 ≤ n`) starting at `0` ends at a vertex of odd
+Hamming weight (`parityV = 1`). -/
+theorem parityV_end_eq_one_of_start_zero {n : ℕ} (hn : 1 ≤ n) {p : Fin (2 ^ n) ≃ V n}
+    (hp : IsDirHamPath n p) (hp0 : p 0 = 0) :
+    parityV (p (lastFinTwoPow n)) = 1 := by
+  have h0 : parityV (0 : V n) = 0 := by simp [parityV]
+  rw [parityV_end_of_dirHamPath hn hp, hp0, h0, zero_add]
+
+/-- Vertex-transitivity reduction: `dirPaths n = 2 ^ n * dirPathsFromZero n`
+(`A091299(n) = 2^n * h_{0 → *}(Q_n)`). -/
+theorem dirPaths_eq_two_pow_mul_from_zero (n : ℕ) :
+    dirPaths n = 2 ^ n * dirPathsFromZero n := by
+  classical
+  let P0 := (dirHamPaths n).filter fun p => p 0 = 0
+  have hbij : ((univ : Finset (V n)) ×ˢ P0).card = (dirHamPaths n).card := by
+    refine Finset.card_bij (fun q _ => q.2.trans (affine q.1 1)) ?_ ?_ ?_
+    · rintro ⟨v, p⟩ hq
+      simp only [mem_product, mem_univ, true_and, P0, mem_filter, dirHamPaths] at hq ⊢
+      intro k hk
+      show (cube n).Adj (affine v 1 (p ⟨k, _⟩)) (affine v 1 (p ⟨k + 1, hk⟩))
+      rw [adj_iff_of_mem_B ⟨v, 1, rfl⟩]
+      exact hq.1 k hk
+    · rintro ⟨v₁, p₁⟩ hq₁ ⟨v₂, p₂⟩ hq₂ heq
+      simp only [mem_product, mem_univ, true_and, P0, mem_filter] at hq₁ hq₂
+      have hv : v₁ = v₂ := by
+        have h0 := Equiv.congr_fun heq 0
+        change affine v₁ 1 (p₁ 0) = affine v₂ 1 (p₂ 0) at h0
+        rw [hq₁.2, hq₂.2] at h0
+        simpa [affine_apply] using h0
+      subst hv
+      refine Prod.ext rfl (Equiv.ext fun i => ?_)
+      exact (affine v₁ 1).injective (Equiv.congr_fun heq i)
+    · intro p hp
+      simp only [dirHamPaths, mem_filter, mem_univ, true_and] at hp
+      let v := p 0
+      let p₀ := p.trans (affine v 1)
+      refine ⟨(v, p₀), ?_, ?_⟩
+      · simp only [mem_product, mem_univ, true_and, P0, mem_filter, dirHamPaths]
+        refine ⟨fun k hk => ?_, ?_⟩
+        · show (cube n).Adj (affine v 1 (p ⟨k, _⟩)) (affine v 1 (p ⟨k + 1, hk⟩))
+          rw [adj_iff_of_mem_B ⟨v, 1, rfl⟩]
+          exact hp k hk
+        · show affine v 1 (p 0) = 0
+          change v + v = 0
+          exact add_self_V v
+      · refine Equiv.ext fun i => ?_
+        ext j
+        show (v + (v + p i)) j = p i j
+        have := congrFun (add_self_V v) j
+        simp only [Pi.add_apply, Pi.zero_apply] at this ⊢
+        linear_combination this
+  have hP0 : P0.card = dirPathsFromZero n := rfl
+  rw [dirPaths, ← hP0, ← hbij, card_product, card_univ, Fintype.card_pi]
+  simp [ZMod.card]
+
+/-- Reversal of a vertex ordering `Fin N ≃ α`. -/
+def revFinEquiv {N : ℕ} {α : Type*} (p : Fin N ≃ α) : Fin N ≃ α :=
+  (Fin.revPerm).trans p
+
+theorem isDirHamPath_rev {n : ℕ} {p : Fin (2 ^ n) ≃ V n} (hp : IsDirHamPath n p) :
+    IsDirHamPath n (revFinEquiv p) := by
+  intro k hk
+  dsimp [revFinEquiv]
+  rw [Fin.revPerm_apply, Fin.revPerm_apply]
+  let m := 2 ^ n - 1 - (k + 1)
+  have hm1 : m + 1 < 2 ^ n := by omega
+  have hr1 : Fin.rev (⟨k, Nat.lt_of_succ_lt hk⟩ : Fin (2 ^ n)) = ⟨m + 1, hm1⟩ := by
+    ext; simp [Fin.rev]; omega
+  have hr2 : Fin.rev (⟨k + 1, hk⟩ : Fin (2 ^ n)) = ⟨m, Nat.lt_of_succ_lt hm1⟩ := by
+    ext; simp [Fin.rev]; omega
+  rw [hr1, hr2]
+  exact (cube n).adj_symm (hp m hm1)
+
+theorem pathEdgesOf_rev {n : ℕ} (p : Fin (2 ^ n) ≃ V n) :
+    pathEdgesOf (revFinEquiv p) = pathEdgesOf p := by
+  classical
+  ext e
+  simp only [pathEdgesOf, mem_image, mem_univ, true_and]
+  constructor
+  · rintro ⟨i, rfl⟩
+    let j : Fin (2 ^ n - 1) := ⟨2 ^ n - 2 - i.val, by have := i.isLt; omega⟩
+    refine ⟨j, ?_⟩
+    dsimp [revFinEquiv, j]
+    rw [Fin.revPerm_apply, Fin.revPerm_apply]
+    have h1 : Fin.rev (⟨i.val, by have := i.isLt; omega⟩ : Fin (2 ^ n)) =
+        ⟨2 ^ n - 2 - i.val + 1, by have := i.isLt; omega⟩ := by
+      ext; simp [Fin.rev]; have := i.isLt; omega
+    have h2 : Fin.rev (⟨i.val + 1, by have := i.isLt; omega⟩ : Fin (2 ^ n)) =
+        ⟨2 ^ n - 2 - i.val, by have := i.isLt; omega⟩ := by
+      ext; simp [Fin.rev]; have := i.isLt; omega
+    rw [h1, h2, Sym2.eq_swap]
+  · rintro ⟨i, rfl⟩
+    let j : Fin (2 ^ n - 1) := ⟨2 ^ n - 2 - i.val, by have := i.isLt; omega⟩
+    refine ⟨j, ?_⟩
+    dsimp [revFinEquiv, j]
+    rw [Fin.revPerm_apply, Fin.revPerm_apply]
+    have h1 : Fin.rev (⟨2 ^ n - 2 - i.val, by have := i.isLt; omega⟩ : Fin (2 ^ n)) =
+        ⟨i.val + 1, by have := i.isLt; omega⟩ := by
+      ext; simp [Fin.rev]; have := i.isLt; omega
+    have h2 : Fin.rev (⟨2 ^ n - 2 - i.val + 1, by have := i.isLt; omega⟩ : Fin (2 ^ n)) =
+        ⟨i.val, by have := i.isLt; omega⟩ := by
+      ext; simp [Fin.rev]; have := i.isLt; omega
+    rw [h1, h2, Sym2.eq_swap]
+
+/-- Two bijections `p₁ p₂ : Fin (2 ^ n) ≃ V n` (`1 ≤ n`) have the same path edge set if and only if
+`p₂ = p₁` or `p₂ = revFinEquiv p₁`. -/
+theorem pathEdgesOf_eq_iff {n : ℕ} (hn : 1 ≤ n) (p₁ p₂ : Fin (2 ^ n) ≃ V n) :
+    pathEdgesOf p₁ = pathEdgesOf p₂ ↔ p₂ = p₁ ∨ p₂ = revFinEquiv p₁ := by
+  constructor
+  · intro heq
+    let N := 2 ^ n
+    have hN : 2 ≤ N := by
+      dsimp [N]
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+    let f : Fin N ≃ Fin N := p₂.trans p₁.symm
+    have hpf : ∀ x : Fin N, p₁ (f x) = p₂ x := fun x => p₁.apply_symm_apply (p₂ x)
+    have hmem1 : ∀ a b : Fin N, s(p₁ a, p₁ b) ∈ pathEdgesOf p₁ ↔
+        a.val + 1 = b.val ∨ b.val + 1 = a.val := by
+      classical
+      intro a b
+      simp only [pathEdgesOf, mem_image, mem_univ, true_and]
+      constructor
+      · rintro ⟨i, hi⟩
+        rcases Sym2.eq_iff.mp hi with ⟨h1, h2⟩ | ⟨h1, h2⟩
+        · left
+          have ha := congrArg Fin.val (p₁.injective h1)
+          have hb := congrArg Fin.val (p₁.injective h2)
+          dsimp at ha hb; omega
+        · right
+          have ha := congrArg Fin.val (p₁.injective h1)
+          have hb := congrArg Fin.val (p₁.injective h2)
+          dsimp at ha hb; omega
+      · rintro (hab | hba)
+        · refine ⟨⟨a.val, by have := b.isLt; omega⟩, ?_⟩
+          have hb : (⟨a.val + 1, by have := b.isLt; omega⟩ : Fin (2 ^ n)) = b := Fin.ext hab
+          rw [hb]
+        · refine ⟨⟨b.val, by have := a.isLt; omega⟩, ?_⟩
+          have ha : (⟨b.val + 1, by have := a.isLt; omega⟩ : Fin (2 ^ n)) = a := Fin.ext hba
+          rw [ha, Sym2.eq_swap]
+    let g : ℕ → ℤ := fun k =>
+      if hk : k < N then ((f ⟨k, hk⟩).val : ℤ) else 0
+    have hg_eq : ∀ k : ℕ, (hk : k < N) → g k = ((f ⟨k, hk⟩).val : ℤ) := by
+      intro k hk; simp [g, hk]
+    have hstep : ∀ k : ℕ, k + 1 < N → g (k + 1) - g k = 1 ∨ g (k + 1) - g k = -1 := by
+      intro k hk
+      rw [hg_eq (k + 1) hk, hg_eq k (Nat.lt_of_succ_lt hk)]
+      have he : s(p₁ (f ⟨k, Nat.lt_of_succ_lt hk⟩), p₁ (f ⟨k + 1, hk⟩)) ∈ pathEdgesOf p₁ := by
+        rw [hpf, hpf, heq]
+        classical
+        simp only [pathEdgesOf, mem_image, mem_univ, true_and]
+        exact ⟨⟨k, by omega⟩, rfl⟩
+      rcases (hmem1 _ _).mp he with h1 | h2
+      · left; omega
+      · right; omega
+    have hconst : ∀ k : ℕ, k + 1 < N → g (k + 1) - g k = g 1 - g 0 := by
+      intro k
+      induction k with
+      | zero => intro _; rfl
+      | succ k ih =>
+        intro hk
+        have hk0 : k + 1 < N := Nat.lt_of_succ_lt hk
+        rw [← ih hk0]
+        have h_no_sum : (g (k + 1 + 1) - g (k + 1)) + (g (k + 1) - g k) ≠ 0 := by
+          intro hsum
+          have hgk : g (k + 1 + 1) = g k := by linarith
+          rw [hg_eq (k + 1 + 1) hk, hg_eq k (by omega)] at hgk
+          have hv : (f ⟨k + 1 + 1, hk⟩).val = (f ⟨k, by omega⟩).val := Int.ofNat.inj hgk
+          have hfeq := f.injective (Fin.ext hv)
+          have hk_eq := congrArg Fin.val hfeq
+          dsimp at hk_eq; omega
+        rcases hstep (k + 1) hk with hA | hA <;> rcases hstep k hk0 with hB | hB
+        · rw [hA, hB]
+        · exact absurd (by linarith) h_no_sum
+        · exact absurd (by linarith) h_no_sum
+        · rw [hA, hB]
+    have hlin : ∀ k : ℕ, k < N → g k = g 0 + (g 1 - g 0) * (k : ℤ) := by
+      intro k
+      induction k with
+      | zero => intro _; simp
+      | succ k ih =>
+        intro hk
+        have hc := hconst k hk
+        have hi := ih (Nat.lt_of_succ_lt hk)
+        push_cast
+        linarith
+    have h0_bounds : 0 ≤ g 0 ∧ g 0 < (N : ℤ) := by
+      rw [hg_eq 0 (by omega)]
+      exact ⟨Int.natCast_nonneg _, Int.ofNat_lt.mpr (f ⟨0, by omega⟩).isLt⟩
+    have hlast_bounds : 0 ≤ g (N - 1) ∧ g (N - 1) < (N : ℤ) := by
+      rw [hg_eq (N - 1) (by omega)]
+      exact ⟨Int.natCast_nonneg _, Int.ofNat_lt.mpr (f ⟨N - 1, by omega⟩).isLt⟩
+    have hlast_eq : g (N - 1) = g 0 + (g 1 - g 0) * ((N - 1 : ℕ) : ℤ) := hlin (N - 1) (by omega)
+    have hN_cast : ((N - 1 : ℕ) : ℤ) = (N : ℤ) - 1 := by omega
+    have hstep0 : g 1 - g 0 = 1 ∨ g 1 - g 0 = -1 := hstep 0 hN
+    rcases hstep0 with hpos | hneg
+    · left
+      have hg0 : g 0 = 0 := by
+        rw [hpos, one_mul, hN_cast] at hlast_eq
+        linarith
+      refine Equiv.ext fun x => ?_
+      rw [← hpf x]
+      congr 1
+      apply Fin.ext
+      have hx := hlin x.val x.isLt
+      rw [hpos, hg_eq x.val x.isLt, hg0] at hx
+      have hfx : (f ⟨x.val, x.isLt⟩) = f x := rfl
+      rw [hfx] at hx
+      linarith
+    · right
+      have hg0 : g 0 = (N : ℤ) - 1 := by
+        rw [hneg, hN_cast] at hlast_eq
+        linarith
+      refine Equiv.ext fun x => ?_
+      rw [← hpf x]
+      dsimp [revFinEquiv]
+      rw [Fin.revPerm_apply]
+      congr 1
+      apply Fin.ext
+      rw [Fin.val_rev]
+      have hx := hlin x.val x.isLt
+      rw [hneg, hg_eq x.val x.isLt, hg0] at hx
+      have hfx : (f ⟨x.val, x.isLt⟩) = f x := rfl
+      rw [hfx] at hx
+      have hx_lt : x.val < N := x.isLt
+      omega
+  · rintro (rfl | rfl)
+    · rfl
+    · exact (pathEdgesOf_rev p₁).symm
+
+/-- Exact factor-of-2 orientation relation (`1 ≤ n`):
+`dirPaths n = 2 * undirPaths n` (`A091299(n) = 2 * A284673(n)`). -/
+theorem dirPaths_eq_two_mul_undirPaths {n : ℕ} (hn : 1 ≤ n) :
+    dirPaths n = 2 * undirPaths n := by
+  classical
+  have h2pow : 2 ≤ 2 ^ n := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+  have hrev_ne : ∀ p : Fin (2 ^ n) ≃ V n, revFinEquiv p ≠ p := by
+    intro p heq
+    have h0 := Equiv.congr_fun heq ⟨0, by omega⟩
+    dsimp [revFinEquiv] at h0
+    rw [Fin.revPerm_apply] at h0
+    have hfin := p.injective h0
+    have hval := congrArg Fin.val hfin
+    rw [Fin.val_rev] at hval
+    dsimp at hval
+    omega
+  rw [dirPaths, undirPaths, undirHamPaths]
+  have hcard : ∀ P ∈ (dirHamPaths n).image pathEdgesOf,
+      #((dirHamPaths n).filter fun p => pathEdgesOf p = P) = 2 := by
+    intro P hP
+    obtain ⟨p, hp, rfl⟩ := mem_image.mp hP
+    simp only [dirHamPaths, mem_filter, mem_univ, true_and] at hp
+    have hfilt : ((dirHamPaths n).filter fun q => pathEdgesOf q = pathEdgesOf p) =
+        {p, revFinEquiv p} := by
+      ext q
+      simp only [mem_filter, dirHamPaths, mem_univ, true_and, mem_insert, mem_singleton]
+      rw [@eq_comm _ (pathEdgesOf q) (pathEdgesOf p), pathEdgesOf_eq_iff hn p q]
+      constructor
+      · rintro ⟨_, hq⟩; exact hq
+      · rintro (rfl | rfl)
+        · exact ⟨hp, Or.inl rfl⟩
+        · exact ⟨isDirHamPath_rev hp, Or.inr rfl⟩
+    rw [hfilt, card_pair (hrev_ne p).symm]
+  have hfib := card_eq_sum_card_image pathEdgesOf (dirHamPaths n)
+  rw [hfib, sum_const_nat hcard, mul_comm]
+
+/-- Explicit cyclic shift / reversal permutation `(i ↦ if rev then k - i else k + i)` on `ZMod N`. -/
+def dihedralZMod (N : ℕ) (k : ZMod N) (rev : Bool) : Equiv.Perm (ZMod N) where
+  toFun i := if rev then k - i else k + i
+  invFun j := if rev then k - j else j - k
+  left_inv i := by cases rev <;> simp
+  right_inv j := by cases rev <;> simp
+
+/-- For `2 ≤ n`, every undirected Hamiltonian cycle `C ∈ hamCycles n` corresponds to exactly
+`2 ^ (n + 1)` cyclic sequences `c : ZMod (2 ^ n) ≃ V n` (`2 ^ n` starting vertices times `2`
+orientations). -/
+theorem card_isHamSeq_eq_two_pow_succ_mul_a {n : ℕ} (hn : 2 ≤ n) :
+    haveI := Classical.decPred (IsHamSeq n)
+    #((univ : Finset (ZMod (2 ^ n) ≃ V n)).filter (IsHamSeq n)) = 2 ^ (n + 1) * a n := by
+  classical
+  let S := (univ : Finset (ZMod (2 ^ n) ≃ V n)).filter (IsHamSeq n)
+  have h4 : 4 ≤ 2 ^ n := by
+    calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+  have h2ne0 : (2 : ZMod (2 ^ n)) ≠ 0 := by
+    intro h0
+    have hc : ((2 : ℕ) : ZMod (2 ^ n)) = 0 := by exact_mod_cast h0
+    have := Nat.le_of_dvd (by norm_num) ((ZMod.natCast_eq_zero_iff 2 (2 ^ n)).mp hc)
+    omega
+  have hfib_card : ∀ C ∈ S.image edgesOf, #(S.filter fun c => edgesOf c = C) = 2 ^ (n + 1) := by
+    intro C hC
+    obtain ⟨c₀, hc₀_mem, rfl⟩ := mem_image.mp hC
+    have hc₀ : IsHamSeq n c₀ := (mem_filter.mp hc₀_mem).2
+    let mkSeq : ZMod (2 ^ n) × Bool → (ZMod (2 ^ n) ≃ V n) :=
+      fun kb => (dihedralZMod (2 ^ n) kb.1 kb.2).trans c₀
+    have hbij : (univ : Finset (ZMod (2 ^ n) × Bool)).card =
+        #(S.filter fun c => edgesOf c = edgesOf c₀) := by
+      refine Finset.card_bij (fun kb _ => mkSeq kb) ?_ ?_ ?_
+      · rintro ⟨k, b⟩ _
+        simp only [S, mem_filter, mem_univ, true_and]
+        cases b
+        · refine ⟨fun i => ?_, ?_⟩
+          · show (cube n).Adj (c₀ (k + i)) (c₀ (k + (i + 1)))
+            have : k + (i + 1) = (k + i) + 1 := by ring
+            rw [this]; exact hc₀ (k + i)
+          · ext e
+            simp only [edgesOf, mem_image, mem_univ, true_and]
+            constructor
+            · rintro ⟨i, rfl⟩
+              refine ⟨k + i, ?_⟩
+              dsimp [mkSeq, dihedralZMod]
+              have : k + (i + 1) = k + i + 1 := by ring
+              rw [this]
+            · rintro ⟨j, rfl⟩
+              refine ⟨j - k, ?_⟩
+              dsimp [mkSeq, dihedralZMod]
+              have h1 : k + (j - k) = j := by ring
+              have h2 : k + (j - k + 1) = j + 1 := by ring
+              rw [h1, h2]
+        · refine ⟨fun i => ?_, ?_⟩
+          · show (cube n).Adj (c₀ (k - i)) (c₀ (k - (i + 1)))
+            have : k - i = (k - (i + 1)) + 1 := by ring
+            rw [this]
+            exact (cube n).adj_symm (hc₀ (k - (i + 1)))
+          · ext e
+            simp only [edgesOf, mem_image, mem_univ, true_and]
+            constructor
+            · rintro ⟨i, rfl⟩
+              refine ⟨k - (i + 1), ?_⟩
+              dsimp [mkSeq, dihedralZMod]
+              have : k - (i + 1) + 1 = k - i := by ring
+              rw [this, Sym2.eq_swap]
+            · rintro ⟨j, rfl⟩
+              refine ⟨k - (j + 1), ?_⟩
+              dsimp [mkSeq, dihedralZMod]
+              have h1 : k - (k - (j + 1)) = j + 1 := by ring
+              have h2 : k - (k - (j + 1) + 1) = j := by ring
+              rw [h1, h2, Sym2.eq_swap]
+      · rintro ⟨k₁, b₁⟩ _ ⟨k₂, b₂⟩ _ heq
+        have h0 := Equiv.congr_fun heq 0
+        have h1 := Equiv.congr_fun heq 1
+        cases b₁ <;> cases b₂ <;> dsimp [mkSeq, dihedralZMod] at h0 h1
+        · have hk := c₀.injective h0; simp at hk; exact Prod.ext hk rfl
+        · exfalso
+          have hk0 := c₀.injective h0
+          have hk1 := c₀.injective h1
+          exact h2ne0 (by linear_combination hk1 - hk0)
+        · exfalso
+          have hk0 := c₀.injective h0
+          have hk1 := c₀.injective h1
+          exact h2ne0 (by linear_combination hk0 - hk1)
+        · have hk := c₀.injective h0; simp at hk; exact Prod.ext hk rfl
+      · intro c hc_mem
+        simp only [S, mem_filter, mem_univ, true_and] at hc_mem
+        let f : ZMod (2 ^ n) ≃ ZMod (2 ^ n) := c.trans c₀.symm
+        have hcf : ∀ i, c₀ (f i) = c i := fun i => c₀.apply_symm_apply (c i)
+        have hstep : ∀ i, f (i + 1) - f i = 1 ∨ f (i + 1) - f i = -1 := by
+          intro i
+          have he : s(c₀ (f i), c₀ (f (i + 1))) ∈ edgesOf c₀ := by
+            rw [hcf, hcf, ← hc_mem.2]
+            exact mem_image.mpr ⟨i, mem_univ i, rfl⟩
+          rcases (mem_edgesOf c₀ (f i) (f (i + 1))).mp he with hpos | hneg
+          · left; linear_combination hpos
+          · right; linear_combination -hneg
+        have hconst := steps_const (by omega : 3 ≤ 2 ^ n) f f.injective hstep
+        have hlin := eq_of_steps f (f 1 - f 0) hconst
+        have hstep0 : f 1 - f 0 = 1 ∨ f 1 - f 0 = -1 := by simpa using hstep 0
+        rcases hstep0 with hp | hn_step
+        · refine ⟨(f 0, false), mem_univ _, Equiv.ext fun i => ?_⟩
+          dsimp [mkSeq, dihedralZMod]
+          rw [← hcf i]
+          congr 1
+          have hi := hlin i
+          rw [hp] at hi
+          linear_combination -hi
+        · refine ⟨(f 0, true), mem_univ _, Equiv.ext fun i => ?_⟩
+          dsimp [mkSeq, dihedralZMod]
+          rw [← hcf i]
+          congr 1
+          have hi := hlin i
+          rw [hn_step] at hi
+          linear_combination -hi
+    rw [← hbij, card_univ, Fintype.card_prod, ZMod.card, Fintype.card_bool, pow_succ]
+  have hfib := card_eq_sum_card_image edgesOf S
+  have himg : S.image edgesOf = hamCycles n := rfl
+  rw [hfib, sum_const_nat hfib_card, himg, a, mul_comm]
+
+/-- Bijection between directed Hamiltonian paths of `Q_n` with adjacent endpoints and cyclic
+Hamiltonian sequences `IsHamSeq n`: for `2 ≤ n`,
+`dirPaths n = nonCycleDirPaths n + 2 ^ (n + 1) * a n` (`A091299(n) = A006070(n) + 2^{n+1} a(n)`). -/
+theorem dirPaths_eq_nonCycleDirPaths_add {n : ℕ} (hn : 2 ≤ n) :
+    dirPaths n = nonCycleDirPaths n + 2 ^ (n + 1) * a n := by
+  classical
+  let AdjEnd : (Fin (2 ^ n) ≃ V n) → Prop :=
+    fun p => (cube n).Adj (p (lastFinTwoPow n)) (p 0)
+  have hsplit : (dirHamPaths n).card =
+      #((dirHamPaths n).filter fun p => ¬ AdjEnd p) +
+      #((dirHamPaths n).filter AdjEnd) := by
+    rw [add_comm, card_filter_add_card_filter_not]
+  rw [dirPaths, hsplit]
+  congr 1
+  have hbij : #((dirHamPaths n).filter AdjEnd) =
+      #((univ : Finset (ZMod (2 ^ n) ≃ V n)).filter (IsHamSeq n)) := by
+    refine Finset.card_bij (fun p _ => (zmodEquivFin (2 ^ n)).trans p) ?_ ?_ ?_
+    · intro p hp
+      simp only [mem_filter, dirHamPaths, mem_univ, true_and, AdjEnd] at hp ⊢
+      intro i
+      dsimp [zmodEquivFin]
+      have hi_lt : i.val < 2 ^ n := i.val_lt
+      have h1lt : 1 < 2 ^ n := Nat.one_lt_pow (by omega) (by norm_num)
+      by_cases hlast : i.val + 1 = 2 ^ n
+      · have hi1 : i + 1 = 0 := by
+          apply ZMod.val_injective (2 ^ n)
+          rw [ZMod.val_zero, ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt h1lt,
+            hlast, Nat.mod_self]
+        rw [hi1]
+        have hfin_last : (⟨i.val, hi_lt⟩ : Fin (2 ^ n)) = lastFinTwoPow n := by
+          ext; dsimp [lastFinTwoPow]; omega
+        have hfin_zero : (⟨(0 : ZMod (2 ^ n)).val, (0 : ZMod (2 ^ n)).val_lt⟩ : Fin (2 ^ n)) = 0 :=
+          Fin.ext ZMod.val_zero
+        rw [hfin_last, hfin_zero]
+        exact hp.2
+      · have hi1_val : (i + 1).val = i.val + 1 := by
+          rw [ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt h1lt,
+            Nat.mod_eq_of_lt (by omega)]
+        have hfin1 : (⟨(i + 1).val, (i + 1).val_lt⟩ : Fin (2 ^ n)) =
+            ⟨i.val + 1, by omega⟩ := Fin.ext hi1_val
+        rw [hfin1]
+        exact hp.1 i.val (by omega)
+    · intro p₁ _ p₂ _ heq
+      refine Equiv.ext fun k => ?_
+      have hk := Equiv.congr_fun heq ((zmodEquivFin (2 ^ n)).symm k)
+      simpa using hk
+    · intro c hc_mem
+      simp only [mem_filter, mem_univ, true_and] at hc_mem
+      let p : Fin (2 ^ n) ≃ V n := (zmodEquivFin (2 ^ n)).symm.trans c
+      refine ⟨p, ?_, ?_⟩
+      · simp only [mem_filter, dirHamPaths, mem_univ, true_and, AdjEnd, p]
+        refine ⟨fun k hk => ?_, ?_⟩
+        · dsimp [zmodEquivFin]
+          rw [Nat.cast_add, Nat.cast_one]
+          exact hc_mem (k : ZMod (2 ^ n))
+        · dsimp [zmodEquivFin, lastFinTwoPow]
+          simp only [Nat.cast_zero]
+          have hlast_add : (((2 ^ n - 1 : ℕ) : ZMod (2 ^ n))) + 1 = 0 := by
+            have : (2 ^ n - 1) + 1 = 2 ^ n := by
+              have : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+              omega
+            exact_mod_cast (by rw [this, ZMod.natCast_self] :
+              (((2 ^ n - 1 + 1 : ℕ) : ZMod (2 ^ n))) = 0)
+          rw [← hlast_add]
+          exact hc_mem ((2 ^ n - 1 : ℕ) : ZMod (2 ^ n))
+      · refine Equiv.ext fun z => ?_
+        dsimp [p]
+        simp
+  rw [hbij, card_isHamSeq_eq_two_pow_succ_mul_a hn]
+
+/-- Total function returning the unique differing coordinate when `hammingDist x y = 1`
+(and `0` otherwise, for `1 ≤ n`). -/
+def firstDiffCoord {n : ℕ} (hn : 1 ≤ n) (x y : V n) : Fin n :=
+  if h : (univ.filter fun i : Fin n => x i ≠ y i).Nonempty then h.choose else ⟨0, hn⟩
+
+theorem firstDiffCoord_spec {n : ℕ} (hn : 1 ≤ n) {x y : V n} (hadj : (cube n).Adj x y) :
+    (univ.filter fun i : Fin n => x i ≠ y i) = ({firstDiffCoord hn x y} : Finset (Fin n)) := by
+  have h1 : #(univ.filter fun i : Fin n => x i ≠ y i) = 1 := hadj
+  have hne : (univ.filter fun i : Fin n => x i ≠ y i).Nonempty := card_pos.mp (by omega)
+  obtain ⟨a, ha⟩ := card_eq_one.mp h1
+  rw [firstDiffCoord]
+  have hdite : (if h : (univ.filter fun i : Fin n => x i ≠ y i).Nonempty then h.choose else ⟨0, hn⟩) =
+      hne.choose := dite_eq_left_of_eq_true (eq_true hne)
+  rw [hdite]
+  have hchoose : hne.choose = a := mem_singleton.mp (ha ▸ hne.choose_spec)
+  exact ha.trans (congrArg singleton hchoose.symm)
+
+theorem firstDiffCoord_ne {n : ℕ} (hn : 1 ≤ n) {x y : V n} (hadj : (cube n).Adj x y) :
+    x (firstDiffCoord hn x y) ≠ y (firstDiffCoord hn x y) := by
+  have hm : firstDiffCoord hn x y ∈ univ.filter (fun i : Fin n => x i ≠ y i) := by
+    rw [firstDiffCoord_spec hn hadj]; simp
+  exact (mem_filter.mp hm).2
+
+theorem eq_firstDiffCoord_of_ne {n : ℕ} (hn : 1 ≤ n) {x y : V n} (hadj : (cube n).Adj x y)
+    {i : Fin n} (hi : x i ≠ y i) : i = firstDiffCoord hn x y := by
+  have hm : i ∈ univ.filter (fun j : Fin n => x j ≠ y j) := mem_filter.mpr ⟨mem_univ i, hi⟩
+  rwa [firstDiffCoord_spec hn hadj, mem_singleton] at hm
+
+theorem firstDiffCoord_affine_zero {n : ℕ} (hn : 1 ≤ n) (π : Equiv.Perm (Fin n)) {x y : V n}
+    (hadj : (cube n).Adj x y) :
+    firstDiffCoord hn (affine 0 π x) (affine 0 π y) = π (firstDiffCoord hn x y) := by
+  have hadj' : (cube n).Adj (affine 0 π x) (affine 0 π y) :=
+    (adj_iff_of_mem_B ⟨0, π, rfl⟩ x y).mpr hadj
+  symm
+  apply eq_firstDiffCoord_of_ne hn hadj'
+  simp only [affine_apply, Pi.add_apply, Pi.zero_apply, zero_add, comp_apply,
+    Equiv.symm_apply_apply]
+  exact firstDiffCoord_ne hn hadj
+
+/-- Prefix divisibility for directed Hamiltonian paths: for `2 ≤ n`,
+`n * (n - 1) ∣ dirPathsFromZero n` and `2 ^ n * (n * (n - 1)) ∣ dirPaths n`. -/
+theorem mul_pred_dvd_dirPathsFromZero {n : ℕ} (hn : 2 ≤ n) :
+    n * (n - 1) ∣ dirPathsFromZero n := by
+  classical
+  have hn1 : 1 ≤ n := by omega
+  have h4 : 4 ≤ 2 ^ n := by
+    calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+  let P0 := (dirHamPaths n).filter fun p => p 0 = 0
+  let f0 : Fin (2 ^ n) := ⟨0, by omega⟩
+  let f1 : Fin (2 ^ n) := ⟨1, by omega⟩
+  let f2 : Fin (2 ^ n) := ⟨2, by omega⟩
+  let Pairs := (univ : Finset (Fin n × Fin n)).filter fun q => q.1 ≠ q.2
+  let pref : (Fin (2 ^ n) ≃ V n) → Fin n × Fin n := fun p =>
+    (firstDiffCoord hn1 (p f0) (p f1), firstDiffCoord hn1 (p f1) (p f2))
+  have hpref_mem : ∀ p ∈ P0, pref p ∈ Pairs := by
+    intro p hp
+    have hp' := mem_filter.mp hp
+    have hpath : IsDirHamPath n p := (mem_filter.mp hp'.1).2
+    have hadj0 : (cube n).Adj (p f0) (p f1) := hpath 0 (by omega)
+    have hadj1 : (cube n).Adj (p f1) (p f2) := hpath 1 (by omega)
+    simp only [Pairs, mem_filter, mem_univ, true_and, pref]
+    intro heq
+    let i₁ := firstDiffCoord hn1 (p f0) (p f1)
+    change i₁ = firstDiffCoord hn1 (p f1) (p f2) at heq
+    have h02_ne : p f0 ≠ p f2 := fun h => by
+      have := congrArg Fin.val (p.injective h)
+      dsimp [f0, f2] at this; omega
+    apply h02_ne
+    ext k
+    by_cases hk : k = i₁
+    · subst hk
+      have h1diff : p f0 i₁ ≠ p f1 i₁ := firstDiffCoord_ne hn1 hadj0
+      have h2diff : p f1 i₁ ≠ p f2 i₁ := heq ▸ firstDiffCoord_ne hn1 hadj1
+      revert h1diff h2diff
+      generalize p f0 i₁ = a; generalize p f1 i₁ = b; generalize p f2 i₁ = c
+      revert a b c; decide
+    · have h1eq : p f0 k = p f1 k := by
+        by_contra hne
+        exact hk (eq_firstDiffCoord_of_ne hn1 hadj0 hne)
+      have h2eq : p f1 k = p f2 k := by
+        by_contra hne
+        exact hk ((eq_firstDiffCoord_of_ne hn1 hadj1 hne).trans heq.symm)
+      exact h1eq.trans h2eq
+  let a₀ : Fin n := ⟨0, by omega⟩
+  let b₀ : Fin n := ⟨1, by omega⟩
+  let q₀ : Fin n × Fin n := (a₀, b₀)
+  let Fib₀ := P0.filter fun p => pref p = q₀
+  have hfib_eq : ∀ q ∈ Pairs, #(P0.filter fun p => pref p = q) = #Fib₀ := by
+    intro q hq
+    have hq_ne : q.1 ≠ q.2 := (mem_filter.mp hq).2
+    let σ₁ : Equiv.Perm (Fin n) := Equiv.swap a₀ q.1
+    let σ₂ : Equiv.Perm (Fin n) := Equiv.swap (σ₁ b₀) q.2
+    let π : Equiv.Perm (Fin n) := σ₂ * σ₁
+    have hπ_a₀ : π a₀ = q.1 := by
+      dsimp [π, σ₂, σ₁]
+      rw [Equiv.swap_apply_left]
+      apply Equiv.swap_apply_of_ne_of_ne
+      · intro heq
+        have hb : Equiv.swap a₀ q.1 b₀ = Equiv.swap a₀ q.1 a₀ := by
+          rw [Equiv.swap_apply_left, ← heq]
+        have hab := (Equiv.swap a₀ q.1).injective hb
+        have := congrArg Fin.val hab; dsimp [a₀, b₀] at this; omega
+      · exact hq_ne
+    have hπ_b₀ : π b₀ = q.2 := by
+      dsimp [π, σ₂]
+      exact Equiv.swap_apply_left (σ₁ b₀) q.2
+    symm
+    refine Finset.card_bij (fun p _ => p.trans (affine 0 π)) ?_ ?_ ?_
+    · intro p hp
+      obtain ⟨hpP0, hp_pref⟩ := mem_filter.mp hp
+      obtain ⟨hp_dir, hp0⟩ := mem_filter.mp hpP0
+      have hpath : IsDirHamPath n p := (mem_filter.mp hp_dir).2
+      refine mem_filter.mpr ⟨mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _, fun k hk => ?_⟩, ?_⟩, ?_⟩
+      · show (cube n).Adj (affine 0 π (p ⟨k, _⟩)) (affine 0 π (p ⟨k + 1, hk⟩))
+        rw [adj_iff_of_mem_B ⟨0, π, rfl⟩]
+        exact hpath k hk
+      · show affine 0 π (p 0) = 0
+        rw [hp0]; simp [affine_apply]
+      · change (firstDiffCoord hn1 (affine 0 π (p f0)) (affine 0 π (p f1)),
+            firstDiffCoord hn1 (affine 0 π (p f1)) (affine 0 π (p f2))) = q
+        rw [firstDiffCoord_affine_zero hn1 π (hpath 0 (by omega)),
+          firstDiffCoord_affine_zero hn1 π (hpath 1 (by omega))]
+        have hp1 : (pref p).1 = a₀ := congrArg Prod.fst hp_pref
+        have hp2 : (pref p).2 = b₀ := congrArg Prod.snd hp_pref
+        dsimp [pref] at hp1 hp2
+        rw [hp1, hp2, hπ_a₀, hπ_b₀]
+    · intro p₁ _ p₂ _ heq
+      refine Equiv.ext fun k => ?_
+      exact (affine 0 π).injective (Equiv.congr_fun heq k)
+    · intro r hr
+      obtain ⟨hrP0, hr_pref⟩ := mem_filter.mp hr
+      obtain ⟨hr_dir, hr0⟩ := mem_filter.mp hrP0
+      have hr_path : IsDirHamPath n r := (mem_filter.mp hr_dir).2
+      let p_back : Fin (2 ^ n) ≃ V n := r.trans (affine 0 π⁻¹)
+      refine ⟨p_back, ?_, ?_⟩
+      · refine mem_filter.mpr ⟨mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _, fun k hk => ?_⟩, ?_⟩, ?_⟩
+        · show (cube n).Adj (affine 0 π⁻¹ (r ⟨k, _⟩)) (affine 0 π⁻¹ (r ⟨k + 1, hk⟩))
+          rw [adj_iff_of_mem_B ⟨0, π⁻¹, rfl⟩]
+          exact hr_path k hk
+        · show affine 0 π⁻¹ (r 0) = 0
+          rw [hr0]; simp [affine_apply]
+        · change (firstDiffCoord hn1 (affine 0 π⁻¹ (r f0)) (affine 0 π⁻¹ (r f1)),
+              firstDiffCoord hn1 (affine 0 π⁻¹ (r f1)) (affine 0 π⁻¹ (r f2))) = q₀
+          rw [firstDiffCoord_affine_zero hn1 π⁻¹ (hr_path 0 (by omega)),
+            firstDiffCoord_affine_zero hn1 π⁻¹ (hr_path 1 (by omega))]
+          have hr1 : (pref r).1 = q.1 := congrArg Prod.fst hr_pref
+          have hr2 : (pref r).2 = q.2 := congrArg Prod.snd hr_pref
+          dsimp [pref] at hr1 hr2
+          rw [hr1, hr2, ← hπ_a₀, ← hπ_b₀]
+          simp [q₀]
+      · refine Equiv.ext fun k => ?_
+        show affine 0 π (affine 0 π⁻¹ (r k)) = r k
+        change (affine (0 : V n) π * affine 0 π⁻¹) (r k) = r k
+        rw [affine_mul, mul_inv_cancel]
+        simp [affine_zero_one]
+  have hpart : P0.card = ∑ q ∈ Pairs, #(P0.filter fun p => pref p = q) :=
+    card_eq_sum_card_fiberwise hpref_mem
+  have hpairs_card : Pairs.card = n * (n - 1) := by
+    have hcompl : (univ : Finset (Fin n × Fin n)).card =
+        Pairs.card + ((univ : Finset (Fin n × Fin n)).filter fun q => ¬ (q.1 ≠ q.2)).card := by
+      dsimp [Pairs]
+      exact (card_filter_add_card_filter_not _).symm
+    have hdiag : ((univ : Finset (Fin n × Fin n)).filter fun q => ¬ (q.1 ≠ q.2)).card = n := by
+      have : ((univ : Finset (Fin n × Fin n)).filter fun q => ¬ (q.1 ≠ q.2)) =
+          (univ : Finset (Fin n)).image (fun i => (i, i)) := by
+        ext ⟨a, b⟩; simp [eq_comm]
+      rw [this, card_image_of_injective _ (fun a b h => congrArg Prod.fst h), card_fin]
+    rw [card_univ, Fintype.card_prod, Fintype.card_fin, hdiag] at hcompl
+    zify [hn1] at hcompl ⊢
+    linarith
+  have hsum : dirPathsFromZero n = Pairs.card * #Fib₀ := by
+    change P0.card = _
+    rw [hpart, sum_congr rfl hfib_eq, sum_const, smul_eq_mul]
+  rw [hpairs_card] at hsum
+  exact ⟨#Fib₀, hsum⟩
+
+theorem two_pow_mul_pred_dvd_dirPaths {n : ℕ} (hn : 2 ≤ n) :
+    2 ^ n * (n * (n - 1)) ∣ dirPaths n := by
+  rw [dirPaths_eq_two_pow_mul_from_zero]
+  exact mul_dvd_mul_left (2 ^ n) (mul_pred_dvd_dirPathsFromZero hn)
+
+/-! ### Theorem R12(3)–(4): Dihedral reflection dichotomy and universal non-self-duality -/
+
+/-- Case II of the dihedral reflection dichotomy: if two involutions `s = affine t_s π_s` and
+`h * s = affine t_h π_h * affine t_s π_s` share a common `(1-)` coordinate `i₀`, then `i₀` is a
+`(1+)` fixed coordinate of `h` (`π_h i₀ = i₀` and `t_h i₀ = 0`). -/
+theorem same_negFixedCoord_imp_posFixed_of_mul {n : ℕ}
+    (t_h t_s : V n) (π_h π_s : Equiv.Perm (Fin n)) (i₀ : Fin n)
+    (hs : i₀ ∈ negFixedCoords t_s π_s)
+    (hhs : i₀ ∈ negFixedCoords (t_h + t_s ∘ π_h.symm) (π_h * π_s)) :
+    π_h i₀ = i₀ ∧ t_h i₀ = 0 := by
+  simp only [negFixedCoords, mem_filter, mem_univ, true_and] at hs hhs
+  have hπh : π_h i₀ = i₀ := by
+    have := hhs.1
+    rwa [Equiv.Perm.mul_apply, hs.1] at this
+  have hsymm : π_h.symm i₀ = i₀ := (Equiv.symm_apply_eq π_h).mpr hπh.symm
+  refine ⟨hπh, ?_⟩
+  have ht := hhs.2
+  simp only [Pi.add_apply, comp_apply, hsymm, hs.2] at ht
+  linear_combination ht
+
+/-- Case I of the dihedral reflection dichotomy: if `orderOf π_h = 2 ^ a`, `π_s ^ 2 = 1`,
+`(π_h * π_s) ^ 2 = 1`, `π_s i₀ = i₀`, `(π_h * π_s) i₁ = i₁`, and `i₀ ≠ i₁`, then `i₀` and `i₁`
+lie in disjoint `⟨π_h⟩`-orbits (`i₁ ∉ MulAction.orbit (Subgroup.zpowers π_h) i₀`). -/
+theorem disjoint_orbit_of_ne_fixed_dihedral {n a : ℕ}
+    (π_h π_s : Equiv.Perm (Fin n)) (hord : orderOf π_h = 2 ^ a)
+    (hs2 : π_s * π_s = 1) (hhs2 : (π_h * π_s) * (π_h * π_s) = 1)
+    {i₀ i₁ : Fin n} (hi₀ : π_s i₀ = i₀) (hi₁ : (π_h * π_s) i₁ = i₁) (hne : i₀ ≠ i₁) :
+    i₁ ∉ MulAction.orbit (Subgroup.zpowers π_h) i₀ := by
+  rintro ⟨⟨_, ⟨k, rfl⟩⟩, hk_eq⟩
+  change (π_h ^ k) i₀ = i₁ at hk_eq
+  have hinv_s : π_s⁻¹ = π_s := inv_eq_iff_mul_eq_one.mpr hs2
+  have hconj : π_s * π_h * π_s⁻¹ = π_h⁻¹ := by
+    rw [hinv_s]
+    apply mul_right_cancel (b := π_h * π_s)
+    calc (π_s * π_h * π_s) * (π_h * π_s)
+        = π_s * ((π_h * π_s) * (π_h * π_s)) := by group
+      _ = π_s := by rw [hhs2, mul_one]
+      _ = π_h⁻¹ * (π_h * π_s) := by group
+  have hconj_zpow : ∀ m : ℤ, π_s * (π_h ^ m) * π_s⁻¹ = π_h ^ (-m) := by
+    intro m
+    let φ : Equiv.Perm (Fin n) →* Equiv.Perm (Fin n) :=
+      { toFun := fun w => π_s * w * π_s⁻¹
+        map_one' := by group
+        map_mul' := fun w₁ w₂ => by group }
+    change φ (π_h ^ m) = π_h ^ (-m)
+    rw [map_zpow]
+    change (π_s * π_h * π_s⁻¹) ^ m = π_h ^ (-m)
+    rw [hconj, inv_zpow, zpow_neg]
+  have hs_act : π_s ((π_h ^ k) i₀) = (π_h ^ (-k)) i₀ := by
+    have h1 := Equiv.Perm.congr_fun (hconj_zpow k) i₀
+    simp only [Equiv.Perm.mul_apply, hinv_s, hi₀] at h1
+    exact h1
+  have hhs_act : (π_h * π_s) i₁ = (π_h ^ (1 - k)) i₀ := by
+    rw [← hk_eq, Equiv.Perm.mul_apply, hs_act]
+    change (π_h ^ (1 : ℤ) * π_h ^ (-k)) i₀ = (π_h ^ (1 - k)) i₀
+    rw [← zpow_add, sub_eq_add_neg]
+  rw [hi₁, ← hk_eq] at hhs_act
+  have hodd_fix : (π_h ^ (2 * k - 1)) i₀ = i₀ := by
+    have h := congrArg (π_h ^ (k - 1)) hhs_act
+    change (π_h ^ (k - 1) * π_h ^ k) i₀ = (π_h ^ (k - 1) * π_h ^ (1 - k)) i₀ at h
+    rw [← zpow_add, ← zpow_add] at h
+    have hk1 : k - 1 + k = 2 * k - 1 := by ring
+    have hk2 : k - 1 + (1 - k) = 0 := by ring
+    rw [hk1, hk2, zpow_zero] at h
+    exact h
+  have hzpow_fix : ∀ (g : Equiv.Perm (Fin n)), g i₀ = i₀ → ∀ m : ℤ, (g ^ m) i₀ = i₀ := by
+    intro g hg m
+    induction m using Int.induction_on with
+    | zero => rfl
+    | succ m ih =>
+      rw [Int.add_comm, zpow_add, zpow_one, Equiv.Perm.mul_apply, ih, hg]
+    | pred m ih =>
+      have hginv : g⁻¹ i₀ = i₀ := Equiv.Perm.inv_eq_iff_eq.mpr hg.symm
+      rw [sub_eq_add_neg, Int.add_comm, zpow_add, zpow_neg, zpow_one, Equiv.Perm.mul_apply,
+        ih, hginv]
+  have hfix1 : π_h i₀ = i₀ := by
+    let u : ℕ := (2 * k - 1).natAbs
+    have hu_odd : u % 2 = 1 := by dsimp [u]; omega
+    have hu_fix : (π_h ^ u) i₀ = i₀ := by
+      rcases Int.natAbs_eq (2 * k - 1) with hpos | hneg
+      · have : (π_h ^ (u : ℤ)) i₀ = i₀ := by rwa [← hpos]
+        simpa using this
+      · have hneg' : (u : ℤ) = -(2 * k - 1) := by omega
+        have : (π_h ^ (u : ℤ)) i₀ = i₀ := by
+          rw [hneg', zpow_neg]
+          exact Equiv.Perm.inv_eq_iff_eq.mpr hodd_fix.symm
+        simpa using this
+    rcases a with _ | a'
+    · rw [pow_zero] at hord
+      rw [orderOf_eq_one_iff.mp hord]; rfl
+    · have hcop : Nat.Coprime u (2 ^ (a' + 1)) :=
+        (Nat.coprime_pow_right_iff (by omega) u 2).mpr
+          (Nat.coprime_two_right.mpr (Nat.odd_iff.mpr hu_odd))
+      let x : ℤ := Nat.gcdA u (2 ^ (a' + 1))
+      let y : ℤ := Nat.gcdB u (2 ^ (a' + 1))
+      have hbez : (1 : ℤ) = (u : ℤ) * x + (2 ^ (a' + 1) : ℕ) * y := by
+        have := Nat.gcd_eq_gcd_ab u (2 ^ (a' + 1))
+        rwa [hcop.gcd_eq_one, Nat.cast_one] at this
+      have hu_zpow : ((π_h ^ u) ^ x) i₀ = i₀ := hzpow_fix (π_h ^ u) hu_fix x
+      have hord_pow : π_h ^ (2 ^ (a' + 1)) = 1 := hord ▸ pow_orderOf_eq_one π_h
+      calc π_h i₀
+          = (π_h ^ (1 : ℤ)) i₀ := by simp
+        _ = (π_h ^ ((u : ℤ) * x + (2 ^ (a' + 1) : ℕ) * y)) i₀ := by rw [← hbez]
+        _ = ((π_h ^ u) ^ x * (π_h ^ (2 ^ (a' + 1))) ^ y) i₀ := by
+              rw [zpow_add, zpow_mul, zpow_natCast, zpow_mul, zpow_natCast]
+        _ = ((π_h ^ u) ^ x) i₀ := by rw [hord_pow, one_zpow, mul_one]
+        _ = i₀ := hu_zpow
+  exact hne (hk_eq.symm.trans (hzpow_fix π_h hfix1 k)).symm
+
+/-- Conjugating `affine t_s π_s` by `affine t_g π_g` in `Equiv.Perm (V n)` acts on
+`negFixedCoords t_s π_s` by applying `π_g` to coordinates. -/
+theorem negFixedCoords_conj_affine {n : ℕ} (t_g t_s : V n) (π_g π_s : Equiv.Perm (Fin n)) :
+    ∀ t' π', affine t_g π_g * affine t_s π_s * (affine t_g π_g)⁻¹ = affine t' π' →
+      negFixedCoords t' π' = (negFixedCoords t_s π_s).image π_g := by
+  classical
+  intro t' π' hconj
+  have hginv : (affine t_g π_g)⁻¹ = affine (t_g ∘ π_g) π_g⁻¹ := by
+    rw [inv_eq_iff_mul_eq_one, affine_mul, mul_inv_cancel, ← affine_zero_one]
+    congr 1
+    ext i
+    change t_g i + t_g (π_g (π_g.symm i)) = 0
+    rw [Equiv.apply_symm_apply]
+    exact congrFun (add_self_V t_g) i
+  rw [hginv, affine_mul, affine_mul] at hconj
+  obtain ⟨ht', hπ'⟩ := affine_injective hconj
+  subst ht'; subst hπ'
+  ext j
+  simp only [negFixedCoords, mem_filter, mem_univ, true_and, mem_image]
+  constructor
+  · rintro ⟨hfix_j, ht_j⟩
+    refine ⟨π_g.symm j, ⟨?_, ?_⟩, Equiv.apply_symm_apply π_g j⟩
+    · have : (π_g * π_s * π_g⁻¹) j = j := hfix_j
+      have h1 := congrArg π_g.symm this
+      simpa [Equiv.Perm.mul_apply] using h1
+    · have hfix_symm : π_s (π_g.symm j) = π_g.symm j := by
+        have h1 := congrArg π_g.symm hfix_j
+        simpa [Equiv.Perm.mul_apply] using h1
+      have hps_symm : π_s.symm (π_g.symm j) = π_g.symm j :=
+        (Equiv.symm_apply_eq π_s).mpr hfix_symm.symm
+      simp only [Pi.add_apply, comp_apply] at ht_j
+      change (t_g j + t_s (π_g.symm j)) + t_g (π_g (π_s.symm (π_g.symm j))) = 1 at ht_j
+      rw [hps_symm, Equiv.apply_symm_apply] at ht_j
+      have hcancel : t_g j + t_g j = 0 := congrFun (add_self_V t_g) j
+      linear_combination ht_j - hcancel
+  · rintro ⟨i, ⟨hfix_i, ht_i⟩, rfl⟩
+    have hps_symm : π_s.symm i = i := (Equiv.symm_apply_eq π_s).mpr hfix_i.symm
+    refine ⟨?_, ?_⟩
+    · simp [Equiv.Perm.mul_apply, hfix_i]
+    · change (t_g (π_g i) + t_s (π_g.symm (π_g i))) +
+        t_g (π_g (π_s.symm (π_g.symm (π_g i)))) = 1
+      rw [Equiv.symm_apply_apply, hps_symm, ht_i]
+      have hcancel : t_g (π_g i) + t_g (π_g i) = 0 := congrFun (add_self_V t_g) (π_g i)
+      linear_combination hcancel
+
+/-- Projection homomorphism `B n →* Equiv.Perm (Fin n)` mapping `affine t π ↦ π`. -/
+def coordPermHom (n : ℕ) : B n →* Equiv.Perm (Fin n) where
+  toFun g := by
+    classical exact g.2.choose_spec.choose
+  map_one' := by
+    classical
+    have hspec := (1 : B n).2.choose_spec.choose_spec
+    change (1 : Equiv.Perm (V n)) = affine _ _ at hspec
+    rw [← affine_zero_one] at hspec
+    exact (affine_injective hspec.symm).2
+  map_mul' g₁ g₂ := by
+    classical
+    have h1 := g₁.2.choose_spec.choose_spec
+    have h2 := g₂.2.choose_spec.choose_spec
+    have h12 := (g₁ * g₂).2.choose_spec.choose_spec
+    change (g₁.1 * g₂.1 : Equiv.Perm (V n)) = affine _ _ at h12
+    rw [h1, h2, affine_mul] at h12
+    exact (affine_injective h12.symm).2
+
+theorem coordPermHom_affine {n : ℕ} (t : V n) (π : Equiv.Perm (Fin n)) :
+    coordPermHom n ⟨affine t π, t, π, rfl⟩ = π := by
+  classical
+  have hspec := (⟨affine t π, t, π, rfl⟩ : B n).2.choose_spec.choose_spec
+  exact (affine_injective hspec.symm).2
+
+/-- If `g ∈ normalizer_{B n}(⟨h⟩)` conjugates `s` to `h * s`, where `s` and `h * s` have unique
+`(1-)` coordinates `i₀` and `i₁`, then the `⟨π_h⟩`-orbits of `i₀` and `i₁` have equal size. -/
+theorem orbit_card_eq_of_conj_dihedral {n : ℕ}
+    (t_h t_s : V n) (π_h π_s : Equiv.Perm (Fin n)) (i₀ i₁ : Fin n)
+    (hs_uniq : negFixedCoords t_s π_s = {i₀})
+    (hhs_uniq : negFixedCoords (t_h + t_s ∘ π_h.symm) (π_h * π_s) = {i₁})
+    (g : B n)
+    (hnorm : g ∈ Subgroup.normalizer
+      (Subgroup.zpowers (⟨affine t_h π_h, t_h, π_h, rfl⟩ : B n) : Set (B n)))
+    (hconj : g * ⟨affine t_s π_s, t_s, π_s, rfl⟩ * g⁻¹ =
+      ⟨affine (t_h + t_s ∘ π_h.symm) (π_h * π_s), _, _, rfl⟩) :
+    Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₀) =
+      Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₁) := by
+  classical
+  obtain ⟨t_g, π_g, hgt⟩ := g.2
+  have hg_eq : g = ⟨affine t_g π_g, t_g, π_g, rfl⟩ := Subtype.ext hgt
+  have hconj_val : affine t_g π_g * affine t_s π_s * (affine t_g π_g)⁻¹ =
+      affine (t_h + t_s ∘ π_h.symm) (π_h * π_s) := by
+    have := congrArg Subtype.val hconj
+    simpa [hg_eq] using this
+  have himg := negFixedCoords_conj_affine t_g t_s π_g π_s _ _ hconj_val
+  rw [hs_uniq, hhs_uniq, image_singleton] at himg
+  have hπg_i0 : π_g i₀ = i₁ := singleton_injective himg.symm
+  let hB : B n := ⟨affine t_h π_h, t_h, π_h, rfl⟩
+  have hπg_norm : ∀ k : ℤ, ∃ m : ℤ, π_g * (π_h ^ k) * π_g⁻¹ = π_h ^ m := by
+    intro k
+    have hmem : g * (hB ^ k) * g⁻¹ ∈ Subgroup.zpowers hB :=
+      (Subgroup.mem_normalizer_iff.mp hnorm (hB ^ k)).mp ⟨k, rfl⟩
+    obtain ⟨m, hm⟩ := hmem
+    refine ⟨m, ?_⟩
+    have hhom := congrArg (coordPermHom n) hm.symm
+    simpa [hg_eq, hB, map_mul, map_inv, map_zpow, coordPermHom_affine] using hhom
+  have hπginv_norm : ∀ k : ℤ, ∃ m : ℤ, π_g⁻¹ * (π_h ^ k) * π_g = π_h ^ m := by
+    intro k
+    have hnorm_inv := (Subgroup.normalizer (Subgroup.zpowers hB : Set (B n))).inv_mem hnorm
+    have hmem : g⁻¹ * (hB ^ k) * g ∈ Subgroup.zpowers hB := by
+      have := (Subgroup.mem_normalizer_iff.mp hnorm_inv (hB ^ k)).mp ⟨k, rfl⟩
+      simpa using this
+    obtain ⟨m, hm⟩ := hmem
+    refine ⟨m, ?_⟩
+    have hhom := congrArg (coordPermHom n) hm.symm
+    simpa [hg_eq, hB, map_mul, map_inv, map_zpow, coordPermHom_affine] using hhom
+  refine Nat.card_congr
+    { toFun := fun x => ⟨π_g x.1, by
+        obtain ⟨⟨_, ⟨k, rfl⟩⟩, hx_eq⟩ := x.2
+        change (π_h ^ k) i₀ = x.1 at hx_eq
+        obtain ⟨m, hm⟩ := hπg_norm k
+        refine ⟨⟨π_h ^ m, ⟨m, rfl⟩⟩, ?_⟩
+        change (π_h ^ m) i₁ = π_g x.1
+        rw [← hx_eq, ← hπg_i0, ← hm]
+        simp [Equiv.Perm.mul_apply]⟩
+      invFun := fun y => ⟨π_g⁻¹ y.1, by
+        obtain ⟨⟨_, ⟨k, rfl⟩⟩, hy_eq⟩ := y.2
+        change (π_h ^ k) i₁ = y.1 at hy_eq
+        obtain ⟨m, hm⟩ := hπginv_norm k
+        refine ⟨⟨π_h ^ m, ⟨m, rfl⟩⟩, ?_⟩
+        change (π_h ^ m) i₀ = π_g⁻¹ y.1
+        rw [← hy_eq, ← hπg_i0, ← hm]
+        simp [Equiv.Perm.mul_apply]⟩
+      left_inv := fun x => Subtype.ext (by simp)
+      right_inv := fun y => Subtype.ext (by simp) }
+
+/-- Universal non-self-duality for maximal dihedral reflection pairs in non-power-of-`2`
+dimensions: if `2 ^ (r - 1) < n ∧ n < 2 ^ r` (`1 ≤ r`), `orderOf π_h = 2 ^ a`, `s = affine t_s π_s`
+and `h * s = affine t_h π_h * affine t_s π_s` are involutions with unique `(1-)` coordinates `i₀`
+and `i₁`, and either `i₀` or `i₁` lies in a `⟨π_h⟩`-orbit of cardinality `2 ^ (r - 1)`, then no
+`g ∈ normalizer_{B n}(⟨h⟩)` conjugates `s` to `h * s`. -/
+theorem non_self_dual_maximal_dihedral {n r a : ℕ}
+    (hr : 1 ≤ r) (hn_lo : 2 ^ (r - 1) < n) (hn_hi : n < 2 ^ r)
+    (t_h t_s : V n) (π_h π_s : Equiv.Perm (Fin n)) (hord : orderOf π_h = 2 ^ a)
+    (hs2 : affine t_s π_s * affine t_s π_s = 1)
+    (hhs2 : affine (t_h + t_s ∘ π_h.symm) (π_h * π_s) *
+      affine (t_h + t_s ∘ π_h.symm) (π_h * π_s) = 1)
+    (i₀ i₁ : Fin n)
+    (hs_uniq : negFixedCoords t_s π_s = {i₀})
+    (hhs_uniq : negFixedCoords (t_h + t_s ∘ π_h.symm) (π_h * π_s) = {i₁})
+    (horb_max : Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₀) = 2 ^ (r - 1) ∨
+      Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₁) = 2 ^ (r - 1))
+    (g : B n)
+    (hnorm : g ∈ Subgroup.normalizer
+      (Subgroup.zpowers (⟨affine t_h π_h, t_h, π_h, rfl⟩ : B n) : Set (B n))) :
+    g * ⟨affine t_s π_s, t_s, π_s, rfl⟩ * g⁻¹ ≠
+      ⟨affine (t_h + t_s ∘ π_h.symm) (π_h * π_s), _, _, rfl⟩ := by
+  classical
+  intro hconj
+  have hcard_eq := orbit_card_eq_of_conj_dihedral t_h t_s π_h π_s i₀ i₁
+    hs_uniq hhs_uniq g hnorm hconj
+  have hc0 : Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₀) = 2 ^ (r - 1) := by
+    rcases horb_max with h0 | h1
+    · exact h0
+    · exact hcard_eq.trans h1
+  have hc1 : Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₁) = 2 ^ (r - 1) :=
+    hcard_eq.symm.trans hc0
+  have hi₀_mem : i₀ ∈ negFixedCoords t_s π_s := by rw [hs_uniq]; simp
+  have hi₁_mem : i₁ ∈ negFixedCoords (t_h + t_s ∘ π_h.symm) (π_h * π_s) := by rw [hhs_uniq]; simp
+  have hi₀_fix : π_s i₀ = i₀ := (mem_filter.mp hi₀_mem).2.1
+  have hi₁_fix : (π_h * π_s) i₁ = i₁ := (mem_filter.mp hi₁_mem).2.1
+  have h2pow_eq : 2 ^ r = 2 ^ (r - 1) + 2 ^ (r - 1) := by
+    conv_lhs => rw [← Nat.sub_add_cancel hr, pow_succ']
+    omega
+  have hr2 : 2 ≤ 2 ^ (r - 1) := by omega
+  have hne : i₀ ≠ i₁ := by
+    intro heq
+    subst heq
+    have hπh_fix : π_h i₀ = i₀ := by
+      have h := hi₁_fix
+      rwa [Equiv.Perm.mul_apply, hi₀_fix] at h
+    have hzpow_fix : ∀ m : ℤ, (π_h ^ m) i₀ = i₀ := by
+      intro m
+      induction m using Int.induction_on with
+      | zero => rfl
+      | succ m ih => rw [Int.add_comm, zpow_add, zpow_one, Equiv.Perm.mul_apply, ih, hπh_fix]
+      | pred m ih =>
+        have hinv : π_h⁻¹ i₀ = i₀ := Equiv.Perm.inv_eq_iff_eq.mpr hπh_fix.symm
+        rw [sub_eq_add_neg, Int.add_comm, zpow_add, zpow_neg, zpow_one, Equiv.Perm.mul_apply,
+          ih, hinv]
+    have horb_sub : ∀ x : MulAction.orbit (Subgroup.zpowers π_h) i₀, x.1 = i₀ := by
+      rintro ⟨x, ⟨_, ⟨m, rfl⟩⟩, hx_eq⟩
+      change (π_h ^ m) i₀ = x at hx_eq
+      exact hx_eq.symm.trans (hzpow_fix m)
+    have : Unique (MulAction.orbit (Subgroup.zpowers π_h) i₀) :=
+      { default := ⟨i₀, MulAction.mem_orbit_self i₀⟩
+        uniq := fun a => Subtype.ext (horb_sub a) }
+    have h1 : Nat.card (MulAction.orbit (Subgroup.zpowers π_h) i₀) = 1 := Nat.card_unique
+    omega
+  have hπs2 : π_s * π_s = 1 := ((affine_mul_self_eq_one_iff t_s π_s).mp hs2).2
+  have hπhs2 : (π_h * π_s) * (π_h * π_s) = 1 :=
+    ((affine_mul_self_eq_one_iff _ (π_h * π_s)).mp hhs2).2
+  let S₀ : Finset (Fin n) := univ.filter fun x => x ∈ MulAction.orbit (Subgroup.zpowers π_h) i₀
+  let S₁ : Finset (Fin n) := univ.filter fun x => x ∈ MulAction.orbit (Subgroup.zpowers π_h) i₁
+  have hS0_card : #S₀ = 2 ^ (r - 1) := by
+    have e0 : {x // x ∈ S₀} ≃ MulAction.orbit (Subgroup.zpowers π_h) i₀ :=
+      { toFun := fun x => ⟨x.1, (mem_filter.mp x.2).2⟩
+        invFun := fun x => ⟨x.1, mem_filter.mpr ⟨mem_univ _, x.2⟩⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    rw [← hc0, ← Nat.card_congr e0, Nat.card_eq_fintype_card, Fintype.card_coe]
+  have hS1_card : #S₁ = 2 ^ (r - 1) := by
+    have e1 : {x // x ∈ S₁} ≃ MulAction.orbit (Subgroup.zpowers π_h) i₁ :=
+      { toFun := fun x => ⟨x.1, (mem_filter.mp x.2).2⟩
+        invFun := fun x => ⟨x.1, mem_filter.mpr ⟨mem_univ _, x.2⟩⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    rw [← hc1, ← Nat.card_congr e1, Nat.card_eq_fintype_card, Fintype.card_coe]
+  have hdisj : Disjoint S₀ S₁ := by
+    rw [disjoint_filter]
+    intro x _ hx0 hx1
+    obtain ⟨g0, rfl⟩ := hx0
+    obtain ⟨g1, hg1⟩ := hx1
+    have hi1_in : i₁ ∈ MulAction.orbit (Subgroup.zpowers π_h) i₀ :=
+      ⟨g1⁻¹ * g0, by simp [mul_smul, ← hg1]⟩
+    exact disjoint_orbit_of_ne_fixed_dihedral π_h π_s hord hπs2 hπhs2 hi₀_fix hi₁_fix hne hi1_in
+  have hunion_le : #(S₀ ∪ S₁) ≤ n := by
+    calc #(S₀ ∪ S₁) ≤ #(univ : Finset (Fin n)) := card_le_univ _
+      _ = n := card_fin n
+  rw [card_union_of_disjoint hdisj, hS0_card, hS1_card] at hunion_le
+  omega
+
+theorem zmodEquivFin_natCast {N : ℕ} [NeZero N] {m : ℕ} (hm : m < N) :
+    zmodEquivFin N (m : ZMod N) = ⟨m, hm⟩ :=
+  Fin.ext (ZMod.val_natCast_of_lt hm)
+
+theorem edgesOf_dihedralZMod {n : ℕ} (c₀ : ZMod (2 ^ n) ≃ V n) (k : ZMod (2 ^ n)) (b : Bool) :
+    edgesOf ((dihedralZMod (2 ^ n) k b).trans c₀) = edgesOf c₀ := by
+  classical
+  cases b
+  · ext e
+    simp only [edgesOf, mem_image, mem_univ, true_and]
+    constructor
+    · rintro ⟨i, rfl⟩
+      refine ⟨k + i, ?_⟩
+      dsimp [dihedralZMod]
+      have : k + (i + 1) = k + i + 1 := by ring
+      rw [this]
+    · rintro ⟨j, rfl⟩
+      refine ⟨j - k, ?_⟩
+      dsimp [dihedralZMod]
+      have h1 : k + (j - k) = j := by ring
+      have h2 : k + (j - k + 1) = j + 1 := by ring
+      rw [h1, h2]
+  · ext e
+    simp only [edgesOf, mem_image, mem_univ, true_and]
+    constructor
+    · rintro ⟨i, rfl⟩
+      refine ⟨k - (i + 1), ?_⟩
+      dsimp [dihedralZMod]
+      have : k - (i + 1) + 1 = k - i := by ring
+      rw [this, Sym2.eq_swap]
+    · rintro ⟨j, rfl⟩
+      refine ⟨k - (j + 1), ?_⟩
+      dsimp [dihedralZMod]
+      have h1 : k - (k - (j + 1)) = j + 1 := by ring
+      have h2 : k - (k - (j + 1) + 1) = j := by ring
+      rw [h1, h2, Sym2.eq_swap]
+
+theorem isHamSeq_dihedralZMod_false {n : ℕ} {c₀ : ZMod (2 ^ n) ≃ V n} (hc₀ : IsHamSeq n c₀)
+    (k : ZMod (2 ^ n)) : IsHamSeq n ((dihedralZMod (2 ^ n) k false).trans c₀) := by
+  intro i
+  show (cube n).Adj (c₀ (k + i)) (c₀ (k + (i + 1)))
+  have : k + (i + 1) = (k + i) + 1 := by ring
+  rw [this]; exact hc₀ (k + i)
+
+/-- Canonical `(1^+)^n(1^-)` coordinate reflection on `Q_{n+1}`, flipping coordinate `0`. -/
+def reflZero (n : ℕ) : Equiv.Perm (V (n + 1)) :=
+  affine (Pi.single 0 1) 1
+
+theorem reflZero_cons {n : ℕ} (b : ZMod 2) (x : V n) :
+    reflZero n (Fin.cons b x) = Fin.cons (1 + b) x := by
+  ext i
+  have h1 : reflZero n (Fin.cons b x) i =
+      (Pi.single (0 : Fin (n + 1)) (1 : ZMod 2) : V (n + 1)) i + (Fin.cons b x : V (n + 1)) i := rfl
+  rw [h1]
+  refine Fin.cases ?_ ?_ i
+  · simp
+  · intro j
+    simp
+
+theorem val_neg_one_sub {N : ℕ} [NeZero N] (k : ZMod N) :
+    (-1 - k).val = N - 1 - k.val := by
+  have hk_lt : k.val < N := k.val_lt
+  have hsub_lt : N - 1 - k.val < N := by omega
+  have heq : ((N - 1 - k.val : ℕ) : ZMod N) = -1 - k := by
+    apply add_right_cancel (b := 1 + k)
+    calc ((N - 1 - k.val : ℕ) : ZMod N) + (1 + k)
+        = ((N - 1 - k.val : ℕ) : ZMod N) + 1 + (k.val : ZMod N) := by
+            rw [ZMod.natCast_zmod_val]; ring
+      _ = ((N - 1 - k.val + 1 + k.val : ℕ) : ZMod N) := by push_cast; ring
+      _ = ((N : ℕ) : ZMod N) := by congr 1; omega
+      _ = 0 := ZMod.natCast_self N
+      _ = (-1 - k) + (1 + k) := by ring
+  rw [← heq, ZMod.val_natCast_of_lt hsub_lt]
+
+theorem reflZero_doubleHamSeq {n : ℕ} (c : ZMod (2 ^ n) ≃ V n) (k : ZMod (2 ^ (n + 1))) :
+    reflZero n (doubleHamSeq c k) = doubleHamSeq c (-1 - k) := by
+  have hk_lt : k.val < 2 ^ (n + 1) := k.val_lt
+  have h2 : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by rw [pow_succ]; omega
+  have hv := val_neg_one_sub k
+  by_cases hk : k.val < 2 ^ n
+  · have hnot : ¬ ((-1 - k).val < 2 ^ n) := by omega
+    have hback : 2 ^ (n + 1) - 1 - (-1 - k).val = k.val := by omega
+    simp only [doubleHamSeq, Equiv.coe_fn_mk, hk, hnot, ↓reduceIte, reflZero_cons, add_zero, hback]
+  · have hlt : 2 ^ (n + 1) - 1 - k.val < 2 ^ n := by omega
+    have h11 : (1 : ZMod 2) + 1 = 0 := by decide
+    simp only [doubleHamSeq, Equiv.coe_fn_mk, hk, hv, hlt, ↓reduceIte, reflZero_cons, h11]
+
+theorem doubleDirHamPath_isHamSeq {n : ℕ} {p : Fin (2 ^ n) ≃ V n} (hp : IsDirHamPath n p) :
+    IsHamSeq (n + 1) (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p)) := by
+  let c := (zmodEquivFin (2 ^ n)).trans p
+  intro k
+  show hammingDist (doubleHamSeq c k) (doubleHamSeq c (k + 1)) = 1
+  have hk_lt : k.val < 2 ^ (n + 1) := k.val_lt
+  have hpos : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+  have h2 : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by rw [pow_succ]; omega
+  by_cases hlast : k.val + 1 = 2 ^ (n + 1)
+  · have hk1 : k + 1 = 0 := by
+      apply ZMod.val_injective (2 ^ (n + 1))
+      rw [ZMod.val_zero, ZMod.val_add, ZMod.val_one_eq_one_mod]
+      have h1lt : 1 < 2 ^ (n + 1) := by omega
+      rw [Nat.mod_eq_of_lt h1lt, hlast, Nat.mod_self]
+    rw [hk1]
+    have hnot : ¬ (k.val < 2 ^ n) := by omega
+    have h0lt : 0 < 2 ^ n := by positivity
+    simp only [doubleHamSeq, Equiv.coe_fn_mk, hnot, ↓reduceIte, ZMod.val_zero, h0lt]
+    have hsub0 : 2 ^ (n + 1) - 1 - k.val = 0 := by omega
+    rw [hsub0, hammingDist_cons]
+    simp [hammingDist_self]
+  · have hk1_val : (k + 1).val = k.val + 1 := by
+      rw [ZMod.val_add, ZMod.val_one_eq_one_mod]
+      have h1lt : 1 < 2 ^ (n + 1) := by omega
+      rw [Nat.mod_eq_of_lt h1lt, Nat.mod_eq_of_lt (by omega)]
+    by_cases h1 : k.val + 1 < 2 ^ n
+    · have h0 : k.val < 2 ^ n := by omega
+      simp only [doubleHamSeq, Equiv.coe_fn_mk, hk1_val, h0, h1, ↓reduceIte,
+        hammingDist_cons, ne_self_iff_false, zero_add]
+      change hammingDist (p (zmodEquivFin (2 ^ n) (k.val : ZMod (2 ^ n))))
+        (p (zmodEquivFin (2 ^ n) ((k.val + 1 : ℕ) : ZMod (2 ^ n)))) = 1
+      rw [zmodEquivFin_natCast h0, zmodEquivFin_natCast h1]
+      exact hp k.val h1
+    · by_cases hmid : k.val = 2 ^ n - 1
+      · have h0 : k.val < 2 ^ n := by omega
+        have hnot1 : ¬ (k.val + 1 < 2 ^ n) := by omega
+        simp only [doubleHamSeq, Equiv.coe_fn_mk, hk1_val, h0, hnot1, ↓reduceIte,
+          hammingDist_cons]
+        have hsub : 2 ^ (n + 1) - 1 - (k.val + 1) = k.val := by omega
+        rw [hsub]
+        simp [zero_ne_one, hammingDist_self]
+      · have hnot0 : ¬ (k.val < 2 ^ n) := by omega
+        have hnot1 : ¬ (k.val + 1 < 2 ^ n) := by omega
+        simp only [doubleHamSeq, Equiv.coe_fn_mk, hk1_val, hnot0, hnot1, ↓reduceIte,
+          hammingDist_cons, ne_self_iff_false, zero_add]
+        let m := 2 ^ (n + 1) - 1 - (k.val + 1)
+        have hm1 : m + 1 < 2 ^ n := by omega
+        have hsub_eq : 2 ^ (n + 1) - 1 - k.val = m + 1 := by omega
+        rw [hsub_eq, hammingDist_comm]
+        change hammingDist (p (zmodEquivFin (2 ^ n) (m : ZMod (2 ^ n))))
+          (p (zmodEquivFin (2 ^ n) ((m + 1 : ℕ) : ZMod (2 ^ n)))) = 1
+        rw [zmodEquivFin_natCast (Nat.lt_of_succ_lt hm1), zmodEquivFin_natCast hm1]
+        exact hp m hm1
+
+/-- Embedded zero-facet vertex `(0, x) ∈ V (n + 1)` for `x ∈ V n`. -/
+def consZero {n : ℕ} (x : V n) : V (n + 1) :=
+  Fin.cons 0 x
+
+theorem consZero_injective (n : ℕ) : Injective (@consZero n) :=
+  fun u v huv => by
+    have := congrArg Fin.tail huv
+    simpa [consZero, Fin.tail_cons] using this
+
+/-- Projection of an edge set on `Q_{n+1}` to its `x_0 = 0` facet on `Q_n`. -/
+def zeroFacetEdges {n : ℕ} (C : Finset (Sym2 (V (n + 1)))) : Finset (Sym2 (V n)) := by
+  classical exact univ.filter fun e => Sym2.map consZero e ∈ C
+
+theorem zeroFacetEdges_doubleHamSeq {n : ℕ} (hn : 1 ≤ n) (p : Fin (2 ^ n) ≃ V n) :
+    zeroFacetEdges (edgesOf (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p))) = pathEdgesOf p := by
+  classical
+  let c := (zmodEquivFin (2 ^ n)).trans p
+  have h2 : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by rw [pow_succ]; omega
+  have h1lt : 1 < 2 ^ (n + 1) := Nat.one_lt_pow (by omega) (by norm_num)
+  ext e
+  simp only [zeroFacetEdges, mem_filter, mem_univ, true_and, edgesOf, pathEdgesOf, mem_image]
+  constructor
+  · rintro ⟨k, hk_eq⟩
+    induction e using Sym2.inductionOn with
+    | _ x y =>
+      change s(doubleHamSeq c k, doubleHamSeq c (k + 1)) = s(consZero x, consZero y) at hk_eq
+      have h0_k : (doubleHamSeq c k) 0 = 0 := by
+        rcases Sym2.eq_iff.mp hk_eq with ⟨h1, _⟩ | ⟨h1, _⟩ <;>
+          { have := congrFun h1 0; simpa [consZero] using this }
+      have h0_k1 : (doubleHamSeq c (k + 1)) 0 = 0 := by
+        rcases Sym2.eq_iff.mp hk_eq with ⟨_, h2'⟩ | ⟨_, h2'⟩ <;>
+          { have := congrFun h2' 0; simpa [consZero] using this }
+      have hk_lt : k.val < 2 ^ n := by
+        by_contra hge
+        simp [doubleHamSeq, hge] at h0_k
+      have hk1_lt : (k + 1).val < 2 ^ n := by
+        by_contra hge
+        simp [doubleHamSeq, hge] at h0_k1
+      have hk_lt2 : k.val < 2 ^ (n + 1) := k.val_lt
+      have hk_not_last : k.val + 1 < 2 ^ (n + 1) := by omega
+      have hk1_val : (k + 1).val = k.val + 1 := by
+        rw [ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt h1lt,
+          Nat.mod_eq_of_lt hk_not_last]
+      have hk_bound : k.val < 2 ^ n - 1 := by omega
+      refine ⟨⟨k.val, hk_bound⟩, ?_⟩
+      have hk1_lt' : k.val + 1 < 2 ^ n := by omega
+      simp only [doubleHamSeq, Equiv.coe_fn_mk, hk_lt, hk1_val, hk1_lt', ↓reduceIte] at hk_eq
+      change Sym2.map consZero s(c (k.val : ZMod (2 ^ n)), c ((k.val + 1 : ℕ) : ZMod (2 ^ n))) =
+        Sym2.map consZero s(x, y) at hk_eq
+      have hsym_inj := (Sym2.map.injective (consZero_injective n)) hk_eq
+      dsimp [c] at hsym_inj
+      rwa [zmodEquivFin_natCast hk_lt, zmodEquivFin_natCast hk1_lt'] at hsym_inj
+  · rintro ⟨i, rfl⟩
+    have hi_lt : i.val < 2 ^ n - 1 := i.isLt
+    have hpos : 2 ≤ 2 ^ n := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+    let k : ZMod (2 ^ (n + 1)) := (i.val : ZMod (2 ^ (n + 1)))
+    have hk_val : k.val = i.val := ZMod.val_natCast_of_lt (by omega)
+    have hk1_val : (k + 1).val = i.val + 1 := by
+      rw [ZMod.val_add, hk_val, ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt h1lt,
+        Nat.mod_eq_of_lt (by omega)]
+    refine ⟨k, ?_⟩
+    have h0 : i.val < 2 ^ n := by omega
+    have h1 : i.val + 1 < 2 ^ n := by omega
+    simp only [doubleHamSeq, Equiv.coe_fn_mk, hk_val, hk1_val, h0, h1, ↓reduceIte]
+    change s(consZero (p (zmodEquivFin (2 ^ n) (i.val : ZMod (2 ^ n)))),
+        consZero (p (zmodEquivFin (2 ^ n) ((i.val + 1 : ℕ) : ZMod (2 ^ n))))) =
+      Sym2.map consZero _
+    rw [zmodEquivFin_natCast h0, zmodEquivFin_natCast h1]
+    rfl
+
+theorem edgesOf_doubleHamSeq_rev {n : ℕ} (p : Fin (2 ^ n) ≃ V n) :
+    edgesOf (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans (revFinEquiv p))) =
+      edgesOf (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p)) := by
+  let c := (zmodEquivFin (2 ^ n)).trans p
+  let crev := (zmodEquivFin (2 ^ n)).trans (revFinEquiv p)
+  have h2 : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by rw [pow_succ]; omega
+  have hpos : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+  let s : ZMod (2 ^ (n + 1)) := ((2 ^ n - 1 : ℕ) : ZMod (2 ^ (n + 1)))
+  have hseq : doubleHamSeq crev = (dihedralZMod (2 ^ (n + 1)) s true).trans (doubleHamSeq c) := by
+    refine Equiv.ext fun k => ?_
+    dsimp [dihedralZMod]
+    have hk_lt : k.val < 2 ^ (n + 1) := k.val_lt
+    have hk_cast : (k.val : ZMod (2 ^ (n + 1))) = k := ZMod.natCast_zmod_val k
+    by_cases hk : k.val < 2 ^ n
+    · have hs_sub_val : (s - k).val = 2 ^ n - 1 - k.val := by
+        have h_eq : s - k = ((2 ^ n - 1 - k.val : ℕ) : ZMod (2 ^ (n + 1))) := by
+          apply add_right_cancel (b := k)
+          dsimp [s]
+          rw [sub_add_cancel]
+          have hnat : 2 ^ n - 1 = (2 ^ n - 1 - k.val) + k.val := by omega
+          calc (((2 ^ n - 1 : ℕ) : ZMod (2 ^ (n + 1))))
+              = (((2 ^ n - 1 - k.val + k.val : ℕ) : ZMod (2 ^ (n + 1)))) := by rw [← hnat]
+            _ = (((2 ^ n - 1 - k.val : ℕ) : ZMod (2 ^ (n + 1)))) + (k.val : ZMod (2 ^ (n + 1))) := by
+                  push_cast; ring
+            _ = (((2 ^ n - 1 - k.val : ℕ) : ZMod (2 ^ (n + 1)))) + k := by rw [hk_cast]
+        rw [h_eq, ZMod.val_natCast_of_lt (by omega)]
+      have hlt' : 2 ^ n - 1 - k.val < 2 ^ n := by omega
+      simp only [doubleHamSeq, Equiv.coe_fn_mk, hk, hs_sub_val, hlt', ↓reduceIte]
+      congr 1
+      change p (Fin.revPerm (zmodEquivFin (2 ^ n) (k.val : ZMod (2 ^ n)))) =
+        p (zmodEquivFin (2 ^ n) ((2 ^ n - 1 - k.val : ℕ) : ZMod (2 ^ n)))
+      rw [Fin.revPerm_apply, zmodEquivFin_natCast hk, zmodEquivFin_natCast hlt']
+      congr 1
+      apply Fin.ext
+      rw [Fin.val_rev]
+      dsimp
+      omega
+    · have hs_sub_val : (s - k).val = 2 ^ (n + 1) + (2 ^ n - 1) - k.val := by
+        have h_eq : s - k = ((2 ^ (n + 1) + (2 ^ n - 1) - k.val : ℕ) : ZMod (2 ^ (n + 1))) := by
+          apply add_right_cancel (b := k)
+          dsimp [s]
+          rw [sub_add_cancel]
+          have hnat : (2 ^ (n + 1) + (2 ^ n - 1) - k.val) + k.val = 2 ^ (n + 1) + (2 ^ n - 1) := by
+            omega
+          calc (((2 ^ n - 1 : ℕ) : ZMod (2 ^ (n + 1))))
+              = 0 + ((2 ^ n - 1 : ℕ) : ZMod (2 ^ (n + 1))) := (zero_add _).symm
+            _ = ((2 ^ (n + 1) : ℕ) : ZMod (2 ^ (n + 1))) + ((2 ^ n - 1 : ℕ) : ZMod (2 ^ (n + 1))) := by
+                  rw [ZMod.natCast_self]
+            _ = (((2 ^ (n + 1) + (2 ^ n - 1) : ℕ) : ZMod (2 ^ (n + 1)))) := by push_cast; ring
+            _ = (((2 ^ (n + 1) + (2 ^ n - 1) - k.val + k.val : ℕ) : ZMod (2 ^ (n + 1)))) := by
+                  rw [hnat]
+            _ = (((2 ^ (n + 1) + (2 ^ n - 1) - k.val : ℕ) : ZMod (2 ^ (n + 1)))) +
+                  (k.val : ZMod (2 ^ (n + 1))) := by push_cast; ring
+            _ = (((2 ^ (n + 1) + (2 ^ n - 1) - k.val : ℕ) : ZMod (2 ^ (n + 1)))) + k := by
+                  rw [hk_cast]
+        rw [h_eq, ZMod.val_natCast_of_lt (by omega)]
+      have hnot' : ¬ (2 ^ (n + 1) + (2 ^ n - 1) - k.val < 2 ^ n) := by omega
+      simp only [doubleHamSeq, Equiv.coe_fn_mk, hk, hs_sub_val, hnot', ↓reduceIte]
+      congr 1
+      have ha : 2 ^ (n + 1) - 1 - k.val < 2 ^ n := by omega
+      have hb : 2 ^ (n + 1) - 1 - (2 ^ (n + 1) + (2 ^ n - 1) - k.val) < 2 ^ n := by omega
+      change p (Fin.revPerm (zmodEquivFin (2 ^ n) ((2 ^ (n + 1) - 1 - k.val : ℕ) : ZMod (2 ^ n)))) =
+        p (zmodEquivFin (2 ^ n) ((2 ^ (n + 1) - 1 - (2 ^ (n + 1) + (2 ^ n - 1) - k.val) : ℕ) : ZMod (2 ^ n)))
+      rw [Fin.revPerm_apply, zmodEquivFin_natCast ha, zmodEquivFin_natCast hb]
+      congr 1
+      apply Fin.ext
+      rw [Fin.val_rev]
+      dsimp
+      omega
+  rw [hseq, edgesOf_dihedralZMod]
+
+theorem edgesOf_doubleHamSeq_fixed_reflZero {n : ℕ} (c : ZMod (2 ^ n) ≃ V n) :
+    (by classical exact (edgesOf (doubleHamSeq c)).image (Sym2.map (reflZero n))) =
+      edgesOf (doubleHamSeq c) := by
+  classical
+  have htr_edges := (edgesOf_trans (doubleHamSeq c) (reflZero n)).symm
+  have htr : (doubleHamSeq c).trans (reflZero n) =
+      (dihedralZMod (2 ^ (n + 1)) (-1) true).trans (doubleHamSeq c) := by
+    refine Equiv.ext fun k => ?_
+    dsimp [dihedralZMod]
+    exact reflZero_doubleHamSeq c k
+  exact htr_edges.trans (by rw [htr, edgesOf_dihedralZMod])
+
+/-- Every Hamiltonian cycle `C` of `Q_{n+1}` (`2 ≤ n`) fixed by `reflZero n` arises as
+`edgesOf (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p))` for some `p ∈ dirHamPaths n`. -/
+theorem exists_dirHamPath_of_fixed_reflZero {n : ℕ} (hn : 2 ≤ n)
+    {C : Finset (Sym2 (V (n + 1)))} (hC : C ∈ hamCycles (n + 1))
+    (hfix : (by classical exact C.image (Sym2.map (reflZero n))) = C) :
+    ∃ p ∈ dirHamPaths n, C = edgesOf (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p)) := by
+  classical
+  have hn3 : 3 ≤ n + 1 := by omega
+  have h2pow_eq : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ']
+  obtain ⟨c, hc, rfl⟩ := mem_hamCycles.mp hC
+  let gB : B (n + 1) := ⟨reflZero n, Pi.single 0 1, 1, rfl⟩
+  have hg_stab : gB ∈ stabilizer (B (n + 1)) (cyc c hc) := by
+    rw [mem_stabilizer_iff]
+    exact Subtype.ext hfix
+  let g : stabilizer (B (n + 1)) (cyc c hc) := ⟨gB, hg_stab⟩
+  have hgR : g ∉ R c hc := by
+    intro hR
+    have hp0 := parityV_eq_zero_of_mem_R hn3 c hc ⟨g, hR⟩ (Pi.single 0 1) 1 rfl
+    have hp1 : parityV (Pi.single (0 : Fin (n + 1)) (1 : ZMod 2)) = 1 := by
+      simp [parityV]
+    rw [hp1] at hp0
+    exact one_ne_zero hp0
+  have hg1 : g ≠ 1 := fun h1 => hgR (h1 ▸ (R c hc).one_mem)
+  have hfree : ∀ x : V (n + 1), g.1.1 x ≠ x := stabilizer_acts_freely hn3 (cyc c hc) g hg1
+  have hrefl : ∀ i, Φ c hc g (i + 1) = Φ c hc g i - 1 := by
+    rcases Φ_step_const c hc (by omega) g with hpos | hneg
+    · exfalso; exact hgR hpos
+    · exact hneg
+  have hform : ∀ z, Φ c hc g z = Φ c hc g 0 - z := fun z => by
+    have := eq_of_steps (Φ c hc g) (-1) (fun j => by rw [hrefl j]; ring) z
+    linear_combination this
+  let s := (Φ c hc g 0).val
+  let m := s / 2
+  have hodd : s = 2 * m + 1 := by
+    rcases (by omega : s = 2 * m ∨ s = 2 * m + 1) with hev | ho
+    · exfalso
+      have hs : Φ c hc g 0 = 2 * (m : ZMod (2 ^ (n + 1))) := by
+        rw [← ZMod.natCast_zmod_val (Φ c hc g 0)]
+        change (s : ZMod (2 ^ (n + 1))) = 2 * (m : ZMod (2 ^ (n + 1)))
+        rw [hev]; push_cast; ring
+      have hfix_m : Φ c hc g (m : ZMod (2 ^ (n + 1))) = (m : ZMod (2 ^ (n + 1))) := by
+        rw [hform]; linear_combination hs
+      have hgc_m : g.1.1 (c (m : ZMod (2 ^ (n + 1)))) = c (m : ZMod (2 ^ (n + 1))) := by
+        have := congrArg c hfix_m
+        simpa [Φ] using this
+      exact hfree _ hgc_m
+    · exact ho
+  have hs_zmod : Φ c hc g 0 = 2 * (m : ZMod (2 ^ (n + 1))) + 1 := by
+    rw [← ZMod.natCast_zmod_val (Φ c hc g 0)]
+    change (s : ZMod (2 ^ (n + 1))) = 2 * (m : ZMod (2 ^ (n + 1))) + 1
+    rw [hodd]; push_cast; ring
+  let c₁ : ZMod (2 ^ (n + 1)) ≃ V (n + 1) :=
+    (dihedralZMod (2 ^ (n + 1)) ((m + 1 : ℕ) : ZMod (2 ^ (n + 1))) false).trans c
+  have hc₁ : IsHamSeq (n + 1) c₁ := isHamSeq_dihedralZMod_false hc _
+  have hedges₁ : edgesOf c₁ = edgesOf c := edgesOf_dihedralZMod c _ false
+  have hrefl_c₁ : ∀ z, reflZero n (c₁ z) = c₁ (-1 - z) := by
+    intro z
+    dsimp [c₁, dihedralZMod]
+    change g.1.1 (c (((m + 1 : ℕ) : ZMod (2 ^ (n + 1))) + z)) =
+      c (((m + 1 : ℕ) : ZMod (2 ^ (n + 1))) + (-1 - z))
+    rw [← Φ_apply c hc g, hform, hs_zmod]
+    congr 1
+    push_cast; ring
+  have hconst_half : ∀ (c' : ZMod (2 ^ (n + 1)) ≃ V (n + 1)),
+      IsHamSeq (n + 1) c' → (∀ z, reflZero n (c' z) = c' (-1 - z)) →
+      ∀ j : ℕ, j < 2 ^ n → (c' (j : ZMod (2 ^ (n + 1)))) 0 = (c' 0) 0 := by
+    intro c' hc' hr' j
+    induction j with
+    | zero => intro _; rw [Nat.cast_zero]
+    | succ j ih =>
+      intro hj1
+      rw [← ih (Nat.lt_of_succ_lt hj1)]
+      by_contra hne0
+      let z : ZMod (2 ^ (n + 1)) := (j : ZMod (2 ^ (n + 1)))
+      have hz1 : ((j + 1 : ℕ) : ZMod (2 ^ (n + 1))) = z + 1 := by push_cast; rfl
+      rw [hz1] at hne0
+      have hadj : hammingDist (c' z) (c' (z + 1)) = 1 := hc' z
+      have hcons_eq : ∀ v : V (n + 1), v = Fin.cons (v 0) (Fin.tail v) :=
+        fun v => (Fin.cons_self_tail v).symm
+      rw [hcons_eq (c' z), hcons_eq (c' (z + 1)), hammingDist_cons] at hadj
+      have hne_sym : (c' z) 0 ≠ (c' (z + 1)) 0 := Ne.symm hne0
+      have hite : (if (c' z) 0 ≠ (c' (z + 1)) 0 then 1 else 0) = 1 := by split_ifs; rfl
+      rw [hite] at hadj
+      have htail_eq : Fin.tail (c' z) = Fin.tail (c' (z + 1)) :=
+        hammingDist_eq_zero.mp (by omega)
+      have h0_flip : (c' (z + 1)) 0 = 1 + (c' z) 0 := by
+        revert hne0; generalize (c' (z + 1)) 0 = a; generalize (c' z) 0 = b
+        revert a b; decide
+      have hy_eq : c' (z + 1) = reflZero n (c' z) := by
+        rw [hcons_eq (c' z), reflZero_cons, ← h0_flip, htail_eq, Fin.cons_self_tail]
+      rw [hr' z] at hy_eq
+      have hz_eq := c'.injective hy_eq
+      have h2z : ((2 * (j + 1) : ℕ) : ZMod (2 ^ (n + 1))) = 0 := by
+        push_cast
+        change 2 * (z + 1) = 0
+        linear_combination hz_eq
+      have hdvd := (ZMod.natCast_eq_zero_iff (2 * (j + 1)) (2 ^ (n + 1))).mp h2z
+      have hle := Nat.le_of_dvd (by omega : 0 < 2 * (j + 1)) hdvd
+      omega
+  let half : ZMod (2 ^ (n + 1)) := ((2 ^ n : ℕ) : ZMod (2 ^ (n + 1)))
+  have h2half : (2 : ZMod (2 ^ (n + 1))) * half = 0 := by
+    dsimp [half]
+    exact_mod_cast (by rw [← h2pow_eq, ZMod.natCast_self] :
+      (((2 * 2 ^ n : ℕ) : ZMod (2 ^ (n + 1)))) = 0)
+  let c₁_shift : ZMod (2 ^ (n + 1)) ≃ V (n + 1) :=
+    (dihedralZMod (2 ^ (n + 1)) half false).trans c₁
+  let c₂ : ZMod (2 ^ (n + 1)) ≃ V (n + 1) :=
+    if (c₁ 0) 0 = 0 then c₁ else c₁_shift
+  have hc₂ : IsHamSeq (n + 1) c₂ := by
+    change IsHamSeq (n + 1) (if (c₁ 0) 0 = 0 then c₁ else c₁_shift)
+    split_ifs
+    · exact hc₁
+    · exact isHamSeq_dihedralZMod_false hc₁ half
+  have hedges₂ : edgesOf c₂ = edgesOf c := by
+    change edgesOf (if (c₁ 0) 0 = 0 then c₁ else c₁_shift) = edgesOf c
+    split_ifs
+    · exact hedges₁
+    · exact (edgesOf_dihedralZMod c₁ half false).trans hedges₁
+  have hrefl_c₂ : ∀ z, reflZero n (c₂ z) = c₂ (-1 - z) := by
+    intro z
+    change reflZero n ((if (c₁ 0) 0 = 0 then c₁ else c₁_shift) z) =
+      (if (c₁ 0) 0 = 0 then c₁ else c₁_shift) (-1 - z)
+    split_ifs with h0
+    · exact hrefl_c₁ z
+    · dsimp [c₁_shift, dihedralZMod]
+      rw [hrefl_c₁]
+      congr 1
+      linear_combination -h2half
+  have hc₂_zero : (c₂ 0) 0 = 0 := by
+    change ((if (c₁ 0) 0 = 0 then c₁ else c₁_shift) 0) 0 = 0
+    split_ifs with h0
+    · exact h0
+    · dsimp [c₁_shift, dihedralZMod]
+      have hpos : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+      let j₀ : ℕ := 2 ^ n - 1
+      have hj₀_lt : j₀ < 2 ^ n := by omega
+      have hhalf_eq : half + 0 = -1 - (j₀ : ZMod (2 ^ (n + 1))) := by
+        have hnat_eq : j₀ + 1 = 2 ^ n := by dsimp [j₀]; omega
+        have hnat : (j₀ : ZMod (2 ^ (n + 1))) + 1 = half := by
+          dsimp [half]
+          rw [← hnat_eq]
+          push_cast; rfl
+        linear_combination hnat + h2half
+      rw [hhalf_eq, ← hrefl_c₁]
+      have hcj := hconst_half c₁ hc₁ hrefl_c₁ j₀ hj₀_lt
+      have hcons_j : c₁ (j₀ : ZMod (2 ^ (n + 1))) =
+          Fin.cons ((c₁ (j₀ : ZMod (2 ^ (n + 1)))) 0) (Fin.tail (c₁ (j₀ : ZMod (2 ^ (n + 1))))) :=
+        (Fin.cons_self_tail _).symm
+      rw [hcons_j, reflZero_cons, Fin.cons_zero, hcj]
+      revert h0; generalize (c₁ 0) 0 = b; revert b; decide
+  have hc₂_half : ∀ j : ℕ, j < 2 ^ n → (c₂ (j : ZMod (2 ^ (n + 1)))) 0 = 0 := fun j hj =>
+    (hconst_half c₂ hc₂ hrefl_c₂ j hj).trans hc₂_zero
+  let p_fun : Fin (2 ^ n) → V n := fun i => Fin.tail (c₂ (i.val : ZMod (2 ^ (n + 1))))
+  have hp_inj : Injective p_fun := by
+    intro i₁ i₂ heq
+    have hcons1 : c₂ (i₁.val : ZMod (2 ^ (n + 1))) = Fin.cons 0 (p_fun i₁) := by
+      rw [← hc₂_half i₁.val i₁.isLt]; exact (Fin.cons_self_tail _).symm
+    have hcons2 : c₂ (i₂.val : ZMod (2 ^ (n + 1))) = Fin.cons 0 (p_fun i₂) := by
+      rw [← hc₂_half i₂.val i₂.isLt]; exact (Fin.cons_self_tail _).symm
+    have hc2_eq : c₂ (i₁.val : ZMod (2 ^ (n + 1))) = c₂ (i₂.val : ZMod (2 ^ (n + 1))) := by
+      rw [hcons1, hcons2, heq]
+    have hz_eq := c₂.injective hc2_eq
+    have hv1 : ((i₁.val : ZMod (2 ^ (n + 1)))).val = i₁.val :=
+      ZMod.val_natCast_of_lt (by have := i₁.isLt; omega)
+    have hv2 : ((i₂.val : ZMod (2 ^ (n + 1)))).val = i₂.val :=
+      ZMod.val_natCast_of_lt (by have := i₂.isLt; omega)
+    apply Fin.ext
+    rw [← hv1, ← hv2, hz_eq]
+  have hcard_eq : Fintype.card (Fin (2 ^ n)) = Fintype.card (V n) := by
+    rw [Fintype.card_fin, Fintype.card_pi]
+    simp [ZMod.card]
+  let p : Fin (2 ^ n) ≃ V n :=
+    Equiv.ofBijective p_fun ((Fintype.bijective_iff_injective_and_card p_fun).mpr ⟨hp_inj, hcard_eq⟩)
+  have hp_dir : IsDirHamPath n p := by
+    intro k hk
+    show hammingDist (p ⟨k, Nat.lt_of_succ_lt hk⟩) (p ⟨k + 1, hk⟩) = 1
+    have hadj : hammingDist (c₂ (k : ZMod (2 ^ (n + 1)))) (c₂ ((k + 1 : ℕ) : ZMod (2 ^ (n + 1)))) = 1 := by
+      rw [Nat.cast_add, Nat.cast_one]; exact hc₂ (k : ZMod (2 ^ (n + 1)))
+    have hcons0 : c₂ (k : ZMod (2 ^ (n + 1))) = Fin.cons 0 (p ⟨k, Nat.lt_of_succ_lt hk⟩) := by
+      rw [← hc₂_half k (Nat.lt_of_succ_lt hk)]; exact (Fin.cons_self_tail _).symm
+    have hcons1 : c₂ ((k + 1 : ℕ) : ZMod (2 ^ (n + 1))) = Fin.cons 0 (p ⟨k + 1, hk⟩) := by
+      rw [← hc₂_half (k + 1) hk]; exact (Fin.cons_self_tail _).symm
+    rw [hcons0, hcons1, hammingDist_cons] at hadj
+    simpa using hadj
+  have hdouble_eq : doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p) = c₂ := by
+    refine Equiv.ext fun z => ?_
+    have hz_lt : z.val < 2 ^ (n + 1) := z.val_lt
+    by_cases hz : z.val < 2 ^ n
+    · simp only [doubleHamSeq, Equiv.coe_fn_mk, hz, ↓reduceIte]
+      change Fin.cons 0 (p (zmodEquivFin (2 ^ n) (z.val : ZMod (2 ^ n)))) = c₂ z
+      rw [zmodEquivFin_natCast hz]
+      change Fin.cons 0 (Fin.tail (c₂ (z.val : ZMod (2 ^ (n + 1))))) = c₂ z
+      rw [← hc₂_half z.val hz, ZMod.natCast_zmod_val, Fin.cons_self_tail]
+    · simp only [doubleHamSeq, Equiv.coe_fn_mk, hz, ↓reduceIte]
+      let u := 2 ^ (n + 1) - 1 - z.val
+      have hu_lt : u < 2 ^ n := by omega
+      change Fin.cons 1 (p (zmodEquivFin (2 ^ n) (u : ZMod (2 ^ n)))) = c₂ z
+      rw [zmodEquivFin_natCast hu_lt]
+      change Fin.cons 1 (Fin.tail (c₂ (u : ZMod (2 ^ (n + 1))))) = c₂ z
+      have hcons_u : Fin.cons 1 (Fin.tail (c₂ (u : ZMod (2 ^ (n + 1))))) =
+          reflZero n (c₂ (u : ZMod (2 ^ (n + 1)))) := by
+        have h0_u : c₂ (u : ZMod (2 ^ (n + 1))) =
+            Fin.cons 0 (Fin.tail (c₂ (u : ZMod (2 ^ (n + 1))))) := by
+          rw [← hc₂_half u hu_lt]; exact (Fin.cons_self_tail _).symm
+        nth_rw 2 [h0_u]
+        rw [reflZero_cons, add_zero]
+      rw [hcons_u, hrefl_c₂]
+      congr 1
+      have hu_zmod : (u : ZMod (2 ^ (n + 1))) = -1 - z := by
+        apply ZMod.val_injective (2 ^ (n + 1))
+        rw [val_neg_one_sub, ZMod.val_natCast_of_lt (by omega)]
+      rw [hu_zmod]
+      ring
+  refine ⟨p, mem_filter.mpr ⟨mem_univ p, hp_dir⟩, ?_⟩
+  rw [hdouble_eq, hedges₂]
+
+/-- Theorem R12(2) / R9(2) exact reflection-to-path bijection: for `2 ≤ n`, the number of
+Hamiltonian cycles of `Q_{n+1}` stabilized by `reflZero n` (`(1^+)^n(1^-)`) equals `undirPaths n`
+(`OEIS A284673(n)`). -/
+theorem card_fixed_reflZero_eq_undirPaths {n : ℕ} (hn : 2 ≤ n) :
+    #((hamCycles (n + 1)).filter fun C => C.image (Sym2.map (reflZero n)) = C) = undirPaths n := by
+  classical
+  have hn1 : 1 ≤ n := by omega
+  rw [undirPaths]
+  refine Finset.card_bij (fun C _ => zeroFacetEdges C) ?_ ?_ ?_
+  · intro C hC
+    obtain ⟨hC_ham, hC_fix⟩ := mem_filter.mp hC
+    obtain ⟨p, hp_mem, rfl⟩ := exists_dirHamPath_of_fixed_reflZero hn hC_ham hC_fix
+    rw [zeroFacetEdges_doubleHamSeq hn1 p]
+    exact mem_image.mpr ⟨p, hp_mem, rfl⟩
+  · intro C₁ hC₁ C₂ hC₂ heq
+    obtain ⟨hC₁_ham, hC₁_fix⟩ := mem_filter.mp hC₁
+    obtain ⟨hC₂_ham, hC₂_fix⟩ := mem_filter.mp hC₂
+    obtain ⟨p₁, hp₁_mem, rfl⟩ := exists_dirHamPath_of_fixed_reflZero hn hC₁_ham hC₁_fix
+    obtain ⟨p₂, hp₂_mem, rfl⟩ := exists_dirHamPath_of_fixed_reflZero hn hC₂_ham hC₂_fix
+    rw [zeroFacetEdges_doubleHamSeq hn1 p₁, zeroFacetEdges_doubleHamSeq hn1 p₂] at heq
+    rcases (pathEdgesOf_eq_iff hn1 p₁ p₂).mp heq with rfl | rfl
+    · rfl
+    · exact (edgesOf_doubleHamSeq_rev p₁).symm
+  · intro P hP
+    obtain ⟨p, hp_mem, rfl⟩ := mem_image.mp hP
+    have hp : IsDirHamPath n p := (mem_filter.mp hp_mem).2
+    let C := edgesOf (doubleHamSeq ((zmodEquivFin (2 ^ n)).trans p))
+    refine ⟨C, mem_filter.mpr ⟨mem_hamCycles.mpr ⟨_, doubleDirHamPath_isHamSeq hp, rfl⟩,
+      edgesOf_doubleHamSeq_fixed_reflZero _⟩, zeroFacetEdges_doubleHamSeq hn1 p⟩
+
+/-- Twice the number of Hamiltonian cycles of `Q_{n+1}` (`2 ≤ n`) fixed by `reflZero n` equals
+`dirPaths n` (`OEIS A091299(n)`). -/
+theorem two_mul_card_fixed_reflZero_eq_dirPaths {n : ℕ} (hn : 2 ≤ n) :
+    2 * #((hamCycles (n + 1)).filter fun C => C.image (Sym2.map (reflZero n)) = C) = dirPaths n := by
+  rw [card_fixed_reflZero_eq_undirPaths hn, ← dirPaths_eq_two_mul_undirPaths (by omega)]
+
+/-! ### Corollary R14: `Q_10` unconditional divisibility and orbit-stabilizer expansion -/
+
+/-- Instance of Theorem R1(4) for `n = 10`: `32 * 10! ∣ a 10`. -/
+theorem thirty_two_mul_factorial_ten_dvd_a_ten : 32 * Nat.factorial 10 ∣ a 10 := by
+  have h := two_pow_mul_factorial_dvd_sharp (n := 10) (by norm_num)
+  have hclog : Nat.clog 2 10 = 4 := by decide
+  have hfac10 : Nat.factorial 10 = 3628800 := by decide
+  rw [hclog] at h
+  rw [hfac10] at h ⊢
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, by omega⟩
+
+/-- Exact orbit-stabilizer decomposition of `a 10` across the six possible stabilizer orders
+`32, 16, 8, 4, 2, 1` (by Theorem R1, part 4). -/
+theorem a_ten_eq_orbit_sum :
+    a 10 = (32 * Nat.factorial 10) *
+      (orbitsWithStabCard 10 32 + 2 * orbitsWithStabCard 10 16 +
+        4 * orbitsWithStabCard 10 8 + 8 * orbitsWithStabCard 10 4 +
+        16 * orbitsWithStabCard 10 2 + 32 * orbitsWithStabCard 10 1) := by
+  classical
+  let Q := MulAction.orbitRel.Quotient (B 10) (HamCycle 10)
+  let st : Q → ℕ := fun ω => Nat.card (stabilizer (B 10) ω.out)
+  have hX : a 10 = Fintype.card (HamCycle 10) := by
+    rw [Fintype.card_coe]; rfl
+  rw [hX, MulAction.card_eq_sum_card_group_div_card_stabilizer (B 10) (HamCycle 10)]
+  have hB10 : Fintype.card (B 10) = (32 * Nat.factorial 10) * 32 := by
+    rw [← Nat.card_eq_fintype_card, card_B 10]
+    ring
+  have hclog : Nat.clog 2 10 = 4 := by decide
+  have hcases : ∀ ω : Q, st ω = 1 ∨ st ω = 2 ∨ st ω = 4 ∨ st ω = 8 ∨ st ω = 16 ∨ st ω = 32 := by
+    intro ω
+    have hd : st ω ∣ 2 ^ 5 := by
+      have h := card_stabilizer_dvd_sharp (n := 10) (by norm_num) ω.out
+      rwa [hclog] at h
+    obtain ⟨k, hk, hst⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
+    rcases k with _ | _ | _ | _ | _ | _ | k
+    · left; simpa using hst
+    · right; left; simpa using hst
+    · right; right; left; simpa using hst
+    · right; right; right; left; simpa using hst
+    · right; right; right; right; left; simpa using hst
+    · right; right; right; right; right; simpa using hst
+    · omega
+  have hterm : ∀ ω : Q, Fintype.card (B 10) / Fintype.card (stabilizer (B 10) ω.out) =
+      (32 * Nat.factorial 10) *
+        ((if st ω = 32 then 1 else 0) + 2 * (if st ω = 16 then 1 else 0) +
+          4 * (if st ω = 8 then 1 else 0) + 8 * (if st ω = 4 then 1 else 0) +
+          16 * (if st ω = 2 then 1 else 0) + 32 * (if st ω = 1 then 1 else 0)) := by
+    intro ω
+    rw [hB10, ← Nat.card_eq_fintype_card]
+    change ((32 * Nat.factorial 10) * 32) / st ω = _
+    have hfac10 : Nat.factorial 10 = 3628800 := by decide
+    rcases hcases ω with h | h | h | h | h | h <;> { rw [h, hfac10]; norm_num }
+  simp_rw [hterm, ← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hcnt : ∀ s : ℕ, (∑ ω : Q, if st ω = s then (1 : ℕ) else 0) = orbitsWithStabCard 10 s := by
+    intro s
+    rw [Finset.sum_boole, Nat.cast_id]
+    rfl
+  rw [hcnt 32, hcnt 16, hcnt 8, hcnt 4, hcnt 2, hcnt 1]
+
+/-- Parity criterion on `Q_10`: `64 * 10! ∣ a 10` iff `O_32(10)` is even. -/
+theorem sixty_four_mul_factorial_ten_dvd_a_ten_iff :
+    64 * Nat.factorial 10 ∣ a 10 ↔ Even (orbitsWithStabCard 10 32) := by
+  rw [a_ten_eq_orbit_sum, Nat.even_iff]
+  have hfac10 : Nat.factorial 10 = 3628800 := by decide
+  constructor
+  · rintro ⟨k, hk⟩
+    rw [hfac10] at hk
+    omega
+  · intro hev
+    obtain ⟨m, hm⟩ : ∃ m, orbitsWithStabCard 10 32 = 2 * m := ⟨orbitsWithStabCard 10 32 / 2, by omega⟩
+    rw [hm]
+    refine ⟨m + orbitsWithStabCard 10 16 + 2 * orbitsWithStabCard 10 8 +
+      4 * orbitsWithStabCard 10 4 + 8 * orbitsWithStabCard 10 2 + 16 * orbitsWithStabCard 10 1, ?_⟩
+    ring
+
+/-- Corollary R14 (conditional on Computation R13 for `n = 10`):
+`64 * 10! = 232243200 ∣ a 10`. -/
+theorem sixty_four_mul_factorial_ten_dvd_a_ten
+    (h32 : orbitsWithStabCard 10 32 = 186477274069155456) :
+    64 * Nat.factorial 10 ∣ a 10 := by
+  rw [sixty_four_mul_factorial_ten_dvd_a_ten_iff, h32]
+  exact ⟨93238637034577728, by norm_num⟩
+
+/-- Corollary R14 residue form: `(a 10 / (32 * 10!)) % 4 = (2 * O_16(10)) % 4`. -/
+theorem a_ten_div_thirty_two_mul_factorial_ten_mod_four
+    (h32 : orbitsWithStabCard 10 32 = 186477274069155456) :
+    (a 10 / (32 * Nat.factorial 10)) % 4 = (2 * orbitsWithStabCard 10 16) % 4 := by
+  have hpos : 0 < 32 * Nat.factorial 10 := by positivity
+  rw [a_ten_eq_orbit_sum, Nat.mul_div_right _ hpos, h32]
+  omega
 
 end Research.Projects.HypercubeGrayCodes
 

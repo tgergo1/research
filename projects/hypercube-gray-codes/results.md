@@ -542,3 +542,155 @@ OEIS A066037 / A091302 or the literature consulted.
 (`verification.md`; statement correspondence awaits researcher review).
 
 **Dependencies.** Theorem R1 (part 4), Computation R8.
+
+<a id="r12"></a>
+## Theorem R12: Hamiltonian path identities, coordinate-reflection bijection, and dihedral reflection dichotomy
+
+**Statement.**
+
+1. *Hamiltonian path-cycle and prefix-divisibility identities.* Let `A091299(n)`, `A284673(n)`, and
+   `A006070(n)` denote the numbers of directed Hamiltonian paths, undirected Hamiltonian paths, and
+   non-cycle directed Hamiltonian paths of `Q_n`, respectively, and let `h_{0 -> *}(Q_n)` denote the
+   number of directed Hamiltonian paths starting at `0 = (0, …, 0)`.
+   - For all `n ≥ 1`, every directed Hamiltonian path starting at `0` ends at a vertex of odd Hamming
+     weight, `A091299(n) = 2^n h_{0 -> *}(Q_n)`, and `A091299(n) = 2 · A284673(n)`.
+   - For all `n ≥ 2`, `A091299(n) = A006070(n) + 2^(n+1) a(n)`, and `n(n − 1) ∣ h_{0 -> *}(Q_n)`,
+     whence `2^n n(n − 1) ∣ A091299(n)` and `2^(n−1) n(n − 1) ∣ A284673(n)`.
+2. *Universal `(1+)^n(1−)` coordinate-reflection bijection.* For every `n ≥ 2`, projecting a cycle of
+   `Q_(n+1)` to its `x_0 = 0` facet defines a bijection from the undirected Hamiltonian cycles of
+   `Q_(n+1)` fixed by the coordinate reflection `reflZero n : (x_0, x_1, …, x_n) ↦ (1 + x_0, x_1, …, x_n)`
+   (conjugacy class `(1+)^n(1−)` in `B_(n+1)`) onto the undirected Hamiltonian paths of `Q_n`, with
+   explicit two-sided inverse given by reflected Gray-code doubling (`doubleHamSeq`):
+   `|Fix_(H(Q_(n+1)))((1+)^n(1−))| = A284673(n) = (1/2) A091299(n)`.
+3. *Dihedral reflection dichotomy and dual walk equality.* Let `n ≥ 3`, `r ≥ 2`, and let `h = affine(t_h, π_h)`
+   and `s = affine(t_s, π_s)` in `B_n` generate a free dihedral subgroup `D = ⟨h, s⟩ ≅ D_(2^r)` (`ord(h) = 2^r`,
+   `s² = 1`, `shs = h^(−1)`), such that `s` and `hs` have unique `(1−)` coordinates `negFixedCoords(s) = {i_0}`
+   and `negFixedCoords(hs) = {i_1}`.
+   - *(Coordinate dichotomy.)* Either `i_0 ≠ i_1` and `i_0, i_1` lie in **disjoint `⟨π_h⟩`-orbits** on
+     `Fin n`, or `i_0 = i_1` is a `(1+)` fixed coordinate of `h` (`π_h(i_0) = i_0` and `t_h(i_0) = 0`).
+     Moreover, whenever `h` possesses at least one negative cycle `(2^b −)` (`b ≥ 1`) preserved setwise
+     by `π_s`, the case `i_0 = i_1` is impossible.
+   - *(Dual walk identity.)* On the central half-turn quotient `Q̃ = Q_n / ⟨h^(2^(r−1))⟩`, the involution
+     `[x]_z ↦ [(hs)(x)]_z` is a `D`-orbit-preserving graph automorphism mapping `(Ã_s, Ã_(hs))` to
+     `(Ã_(hs), Ã_s)` when combined with walk reversal, so `W_Q̃(h, hs) = W_Q̃(h, s)` and
+     `|[hs]_(C_(B_n)(h))| = |[s]_(C_(B_n)(h))|` in all dimensions.
+4. *Universal non-self-duality in non-power-of-2 dimensions.* Suppose `2^(r−1) < n < 2^r` (`r ≥ 2`), and
+   let `⟨h, s⟩ ≅ D_(2^r)` be a maximal-order active dihedral subgroup in `B_n` (`ord(h) = 2^r`,
+   `negFixedCoords(s) = {i_0}`, `negFixedCoords(hs) = {i_1}`). Then `ord(π_h) = 2^(r−1)` with a unique
+   `⟨π_h⟩`-orbit `O_max` of cardinality `2^(r−1)` (which is negative and `π_s`-invariant), exactly one of
+   `i_0, i_1` belongs to `O_max` (`|orb(·)| = 2^(r−1)`) while the other lies outside `O_max`
+   (`|orb(·)| ≤ n − 2^(r−1) < 2^(r−1)`), and consequently **no `g ∈ N_(B_n)(⟨h⟩)` conjugates `s` to `hs`**.
+   Every active reflection family of `N_(B_n)(⟨h⟩)` therefore splits into distinct dual pairs `{[s], [hs]}`
+   with equal walk counts `W_Q̃(h, s) = W_Q̃(h, hs)`. By contrast, at powers of 2 (`n = 2^r`, such as `(2−)^2`
+   on `Q_4` and `(4−)^2` on `Q_8`), self-dual classes `[s] = [hs]` in `N_(B_n)(⟨h⟩)` do occur.
+
+**Assumptions.** None.
+
+**Attribution.** Part 1 formalizes elementary/folklore hypercube Hamiltonian-path relations (see OEIS
+[`OEIS-A091299`], [`OEIS-A284673`], [`OEIS-A006070`]); part 2 upgrades the `(1+)^(n−1)(1−)` projection
+identity of Theorem R9(2) to a constructive facet bijection formalized in Lean 4; parts 3 and 4 are
+original to this project.
+
+**Proof.** See [proof.md](proof.md#proof-of-r12).
+
+**Formal verification.** In progress (parts 1 and 2 complete; parts 3 and 4 core group-theoretic
+dichotomy and non-self-duality complete): `parityV_end_of_dirHamPath`, `parityV_end_eq_one_of_start_zero`,
+`dirPaths_eq_two_pow_mul_from_zero`, `pathEdgesOf_eq_iff`, `dirPaths_eq_two_mul_undirPaths`,
+`card_isHamSeq_eq_two_pow_succ_mul_a`, `dirPaths_eq_nonCycleDirPaths_add`,
+`mul_pred_dvd_dirPathsFromZero`, `two_pow_mul_pred_dvd_dirPaths`, `card_fixed_reflZero_eq_undirPaths`,
+`two_mul_card_fixed_reflZero_eq_dirPaths`, `same_negFixedCoord_imp_posFixed_of_mul`,
+`disjoint_orbit_of_ne_fixed_dihedral`, `orbit_card_eq_of_conj_dihedral`, and
+`non_self_dual_maximal_dihedral` in `Research.Projects.HypercubeGrayCodes` (`verification.md`; statement
+correspondence awaits researcher review).
+
+**Dependencies.** Theorem R1, Theorem R7, Theorem R9(2).
+
+<a id="r13"></a>
+## Computation R13: exact maximal-symmetry orbit count on Q_10 and S_n-canonical path-structure census on Q_2..Q_7
+
+**Statement.**
+
+1. *Maximal-symmetry orbits on the 10-cube Q_10 (1,024 vertices).* By Theorem R1(4), the maximum
+   stabilizer order of a Hamiltonian cycle of Q_10 in B_10 (|B_10| = 2^10 · 10! = 3,715,891,200) is
+   2^(⌈log₂ 10⌉ + 1) = 32, realized solely by dihedral subgroups D_16. Among the 4 free rotation
+   classes of order 16 in B_10, only the two even-translation classes `(1+)(1−)(8−)` and `(2−)(8−)`
+   admit active free dihedral extensions; by Theorem R12(4) (2^3 < 10 < 2^4), each has a single
+   non-self-dual pair of reflection orbits {[s], [hs]} on the 32-orbit bipartite central half-quotient
+   Q̃ = Q_10 / ⟨h^8⟩ (512 vertices), giving:
+   - `(1+)(1−)(8−)` (|C_(B_10)(h)| = 64, |[s]_(C(h))| = 8): W_Q̃(h, s) = W_Q̃(h, hs) =
+     86,651,939,515,547,264, paired contribution 2 · (8/64) W_Q̃ = 21,662,984,878,886,816;
+   - `(2−)(8−)` (|C_(B_10)(h)| = 64, |[s]_(C(h))| = 16): W_Q̃(h, s) = W_Q̃(h, hs) =
+     329,628,578,380,537,280, paired contribution 2 · (16/64) W_Q̃ = 164,814,289,190,268,640;
+   - total maximal-symmetry orbits:
+     **O_32(10) = O_32^(D_16)(10) = 186,477,274,069,155,456 = 128 · 1,456,853,703,665,277**.
+2. *Middle-cut Hamiltonian path verification (2 ≤ n ≤ 5) and canonical Level-2 path census on Q_6 and Q_7.*
+   Implementing `S_n`-canonical Hamming-layer dynamic programming (`q6_paths.cpp`) across `T_0` (cycle
+   fragments), `T_1` (path fragments starting at `0` with unpaired terminal `-3`), and `T_(V_1,end)`
+   (fragments with one interior endpoint in `V_1`):
+   - for 2 ≤ n ≤ 5, middle-cut gluing reproduces exact `a(2..5) = 1, 6, 1344, 906545760`,
+     `A091299(2..5) = 8, 144, 91392, 187499658240`, `A284673(2..5) = 4, 72, 45696, 93749829120`,
+     `A006070(2..5) = 0, 48, 48384, 129480729600`, and `h_(0→1→3)(Q_3..Q_5) = 3, 476, 292968216`;
+   - on Q_6 (|S_6| = 720, |V_2| = 15), Level 2 has `3,446` canonical states in `T_0` (mult `3,502,620`),
+     `4,102` in `T_1` (mult `2,965,140`, `1.190×` `T_0`), and `6,145` in `T_(V_1,end)` (mult `8,576,550`,
+     `1.783×` `T_0`);
+   - on Q_7 (|S_7| = 5,040, |V_2| = 21), Level 2 has `83,267` canonical states in `T_0` (mult
+     `549,262,770`), `94,970` in `T_1` (mult `475,098,540`, `1.141×` `T_0`), and `154,994` in
+     `T_(V_1,end)` (mult `1,295,182,476`, `1.861×` `T_0`).
+
+**Assumptions.** Correctness of the programs in
+[`experiments/2026-12-06-general-quotients/`](experiments/2026-12-06-general-quotients/) and
+[`experiments/2026-12-06-q6-paths/`](experiments/2026-12-06-q6-paths/) and of the compilers and
+machine that ran them; Theorems R1 (part 4), R7, and R12.
+
+**Attribution.** Original to this project (computed here). No symmetry-orbit counts of Hamiltonian
+cycles for Q_10 or `S_n`-canonical Level-2 path-structure censuses on Q_6 and Q_7 were found in
+[`HaanpaaOstergard2014`], [`GregorMerinoMutze2022`], or OEIS A066037 / A159344 / A091299 / A284673 / A006070.
+
+**Method.** See [`experiments/2026-12-06-general-quotients/README.md`](experiments/2026-12-06-general-quotients/README.md),
+[`experiments/2026-12-06-q6-paths/README.md`](experiments/2026-12-06-q6-paths/README.md), and
+[`attempts/2026-12-06-q6-paths-level3-barrier.md`](attempts/2026-12-06-q6-paths-level3-barrier.md).
+
+**Evidence of correctness.**
+- For Q_10, every walk count is strictly bounded by 64 · 9^31 < 2^105 < 2^127, so 128-bit arithmetic
+  in `dih_fast_mt.c` (`-DUSE_I128`) has zero overflow. Both active classes were independently evaluated
+  on their dual reflection partner jobs (`Jobs 1` and `3`) by a separate 16-lane 32-bit SIMD solver
+  (`dih_v16_crt.c`), matching `86,651,939,515,547,264 mod 2^32 = 3,656,138,368` and
+  `329,628,578,380,537,280 mod 2^32 = 305,159,616` identically and confirming both implementations
+  together with Theorem R12(3)'s dual walk equality; both `dih_fast_mt` and `dih_v16_crt` were first
+  verified across all 21 D_8(Q_8) jobs and both D_16(Q_9) jobs.
+- Both Q_10 walk counts divide cleanly by 8 (`8/64 = 1/8` and `16/64 = 1/4`), yielding integer single-orbit
+  contributions even before pairing `{[s], [hs]}`.
+- `q6_paths.cpp` matches Held–Karp per-layer path counts on Q_2..Q_4, OEIS A066037 / A091299 / A284673 /
+  A006070 on Q_2..Q_5, Haanpää and Östergård's Q_6 Level-2 `T_0` count (`3,446`), and `level_census.cpp`'s
+  Q_7 Level-2 `T_0` count (`83,267`).
+
+**Formal verification.** Not formalized; computational result.
+
+**Dependencies.** Theorem R1 (part 4), Theorem R7, Theorem R12.
+
+<a id="r14"></a>
+## Corollary R14: exact divisibility of a(10) beyond the stabilizer bound
+
+**Statement.** Assuming Computation R13:
+
+- **64 · 10! = 232,243,200 = 2^14 · 14,175 divides a(10)** (equivalently, 2^7 = 128 divides
+  A091302(10) = a(10) / (10!/2)), improving Theorem R1(4)'s sharp stabilizer-order bound
+  32 · 10! = 116,121,600 | a(10) by a factor of 2 (and the classical bound 10!/2 = 1,814,400 | a(10)
+  by a factor of 128). Moreover,
+  a(10) / (32 · 10!) ≡ 2 O_16(10) (mod 4).
+
+**Assumptions.** Computation R13 (`O_32(10) = 186,477,274,069,155,456`, dual-verified across exact
+128-bit `dih_fast_mt` on Jobs 0, 2 and 16-lane SIMD `dih_v16_crt` modulo 2^32 on Dual Jobs 1, 3).
+
+**Attribution.** Original to this project; no divisibility beyond n!/2 for a(10) was found in
+OEIS A066037 / A091302 or the literature consulted.
+
+**Proof.** See [proof.md](proof.md#proof-of-r14).
+
+**Formal verification.** Complete conditional formalization in `Research.Projects.HypercubeGrayCodes`:
+`thirty_two_mul_factorial_ten_dvd_a_ten` (unconditional R1(4) instance), `a_ten_eq_orbit_sum`,
+`sixty_four_mul_factorial_ten_dvd_a_ten_iff`, `sixty_four_mul_factorial_ten_dvd_a_ten`, and
+`a_ten_div_thirty_two_mul_factorial_ten_mod_four` (`verification.md`; statement correspondence awaits
+researcher review).
+
+**Dependencies.** Theorem R1 (part 4), Computation R13.

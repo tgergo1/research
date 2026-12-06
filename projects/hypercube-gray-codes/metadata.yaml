@@ -55,6 +55,8 @@ results:
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_nine_dvd_a_nine
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_ten_dvd_a_ten
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_pos
@@ -422,11 +424,140 @@ results:
     publication:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R12
+    title: "Exact path-cycle and prefix-divisibility identities for OEIS A091299, A284673, A006070, universal (1+)^n(1-) reflection-to-path facet bijection, and dihedral reflection dichotomy and universal non-self-duality across non-power-of-2 dimensions"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r12
+    proof_ref: proof.md#proof-of-r12
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.IsDirHamPath
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.dirPaths
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.dirPathsFromZero
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.nonCycleDirPaths
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.undirPaths
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.parityV_end_eq_one_of_start_zero
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_two_pow_mul_from_zero
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_two_mul_undirPaths
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_nonCycleDirPaths_add
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.mul_pred_dvd_dirPathsFromZero
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_pred_dvd_dirPaths
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.reflZero
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.card_fixed_reflZero_eq_undirPaths
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.two_mul_card_fixed_reflZero_eq_dirPaths
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.same_negFixedCoord_imp_posFixed_of_mul
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.disjoint_orbit_of_ne_fixed_dihedral
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.orbit_card_eq_of_conj_dihedral
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral
+          role: main
+      additional_axioms: []
+      notes: "Complete Lean 4 formalization of parts 1 and 2 (directed/undirected Hamiltonian path identities, prefix divisibility, and constructive facet bijection between reflZero-fixed cycles of Q_(n+1) and undirected Hamiltonian paths of Q_n for all n >= 2) and of the group-theoretic dihedral reflection dichotomy and non-self-duality theorem in parts 3 and 4. Awaits researcher review of verification.md."
+    novelty:
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "OEIS A091299, A284673, A006070, A066037"
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437"
+        notes: "The path-cycle relations of part 1 and coordinate-reflection doubling of part 2 formalize elementary/OEIS-recorded properties in Lean 4; the dihedral reflection dichotomy and universal non-self-duality across non-power-of-2 dimensions (parts 3 and 4) were not found in the literature consulted."
+      prior_work:
+        - "OEIS A091299, A284673, A006070 (elementary relations between directed, undirected, and cycle-closing Hamiltonian paths of Q_n)"
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R13
+    title: "Exact maximal-symmetry orbit count O_32(10) = 186477274069155456 on the 10-cube Q_10, middle-cut path verification for 2 <= n <= 5, and exact S_n-canonical Level-2 path-structure census on Q_6 and Q_7"
+    kind: computation
+    status: EXPLORATORY
+    statement_ref: results.md#r13
+    assumptions:
+      - "Correctness of the programs in experiments/2026-12-06-general-quotients and experiments/2026-12-06-q6-paths and of the compilers and machine that ran them"
+      - "Theorems R1 (part 4), R7, and R12"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437"
+          - "OEIS A066037, A159344, A091299, A284673, A006070"
+        notes: "No exact symmetry-class orbit counts of Hamiltonian cycles of Q_10 or S_n-canonical Level-2 path-structure censuses on Q_6 and Q_7 were found in the literature consulted."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
+  - id: R14
+    title: "Exact divisibility beyond the stabilizer bound for Q_10: 64 · 10! = 232243200 divides a(10)"
+    kind: corollary
+    status: EXPLORATORY
+    statement_ref: results.md#r14
+    proof_ref: proof.md#proof-of-r14
+    assumptions:
+      - "Computation R13 (O_32(10) = 186477274069155456)"
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.HypercubeGrayCodes.a_ten_eq_orbit_sum
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_ten_dvd_a_ten_iff
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_ten_dvd_a_ten
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four
+          role: auxiliary
+      additional_axioms: []
+      notes: "Formalizes the exact orbit-stabilizer decomposition of a(10), the parity criterion 64 * 10! | a(10) <-> Even O_32(10), and the deduction 64 * 10! | a(10) conditionally on the explicit hypothesis O_32(10) = 186477274069155456 from R13. Awaits researcher review of verification.md."
+    novelty:
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2026-12-06
+        sources:
+          - "OEIS A066037, A091302, A159344"
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995"
+          - "Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437"
+        notes: "No divisibility beyond n!/2 for a(10) was found in the literature consulted."
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs: ["ai-contributions.md#ai-6"]
 open_questions:
   - "The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9 and Computation R10, this reduces to 10 active 64-vertex quotient jobs (7 bipartite independent-layer quotients: 6 of width 20 and 1 of width 24; 3 non-bipartite reflection quotients of width 20) evaluated modulo 2^8 to 2^11, with calibrated SIS magnitude O_2(7) approx (4.390 +- 0.019) * 10^24."
-  - "Exact enumeration of a(7): direct Hamming-weight Level-3 DP faces >10^17 canonical states (attempts/2026-12-06-q7-hamming-layer-explosion.md); rank-compressed gluing across B_s (rank C(2s-2, s-1) < s!) or distributed partition-based DP remains open."
-  - "Review of the statement correspondence of the Lean formalizations of R1 (parts 1-4 and a_pos), R3, R5, R7 (parts 1, 2, 4), and R9 (parts 1, 2, 3, 4) in verification.md, and Lean formalization of the remaining quotient-multigraph bijections, explicit wreath centralizers, and Mobius recurrences."
+  - "Universal top-tier orbit evenness: for every computed dimension 5 <= n <= 10, the number O_(max)(n) of Hamiltonian cycle orbits of Q_n attaining the maximum stabilizer order 2^(ceil(log_2 n) + 1) is even (2, 20, 1326, 22122320, 36777920, 186477274069155456), giving an extra factor of 2 in a(n) beyond Theorem R1(4). Whether Even O_(max)(n) holds for all n >= 5 remains open."
+  - "Exact enumeration of A091299(6) and a(7): direct Hamming-weight Level-3 DP faces >2 * 10^9 canonical path states (~50+ core-years) on Q_6 (attempts/2026-12-06-q6-paths-level3-barrier.md) and >10^17 canonical cycle states on Q_7 (attempts/2026-12-06-q7-hamming-layer-explosion.md); rank-compressed gluing across B_s (rank C(2s-2, s-1) < s!) or distributed cluster DP remains open."
+  - "Review of the statement correspondence of the Lean formalizations of R1, R3, R5, R7 (parts 1, 2, 4), R9 (parts 1-4), R11, R12, and R14 in verification.md, and Lean formalization of the remaining quotient-multigraph bijections, explicit wreath centralizers, and Mobius recurrences."
 known_limitations:
-  - "R2, R4, R8, and R10 (and therefore R3, R5, and R9 part 1) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
+  - "R2, R4, R8, R10, and R13 (and therefore R3, R5, R9 part 1, R11, and R14) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
   - "The SIS values in R10(5) (a(7) approx (1.652 +- 0.026) * 10^53, A091299(6) approx (2.409 +- 0.022) * 10^25, and O_2(7) approx (4.390 +- 0.019) * 10^24) are statistical Monte Carlo estimates, not rigorous intervals."
   - "The proofs in proof.md were written by AI systems and have not been checked by the researcher."
