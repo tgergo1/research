@@ -40,8 +40,9 @@ The numbers are those of the PDF built from the present source.
   states that their statement correspondence has not been reviewed, so that no result is
   recorded as formally verified.
 - The bibliography contains only entries checked against the source (see the project's
-  `references.bib`). Of Haanpää and Östergård only the abstract was read; the draft says so
-  where it matters (the novelty of the distribution for n = 6).
+  `references.bib`). The full text of Haanpää and Östergård was read on 2026-12-06 (copy
+  provided by the researcher): Theorem 1.1 (1)–(2), Lemma 3.1 and the row n = 6 of Table 1 are
+  theirs, and the draft now says so; the row n = 6 is presented as a check, not as new.
 - Revised on 2026-12-06 after a second (adversarial) review forwarded by the researcher
   (project `research-log.md`, "Second external review"): odd-prime sentences corrected,
   wording of the proof of Theorem 1.1(4) corrected, Table 2 (weights in equation (2)), the
@@ -57,7 +58,7 @@ The numbers are those of the PDF built from the present source.
 1. The author's check of the proofs (Sections 2–4) and of the statement correspondence of
    the Lean formalization (`projects/hypercube-gray-codes/verification.md`); then update the
    verification statement and the AI declaration.
-2. A specialist's assessment of novelty (Theorem 1.1 may be folklore; the n = 6 distribution
-   may be in the full text of Haanpää and Östergård).
+2. A specialist's assessment of novelty (Theorem 1.1 (3)–(4) may be folklore; parts (1)–(2)
+   and the n = 6 distribution are due to Haanpää and Östergård).
 3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
 4. Choose a venue and follow its policy on AI use.

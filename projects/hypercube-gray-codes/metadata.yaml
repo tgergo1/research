@@ -48,16 +48,18 @@ results:
       additional_axioms: []
       notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, rests on a quoted lemma) is not formalized. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05). The statement correspondence drafted in verification.md awaits the researcher's review."
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: PARTIALLY_KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
           - "OEIS A066037, A159344, A091302"
           - "arXiv:2205.08126 (Gregor, Merino, Mütze), section 3"
           - "arXiv:2610.11941 (Perezhogin, Potapov), abstract"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "Part 2 is a weaker form of Lemma 3.2 of arXiv:2205.08126, and part 4 is that lemma combined with orbit counting. The divisibility of parts 3 and 4 was not found; OEIS records only divisibility by n!/2. As an elementary consequence of known facts it may be folklore. MathSciNet and zbMATH were not consulted."
+        notes: "Parts 1 and 2 are in Haanpää and Östergård (2014): Lemma 1 and Corollary 1 (the stabilizer is a 2-group, embedded in the dihedral group) and Lemma 5 and Corollary 3 (order of an automorphism at most 2^(1+log2 n), of the group at most 2^(2+log2 n)). Part 4 is Lemma 3.2 of Gregor, Merino and Mütze combined with orbit counting. The divisibility of parts 3 and 4 was not found stated (Haanpää and Östergård use the orbit-stabilizer theorem, their eq. (8), but state no divisibility; OEIS records only n!/2); as an immediate consequence of known facts it may be folklore. MathSciNet and zbMATH were not consulted."
       prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Lemmas 1, 2, 5 and Corollaries 1, 3 (2-group, order bounds)"
         - "arXiv:2205.08126, Lemma 3.2 and Theorem 3.8 (rotational symmetry of Hamiltonian cycles of Q_n)"
     review:
       state: NOT_REVIEWED
@@ -77,14 +79,17 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: PARTIALLY_KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
           - "OEIS A066037, A159344"
           - "arXiv:2205.08126, arXiv:1003.4391 (abstract)"
           - "Chebiryak and Kroening, ETH Zürich technical report 601 (2008)"
-        notes: "No counts of Hamiltonian cycles of Q_n by stabilizer order were found. Not a systematic search; see background.md."
+        notes: "The values for n = 6 (R2: 20 and 568; R4: 220165) are in Table 4 of Haanpää and Östergård (2014), which classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms by the order of the automorphism group; our computation reproduces them by a different method. No such counts for n = 7 were found (that paper treats n <= 6 and tabulates only n = 6). Not a systematic search; see background.md."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6)"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -106,11 +111,12 @@ results:
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
           - "OEIS A066037, A091302"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "No residue of a(7) was found. Not a systematic search; see background.md."
+        notes: "No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md."
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -130,13 +136,16 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: PARTIALLY_KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
           - "OEIS A066037, A159344"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "No counts of Hamiltonian cycles of Q_n by stabilizer order were found. Not a systematic search; see background.md."
+        notes: "The values for n = 6 (R2: 20 and 568; R4: 220165) are in Table 4 of Haanpää and Östergård (2014), which classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms by the order of the automorphism group; our computation reproduces them by a different method. No such counts for n = 7 were found (that paper treats n <= 6 and tabulates only n = 6). Not a systematic search; see background.md."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6)"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -158,11 +167,12 @@ results:
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
           - "OEIS A066037, A091302"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "No residue of a(7) was found. Not a systematic search; see background.md."
+        notes: "No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md."
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -183,14 +193,16 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
+      assessment: KNOWN
       literature_search:
-        date: 2026-12-05
+        date: 2026-12-06
         sources:
+          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
           - "OEIS A066037, A159344"
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (abstract only)"
           - "Web searches of 2026-12-05 listed in background.md"
-        notes: "The total is the published number of equivalence classes. The distribution by stabilizer order was not found, but the full text of Haanpää and Östergård, which classifies the cycles, was not read and may contain it."
+        notes: "Known: Table 4 and eq. (8) of Haanpää and Östergård (2014) give exactly these numbers (2: 7001923981, 4: 220165, 8: 568, 16: 20; 1: 777739009575607980), obtained by classifying the cycles with nontrivial automorphisms via perfect matchings. Our computation, by Burnside's lemma and counts in quotients, reproduces all five independently; it is a check of our method, not a new result."
+      prior_work:
+        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 and eq. (8)"
     review:
       state: NOT_REVIEWED
       reviews: []

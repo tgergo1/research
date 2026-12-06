@@ -191,3 +191,23 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
 - **Next steps:** The full text of Haanpää and Östergård; the researcher's check of the
   proofs and of the Lean statement correspondence.
+
+## 2026-12-06 — Full text of Haanpää and Östergård
+
+- **Goal:** Settle the novelty questions that depended on [`HaanpaaOstergard2014`]; the
+  researcher provided the PDF (not committed: copyrighted).
+- **Work done:** Section 3.2 read in full and compared with R1, Lemmas Q0–Q3, R2, R4, R6
+  (`background.md`).
+- **Results:** R6 is known: their Table 4 and eq. (8) give exactly our five numbers for n = 6;
+  our computation is an independent reproduction by another method (novelty KNOWN). R1 parts 1
+  and 2 are their Lemmas 1, 5 and Corollaries 1, 3, and Lemma Q0 is their Lemma 2; the
+  zero-count lemma uses the argument of their Lemma 3. R2 and R4 are known for n = 6. They do
+  not treat n = 7 and state no divisibility, so R1 parts 3–4 (as stated), R3, R5 and the n = 7
+  values of R2 and R4 remain without prior record in the literature consulted.
+- **Problems and failed approaches:** The earlier records said the n = 6 distribution was not
+  found; that rested on the abstract alone and was wrong.
+- **Statement changes:** None. Novelty assessments changed: R1, R2, R4 PARTIALLY_KNOWN; R6
+  KNOWN. The draft now attributes these results and presents the row n = 6 as a check.
+- **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
+- **Next steps:** The researcher's check of the proofs and of the Lean statement
+  correspondence.

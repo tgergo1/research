@@ -249,7 +249,9 @@ times, SHA-256 of the binaries, file timestamps) and `raw/MANIFEST.sha256`:
 
 Burnside's lemma, with the fixed-point counts of all elements of B_n (`../../proof.md#burnside`),
 gives the total number of orbits, which is known for n ≤ 6 (OEIS A159344; for n = 6 also the
-abstract of Haanpää and Östergård, Math. Comp. 83 (2014) 979–995). This tests the
+Haanpää and Östergård, Math. Comp. 83 (2014) 979–995, whose Table 4 also gives the numbers by
+stabilizer order for n = 6, equal to ours below; their full text was read only on 2026-12-06,
+after this check). This tests the
 correspondences, the conjugacy classes and normalizers, the order-4 counts of the cyclic
 kind and the order-8 counts of R2 together. Given R2 and R4 it also yields the number of
 orbits with stabilizer of order 2, and then of order 1.
