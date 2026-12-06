@@ -33,9 +33,14 @@ The numbers are those of the PDF built from the present source.
   request, from the project's `results.md`, `proof.md` and experiment READMEs.
 - The AI declaration was shortened on 2026-12-06 at the researcher's request ("this is a
   continue idea pursuing … I've been chasing for 15 years"). It states the researcher's
-  long-standing line of research and summarizes the AI contributions, including that the
-  symmetry approach to residues of a(7) was among the system's suggestions, as recorded in
-  the project's `problem.md` and `ai-contributions.md#ai-1`.
+  long-standing line of research and summarizes the AI contributions. On 2026-12-06 the
+  researcher also asked to remove the clause stating that the symmetry approach was among
+  the system's suggestions ("remove the suggestion as it is well written on my side as
+  well"); it was removed. The project records keep both accounts: the system's proposal in
+  this project (`problem.md`, `ai-contributions.md#ai-1`) and the researcher's statement that
+  the approach is also in their own notes (`research-log.md`, 2026-12-06). The use of the
+  automorphism group to classify Hamiltonian cycles of Q_6 is in any case due to Haanpää and
+  Östergård (2014), cited in the draft.
 - The section "Formal verification and reproducibility" names the Lean declarations and
   states that their statement correspondence has not been reviewed, so that no result is
   recorded as formally verified.

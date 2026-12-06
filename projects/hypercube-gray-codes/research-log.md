@@ -211,3 +211,23 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
 - **Next steps:** The researcher's check of the proofs and of the Lean statement
   correspondence.
+
+## 2026-12-06 — AI declaration of the draft
+
+- **Goal:** The researcher asked to remove from the manuscript's AI declaration the clause
+  that the use of the symmetry group of the cube to obtain residues of a(7) was among the AI
+  system's suggestions: "In the AI part remove the suggestion as it is well written on my side
+  as well".
+- **Work done:** Clause removed; the declaration still summarizes the AI's tasks and points to
+  the repository records.
+- **Results:** None.
+- **Problems and failed approaches:** None.
+- **Statement changes:** None.
+- **Record:** The researcher states that the symmetry approach is also written down in their
+  own notes, as part of their long-standing line of research; the notes are not in this
+  repository and their date was not given. The record of this project is unchanged: in the
+  conversation that started it, the approach was proposed by the AI system (`problem.md`,
+  `ai-contributions.md#ai-1`). The use of the automorphism group of Q_n to classify its
+  Hamiltonian cycles is older than both (Haanpää and Östergård 2014).
+- **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4) (manuscript).
+- **Next steps:** None for this item.
