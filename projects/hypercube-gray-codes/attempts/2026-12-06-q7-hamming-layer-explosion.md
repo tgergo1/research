@@ -3,7 +3,7 @@
 - **Date(s):** 2026-12-06
 - **Target:** Exact enumeration of a(7), the number of undirected Hamiltonian cycles of Q_7 (Stage 5)
 - **Outcome:** failed (demonstrated state-space storage obstruction at Level 3)
-- **AI involvement:** [`ai-contributions.md#ai-6`](../ai-contributions.md#ai-6)
+- **AI involvement:** [`ai-contributions.md#ai-7`](../ai-contributions.md#ai-7)
 
 ## Approach
 

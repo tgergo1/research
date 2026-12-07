@@ -77,4 +77,4 @@ python3 bench_mod2.py > cc_mod2_benchmarks.txt
 
 ## AI Involvement
 
-Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-6`](../../ai-contributions.md#ai-6).
+Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-7`](../../ai-contributions.md#ai-7).

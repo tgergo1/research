@@ -48,9 +48,9 @@ The numbers are those of the 37-page PDF built from the present source.
 ## State of the draft
 
 - Initially drafted by Claude (`ai-contributions.md#ai-4`), expanded on 2026-12-06 to cover
-  `R1`–`R14` (`ai-contributions.md#ai-6`), updated on 2026-12-07 (`ai-contributions.md#ai-7`)
+  `R1`–`R14` (`ai-contributions.md#ai-7`), updated on 2026-12-07 (`ai-contributions.md#ai-8`)
   to incorporate `R15`–`R17` and unconditional `R12(4)`, and further updated on 2026-12-07
-  (`ai-contributions.md#ai-8`) to incorporate the adversarial review additions (`stabilizer_embeds_dihedral`,
+  (`ai-contributions.md#ai-9`) to incorporate the adversarial review additions (`stabilizer_embeds_dihedral`,
   `isCyclic_R`, `index_R_le_two`, unconditional `card_normalizer_zpowers_B_eq`, and minimal
   modular/parity refinements) from the project's `results.md`, `proof.md`, `verification.md`,
   and experiment outputs.

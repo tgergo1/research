@@ -238,7 +238,7 @@ results:
   - ai-contributions.md#ai-1
   - ai-contributions.md#ai-3
   - ai-contributions.md#ai-5
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R2
   title: For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)
   kind: computation
@@ -269,7 +269,7 @@ results:
     state: UNPUBLISHED
   ai_contribution_refs:
   - ai-contributions.md#ai-1
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R3
   title: a(7) is divisible by 4 · 8! = 161280
   kind: corollary
@@ -330,7 +330,7 @@ results:
     state: UNPUBLISHED
   ai_contribution_refs:
   - ai-contributions.md#ai-1
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R4
   title: For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 4 are 3, 90, 220165, 5524199587634
   kind: computation
@@ -363,7 +363,7 @@ results:
   - ai-contributions.md#ai-2
   - ai-contributions.md#ai-3
   - ai-contributions.md#ai-5
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R5
   title: a(7) is divisible by 8 · 8! = 322560
   kind: corollary
@@ -418,7 +418,7 @@ results:
   - ai-contributions.md#ai-2
   - ai-contributions.md#ai-3
   - ai-contributions.md#ai-5
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R6
   title: The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20
   kind: computation
@@ -450,7 +450,7 @@ results:
     state: UNPUBLISHED
   ai_contribution_refs:
   - ai-contributions.md#ai-3
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R7
   title: For all n >= 3 and r >= 1, free cyclic and dihedral 2-subgroups of B_n correspond bijectively to odd-holonomy quotient cycles (Lemma Q1') and central half-quotient walks (Lemma Q3'), with closed-form wreath-product centralizer/normalizer orders and recursive Möbius orbit formulas
   kind: theorem
@@ -544,7 +544,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R8
   title: 'Top two stabilizer tiers of Hamiltonian cycles of Q_8 and Q_9: O_16(8) = 22122320, O_8^(C_8)(8) = 88261561764984, O_32(9) = 36777920, O_16^(C_16)(9) = 4114368379228704'
   kind: computation
@@ -572,7 +572,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R9
   title: Exact modulo-16 bifurcation a(7)/8! === 8 O_2(7) (mod 16), reduction of B_7 free involutions to 10 active 64-vertex quotient jobs, 2-bit-per-slot Cut-and-Count parity reduction, and F_2-rank bound 2^(s-1) for matching gluing
   kind: theorem
@@ -731,7 +731,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R10
   title: Exact computational results (2-adic SNF spectrum of H_s and B_s for 1 <= s <= 5, 2-bit Cut-and-Count parity benchmarks, Q_7 involution layer profile, and 83267 S_7-canonical Level-2 structures on Q_7) and heuristic Monte Carlo SIS estimates of a(7), A091299(6), and O_2(7)
   kind: computation
@@ -757,7 +757,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R11
   title: 'Improved divisibility beyond the stabilizer bound for Q_8 and Q_9: 32 · 8! = 1290240 divides a(8) and 32 · 9! = 11612160 divides a(9)'
   kind: corollary
@@ -866,7 +866,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R12
   title: Exact path-cycle and prefix-divisibility identities for OEIS A091299, A284673, A006070, universal (1+)^n(1-) reflection-to-path facet bijection, and dihedral reflection dichotomy and universal non-self-duality across non-power-of-2 dimensions
   kind: theorem
@@ -1072,7 +1072,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R13
   title: Exact maximal-symmetry orbit count O_32(10) = 186477274069155456 on the 10-cube Q_10, middle-cut path verification for 2 <= n <= 5, and exact S_n-canonical Level-2 path-structure census on Q_6 and Q_7
   kind: computation
@@ -1100,7 +1100,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R14
   title: 'Improved divisibility beyond the stabilizer bound for Q_10: 64 · 10! = 232243200 divides a(10)'
   kind: corollary
@@ -1169,7 +1169,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
 - id: R15
   title: 'Symmetry-orbit decomposition and universal divisibility for hypercube Hamiltonian paths: |Stab_(B_n)(P)| | 2, A284673(n) = 2^(n-1) n! (P_2(n) + 2 P_1(n)), 2^(n-1) n! | A284673(n), 2^n n! | A091299(n) and A006070(n), parity criterion 2^n n! | A284673(n) <-> Even P_2(n), and path-level reflZero bijection'
   kind: theorem
@@ -1319,7 +1319,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-7
+  - ai-contributions.md#ai-8
 - id: R16
   title: Exact symmetric Hamiltonian path orbit counts P_2(1..6) = 1, 1, 3, 24, 11854, 28739648360 and total path orbits P(1..5) = 1, 1, 3, 131, 24419945
   kind: computation
@@ -1345,7 +1345,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-7
+  - ai-contributions.md#ai-8
 - id: R17
   title: 'Improved divisibility of Q_6 Hamiltonian path counts beyond the universal bound: 46080 | A284673(6), 92160 | A091299(6), 92160 | A006070(6), 2 | A342631(6), and 2^10 | Fix_(H(Q_7))((1+)^6(1-))'
   kind: corollary
@@ -1437,7 +1437,7 @@ results:
   publication:
     state: UNPUBLISHED
   ai_contribution_refs:
-  - ai-contributions.md#ai-7
+  - ai-contributions.md#ai-8
 open_questions:
 - The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9, Computation R10, and Corollary R17, Job 1 ((1+)^6(1-)) already achieves 2^10 | Fix and requires only the single bit P_1(6) mod 2 for modulo 2^11, leaving the 9 other active 64-vertex quotient jobs modulo 2^8 to 2^11.
 - 'Universal top-tier orbit evenness: for every computed dimension 5 <= n <= 10, the number O_(max)(n) of Hamiltonian cycle orbits of Q_n attaining the maximum stabilizer order 2^(ceil(log_2 n) + 1) is even (2, 20, 1326, 22122320, 36777920, 186477274069155456), giving an extra factor of 2 in a(n) beyond Theorem R1(4). Whether Even O_(max)(n) holds for all n >= 5 remains open; a check of all D_8 jobs for Q_5..Q_7 showed no larger quotient automorphism pairs the 14 orbits on Q_6 (2-)(4-) individually.'

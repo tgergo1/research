@@ -107,4 +107,4 @@ clang -O3 -Wall -Wextra -o sis_q7_inv sis_q7_inv.c -lm -lpthread
 
 ## AI Involvement
 
-Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-6`](../../ai-contributions.md#ai-6).
+Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-7`](../../ai-contributions.md#ai-7).

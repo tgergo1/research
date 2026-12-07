@@ -83,4 +83,4 @@ Table 1, p. 985; `>10^9` canonical states across `T_1`, `Way 1`, `Way 2`), see
 
 ## AI Involvement
 
-Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-6`](../../ai-contributions.md#ai-6).
+Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-7`](../../ai-contributions.md#ai-7).

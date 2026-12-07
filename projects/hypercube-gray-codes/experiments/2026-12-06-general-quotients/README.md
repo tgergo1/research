@@ -140,4 +140,4 @@ Recorded in `high_order_results.txt` (with raw job counts in `dih_n8_r8_*.txt`, 
 
 ## AI Involvement
 
-Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-6`](../../ai-contributions.md#ai-6).
+Code and verification runs authored with AI assistance; see [`../../ai-contributions.md#ai-7`](../../ai-contributions.md#ai-7).

@@ -297,7 +297,7 @@ by adding a new entry that references the earlier one, not by rewriting history.
   Novelty classifications of R1, R2, R4, R6 updated as above. Added R7, R8, R9, R10, R11, R12, R13, R14
   (with R9(2) wording in `results.md` aligned to `proof.md` and R9(4) citation corrected to *Inform. and
   Comput.* **243** (2015), 86–111).
-- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+- **AI involvement:** [`ai-contributions.md#ai-7`](ai-contributions.md#ai-7).
 - **Next steps:** Researcher review of `proof.md` and `verification.md` (to authorize `statement_review`
   and promotion of R1 to `FORMALLY_VERIFIED`); exact evaluation of the 10 active $Q_7$ involution
   quotients modulo $2^8..2^{11}$ (starting with bidirectional layer DP on the 6 width-20 bipartite
@@ -359,7 +359,7 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Statement changes:** `R12(4)` strengthened in Lean 4 by eliminating its `horb_max` premise
   (`non_self_dual_maximal_dihedral_unconditional`). Added `R15`, `R16`, `R17`. Fixed stale $Q_7$
   sub-split typo in `oeis-notes.md` lines 76–78.
-- **AI involvement:** [`ai-contributions.md#ai-7`](ai-contributions.md#ai-7).
+- **AI involvement:** [`ai-contributions.md#ai-8`](ai-contributions.md#ai-8).
 - **Next steps:** Researcher review of `proof.md` and `verification.md`; exact evaluation of the 10
   active $Q_7$ involution quotients modulo $2^8..2^{11}$ (noting Job 1 now only needs $P_1(6) \bmod 2$);
   determining whether $2 \mid O_{\max}(n)$ holds for all $n \ge 5$; optional manual submission of
@@ -383,7 +383,7 @@ by adding a new entry that references the earlier one, not by rewriting history.
   rebuilt `papers/pdf/hypercube-gray-codes.pdf`.
 - **Verification:** `lake build Research` (`0` warnings/errors), `scripts/audit` (`Findings: none`),
   `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic`, and `scripts/verify` pass cleanly.
-- **AI involvement:** [`ai-contributions.md#ai-8`](ai-contributions.md#ai-8).
+- **AI involvement:** [`ai-contributions.md#ai-9`](ai-contributions.md#ai-9).
 
 ## 2026-12-07 — Closure of second adversarial review items (6A–6E) and mutation test
 
@@ -408,7 +408,7 @@ by adding a new entry that references the earlier one, not by rewriting history.
     (rebuilding `papers/pdf/hypercube-gray-codes.pdf`), and explicitly separated exact computations
     (`R10` parts 1–4) from heuristic Monte Carlo SIS estimates (`R10` part 5) that establish no
     parity or modular residue.
-- **AI involvement:** [`ai-contributions.md#ai-9`](ai-contributions.md#ai-9).
+- **AI involvement:** [`ai-contributions.md#ai-10`](ai-contributions.md#ai-10).
 
 ## 2026-12-07 — Researcher statement-correspondence review and promotion of `R1` to `FORMALLY_VERIFIED`
 
@@ -431,4 +431,4 @@ by adding a new entry that references the earlier one, not by rewriting history.
     or theorem statements.
 - **Verification:** `scripts/verify --report verification-report.json` passed after committing
   (`errors: 0, warnings: 0, skipped: none`), with zero diff on `Research/` relative to `1a1b220`.
-- **AI involvement:** [`ai-contributions.md#ai-10`](ai-contributions.md#ai-10).
+- **AI involvement:** [`ai-contributions.md#ai-11`](ai-contributions.md#ai-11).

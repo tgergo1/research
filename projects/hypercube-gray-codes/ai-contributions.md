@@ -95,8 +95,8 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | Pipeline tests on n = 4, 5 (fresh runs equal the committed counts; deleted, copied, corrupted and reordered outputs are detected); `jobs.py check` on the committed counts for n = 4 to 7; regenerated jobs files for n = 6, 7 byte-identical to those of the runs; the 46 raw modulo-p inputs and outputs matched to their jobs by identifier, and `crt4.py --jobs` reproduces `count4_n7.txt` from them; `combine4.py` zero-count and parity checks for n = 4 to 7; `count5.c` equals `count4.c` on all jobs for n = 4, 5, 6 and, modulo 2^16 and 65521, on all 46 jobs for n = 7; the PDF builds. |
 | Known limitations | The raw files of the modulo-2^64 run are lost; Haanpää and Östergård not read in full. The third counter (`count5.c`, added later the same day at the researcher's choice) shares the list of jobs with `count4.c`. |
 
-<a id="ai-6"></a>
-## AI-6: Haanpää–Östergård full-text audit, research roadmap and Q_10 / dihedral dichotomy extension (R7–R14), and full manuscript expansion
+<a id="ai-7"></a>
+## AI-7: Haanpää–Östergård full-text audit, research roadmap and Q_10 / dihedral dichotomy extension (R7–R14), and full manuscript expansion
 
 | Field | Value |
 |---|---|
@@ -112,8 +112,8 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | `lake build Research`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`; standard axioms `propext`, `Classical.choice`, `Quot.sound` only), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, and full `scripts/verify` all pass locally on Lean 4.36.0 / Mathlib v4.36.0; `prep_gen.py selftest` passes against brute-force B_n enumeration (n = 4, 5, 6); all D_8(Q_8) and D_16(Q_9) jobs agree across three evaluations (`dih_ie` mod 2^64, `dih_iep` mod 2^61 − 1, and 128-bit Held–Karp DP `dih_hk`); both active D_16(Q_10) classes agree between exact 128-bit `dih_fast_mt` (Jobs 0, 2) and independent 16-lane 32-bit SIMD `dih_v16_crt` on the dual reflection partner jobs (Jobs 1, 3, matching modulo 2^32); all C_8(Q_8) and C_16(Q_9) jobs agree across dual-modulus CRT (`count_cyc_mt` mod 2^64 and mod 2^61 − 1); `cc_mod2` matches exact `qfdp` modulo 2 on 60/60 random odd/even holonomy multigraphs and all benchmarked hypercube quotients; `level_census` and `q6_paths` reproduce a(2..5), OEIS A091299 / A284673 / A006070 (n <= 5), and Haanpää–Östergård's Q_6 Level-2 count (3,446); `sis_q7` calibrates within 0.9σ on Q_3..Q_6; `sis_q7_inv` calibrates within 1.2σ across all 6 Q_5 and 9 Q_6 involution jobs; bibliographic metadata of Bodlaender–Cygan–Kratsch–Nederlof (2015), Cygan et al. (2022), and OEIS A006070 verified; `papers/pdf/hypercube-gray-codes.pdf` compiles cleanly with `tectonic` (0 errors, 0 missing characters, 0 overfull boxes). Proofs, statement correspondences in `verification.md`, and manuscript edits have not yet been reviewed by the researcher. |
 | Known limitations | Statement correspondences in `verification.md` await the researcher's review; quotient-graph bijections, explicit wreath centralizer counts, and Möbius recurrences of R7, BCKN matching-cut compression in R9(4), and R12(3)'s half-quotient dual walk bijection and telescoping premise are not yet formalized in Lean, and the full PDF of Bodlaender–Cygan–Kratsch–Nederlof (2015) was checked bibliographically rather than in full text. The SIS estimates of a(7), A091299(6), and O_2(7) in R10(5) are statistical estimates, exact A091299(6) hits a multi-billion Level-3 state barrier (~50+ core-years), and the exact parity of O_2(7) (determining whether v_2(a(7)) = 10 or v_2(a(7)) ≥ 11) remains open. |
 
-<a id="ai-7"></a>
-## AI-7: symmetric Hamiltonian path theory (R15–R17), Q_6 path-orbit computation, and unconditional R12(4)
+<a id="ai-8"></a>
+## AI-8: symmetric Hamiltonian path theory (R15–R17), Q_6 path-orbit computation, and unconditional R12(4)
 
 | Field | Value |
 |---|---|
@@ -129,8 +129,8 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | `lake build Research`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`; standard axioms `propext`, `Classical.choice`, `Quot.sound` only), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, and full `scripts/verify` all pass locally on Lean 4.36.0 / Mathlib v4.36.0; `prep_paths.py selftest` passes against brute-force Held–Karp DP for Q_1..Q_5 and quotient simplicity checks for Q_1..Q_6; `combine_paths.py` confirms exact CRT agreement between `path_ie_mt.c` (`mod 2^64` and `2^61 - 1`) and `path_ie_v16.c` (`mod 2^32`, `268435399`, `268435367`) on all classes of Q_1..Q_6 and exact equality with `A091299(0..5)` on every `c = 0` class; all three Q_6 fixed-point counts match the corresponding Q_7 Klein-group rows in `result4_n7.txt`; `papers/pdf/hypercube-gray-codes.pdf` compiles cleanly with `tectonic` (0 errors, 0 missing characters, 0 overfull boxes). |
 | Known limitations | Statement correspondences in `verification.md`, proofs in `proof.md`, and manuscript edits await the researcher's review. R16 (and therefore R17) rests on unformalized C/Python code (dual-algorithm and three-way cross-verified); `2 | O_max(n)` for all `n >= 5` remains open; exact `P_1(6) mod 2` and the other 9 active Q_7 involution quotients modulo `2^8..2^11` remain open. |
 
-<a id="ai-8"></a>
-## AI-8: response to adversarial Lean statement-correspondence review
+<a id="ai-9"></a>
+## AI-9: response to adversarial Lean statement-correspondence review
 
 | Field | Value |
 |---|---|
@@ -146,8 +146,8 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | `lake build Research` (`warningAsError = true`), `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic` PDF build, and full post-commit `scripts/verify` (`errors: 0, warnings: 0, skipped: none`). |
 | Known limitations | Formal statement correspondence across R1–R17 still awaits the researcher's human review (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |
 
-<a id="ai-9"></a>
-## AI-9: second adversarial review cleanup (OEIS n=1 note, 110-row reconciliation, mutation test, terminology)
+<a id="ai-10"></a>
+## AI-10: second adversarial review cleanup (OEIS n=1 note, 110-row reconciliation, mutation test, terminology)
 
 | Field | Value |
 |---|---|
@@ -163,8 +163,8 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | Disposable `/tmp` mutation test (`lake build Research.Projects.HypercubeGrayCodes` + `scripts/audit --json`), `tectonic` PDF build, and full post-commit `scripts/verify` and `scripts/audit` on `HEAD`. |
 | Known limitations | Formal statement correspondence and promotion of R1 still await the researcher's human sign-off (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |
 
-<a id="ai-10"></a>
-## AI-10: recording researcher statement-correspondence review and archival preparation
+<a id="ai-11"></a>
+## AI-11: recording researcher statement-correspondence review and archival preparation
 
 | Field | Value |
 |---|---|

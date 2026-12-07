@@ -3,7 +3,7 @@
 - **Date(s):** 2026-12-06
 - **Target:** Exact enumeration of A091299(6) and A284673(6) (= Fix((1+)^6(1-)) on Q_7) via S_6-canonical Hamming-layer dynamic programming
 - **Outcome:** failed for n = 6 at Level 3 due to multi-billion canonical state barrier; succeeded completely for 2 <= n <= 5 and yielded exact S_6- and S_7-canonical Level-2 path-structure censuses
-- **AI involvement:** [`ai-contributions.md#ai-6`](../ai-contributions.md#ai-6)
+- **AI involvement:** [`ai-contributions.md#ai-7`](../ai-contributions.md#ai-7)
 
 ## Approach
 
