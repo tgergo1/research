@@ -73,9 +73,9 @@ For n >= 3, 2^(n - ceiling(log_2(n))) divides a(n). In particular, 2^7 = 128 div
   independently reproduced via quotient counts and Burnside's lemma):
   $$\mathrm{A159344}(6) = 777{,}739{,}016{,}577{,}752{,}714 = 777{,}739{,}009{,}575{,}607{,}980_{|\mathrm{Stab}|=1} + 7{,}001{,}923{,}981_{|\mathrm{Stab}|=2} + 220{,}165_{|\mathrm{Stab}|=4} + 568_{|\mathrm{Stab}|=8} + 20_{|\mathrm{Stab}|=16}.$$
 - New exact high-symmetry orbit counts for $n = 7, 8, 9$:
-  - $n = 7$ ($\max |\mathrm{Stab}| = 16$): $O_{16}(7) = 1{,}326$ ($42$ cyclic $C_{16}$, $1{,}284$ dihedral $D_8$),
-    $O_8(7) = 4{,}166{,}525$ ($837{,}636$ cyclic $C_8$, $3{,}328{,}889$ dihedral $D_4$),
-    $O_4(7) = 5{,}524{,}199{,}587{,}634$ ($1{,}532{,}771{,}268{,}057$ cyclic $C_4$, $3{,}991{,}428{,}319{,}577$ Klein $V_4$).
+  - $n = 7$ ($\max |\mathrm{Stab}| = 16$, all dihedral $D_8$): $O_{16}(7) = 1{,}326$,
+    $O_8(7) = 4{,}166{,}525$ ($326{,}191$ cyclic $C_8$, $3{,}840{,}334$ dihedral $D_4$),
+    $O_4(7) = 5{,}524{,}199{,}587{,}634$.
   - $n = 8$ ($\max |\mathrm{Stab}| = 16$, all dihedral $D_8$): $O_{16}(8) = 22{,}122{,}320$,
     $O_8^{C_8}(8) = 88{,}261{,}561{,}764{,}984$.
   - $n = 9$ ($\max |\mathrm{Stab}| = 32$, all dihedral $D_{16}$): $O_{32}(9) = 36{,}777{,}920$,
@@ -92,22 +92,45 @@ For n = 7, the numbers of equivalence classes with automorphism stabilizer of or
 
 ---
 
-## 4. OEIS A091299 and A284673 — Directed and undirected Hamiltonian paths in $Q_n$
+## 4. OEIS A091299, A284673, A003043, A342631, and A006070 — Hamiltonian paths in $Q_n$
 
-**Target field:** `COMMENTS` / `CROSSREFS`
+**Target field:** `COMMENTS` / `FORMULA` / `CROSSREFS`
 
-**Exact structural link to $Q_{n+1}$ reflection cycles (`R9(2)`):**
-- Every Hamiltonian cycle of $Q_{n+1}$ fixed by the coordinate-reflection involution
-  $g : (x_0, \dots, x_{n-1}, x_n) \mapsto (x_0, \dots, x_{n-1}, 1 - x_n)$ projects bijectively to an
-  undirected Hamiltonian path of $Q_n$:
-  $$F_{\mathrm{refl}}((1^+)^n(1^-)) = \mathrm{A284673}(n) = \tfrac{1}{2}\,\mathrm{A091299}(n) = 2^{n-1} n (n - 1) \, h_{0 \to 1 \to 3}(Q_n) \quad (n \ge 2),$$
-  where $h_{0 \to 1 \to 3}(Q_n)$ is the number of Hamiltonian paths of $Q_n$ starting with the 2-edge
-  prefix $(0, e_0, e_0 + e_1)$:
-  - $n = 3$: $\mathrm{A091299}(3) = 144 = 48 \cdot 3$, $\mathrm{A284673}(3) = 72$;
-  - $n = 4$: $\mathrm{A091299}(4) = 91{,}392 = 192 \cdot 476$, $\mathrm{A284673}(4) = 45{,}696$;
-  - $n = 5$: $\mathrm{A091299}(5) = 187{,}499{,}658{,}240 = 640 \cdot 292{,}968{,}216$,
-    $\mathrm{A284673}(5) = 93{,}749{,}829{,}120$;
-  - $n = 6$: $1920 = 2^7 \cdot 15 \mid \mathrm{A091299}(6)$ and $960 = 2^6 \cdot 15 \mid \mathrm{A284673}(6)$;
-    calibrated sequential importance sampling ($10^6$ trials, calibrated within $1.13\sigma$ of exact
-    $\mathrm{A091299}(5)$) gives $\mathrm{A091299}(6) \approx (2.409 \pm 0.022) \times 10^{25}$ and
+**Exact symmetry-orbit divisibility, $Q_6$ reversible path orbits, and reflection bijection (`R12`, `R15`, `R16`, `R17`):**
+- Every undirected Hamiltonian path $P$ of $Q_n$ ($n \ge 1$) has hyperoctahedral stabilizer
+  $|\operatorname{Stab}_{B_n}(P)| \mid 2$, and every non-identity stabilizer element is a reversing
+  reflection involution of signed cycle type $(1^+)^{n-1-2c}(1^-)(2^+)^c$ ($0 \le c \le \lfloor (n-1)/2 \rfloor$).
+  Writing $P_1(n)$ and $P_2(n)$ for the numbers of rigid ($|\operatorname{Stab}| = 1$) and
+  reversible ($|\operatorname{Stab}| = 2$) $B_n$-orbits of undirected Hamiltonian paths, and
+  $P(n) = P_1(n) + P_2(n)$:
+  - Universal orbit-stabilizer formulas and divisibilities for all $n \ge 1$:
+    $$\mathrm{A284673}(n) = 2^{n-1} n! \bigl(P_2(n) + 2\,P_1(n)\bigr), \qquad
+      \mathrm{A091299}(n) = 2^n n! \bigl(P_2(n) + 2\,P_1(n)\bigr),$$
+    whence $2^{n-1} n! \mid \mathrm{A284673}(n)$, $2^n n! \mid \mathrm{A091299}(n)$,
+    $n! \mid \mathrm{A003043}(n)$ (with $\mathrm{A342631}(n) = \mathrm{A003043}(n)/n! = P_2(n) + 2\,P_1(n)$),
+    and (for $n \ge 3$) $2^n n! \mid \mathrm{A006070}(n)$, with
+    $2^n n! \mid \mathrm{A284673}(n) \iff 2^{n+1} n! \mid \mathrm{A091299}(n) \iff 2 \mid \mathrm{A342631}(n) \iff P_2(n)$ is even.
+  - Exact recursive Burnside formula (`R15`):
+    $$P_2(n) = \mathrm{A342631}(n - 1) + \sum_{c = 1}^{\lfloor (n-1)/2 \rfloor}
+      \frac{2\,\operatorname{Fix}_{\mathcal{P}(Q_n)}((1^+)^{n-1-2c}(1^-)(2^+)^c)}{2^n (n - 1 - 2c)!\, c!}.$$
+  - Exact computed values (`R16`):
+    - $P_2(1..6) = 1,\, 1,\, 3,\, 24,\, 11{,}854,\, 28{,}739{,}648{,}360$;
+    - $P_1(1..5) = 0,\, 0,\, 0,\, 107,\, 24{,}408{,}091$;
+    - $P(1..5) = 1,\, 1,\, 3,\, 131,\, 24{,}419{,}945$.
+  - For $n = 6$, $P_2(6) = 28{,}739{,}648{,}360 = 48{,}828{,}036 + 4{,}140{,}655{,}968 + 24{,}550{,}164{,}356 = 8 \cdot 3{,}592{,}456{,}045$ is **even**, yielding (`R17`):
+    - $2^6 \cdot 6! = 46{,}080 = 2^{10} \cdot 45 \mid \mathrm{A284673}(6)$;
+    - $2^7 \cdot 6! = 92{,}160 = 2^{11} \cdot 45 \mid \mathrm{A091299}(6)$ and $92{,}160 \mid \mathrm{A006070}(6)$;
+    - $2 \mid \mathrm{A342631}(6)$ ($1{,}440 \mid \mathrm{A003043}(6)$);
+    - $2^{10} \mid |\operatorname{Fix}_{\mathcal{H}(Q_7)}((1^+)^6(1^-))|$ (and $2^{11}$ divides it iff $P_1(6)$ is even).
+- Exact structural link to $Q_{n+1}$ reflection cycles (`R9(2)`, `R12(2)`, `R15(5)`):
+  - Every Hamiltonian cycle of $Q_{n+1}$ fixed by the coordinate-reflection involution
+    $g : (x_0, \dots, x_{n-1}, x_n) \mapsto (x_0, \dots, x_{n-1}, 1 - x_n)$ projects bijectively to an
+    undirected Hamiltonian path of $Q_n$:
+    $$F_{\mathrm{refl}}((1^+)^n(1^-)) = \mathrm{A284673}(n) = \tfrac{1}{2}\,\mathrm{A091299}(n) = 2^{n-1} n (n - 1) \, h_{0 \to 1 \to 3}(Q_n) \quad (n \ge 2),$$
+    with calibrated SIS estimates $\mathrm{A091299}(6) \approx (2.409 \pm 0.022) \times 10^{25}$ and
     $\mathrm{A284673}(6) \approx (1.204 \pm 0.011) \times 10^{25}$.
+
+**Draft OEIS `COMMENTS` block (`A091299` / `A284673` / `A342631`):**
+```text
+Every undirected Hamiltonian path of Q_n has hyperoctahedral stabilizer of order 1 or 2, so 2^(n-1)*n! divides A284673(n) and 2^n*n! divides A091299(n) for all n >= 1 (and 2^n*n! divides A006070(n) for n >= 3). Furthermore, A342631(n) = P_2(n) + 2*P_1(n), where P_2(n) is the number of B_n-orbits of symmetric (reversible) undirected paths and P_1(n) is the number of rigid orbits; thus A342631(n) has the same parity as P_2(n). For n = 1..6, P_2(n) = 1, 1, 3, 24, 11854, 28739648360; since P_2(6) is even, 2^6*6! = 46080 divides A284673(6), 2^7*6! = 92160 divides A091299(6) and A006070(6), and 2 divides A342631(6). For n = 1..5, the total numbers P(n) = P_1(n) + P_2(n) of B_n-orbits of undirected Hamiltonian paths are 1, 1, 3, 131, 24419945.
+```

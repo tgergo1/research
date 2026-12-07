@@ -594,14 +594,19 @@ original to this project.
 **Proof.** See [proof.md](proof.md#proof-of-r12).
 
 **Formal verification.** In progress (parts 1 and 2 complete; parts 3 and 4 core group-theoretic
-dichotomy and non-self-duality complete): `parityV_end_of_dirHamPath`, `parityV_end_eq_one_of_start_zero`,
-`dirPaths_eq_two_pow_mul_from_zero`, `pathEdgesOf_eq_iff`, `dirPaths_eq_two_mul_undirPaths`,
-`card_isHamSeq_eq_two_pow_succ_mul_a`, `dirPaths_eq_nonCycleDirPaths_add`,
-`mul_pred_dvd_dirPathsFromZero`, `two_pow_mul_pred_dvd_dirPaths`, `card_fixed_reflZero_eq_undirPaths`,
+dichotomy and unconditional non-self-duality complete; only part 3's half-quotient dual walk bijection
+`W_Q̃(h, hs) = W_Q̃(h, s)` remains unformalized in Lean): `parityV_end_of_dirHamPath`,
+`parityV_end_eq_one_of_start_zero`, `dirPaths_eq_two_pow_mul_from_zero`, `pathEdgesOf_eq_iff`,
+`dirPaths_eq_two_mul_undirPaths`, `card_isHamSeq_eq_two_pow_succ_mul_a`,
+`dirPaths_eq_nonCycleDirPaths_add`, `mul_pred_dvd_dirPathsFromZero`,
+`two_pow_mul_pred_dvd_dirPaths`, `card_fixed_reflZero_eq_undirPaths`,
 `two_mul_card_fixed_reflZero_eq_dirPaths`, `same_negFixedCoord_imp_posFixed_of_mul`,
-`disjoint_orbit_of_ne_fixed_dihedral`, `orbit_card_eq_of_conj_dihedral`, and
-`non_self_dual_maximal_dihedral` in `Research.Projects.HypercubeGrayCodes` (`verification.md`; statement
-correspondence awaits researcher review).
+`disjoint_orbit_of_ne_fixed_dihedral`, `orbit_card_eq_of_conj_dihedral`,
+`non_self_dual_maximal_dihedral`, `orderOf_perm_eq_half_of_maximal_affine`,
+`card_orbit_zpowers_eq_half_of_odd_sum`, `negFixed_in_max_orbit_of_dihedral_even`, and
+`non_self_dual_maximal_dihedral_unconditional` (eliminating the `horb_max` premise) in
+`Research.Projects.HypercubeGrayCodes` (`verification.md`; statement correspondence awaits researcher
+review).
 
 **Dependencies.** Theorem R1, Theorem R7, Theorem R9(2).
 
@@ -694,3 +699,146 @@ OEIS A066037 / A091302 or the literature consulted.
 researcher review).
 
 **Dependencies.** Theorem R1 (part 4), Computation R13.
+
+<a id="r15"></a>
+## Theorem R15: symmetry-orbit decomposition and universal divisibility for hypercube Hamiltonian paths
+
+**Statement.** Let `n ≥ 1`, let `𝒫(Q_n)` denote the set of undirected Hamiltonian paths of `Q_n`
+(cardinality `A284673(n)`), and let `P_s(n)` denote the number of `B_n`-orbits on `𝒫(Q_n)` whose
+stabilizer has order `s`.
+
+1. *Stabilizer dichotomy and active reflections.* For every `P ∈ 𝒫(Q_n)`, `|Stab_(B_n)(P)| ∣ 2`.
+   Any non-identity `g ∈ Stab_(B_n)(P)` reverses `P`, acts as an involution freely on `V(Q_n)`,
+   fixes a unique midpoint edge `{x, g(x)}` of `P`, and has signed cycle type
+   `(1^+)^f (1^-)^1 (2^+)^c` with `f + 1 + 2c = n` (`#(negFixedCoords(g)) = 1`,
+   `|C_(B_n)(g)| = 2^n f! c!`), whose quotient `Q_n / ⟨g⟩` on `M = 2^(n−1)` vertices is a
+   **simple** graph.
+2. *Exact orbit-stabilizer decomposition.* For all `n ≥ 1`,
+   `A284673(n) = 2^(n−1) n! (P_2(n) + 2 P_1(n))`,
+   `A091299(n) = 2^n n! (P_2(n) + 2 P_1(n))`,
+   `A003043(n) = n! (P_2(n) + 2 P_1(n))`, and
+   `A342631(n) = A003043(n) / n! = P_2(n) + 2 P_1(n)`.
+3. *Universal divisibilities and parity criterion.* Unconditionally: `2^(n−1) n! ∣ A284673(n)`,
+   `2^n n! ∣ A091299(n)`, and `n! ∣ A003043(n)` for all `n ≥ 1`; and `2^n n! ∣ A006070(n)` for all
+   `n ≥ 3`. Moreover, for all `n ≥ 1`,
+   `2^n n! ∣ A284673(n) ⟺ 2^(n+1) n! ∣ A091299(n) ⟺ 2 ∣ A342631(n) ⟺ P_2(n) is even`.
+4. *Recursive Burnside formula and path-level `reflZero` bijection.* For every `n ≥ 1`,
+   `|Fix_(𝒫(Q_(n+1)))(reflZero n)| = A091299(n)` (constructive bijection via reflected Gray-code
+   path doubling `doubleDirPath`), and
+   `P_2(n) = A342631(n − 1) + Σ_(c = 1)^⌊(n−1)/2⌋ 2 · Fix_(𝒫(Q_n))((1^+)^(n−1−2c)(1^-)(2^+)^c) / (2^n (n − 1 − 2c)! c!)`.
+
+**Assumptions.** None (for `n ≥ 1`, or `n ≥ 3` for `A006070(n)`).
+
+**Attribution.** The identity `A003043(n) = n! · A342631(n)` is recorded in [`OEIS-A342631`] and
+`A091299(n) = 2^n · A003043(n) = 2 · A284673(n)` in [`OEIS-A091299`], [`OEIS-A284673`],
+[`OEIS-A003043`]; the path-stabilizer classification `|Stab_(B_n)(P)| ∣ 2`, exact orbit-stabilizer
+decomposition in terms of `P_1(n)` and `P_2(n)`, universal `2^(n−1) n!` / `2^n n!` divisibilities,
+parity criterion, simple-quotient Burnside recursion, and path-level `reflZero` bijection are
+original to this project (not found in the OEIS entries or Gray-code literature consulted).
+
+**Proof.** See [proof.md](proof.md#proof-of-r15).
+
+**Formal verification.** Complete unconditional formalization of parts 1–3 and the path-level
+`reflZero` bijection of part 4 (excluding the simple-quotient Burnside sum evaluation on `Q_n/⟨g⟩`):
+`UndirHamPath`, `pathOrbitsWithStabCard`, `card_stabilizer_undirHamPath_dvd_two`,
+`path_stabilizer_involution_negFixed_eq_one`, `undirPaths_eq_orbit_sum`, `dirPaths_eq_orbit_sum`,
+`two_pow_pred_mul_factorial_dvd_undirPaths`, `two_pow_mul_factorial_dvd_dirPaths`,
+`factorial_dvd_dirPathsFromZero`, `two_pow_mul_factorial_dvd_nonCycleDirPaths`,
+`two_pow_mul_factorial_dvd_undirPaths_iff`, `two_pow_succ_mul_factorial_dvd_dirPaths_iff`,
+`doubleDirPath`, `doubleDirPath_isDirHamPath`, and `card_fixed_path_reflZero_eq_dirPaths` in
+`Research.Projects.HypercubeGrayCodes` (`verification.md`; statement correspondence awaits researcher
+review).
+
+**Dependencies.** Theorem R1 (part 4, used via `two_pow_mul_factorial_dvd_sharp` for `A006070(n)`),
+Theorem R9(2), Theorem R12(1)–(2).
+
+<a id="r16"></a>
+## Computation R16: exact symmetric Hamiltonian path orbit counts P_2(1..6) and Q_1..Q_5 total path orbits
+
+**Statement.** Evaluating the active reflection quotients of Theorem R15(4) on `Q_1, …, Q_6` gives
+the exact numbers `P_2(n)` of reversible (`|Stab| = 2`) `B_n`-orbits of undirected Hamiltonian paths
+and, combined with `A284673(1..5)`, the exact rigid (`P_1(n)`) and total (`P(n) = P_1(n) + P_2(n)`)
+orbit counts for `1 ≤ n ≤ 5`:
+
+| n | P_2(n) (reversible) | P_1(n) (rigid) | P(n) = P_1(n) + P_2(n) | A284673(n) |
+|---:|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1 | 1 |
+| 2 | 1 | 0 | 1 | 4 |
+| 3 | 3 | 0 | 3 | 72 |
+| 4 | 24 | 107 | 131 | 45,696 |
+| 5 | 11,854 | 24,408,091 | 24,419,945 | 93,749,829,120 |
+| 6 | 28,739,648,360 | unknown | unknown | divisible by 46,080 |
+
+On `Q_6` (`M = 32` quotient vertices), the three active reflection classes `(1^+)^5(1^-)`,
+`(1^+)^3(1^-)(2^+)`, and `(1^+)(1^-)(2^+)^2` evaluate to:
+- `(1^+)^5(1^-)` (`|C_(B_6)(g)| = 7,680`): `Fix_𝒫(g) = 187,499,658,240 = A091299(5)`, contributing
+  `48,828,036 = A342631(5)` orbits;
+- `(1^+)^3(1^-)(2^+)` (`|C_(B_6)(g)| = 384`): `Fix_𝒫(g) = 795,005,945,856`, contributing
+  `4,140,655,968` orbits;
+- `(1^+)(1^-)(2^+)^2` (`|C_(B_6)(g)| = 128`): `Fix_𝒫(g) = 1,571,210,518,784`, contributing
+  `24,550,164,356` orbits;
+- sum: **`P_2(6) = 28,739,648,360 = 8 · 3,592,456,045`** (even!).
+
+**Assumptions.** Correctness of the programs in
+[`experiments/2026-12-07-symmetric-paths/`](experiments/2026-12-07-symmetric-paths/) and of the
+compilers and machine that ran them; Theorem R15 and OEIS [`OEIS-A284673`] (`n ≤ 5` values for
+`P_1(1..5)` and `P(1..5)`).
+
+**Attribution.** Original to this project (computed here); `P_2(6)` depends only on exact
+32-vertex reflection-quotient enumeration and bypasses direct exact enumeration of `A091299(6)`. No
+values of `P_2(n)` or `P(n)` (`1 ≤ n ≤ 6`) were found in the OEIS entries or literature consulted.
+
+**Method.** See [`experiments/2026-12-07-symmetric-paths/README.md`](experiments/2026-12-07-symmetric-paths/README.md).
+Two independent inclusion–exclusion solvers (`path_ie_mt.c` 8-lane 64-bit meet-in-the-middle SIMD,
+modulo `2^64` and `2^61 − 1`, CRT `> 2^125`; and `path_ie_v16.c` 16-lane 32-bit constant-low-mask
+SIMD, modulo `2^32`, `268,435,399`, and `268,435,367`, CRT `> 2^87.9`) evaluate every active class
+for `1 ≤ n ≤ 6`, strictly exceeding the `Q_6` walk bound `32 · 6^31 < 2^86`.
+
+**Evidence of correctness.**
+- `prep_paths.py selftest` verifies quotient graph simplicity, vertex degrees, bridge counts, and
+  exact agreement with subset Held–Karp dynamic programming on `Q_1..Q_5`.
+- `combine_paths.py` verifies exact CRT agreement between `path_ie_mt.c` and `path_ie_v16.c` on
+  every class of `Q_1..Q_6`, exact agreement with `A091299(n − 1)` on every `c = 0` class
+  `(1^+)^(n−1)(1^-)`, and integer divisibility `2 Fix_𝒫(g) / |C_(B_n)(g)|`.
+- All three exact `Q_6` counts (`187,499,658,240`, `795,005,945,856`, `1,571,210,518,784`) match
+  byte-for-byte with the corresponding `Q_7` Klein-group `P`-rows
+  (`1+1+1+1+1+1-1-/1+1+1+1+1+1+1-/1+1+1+1+1+1+1-`, `1+1+1+1-1-2+/1+1+1+1+1+1+1-/1+1+1+1+1-2+`, and
+  `1+1-1-2+2+/1+1+1+1+1+1+1-/1+1+1-2+2+`) in
+  [`experiments/2026-12-05-order-four/result4_n7.txt`](experiments/2026-12-05-order-four/result4_n7.txt),
+  computed independently by `count4.c` and `count5.c` (giving a three-algorithm verification).
+
+**Formal verification.** Not formalized; computational result.
+
+**Dependencies.** Theorem R12(2), Theorem R15.
+
+<a id="r17"></a>
+## Corollary R17: exact divisibility of A284673(6), A091299(6), A006070(6), and A342631(6) beyond the universal bound
+
+**Statement.** Assuming Computation R16 (`P_2(6) = 28,739,648,360` is even), without computing
+`A091299(6)` itself:
+
+1. **`2^6 · 6! = 46,080 = 2^10 · 45` divides `A284673(6)`**, improving Theorem R15's universal bound
+   `2^5 · 6! = 23,040` by a factor of `2` and our previous prefix-stabilizer bound
+   `960 ∣ A284673(6)` (`R9(2)`) by a factor of `48`.
+2. **`2^7 · 6! = 92,160 = 2^11 · 45` divides `A091299(6)` and `A006070(6)`**.
+3. **`2` divides `A342631(6)`** (equivalently, `2 · 6! = 1,440` divides `A003043(6)`).
+4. **`2^10 = 1,024` divides `|Fix_(H(Q_7))((1^+)^6(1^-))|`**, and **`2^11` divides it if and only
+   if `P_1(6)` is even** (reducing the modulo-`2^11` requirement of Job 1 of `O_2(7)` to the single
+   bit `P_1(6) mod 2`).
+
+**Assumptions.** Computation R16 (`P_2(6) = 28,739,648,360`, three-way verified by `path_ie_mt.c`,
+`path_ie_v16.c`, and `result4_n7.txt`).
+
+**Attribution.** Original to this project; no divisibility of `A284673(6)`, `A091299(6)`,
+`A006070(6)`, or `A342631(6)` at this strength was found in the OEIS entries or literature consulted.
+
+**Proof.** See [proof.md](proof.md#proof-of-r17).
+
+**Formal verification.** Complete conditional formalization in `Research.Projects.HypercubeGrayCodes`:
+`sixty_four_mul_factorial_six_dvd_undirPaths_six`, `one_twenty_eight_mul_factorial_six_dvd_dirPaths_six`,
+`one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six`,
+`two_dvd_dirPathsFromZero_six_div_factorial_six`, `ten_twenty_four_dvd_card_fixed_reflZero_six`, and
+`two_pow_eleven_dvd_card_fixed_reflZero_six_iff` (`verification.md`; statement correspondence awaits
+researcher review).
+
+**Dependencies.** Theorem R1(4), Theorem R12(2), Theorem R15, Computation R16.

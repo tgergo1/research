@@ -303,3 +303,64 @@ by adding a new entry that references the earlier one, not by rewriting history.
   quotients modulo $2^8..2^{11}$ (starting with bidirectional layer DP on the 6 width-20 bipartite
   quotients) to decide $v_2(a(7)) = 10$ vs $\ge 11$; investigation of the empirical top-tier orbit
   evenness law `Even O_max(n)` (`5 <= n <= 10`); optional manual submission of `oeis-notes.md`.
+
+## 2026-12-07 — Symmetric Hamiltonian paths (R15–R17) and unconditional dihedral non-self-duality
+
+- **Goal:** After identifying the $> 2 \times 10^9$ Level-3 state barrier for exact enumeration of
+  $\mathrm{A091299}(6)$ (~50+ core-years), obtain an unconditional all-dimension symmetry theory for
+  hypercube Hamiltonian paths, compute exact symmetric path orbit counts $P_2(1..6)$ on simple
+  32-vertex quotients to unlock stronger arithmetic divisibility on $Q_6$ without enumerating
+  $\mathrm{A091299}(6)$, eliminate the remaining `horb_max` premise in Lean 4 for `R12(4)`, and fix
+  a stale $Q_7$ sub-split typo spotted in `oeis-notes.md`.
+- **Work done:**
+  1. *Theorem R15 & Corollary R17 (`proof.md`, `Research/Projects/HypercubeGrayCodes.lean`):* Proved
+     and formalized in Lean 4 that every undirected Hamiltonian path $P$ of $Q_n$ ($n \ge 1$) has
+     $|\operatorname{Stab}_{B_n}(P)| \mid 2$, with any non-identity element a free reversing reflection
+     of signed cycle type $(1^+)^f (1^-)^1 (2^+)^c$ (`#(negFixedCoords) = 1`), giving exact formulas
+     $\mathrm{A284673}(n) = 2^{n-1} n! (P_2(n) + 2 P_1(n))$,
+     $\mathrm{A091299}(n) = 2^n n! (P_2(n) + 2 P_1(n))$,
+     $\mathrm{A003043}(n) = n! (P_2(n) + 2 P_1(n))$, $\mathrm{A342631}(n) = P_2(n) + 2 P_1(n)$,
+     unconditional divisibilities ($2^{n-1} n! \mid \mathrm{A284673}(n)$,
+     $2^n n! \mid \mathrm{A091299}(n)$, $2^n n! \mid \mathrm{A006070}(n)$ for $n \ge 3$), the parity
+     criterion $2^n n! \mid \mathrm{A284673}(n) \iff \operatorname{Even} P_2(n)$, the path-level
+     bijection $|\operatorname{Fix}_{\mathcal{P}(Q_{n+1})}(\mathrm{reflZero}\;n)| = \mathrm{A091299}(n)$,
+     and all divisibilities of Corollary R17 conditionally on `pathOrbitsWithStabCard 6 2 = 28739648360`.
+  2. *Unconditional `R12(4)` in Lean 4:* Formalized `orderOf_perm_eq_half_of_maximal_affine`,
+     `card_orbit_zpowers_eq_half_of_odd_sum`, `negFixed_in_max_orbit_of_dihedral_even`, and
+     `non_self_dual_maximal_dihedral_unconditional`, eliminating the `horb_max` premise completely.
+  3. *Computation R16 (`experiments/2026-12-07-symmetric-paths/`):* Built `prep_paths.py`,
+     `path_ie_mt.c` (8-lane `v8` meet-in-the-middle IE mod $2^{64}$ & $2^{61}-1$), `path_ie_v16.c`
+     (16-lane `v16` full-length IE mod $2^{32}$, $268435399$, $268435367$), and `combine_paths.py`.
+     All active classes for $1 \le n \le 6$ agree across both independent CRT reconstructions and with
+     `A091299(0..5)` on every $c = 0$ job; all three $Q_6$ counts also match the corresponding
+     $Q_7$ Klein-group `P`-rows in `experiments/2026-12-05-order-four/result4_n7.txt`.
+  4. *OEIS & negative check on $O_{\max}(n)$ evenness:* Verified `OEIS-A003043` and `OEIS-A342631`,
+     corrected `oeis-notes.md` lines 76–78 (`O_16(7) = 1326` all $D_8$, `O_8(7) = 4166525` split as
+     `326191 C_8 + 3840334 D_4`, `O_4(7) = 5524199587634`), and investigated whether $2 \mid O_{\max}(n)$
+     ($n \ge 5$) could be proved directly via quotient automorphisms on $Q_6\;(2^-)(4^-)$.
+- **Results:**
+  - *Computation R16:* $P_2(1..6) = 1, 1, 3, 24, 11{,}854, 28{,}739{,}648{,}360$;
+    $P_1(1..5) = 0, 0, 0, 107, 24{,}408{,}091$; $P(1..5) = 1, 1, 3, 131, 24{,}419{,}945$.
+  - *Corollary R17 (from even $P_2(6) = 8 \cdot 3{,}592{,}456{,}045$):*
+    $46{,}080 = 2^6 \cdot 6! \mid \mathrm{A284673}(6)$ ($48\times$ sharper than our prior $960$ bound),
+    $92{,}160 = 2^7 \cdot 6! \mid \mathrm{A091299}(6)$ and $\mathrm{A006070}(6)$,
+    $2 \mid \mathrm{A342631}(6)$ ($1{,}440 \mid \mathrm{A003043}(6)$),
+    $2^{10} \mid |\operatorname{Fix}_{\mathcal{H}(Q_7)}((1^+)^6(1^-))|$ (reducing Job 1 of $O_2(7)$
+    modulo $2^{11}$ to the single bit $P_1(6) \bmod 2$).
+- **Problems and failed approaches:**
+  - *`path_ie_v16.c` low-lane initialization bug:* Initial runs for $n \ge 3$ disagreed because `MASK_LO[v]`
+    equals `0xFFFFFFFF` (`-1` mod $2^{32}$) rather than `+1`; changing `lo_v` initialization to
+    `one & MASK_LO[v]` fixed the solver, after which all $1 \le n \le 6$ jobs agreed across all five
+    moduli and three algorithms.
+  - *Negative check on $2 \mid O_{\max}(n)$:* On $Q_6\;(2^-)(4^-)$, the $14$ $B_6$-orbits split into
+    distinct invariant profiles with pairwise profile multiplicity $1$, so no extra automorphism of the
+    marked central half-quotient pairs them in general; universal evenness of $O_{\max}(n)$ ($n \ge 5$)
+    remains open and is kept labeled as a conjecture.
+- **Statement changes:** `R12(4)` strengthened in Lean 4 by eliminating its `horb_max` premise
+  (`non_self_dual_maximal_dihedral_unconditional`). Added `R15`, `R16`, `R17`. Fixed stale $Q_7$
+  sub-split typo in `oeis-notes.md` lines 76–78.
+- **AI involvement:** [`ai-contributions.md#ai-7`](ai-contributions.md#ai-7).
+- **Next steps:** Researcher review of `proof.md` and `verification.md`; exact evaluation of the 10
+  active $Q_7$ involution quotients modulo $2^8..2^{11}$ (noting Job 1 now only needs $P_1(6) \bmod 2$);
+  determining whether $2 \mid O_{\max}(n)$ holds for all $n \ge 5$; optional manual submission of
+  `oeis-notes.md`.

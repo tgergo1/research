@@ -128,8 +128,11 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
   `Q_(n+1)` and undirected Hamiltonian paths of `Q_n` (`n ≥ 2`).
 - Parts 3–4: group-theoretic dihedral reflection dichotomy (`same_negFixedCoord_imp_posFixed_of_mul`,
   `disjoint_orbit_of_ne_fixed_dihedral`), normalizer orbit-cardinality invariance
-  (`orbit_card_eq_of_conj_dihedral`), and universal non-self-duality of maximal dihedral reflection
-  pairs in non-power-of-`2` dimensions `2^(r−1) < n < 2^r` (`non_self_dual_maximal_dihedral`).
+  (`orbit_card_eq_of_conj_dihedral`), conditional maximal-dihedral non-self-duality
+  (`non_self_dual_maximal_dihedral`), and the **unconditional** maximal-dihedral non-self-duality
+  theorem across non-power-of-`2` dimensions `2^(r−1) < n < 2^r`
+  (`orderOf_perm_eq_half_of_maximal_affine`, `card_orbit_zpowers_eq_half_of_odd_sum`,
+  `negFixed_in_max_orbit_of_dihedral_even`, `non_self_dual_maximal_dihedral_unconditional`).
 
 **Formal declarations.**
 
@@ -153,6 +156,50 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.disjoint_orbit_of_ne_fixed_dihedral` | main | `sha256:51ff0034dac866361b95b6cbecc911b62754f1b3288a9eec17e367bb9835412f` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `Research.Projects.HypercubeGrayCodes.orbit_card_eq_of_conj_dihedral` | auxiliary | `sha256:ce11e0bed0a2dde51413b000f185a3dd691efe44f007d6e78c70bcf7398025b5` | `sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044` |
 | `Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral` | main | `sha256:6b2ba7b01f039e24cc54f16b98e6202cb3e03247d8fe63a8a0106df67729c752` | `sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044` |
+| `Research.Projects.HypercubeGrayCodes.orderOf_perm_eq_half_of_maximal_affine` | auxiliary | `sha256:4ef11457ec22e14b46dc96cb6817f6775a81e2c5250e1c9d03c030e27ee05e70` | `sha256:7d3c65d67183c0fd7e5490eb01d773db2708f691b99d04c5145a3d74e9a62871` |
+| `Research.Projects.HypercubeGrayCodes.card_orbit_zpowers_eq_half_of_odd_sum` | auxiliary | `sha256:4f03594726a869ec132c9bbad5e391b77dc735cf218995a9464ba5916b081115` | `sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c` |
+| `Research.Projects.HypercubeGrayCodes.negFixed_in_max_orbit_of_dihedral_even` | auxiliary | `sha256:6d369959de4e3c5360cf6e3e9482e3d058bc3519cd6f9fc09996127c7a086f60` | `sha256:0f324f432bcda87aa703798b2479729d0f076a37f520db5c250497fe0f1c35cd` |
+| `Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral_unconditional` | main | `sha256:805fb2681eb0c4e28580152382c94de408380aaa5092b71e505664e4d3e5bdcd` | `sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044` |
+
+### 5. Formalization of Theorem R15 and Corollary R17 (not yet reviewed) — 2026-12-07
+
+**Results.**
+- Theorem R15 ([`results.md#r15`](results.md#r15)): path-stabilizer dichotomy `|Stab_(B_n)(P)| ∣ 2`
+  (`1 ≤ n`), reversing-involution classification (`#(negFixedCoords) = 1`), exact orbit-stabilizer
+  decompositions `A284673(n) = 2^(n−1) n! (P_2(n) + 2 P_1(n))` and
+  `A091299(n) = 2^n n! (P_2(n) + 2 P_1(n))`, unconditional divisibilities (`A284673`, `A091299`,
+  `A003043`, and `A006070` for `n ≥ 3`), parity criterion `2^n n! ∣ A284673(n) ↔ Even P_2(n)`, and
+  constructive path-level `reflZero` bijection `|Fix_(𝒫(Q_(n+1)))(reflZero n)| = A091299(n)`.
+- Corollary R17 ([`results.md#r17`](results.md#r17)): `46,080 ∣ A284673(6)`, `92,160 ∣ A091299(6)`,
+  `92,160 ∣ A006070(6)`, `2 ∣ A342631(6)`, `1,024 ∣ |Fix_(H(Q_7))((1^+)^6(1^-))|`, and the single-bit
+  `2^11` equivalence modulo `Even P_1(6)`, conditionally on `pathOrbitsWithStabCard 6 2 = 28739648360`
+  (Computation R16).
+
+**Formal declarations.**
+
+| Declaration | Role | Statement fingerprint | Definitions fingerprint |
+|---|---|---|---|
+| `Research.Projects.HypercubeGrayCodes.UndirHamPath` | definition | `sha256:f126dc63d5c492755981d991a9bf88486c318c365f2cd902054a60f6fbe94ccd` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `Research.Projects.HypercubeGrayCodes.pathOrbitsWithStabCard` | definition | `sha256:0107da455338a69060810018b8ec4331a3ab5f40305cdbeb76ed5f9ddb15c3e0` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `Research.Projects.HypercubeGrayCodes.card_stabilizer_undirHamPath_dvd_two` | main | `sha256:bf1e342c3b593660e5693fef16e41fcbe9a026ef1bd41cb26315a9120594c9b2` | `sha256:055570ec1291dadaa7c473323ab9841cfa60d70633fdf13791233c38255bcf2e` |
+| `Research.Projects.HypercubeGrayCodes.path_stabilizer_involution_negFixed_eq_one` | main | `sha256:69de75b0f0d8649e6b998589bf282d16fc17930dc8959c8447f99dc138cae51d` | `sha256:4b256082d0de9474f432b8a87206fd3718b2c52e6382fa117f103600854df7e5` |
+| `Research.Projects.HypercubeGrayCodes.undirPaths_eq_orbit_sum` | main | `sha256:80da54a418729efd36b49159def6db61d7e858d293e39d63252cc0ee47ad3249` | `sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63` |
+| `Research.Projects.HypercubeGrayCodes.dirPaths_eq_orbit_sum` | main | `sha256:50e5dadca1efc74a32ff1eddde86729866f358ba8c4b6f0b97a27e56f1f67bbd` | `sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_pred_mul_factorial_dvd_undirPaths` | main | `sha256:dfb7c43989bddd8f541d931f240a6c44946ee822ea512fabdd8742a4edb133b3` | `sha256:84aa30a8e6b3e982246794c83e1408b880f5a60bcdc4926265132b9fcb4455f` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_dirPaths` | main | `sha256:fe8b1da7ecd3189700904d2d190962cd2d3a278e6cd3c918581c7b9bdca89e59` | `sha256:518d3088ea57b5a26dd49d2473e2f5362ba9f9b6768386dc9cd93d1939ae426b` |
+| `Research.Projects.HypercubeGrayCodes.factorial_dvd_dirPathsFromZero` | auxiliary | `sha256:6f6f5f0eb2eb30c608d19cd1416a1ccb586d7ace0b533d28ca63e0e73a24ddb8` | `sha256:5751baa4349ff5a3ad725970e1468612a544e737360bb0b68076a0a904260342` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_nonCycleDirPaths` | main | `sha256:e3322a8698be6d5a89613b61dea3b0aa51fc1779a5f800e31a28da945624e02d` | `sha256:dbd0cf25a90645417ebd03b79224ab07a81a953e416899592e43fe0b265c83cd` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_undirPaths_iff` | main | `sha256:af548865a71dc9afe0d4c0bd76b68016a246b71ef34862ef6ca4210cf99e230f` | `sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_succ_mul_factorial_dvd_dirPaths_iff` | auxiliary | `sha256:b38f75101ac84a4c792ab9a47ae2035f233e5d36ff471a9b0faa1923bb881a48` | `sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6` |
+| `Research.Projects.HypercubeGrayCodes.doubleDirPath` | definition | `sha256:ec80c786ba6e1b2bad06c46d4b65a6f8c800f6aa5075dc31a13150de0bfaef03` | `sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c` |
+| `Research.Projects.HypercubeGrayCodes.doubleDirPath_isDirHamPath` | auxiliary | `sha256:cef38d983a9314fd72904831e4015d52371bfff95d8e80b551fc830659866b14` | `sha256:92bd8c2e1ade46ff502f09834c28c627e7e26f17836ce8d4f32f92165a3086ec` |
+| `Research.Projects.HypercubeGrayCodes.card_fixed_path_reflZero_eq_dirPaths` | main | `sha256:e2ee2fce332b75d1021b80ff4dc87563eda4f8b715b5c5cceb348b8daf7a067d` | `sha256:641503a4e5e11e5daab4e95482ec516d0750af18f7380414703215684dfa0f39` |
+| `Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_six_dvd_undirPaths_six` | main | `sha256:5017ecd1f48279b141833052d26a8be095389b546b1dc2deb847081b90110fde` | `sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63` |
+| `Research.Projects.HypercubeGrayCodes.one_twenty_eight_mul_factorial_six_dvd_dirPaths_six` | main | `sha256:8e90aa6cd26af3b70ad52fc24f82349a07f5b85a5c8e33d909564a5ab4c8532e` | `sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6` |
+| `Research.Projects.HypercubeGrayCodes.one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six` | main | `sha256:a8ffdef790150a9e4168a4ead102d5963993a3867014d9d7932686b48b2258c4` | `sha256:567c0b41a6272c892a33ebaaf1bbbdfb5e146fdd1262ff26b38a3c5f31091213` |
+| `Research.Projects.HypercubeGrayCodes.two_dvd_dirPathsFromZero_six_div_factorial_six` | main | `sha256:d4f6987252777ee24de9277c9c7418fceac1ba2045b42319c2ce4b62c3a4db21` | `sha256:a9df892e112d596ae6aa5f1151c365ef5785a6f2c6afd715100bc24be2fa7501` |
+| `Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six` | main | `sha256:0a2854e4b92d91a1c8fc9ab1855118dd3ba583b0c9600e51300ec1c9697292f6` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff` | auxiliary | `sha256:f6cd48547f2f40958e08947412b59a77b27c8f1bd0d79b56c766a9aef6e15aa9` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
 
 The fingerprints above were printed by `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`
 on 2026-12-06; they are to be recorded in `metadata.yaml` together with the researcher's review,
@@ -161,7 +208,7 @@ not before.
 **Environment.** Lean 4.36.0 (`611c117bfaf7`), Mathlib v4.36.0
 (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), macOS arm64 (Apple M5 Pro).
 
-**Checks run locally (2026-12-06).**
+**Checks run locally (2026-12-06 / 2026-12-07).**
 
 - `lake build Research`: success across all `Research` modules (`warningAsError = true`).
 - `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`: `Findings: none`; every
@@ -259,16 +306,37 @@ not before.
   - `same_negFixedCoord_imp_posFixed_of_mul` and `disjoint_orbit_of_ne_fixed_dihedral` formalize the
     coordinate dichotomy of R12(3), `orbit_card_eq_of_conj_dihedral` proves that any normalizer
     element `g ∈ normalizer_{B n}(⟨h⟩)` conjugating `s` to `hs` equates the `⟨π_h⟩`-orbit sizes of
-    their unique `(1−)` coordinates `i₀, i₁`, and `non_self_dual_maximal_dihedral` proves that for
-    `1 ≤ r` and `2 ^ (r - 1) < n < 2 ^ r` (`r - 1` exact), if either `i₀` or `i₁` lies in an orbit of
-    size `2 ^ (r - 1)` (proved in `proof.md#proof-of-r12` to hold for every maximal active dihedral
-    subgroup `⟨h, s⟩ ≅ D_(2^r)`), then no `g ∈ normalizer_{B n}(⟨h⟩)` conjugates `s` to `hs`.
+    their unique `(1−)` coordinates `i₀, i₁`, and `non_self_dual_maximal_dihedral_unconditional` proves
+    unconditionally (removing the `horb_max` premise via `orderOf_perm_eq_half_of_maximal_affine`,
+    `card_orbit_zpowers_eq_half_of_odd_sum`, and `negFixed_in_max_orbit_of_dihedral_even`) that for
+    `2 ≤ r` and `2 ^ (r - 1) < n < 2 ^ r` (`r - 1` exact), no `g ∈ normalizer_{B n}(⟨h⟩)` conjugates
+    `s` to `hs` for any maximal active dihedral subgroup `⟨h, s⟩ ≅ D_(2^r)`.
+- *Theorem R15(1)–(4) & Corollary R17:*
+  - `UndirHamPath n` subtypes `undirHamPaths n` (which is non-empty for `1 ≤ n` by
+    `dirPaths_eq_two_mul_undirPaths`, `dirPaths_eq_nonCycleDirPaths_add`, and `a_pos`), with
+    `MulAction (B n) (UndirHamPath n)` and orbit count `pathOrbitsWithStabCard n s`.
+  - `card_stabilizer_undirHamPath_dvd_two` proves `Nat.card (stabilizer (B n) P) ∣ 2` for `1 ≤ n`;
+    `path_stabilizer_involution_negFixed_eq_one` proves every non-identity stabilizer element is an
+    involution acting freely with `#(negFixedCoords t π) = 1`.
+  - `undirPaths_eq_orbit_sum`, `dirPaths_eq_orbit_sum`, `two_pow_pred_mul_factorial_dvd_undirPaths`,
+    `two_pow_mul_factorial_dvd_dirPaths`, `factorial_dvd_dirPathsFromZero`,
+    `two_pow_mul_factorial_dvd_nonCycleDirPaths`, `two_pow_mul_factorial_dvd_undirPaths_iff`, and
+    `two_pow_succ_mul_factorial_dvd_dirPaths_iff` use exact `ℕ`-subtraction `n - 1` (valid for
+    `1 ≤ n`). `card_fixed_path_reflZero_eq_dirPaths` constructs the path-level bijection
+    `#((undirHamPaths (n + 1)).filter (fixed by reflZero n)) = dirPaths n` (`1 ≤ n`).
+  - All Corollary R17 theorems take `hP2 : pathOrbitsWithStabCard 6 2 = 28739648360` (from the
+    three-way verified Computation R16) as an explicit premise (not an axiom). In
+    `two_dvd_dirPathsFromZero_six_div_factorial_six`, `ℕ`-division by `Nat.factorial 6 = 720` is
+    exact because `720 ∣ dirPathsFromZero 6` (`factorial_dvd_dirPathsFromZero`). In
+    `ten_twenty_four_dvd_card_fixed_reflZero_six` and `two_pow_eleven_dvd_card_fixed_reflZero_six_iff`,
+    `Q_7` is written `hamCycles (6 + 1)` to match `card_fixed_reflZero_eq_undirPaths (n := 6)`
+    directly (`6 + 1 = 7` definitionally).
 
 **Reviewer.** Not yet reviewed.
 
-**Limitations.** Computations R2, R4, R6, R8, R10, R13 are not formally verified in Lean; R3, R5, R9(1),
-R11, and R14 formalize the deduction *from* explicit computational premises. R7's quotient-graph bijections,
-explicit wreath centralizer product, and Möbius recurrences, R9's half-turn coordinate-projection sum
-and BCKN `2^(s−1)` matching-cut row-space compression, and R12(3)'s half-quotient dual walk bijection
-and telescoping existence of the size-`2^(r−1)` `(1−)` coordinate (an explicit premise `horb_max` in
-`non_self_dual_maximal_dihedral`) are not yet formalized.
+**Limitations.** Computations R2, R4, R6, R8, R10, R13, and R16 are not formally verified in Lean;
+R3, R5, R9(1), R11, R14, and R17 formalize deductions *from* explicit computational premises. R7's
+quotient-graph bijections, explicit wreath centralizer product, and Möbius recurrences, R9's
+half-turn coordinate-projection sum and BCKN `2^(s−1)` matching-cut row-space compression, R12(3)'s
+half-quotient dual walk bijection, and R15(4)'s simple-quotient Burnside sum evaluation on `Q_n/⟨g⟩`
+are not yet formalized.

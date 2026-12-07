@@ -2,7 +2,7 @@
 
 Manuscript draft for the project
 [`projects/hypercube-gray-codes`](../../projects/hypercube-gray-codes/). **Draft of
-2026-12-06; not checked by the author, not submitted, not peer reviewed.** Source:
+2026-12-07; not checked by the author, not submitted, not peer reviewed.** Source:
 [`main.tex`](main.tex), bibliography [`references.bib`](references.bib). Build with `make`
 (latexmk with pdfLaTeX; note line 2 retains `\pdfoutput=1` for arXiv) or with `tectonic` after
 commenting out `\pdfoutput=1`. [`../pdf/hypercube-gray-codes.pdf`](../pdf/hypercube-gray-codes.pdf)
@@ -29,6 +29,8 @@ is built from the current [`main.tex`](main.tex) and [`references.bib`](referenc
 | Lemma 3.4 | R7 (part 3, dihedral central half-quotient Lemma Q3′) |
 | Theorem 3.5, parts (1)–(3) | R12 (parts 3–4, dihedral reflection dichotomy and non-self-duality) |
 | Proposition 3.6, Eqs. (8)–(13) | R7 (parts 4–5, wreath normalizers and Möbius recurrences) |
+| Theorem 3.7, parts (1)–(5) | R15 (path stabilizer dichotomy, orbit decomposition, parity criterion, simple quotient reduction) |
+| Corollary 3.8, parts (1)–(4) | R17 (exact $64\cdot 6!\mid \mathrm{A284673}(6)$, $128\cdot 6!\mid \mathrm{A091299}(6)$, $128\cdot 6!\mid \mathrm{A006070}(6)$, $2\mid \mathrm{A342631}(6)$, $2^{10}\mid F_{\mathrm{refl}}((1^+)^6(1^-))$) |
 | Table 2, Eq. (14), Remark 4.1 | `proof.md#proof-of-r5`, `proof.md#exactness` |
 | Table 3 | R8, R13 (`experiments/2026-12-06-general-quotients/high_order_results.txt`) |
 | Theorem 5.1, parts (1)–(3) and Eq. (15) | R9 (parts 3–4) |
@@ -36,18 +38,19 @@ is built from the current [`main.tex`](main.tex) and [`references.bib`](referenc
 | Section 6, quotient counts & Burnside check | R2, R4, R6, R8, R10 (part 2), R13 (part 1) |
 | Section 6, Eq. (16) and Table 5 | R10 (parts 3 and 5, Q_7 involution profile and SIS estimates) |
 | Section 6, Table 6, path census & Level-3 barriers | R10 (parts 4–5), R13 (part 2), `attempts/2026-12-06-q7-hamming-layer-explosion.md`, `attempts/2026-12-06-q6-paths-level3-barrier.md` |
+| Section 6, Table 7 | R16 (`experiments/2026-12-07-symmetric-paths/`, exact $P_2(1..6)$ and $P(1..5)$) |
 | Section 7 and Appendix A | `verification.md`, `Research/Projects/HypercubeGrayCodes.lean` |
 | Section 8 | `background.md`, `references.bib` |
 | Section 9 | open questions (exact v_2(a(7)), top-tier orbit evenness, D_4(Q_8)/D_8(Q_9), A091299(6) and a(7)) |
 
-The numbers are those of the 30-page PDF built from the present source.
+The numbers are those of the 36-page PDF built from the present source.
 
 ## State of the draft
 
-- Initially drafted by Claude (`ai-contributions.md#ai-4`) and expanded on 2026-12-06 into a
-  self-contained research article covering `R1`–`R14` (`ai-contributions.md#ai-6`) at the
-  researcher's request, from the project's `results.md`, `proof.md`, `verification.md`, and
-  experiment outputs.
+- Initially drafted by Claude (`ai-contributions.md#ai-4`), expanded on 2026-12-06 to cover
+  `R1`–`R14` (`ai-contributions.md#ai-6`), and updated on 2026-12-07 (`ai-contributions.md#ai-7`)
+  to incorporate `R15`–`R17` and unconditional `R12(4)`, at the researcher's request, from the
+  project's `results.md`, `proof.md`, `verification.md`, and experiment outputs.
 - The AI declaration states the researcher's fifteen-year line of research and summarizes the
   AI contributions, including that the symmetry-orbit approach to residues of a(7) was among the
   tools' suggestions (`problem.md`, `ai-contributions.md#ai-1`).

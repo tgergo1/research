@@ -622,9 +622,10 @@ translation; since `h^(2^(r−1)) ≠ 1`, `O_max` must be a negative cycle (`Σ_
 the telescoping calculation of part 3 on `O = O_max`, the even-shift reflection among `{s, hs}` has its unique
 `(1−)` coordinate in `O_max` (`|orb| = 2^(r−1)`), while the odd-shift reflection has no fixed point on `O_max`,
 so its `(1−)` coordinate lies outside `O_max` (`|orb| ≤ n − 2^(r−1) < 2^(r−1)`). By
-`orbit_card_eq_of_conj_dihedral` and `non_self_dual_maximal_dihedral`, any `g ∈ N_(B_n)(⟨h⟩)` conjugating `s`
-to `hs` maps `i_0` to `i_1` and normalizes `⟨π_h⟩`, forcing `|orb(i_0)| = |orb(i_1)| = 2^(r−1)` on two disjoint
-orbits, contradicting `2^(r−1) + 2^(r−1) = 2^r > n`. ∎
+`orbit_card_eq_of_conj_dihedral` and `non_self_dual_maximal_dihedral` (and unconditionally without the
+`h_ordπ`/`h_orb_max` premises in `non_self_dual_maximal_dihedral_unconditional`), any `g ∈ N_(B_n)(⟨h⟩)`
+conjugating `s` to `hs` maps `i_0` to `i_1` and normalizes `⟨π_h⟩`, forcing
+`|orb(i_0)| = |orb(i_1)| = 2^(r−1)` on two disjoint orbits, contradicting `2^(r−1) + 2^(r−1) = 2^r > n`. ∎
 
 <a id="proof-of-r14"></a>
 ## Proof of Corollary R14 (divisibility of a(10) beyond the stabilizer bound)
@@ -649,3 +650,103 @@ Therefore (`a_ten_div_thirty_two_mul_factorial_ten_mod_four`)
 
 which is even regardless of O_16(10), so 2 · (32 · 10!) = 64 · 10! = 232,243,200 divides a(10) (equivalently,
 2^7 = 128 divides A091302(10) = a(10) / (10!/2)). ∎
+
+---
+
+<a id="proof-of-r15"></a>
+## Proof of Theorem R15 (stabilizer dichotomy, orbit-sum divisibility, and path-quotient reduction)
+
+1. **Path stabilizer dichotomy (`card_stabilizer_undirHamPath_dvd_two`, `path_stabilizer_involution_negFixed_eq_one`).**
+   For `n ≥ 1`, let `P` be an undirected Hamiltonian path of `Q_n` realized by `p : Fin (2^n) ≃ V n`.
+   Every `g ∈ Stab_{B_n}(P)` induces either `p ∘ g = p` or the endpoint reversal `revFinEquiv p` (`pathEdgesOf_eq_iff`),
+   since an undirected path determines its vertex ordering up to reversal. Because `p` is bijective, `p ∘ g = p`
+   implies `g = 1`. Thus the map `Stab_{B_n}(P) → Fin 2` distinguishing `p` from `revFinEquiv p` is injective,
+   proving `|Stab_{B_n}(P)| ∣ 2`.
+   If `g ∈ Stab_{B_n}(P)` and `g ≠ 1`, then `g` reverses `P`, acting as `k ↦ 2^n - 1 - k` along `p`, so `g² = 1`
+   and `g` has no fixed point on `V n` (if `p(k) = p(2^n - 1 - k)` then `2k = 2^n - 1`, impossible). Writing
+   `g = affine t π`, `g² = 1` implies `π² = 1`, so `π` partitions `Fin n` into `f` fixed `1`-cycles and `c`
+   `2`-cycles (`f + 2c = n`), with `t(i) = t(π(i))` on every `2`-cycle. Letting `{x, g(x)}` with
+   `x = p(2^(n-1) - 1)` and `g(x) = p(2^(n-1))` be the unique midpoint edge of `P`, we have `hammingDist x (g x) = 1`.
+   On each `2`-cycle `{i, j}` of `π`, `g(x)_i ≠ x_i` iff `x_i ≠ x_j + t_i` iff `x_j ≠ x_i + t_j` iff `g(x)_j ≠ x_j`,
+   contributing `0` or `2` to `hammingDist x (g x)`. Meanwhile every positive fixed coordinate (`1^+`) contributes `0`,
+   and every negative fixed coordinate (`1^-`) in `negFixedCoords t π` contributes `1` for every vertex. Thus
+   `#(negFixedCoords t π) ≤ hammingDist x (g x) = 1` and `#(negFixedCoords t π) ≡ 1 (mod 2)`, forcing
+   `#(negFixedCoords t π) = 1`. Every non-identity stabilizer element therefore lies in a reflection
+   conjugacy class `(1^+)^f (1^-)^1 (2^+)^c` (`f + 1 + 2c = n`).
+
+2. **Orbit-sum decompositions and universal path divisibility (`undirPaths_eq_orbit_sum`,
+   `dirPaths_eq_orbit_sum`, `two_pow_pred_mul_factorial_dvd_undirPaths`, `two_pow_mul_factorial_dvd_dirPaths`,
+   `factorial_dvd_dirPathsFromZero`, `two_pow_mul_factorial_dvd_nonCycleDirPaths`).**
+   Partitioning `UndirHamPath n` into `B_n`-orbits where `|Stab_{B_n}(P)| ∈ {1, 2}` and `|B_n| = 2^n n!` yields:
+   - `P_2^{raw}(n) = |UndirHamPath n| = 2^{n-1} n! · (P_2(n) + 2 P_1(n))`,
+   - `A091299(n) = 2 · |UndirHamPath n| = 2^n n! · (P_2(n) + 2 P_1(n))`.
+   Hence `2^{n-1} n! ∣ A284673(n)`, `2^n n! ∣ A091299(n)`, and dividing by `2^n` (`dirPaths_eq_two_pow_mul_from_zero`)
+   gives `n! ∣ h_{0 → *}(Q_n)` (`OEIS A003043(n)`). Subtracting `2^{n+1} a(n)` (`n ≥ 3`, where by Theorem R1(4)
+   `2^{n+1} · 2^{n - ⌈log_2 n⌉ - 1} n! = 2^{2n - ⌈log_2 n⌉} n!`, and `⌈log_2 n⌉ + 1 ≤ n` for `n ≥ 3` gives
+   `2^n n! ∣ 2^{n+1} a(n)`) proves `2^n n! ∣ A006070(n)`.
+
+3. **Sharp 2-adic parity criterion (`two_pow_mul_factorial_dvd_undirPaths_iff`,
+   `two_pow_succ_mul_factorial_dvd_dirPaths_iff`).**
+   Since `P_2^{raw}(n) / (2^{n-1} n!) = P_2(n) + 2 P_1(n) ≡ P_2(n) (mod 2)`, we obtain
+   `2^n n! ∣ A284673(n) ↔ 2^{n+1} n! ∣ A091299(n) ↔ Even(P_2(n))`.
+
+4. **Simple quotient-graph walk reduction (`prep_paths.py`).**
+   For `g = (1^+)^f (1^-)^1 (2^+)^c ∈ B_n`, every `x ∈ V(Q_n)` satisfies `d_H(x, g(x)) = 1` (bridge edge) iff
+   `x_i = x_{π(i)} + t_i` for every `2^+`-cycle of `π`, giving `2^{f + c} = 2^{n-1-c}` bridge pairs `{x, g(x)}`
+   (so `|A_g| = 2^{n-1-c}` in `Q_n / ⟨g⟩`, `M = 2^{n-1}`). If `y ~ x` and `y' = g(x) ~ x` in `Q_n` then
+   `g(x) = y` implies `d_H(x, g(x)) = 1`, which collapses to the self-loop on the bridge pair itself; no two
+   distinct orbits `{x, g(x)}` and `{y, g(y)}` can have parallel edges between them because `d_H(x, y) = 1` and
+   `d_H(x, g(y)) = 1` would force `d_H(y, g(y)) ∈ {0, 2}`, contradicting that `d_H(y, g(y)) = 1 + 2c'`
+   is always odd for every `y ∈ V(Q_n)` (the unique `1^-` coordinate contributes `1` and each `2^+`-cycle
+   contributes `0` or `2`). Hence `Q_n / ⟨g⟩` is simple! Any `g`-fixed undirected Hamiltonian path of
+   `Q_n` crosses a unique midpoint bridge `{x, g(x)}` and projects on each half to the same Hamiltonian path of
+   `Q_n / ⟨g⟩` starting in `A_g`, giving `Fix_P(g) = W_P(g)` and `P_2(n) = ∑_c 2 Fix_P(g_c) / |C_{B_n}(g_c)|`.
+
+5. **Recursive reflection doubling (`card_fixed_path_reflZero_eq_dirPaths`).**
+   For `n ≥ 1`, `doubleDirPath` sends a directed Hamiltonian path `p` of `Q_n` to the `2^{n+1}`-vertex path
+   `(0, p(0)), ..., (0, p(2^n - 1)), (1, p(2^n - 1)), ..., (1, p(0))` in `Q_{n+1}`, whose undirected edge set is
+   fixed by `reflZero n`. Injectivity holds up to vertex `0` vs `2^{n+1} - 1` having distinct `x_0` coordinates
+   (`0 ≠ 1`), and surjectivity follows from forcing the unique midpoint rung `{ (0, p(2^n-1)), (1, p(2^n-1)) }`
+   to stay on `x_0 = 0` for the first `2^n` steps (`exists_doubleDirPath_of_fixed_reflZero`). Hence
+   `|Fix_{P(Q_{n+1})}((1^+)^n(1^-))| = A091299(n)`. ∎
+
+---
+
+<a id="proof-of-r16"></a>
+## Verification of R16 (exact symmetric Hamiltonian path counts on Q_1..Q_6)
+
+[`experiments/2026-12-07-symmetric-paths/`](experiments/2026-12-07-symmetric-paths/README.md) evaluates
+`Fix_P(g)` for every active `(1^+)^f (1^-)^1 (2^+)^c` class across `1 ≤ n ≤ 6` (specifically all classes for
+`1 ≤ n ≤ 5`, plus the `3` classes `1+1+1+1+1+1-`, `1+1+1+1-2+`, and `1+1-2+2+` on `Q_6`, `M = 32` quotient
+vertices). Two independent C implementations using distinct algorithms and disjoint SIMD lane widths run over five
+pairwise coprime moduli (`path_ie_mt.c` mod `2^64` and `2^61 − 1`, product `> 2^{124.9}`; `path_ie_v16.c` mod
+`2^32`, `268,435,399`, and `268,435,367`, product `> 2^{87.9}`, both strictly above the `Q_6` walk bound
+`32 · 6^{31} < 2^{85.1}`). Both independent CRT reconstructions (`python3 combine_paths.py >
+symmetric_paths_results.txt`) agree identically on every job, match `A091299(n − 1)` on every `c = 0` job
+(`1, 2, 8, 144, 91392, 187499658240`), and match the three matching `(1^-)`-facet-reduction Klein-group counts
+in `experiments/2026-12-05-order-four/result4_n7.txt`. Thus:
+- `P_2(1..6) = (1, 1, 3, 24, 11854, 28739648360)`,
+- `P_1(1..5) = (0, 0, 0, 107, 24408091)` and `P(1..5) = (1, 1, 3, 131, 24419945)`. ∎
+
+---
+
+<a id="proof-of-r17"></a>
+## Proof of Corollary R17 (exact divisibility for Q_6 paths and 2^10 | Fix_H((1^+)^6(1^-)) in Q_7)
+
+By Computation R16, `P_2(6) = 28,739,648,360 = 2 · 14,369,824,180 = 8 · 3,592,456,045` is **even** (`v_2(P_2(6)) = 3`).
+Applying Theorem R15(3)–(4) at `n = 6` (`2^6 · 6! = 46,080`, `2^7 · 6! = 92,160`) immediately yields:
+1. `64 · 6! = 46,080 ∣ A284673(6)` (`sixty_four_mul_factorial_six_dvd_undirPaths_six`);
+2. `128 · 6! = 92,160 ∣ A091299(6)` (`one_twenty_eight_mul_factorial_six_dvd_dirPaths_six`);
+3. `128 · 6! = 92,160 ∣ A006070(6)` (`one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six`);
+4. `2 ∣ A342631(6) = h_{0 → *}(Q_6) / 6!` (`two_dvd_dirPathsFromZero_six_div_factorial_six`), whence
+   `2 · 6! = 1,440 ∣ A003043(6)`;
+5. On `Q_7`, combining `|Fix_H((1^+)^6(1^-))| = A284673(6)` (`Theorem R12(2)`, `card_fixed_reflZero_eq_undirPaths`)
+   with `46,080 = 2^{10} · 45 ∣ A284673(6)` shows that `2^{10} = 1,024` divides the Job-1 fixed-point count
+   `#((hamCycles (6 + 1)).filter fun C => C.image (Sym2.map (reflZero 6)) = C)`
+   (`ten_twenty_four_dvd_card_fixed_reflZero_six`). Furthermore, since
+   `A284673(6) = 2^5 · 6! · (P_2(6) + 2 P_1(6)) = 2^{10} · 45 · (14,369,824,180 + P_1(6))`
+   and `14,369,824,180` is even, `2^{11} ∣ |Fix_H((1^+)^6(1^-))|` holds if and only if `P_1(6)` is even
+   (`two_pow_eleven_dvd_card_fixed_reflZero_six_iff`), reducing Job 1's full `mod 2^{11}` requirement in
+   `#O_2(Q_7)` to the single parity bit `P_1(6) (mod 2)`.
+All six consequences are machine-checked in Lean (`HypercubeGrayCodes.lean`, statement correspondence
+awaits researcher review) conditional on the single explicit hypothesis `hP2 : pathOrbitsWithStabCard 6 2 = 28739648360` from R16. ∎
