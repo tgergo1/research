@@ -86,9 +86,8 @@ The numbers are those of the 39-page PDF built from the present source.
 
 1. Done for the earlier draft's results (proofs, 2026-12-06) and for the Lean statement
    correspondence (2026-12-07). The author checked the written proofs of the newer results
-   (R7–R17) on 2026-12-07; the gaps found were corrected the same day. Open: the author's
-   re-check of the corrected proofs of R7, R9, R11, R12, R15 and R17; then update the AI
-   declaration.
+   (R7–R17) on 2026-12-07; the gaps found were corrected and the corrected proofs re-checked
+   by the author the same day.
 2. Obtain a specialist's assessment of novelty of the n ≥ 7 results.
 3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
 4. Choose a venue and follow its policy on AI use.
