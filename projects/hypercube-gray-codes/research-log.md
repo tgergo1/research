@@ -655,3 +655,57 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   runs; the researcher's computer has 18 cores). Checked: an AddressSanitizer build of `dih_ie.c`
   run with 65 threads on the first n = 8 job gives the recorded 2024832 without error.
 - **AI involvement:** [`ai-contributions.md#ai-12`](ai-contributions.md#ai-12).
+
+## 2026-12-07 — The researcher's check of the written proofs of R7–R17
+
+- **The check.** The researcher checked the written proofs of R7, R9, R11, R12, R14, R15 and R17
+  in `proof.md` against `results.md` (R8, R10, R13 and R16 are computations and have no written
+  proof to check) and reported the outcome per result in the project thread:
+  - R14: checked, complete. Status raised to `PROOF_CANDIDATE` (formalization stays
+    `IN_PROGRESS`; the result rests on Computation R13).
+  - R11: gap, an arithmetic error in the proof: O_16^(C_16)(9) was factored as
+    512 · 8,035,875,740,681, which equals 4,114,368,379,228,672, not 4,114,368,379,228,704; the
+    correct factorization is 32 · 128,574,011,850,897 (checked here). Only the parity is used,
+    so the statement is unchanged. Also noted: the splitting of O_8(8) and O_16(9) into cyclic
+    and dihedral parts was used without comment.
+  - R17: gap: item 3 (128 · 6! divides A006070(6)) does not follow from R15(3)–(4), which give
+    only 64 · 6!; the missing step is A006070(6) = A091299(6) − 2^7 a(6) (R12(1)) with 6! | a(6).
+    Also a stale remark that the statement correspondence awaited review.
+  - R15: gaps: the Burnside formula of part 4 was stated for n ≥ 1 but uses A342631(0), which is
+    not defined; the walk count W_P(g) was not defined, the converse (lifting) direction of
+    Fix_P(g) = W_P(g) and the derivation of the factor 2 were missing, and |C(g_c)| = 2^n f! c!
+    and the c = 0 term were not derived. Minor slips: composition order, the symbol P_2^raw.
+  - R12: gaps in part 3: the statement described the map [x]_z ↦ [(hs)(x)]_z as exchanging
+    (Ã_s, Ã_(hs)), which is false for r ≥ 2 (the two-step map in the proof was correct); the
+    argument for |[hs]| = |[s]| in C(h) proved only |[hs]| = |[sh]|. Parts 1, 2, 4 sound.
+  - R7: gaps: part 3 in `results.md` omitted the condition that h rotates C by ±2M positions
+    (false without it for r ≥ 3; the review's example is Q_5 with h = (4−)(1−)); part 5 summed
+    the walk count over the whole coset β_(−1) C(h), which contains non-involutions, and did not
+    cover r ≥ n − 1 (M < 2). Minor: a disjointness check and the edge-walk convention in Q̃.
+    Parts 1, 2, 4 sound.
+  - R9: part 4 (the Cygan–Kratsch–Nederlof step corrected earlier today) checked, including the
+    citation. Gap in part 3: "parallel edge bundles of even multiplicity cancel" is false unless
+    the edges have equal holonomy, and the cancellation was not proved; the hypothesis M ≥ 3 was
+    missing from the statement. Minor: Lemma Q0 cited for an elementary equivalence.
+- **Corrections made the same day** (in `results.md`, `proof.md` and the manuscript), following
+  the fixes the researcher outlined:
+  - Statements changed: R7(3) now requires h to rotate C by ±2M positions; R7(5) defines its
+    terms as cycle counts, sums only over involutions s with ⟨h, s⟩ free, and so holds for all
+    r ≥ 2 (equal to the quotient walk counts for r ≤ n − 2); R9(3) states cancellation for pairs
+    of parallel edges of equal holonomy and assumes M ≥ 3; R12(3) describes the correct two-step
+    map; the Burnside formula of R15(4) in the form with A342631(n − 1) is stated for n ≥ 2. The
+    manuscript already had the rotation condition (`lem:dih`), the involution restriction
+    (`prop:wreath`) and the equal-holonomy cancellation (`thm:cutcount`); its form of the Burnside
+    formula (sum from c = 0) holds for n ≥ 1. In the manuscript, `prop:wreath`(2) now defines
+    its terms as cycle counts, and the proofs of `thm:dichotomy`(2), `thm:paths-orbit`(4) and
+    `cor:q6-paths` were completed.
+  - Proofs completed: the missing steps listed above for R7, R9, R12, R15 and R17, and the R11
+    factorization (also wrong in the manuscript's proof of `thm:main`).
+  - Checked that the computations are unaffected: the dihedral job generator `prep_gen.py`
+    enumerates only involutions s with ⟨h⟩ free and a single `(1−)` cycle in s and hs, and
+    `cc_mod2.cpp` (R10) reduces parallel multiplicities modulo 2 separately for each holonomy.
+  - No Lean statement changed: the formalized parts of these results are among those the review
+    found sound.
+- **Statuses.** R14 is `PROOF_CANDIDATE`. R7, R9, R11, R12, R15 and R17 stay `EXPLORATORY` until
+  the researcher re-checks the corrected proofs (`METHODOLOGY.md`, section 3).
+- **AI involvement:** [`ai-contributions.md#ai-13`](ai-contributions.md#ai-13).

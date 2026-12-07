@@ -214,3 +214,19 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | Before the merge, on the researcher's computer at `b85adeb`: `lake build Research` passed; `scripts/verify` (run with the repository's `.venv` Python) passed, `errors: 0, warnings: 0`; `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`: 256 declarations, `Findings: none`. After the merge: the manuscript builds with pdfLaTeX without undefined references or overfull boxes; `metadata.yaml` parses. The gate on the merge commit is run by CI on the pull request. |
 | Later the same day | After the automated review of PR #16: corrected the proof of the rank bound in R9 part 4 (citation of Cygan–Kratsch–Nederlof 2018 instead of a false step), the R8/R13 reproduction recipe and a thread-array overflow in four programs (`research-log.md`, "Corrections after the automated review"). |
 | Known limitations | The manuscript edits merge two independently revised texts and have not been checked by the researcher. |
+
+## AI-13: corrections after the researcher's check of the proofs of R7–R17
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R7, R9, R11, R12, R14 (status only), R15, R17; manuscript |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Record the researcher's per-result check of the written proofs of R7–R17 and correct the gaps it found. |
+| Nature of contribution | proof and statement corrections, manuscript edits, records |
+| Prompts or workflow | The researcher sent a per-result report (gaps, counterexamples and suggested fixes). The system checked the arithmetic it could check directly (the R11 factorization, the R9, R14 and R17 numbers), checked in the job generator and in `cc_mod2.cpp` that the computations do not depend on the corrected statements, and wrote the corrections following the researcher's suggested fixes (`research-log.md`, 2026-12-07, "The researcher's check"). |
+| Human modifications | The gaps, counterexamples and fixes are the researcher's. |
+| Verification performed | Arithmetic recomputed in Python; `scripts/verify --metadata-only` passes (errors 0); the manuscript builds with pdfLaTeX (`make publish`) without undefined references or overfull boxes. The counterexamples on Q_5 (R7) and B_4 (R7(5)) were taken from the report and not recomputed. |
+| Known limitations | The corrected proofs have not yet been re-checked by the researcher. |

@@ -316,7 +316,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Minimal-residue R3 implication: deduces 4 * 8! | a 7 from O_16(7) % 4 = 2 and O_8(7) % 2 = 1 alone. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of all conditional and unconditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS (and result status EXPLORATORY) because the implication 4 * 8! | a(7) depends explicitly on unformalized R2 computational premises (exact counts or minimal modular residues).
+    notes: Statement correspondence of all conditional and unconditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS because the implication 4 * 8! | a(7) depends explicitly on unformalized R2 computational premises (exact counts or minimal modular residues).
   novelty:
     assessment: NO_PRIOR_RESULT_FOUND
     literature_search:
@@ -403,7 +403,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Minimal-residue R5 implication: deduces 8 * 8! | a 7 from O_16(7) % 8 = 6, O_8(7) % 4 = 1, and O_4(7) % 2 = 0 alone. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of all conditional and unconditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS (and result status EXPLORATORY) because the implication 8 * 8! | a(7) depends explicitly on unformalized R2 and R4 computational premises.
+    notes: Statement correspondence of all conditional and unconditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS because the implication 8 * 8! | a(7) depends explicitly on unformalized R2 and R4 computational premises.
   novelty:
     assessment: NO_PRIOR_RESULT_FOUND
     literature_search:
@@ -1109,7 +1109,7 @@ results:
 - id: R14
   title: 'Improved divisibility beyond the stabilizer bound for Q_10: 64 · 10! = 232243200 divides a(10)'
   kind: corollary
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r14
   proof_ref: proof.md#proof-of-r14
   assumptions:
@@ -1158,7 +1158,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Minimal-residue R14 mod-4 formula: assumes 4 | O_32(10) (strictly required for mod 4, unlike Even O_32 for divisibility) to deduce (a 10 / (32 * 10!)) % 4 = (2 * O_16(10)) % 4. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of all unconditional and conditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS / EXPLORATORY because 64 * 10! | a(10) depends explicitly on unformalized Computation R13.
+    notes: Statement correspondence of all unconditional and conditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS because 64 * 10! | a(10) depends explicitly on unformalized Computation R13. The written proof was checked by the researcher on 2026-12-07 (research-log.md).
   novelty:
     assessment: NO_PRIOR_RESULT_FOUND
     literature_search:
@@ -1451,4 +1451,4 @@ open_questions:
 known_limitations:
 - R2, R4, R6, R8, R10, R13, and R16 (and therefore R3, R5, R9 part 1, R11, R14, and R17) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md.
 - The SIS values in R10(5) (a(7) approx (1.652 +- 0.026) * 10^53, A091299(6) approx (2.409 +- 0.022) * 10^25, and O_2(7) approx (4.390 +- 0.019) * 10^24) are statistical Monte Carlo estimates, not rigorous intervals.
-- The proofs in proof.md were written by AI systems. The researcher reported on 2026-12-06 that they had checked the proofs of R1 to R6 (research-log.md); the proofs of R7 to R17 have not yet been checked by the researcher. No review by anyone other than the author.
+- The proofs in proof.md were written by AI systems. The researcher reported on 2026-12-06 that they had checked the proofs of R1 to R6 (research-log.md); on 2026-12-07 they checked the proofs of R7, R9, R11, R12, R14, R15 and R17, found R14 complete and gaps in the others, which were corrected the same day (research-log.md) and await the researcher's re-check, so these results remain EXPLORATORY. No review by anyone other than the author.
