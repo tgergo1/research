@@ -240,6 +240,7 @@ static uint64_t run_c_pass(int which, int nthreads) {
     uint64_t total_batches = ((1ull << (M - 1)) + 7ull) >> 3;
     int nt = total_batches < (uint64_t)nthreads ? (int)total_batches : nthreads;
     if (nt < 1) nt = 1;
+    if (nt > 64) nt = 64; /* capacity of tids[] and args[] */
     pthread_t tids[64];
     struct CThreadArg args[64];
     for (int t = 0; t < nt; t++) {

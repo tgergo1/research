@@ -1146,9 +1146,9 @@ and a fixed root vertex $r_0\in V$.
     where $M$ respects $U$ if every edge of $M$ lies wholly inside $U$ or wholly outside $U$.
     In particular, $\rk_{\F_2}(H_s)\le 2^{2s-1}$ unconditionally, and
     $\rk_{\F_2}(B_s)\le\rk_{\F_2}(H_s)\le 2^{s-1}$ \textup{(}verified by exact Smith Normal Form
-    computation for $1\le s\le 5$ in \cref{tab:snf}, and holding for all $s\ge 1$ by the
-    rank-based reduction of Bodlaender, Cygan, Kratsch and
-    Nederlof~\cite{BodlaenderCyganKratschNederlof2015}\textup{)}.
+    computation for $1\le s\le 5$ in \cref{tab:snf}; for all $s\ge 1$, $H_s$ is the matchings
+    connectivity matrix $\mathcal{H}_{2s}$ of Cygan, Kratsch and Nederlof, whose rank over $\F_2$ is
+    $2^{s-1}$~\cite[Corollary~3.5]{CyganKratschNederlof2018}\textup{)}.
 \end{enumerate}
 \end{theorem}
 
@@ -1187,9 +1187,13 @@ $(2s-1)!!\times 2^{2s-1}$ indicator matrix $A_s(M,U)=\mathbf{1}[M\text{ respects
 $\F_2$,~\eqref{eq:bilinear} says $H_s \equiv A_s A_s^{\mathsf{T}}\pmod 2$, whence
 $\rk_{\F_2}(H_s)\le 2^{2s-1}$ directly. Every matching $M$ respecting $U$ restricts to a
 perfect matching on $U$, forcing $|U|=2j$ to be even ($\sum_{j=0}^{s-1}\binom{2s-1}{2j}=2^{2s-2}$
-non-zero columns), and the rank-based matching reduction
-of~\cite[Theorem~3.7]{BodlaenderCyganKratschNederlof2015} bounds $\rk_{\F_2}(A_s)$ (and hence
-$\rk_{\F_2}(H_s)$ and $\rk_{\F_2}(B_s)$) by $2^{s-1}$.
+non-zero columns), so $\rk_{\F_2}(H_s)\le\rk_{\F_2}(A_s)\le 2^{2s-2}$. This factorization does
+not give the bound $2^{s-1}$: already $\rk_{\F_2}(A_2)=3$, since the columns of $A_2$ indexed by
+$U=\{1,2\},\{1,3\},\{2,3\}$ form a permutation matrix. The bound for $H_s$ is a theorem of Cygan,
+Kratsch and Nederlof: $H_s$ is their matchings connectivity matrix $\mathcal{H}_{2s}$ (rows and
+columns indexed by the perfect matchings on $2s$ points, entry $1$ if and only if the union is a
+Hamiltonian cycle), and $\rk_{\F_2}(\mathcal{H}_{2s})=2^{s-1}$~\cite[Corollary~3.5]{CyganKratschNederlof2018}.
+Since $B_s$ is a principal submatrix of $H_s$, $\rk_{\F_2}(B_s)\le 2^{s-1}$.
 \end{proof}
 
 To see whether similar rank compression holds modulo $2^k$ ($k\ge 2$), we computed the exact
@@ -1665,18 +1669,17 @@ its attainment for all $n\ge 3$ are due to Gregor, Merino and
 M\"utze~\cite[Lemma~3.2 and Theorem~3.8]{GregorMerinoMutze2022}. Signed cycle types and
 centralizer orders in hyperoctahedral groups $\Z_2\wr S_n$ (\cref{prop:wreath}(1)) are
 classical. The Cut-and-Count technique modulo $2$ is due to Cygan et al.~\cite{CyganEtAl2022},
-and the $2^{s-1}$ rank bound over $\F_2$ for single-cycle matching connectivity is due to
-Bodlaender, Cygan, Kratsch and Nederlof~\cite{BodlaenderCyganKratschNederlof2015}.
+and the rank $2^{s-1}$ over $\F_2$ of the single-cycle matching connectivity matrix is due to
+Cygan, Kratsch and Nederlof~\cite[Corollary~3.5]{CyganKratschNederlof2018}.
 
 \subsection*{A note on the bibliography of this draft}
 The full texts of~\cite{HaanpaaOstergard2014,GregorMerinoMutze2022,PerezhoginPotapov2026} and
 the OEIS entries~\cite{OEIS-A066037,OEIS-A159344,OEIS-A091299,OEIS-A284673,OEIS-A091302,OEIS-A006070,OEIS-A003043,OEIS-A342631} were
-consulted directly. For~\cite{BodlaenderCyganKratschNederlof2015,CyganEtAl2022}, bibliographic
-details and abstracts were verified against the publisher and arXiv pages, while our proof of
-\cref{thm:cutcount}(1)--(2) and~\eqref{eq:bilinear} is self-contained and the $2^{s-1}$ rank
-equality is verified directly by exact computation for $1\le s\le 5$ (\cref{tab:snf}); the full
-text of~\cite{BodlaenderCyganKratschNederlof2015} should be checked at the theorem number before
-any journal submission.
+consulted directly, and the statement of~\cite[Corollary~3.5]{CyganKratschNederlof2018} was
+checked in its arXiv version (arXiv:1211.1506). For~\cite{CyganEtAl2022}, bibliographic
+details and the abstract were verified against the publisher and arXiv pages, while our proof of
+\cref{thm:cutcount}(1)--(2) and~\eqref{eq:bilinear} is self-contained; the $2^{s-1}$ rank
+equality is also verified directly by exact computation for $1\le s\le 5$ (\cref{tab:snf}).
 
 \subsection*{What we did not find in the literature}
 In the sources above and in searches of OEIS and the Gray-code literature, we found no residue

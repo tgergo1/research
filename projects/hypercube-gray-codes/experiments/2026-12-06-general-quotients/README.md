@@ -29,7 +29,7 @@ Consequently:
    $|C_{B_n}(h)| = \prod (2L)^{\mu_{L,s}} \mu_{L,s}!$ and $|N_{B_n}(\langle h \rangle)| = 2^{r-1}|C_{B_n}(h)|$
    for $\mathrm{ord}(h) = 2^r$. `prep_gen.py selftest` checks these formulas against exhaustive enumeration of
    $B_n$ for $n = 4, 5, 6$ and reproduces the committed job lists of $n = 7$.
-   For dihedral jobs (`prep_gen.py dih_half <n> <2^r>`), reflections $s \in \beta_{-1} C_{B_n}(h)$ such that
+   For dihedral jobs (`prep_gen.py dih <n> <2^r>`), reflections $s \in \beta_{-1} C_{B_n}(h)$ such that
    all involutions of $\langle h, s \rangle \cong D_{2^r}$ act freely and $s, hs$ each have signed type with
    a single `(1-)` cycle are enumerated analytically in $C_{B_n}(h)$, grouped by exact conjugation under
    a deterministic generating set of $C_{B_n}(h)$, and projected to the central half-turn quotient
@@ -58,7 +58,7 @@ Consequently:
    fixed-point-free rotation classes of order $16$ on $Q_{10}$, only the two even-translation classes
    `(1+)(1-)(8-)` and `(2-)(8-)` admit active dihedral extensions; by Theorem R12(4) ($2^3 < 10 < 2^4$), each
    has a single non-self-dual pair of reflection orbits $\{[s], [hs]\}$ (`Jobs 0, 1` and `Jobs 2, 3` of
-   `prep_gen.py dih_half 10 16`) with equal walk count $W_{\widetilde{Q}}(h, s) = W_{\widetilde{Q}}(h, hs) < 64 \cdot 9^{31} < 2^{105} < 2^{127}$.
+   `prep_gen.py dih 10 16`) with equal walk count $W_{\widetilde{Q}}(h, s) = W_{\widetilde{Q}}(h, hs) < 64 \cdot 9^{31} < 2^{105} < 2^{127}$.
    - `dih_fast_mt.c`: 18-thread exact 128-bit (`unsigned __int128`) bipartite 2-step transfer-matrix inclusion–exclusion
      over the $2^{32}$ orbit subsets of $\widetilde{Q}$ (4-orbit block tables, evaluating `Jobs 0` and `2` in ~11 min/job).
    - `dih_v16_crt.c`: an independent 18-thread 16-lane 32-bit SIMD (`uint32_t` vector `v16`) solver with separated
@@ -91,9 +91,9 @@ clang -O3 -Wall -Wextra -DMODP -o /tmp/count_cyc_mtp count_cyc_mt.c -lpthread
 clang -O3 -Wall -Wextra -DUSE_I128 -o /tmp/dih_fast_i128 dih_fast_mt.c -lpthread
 clang -O3 -Wall -Wextra -o /tmp/dih_v16_m32 dih_v16_crt.c -lpthread
 
-python3 prep_gen.py dih_half 8 8 > /tmp/jobs_dih_n8_r8.txt
-python3 prep_gen.py dih_half 9 16 > /tmp/jobs_dih_n9_r16.txt
-python3 prep_gen.py dih_half 10 16 > /tmp/jobs_dih_n10_r16.txt
+python3 prep_gen.py dih 8 8 > /tmp/jobs_dih_n8_r8.txt
+python3 prep_gen.py dih 9 16 > /tmp/jobs_dih_n9_r16.txt
+python3 prep_gen.py dih 10 16 > /tmp/jobs_dih_n10_r16.txt
 python3 prep_gen.py cyclic 8 8 > /tmp/jobs_cyc_n8_r8.txt
 python3 prep_gen.py cyclic 9 16 > /tmp/jobs_cyc_n9_r16.txt
 

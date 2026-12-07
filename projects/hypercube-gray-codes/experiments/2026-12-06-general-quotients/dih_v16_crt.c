@@ -317,6 +317,7 @@ int main(int argc, char **argv) {
             uint64_t next_blk = 0;
             int nt = total_blks < (uint64_t)nthreads ? (int)total_blks : nthreads;
             if (nt < 1) nt = 1;
+            if (nt > 64) nt = 64; /* capacity of tids[] and args[] */
             pthread_t tids[64];
             struct ThreadArg args[64];
             for (int t = 0; t < nt; t++) {

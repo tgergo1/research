@@ -25,7 +25,7 @@ Formal verification record for this project, following
   (`R2`, `R4`, `R8`, `R13`, `R16`) remain unformalized computational premises.
 - **Partial formalizations (`EXPLORATORY` / `formalization.state: IN_PROGRESS`, reviewed 2026-12-07):**
   **Theorems R7, R9, R12, R15** — formalized portions reviewed and approved; status remains
-  `IN_PROGRESS` because quotient-multigraph bijections (`R7`, `R12(3)`), DP/BCKN compression (`R9`),
+  `IN_PROGRESS` because quotient-multigraph bijections (`R7`, `R12(3)`), the DP state bijection and the quoted rank 2^(s−1) of H_s (`R9`),
   and the Burnside simple-quotient sum (`R15(4)`) remain paper-only.
 - **Not formalized (`EXPLORATORY` / `formalization.state: NOT_STARTED`):** **Computations R2, R4, R6,
   R8, R10 (parts 1–4 exact computations), R13, R16**, and **heuristic Monte Carlo SIS estimates
@@ -399,7 +399,7 @@ Gergely Várhelyi-Tóth's statement-correspondence review in [`metadata.yaml`](m
 **Limitations.** Computations R2, R4, R6, R8, R10, R13, and R16 are not formally verified in Lean;
 R3, R5, R9(1), R11, R14, and R17 formalize deductions *from* explicit computational premises. R7's
 quotient-graph bijections, explicit wreath centralizer product, and Möbius recurrences, R9's
-half-turn coordinate-projection sum and BCKN `2^(s−1)` matching-cut row-space compression, R12(3)'s
+half-turn coordinate-projection sum and rank `2^(s−1)` of H_s (quoted from Cygan–Kratsch–Nederlof 2018), R12(3)'s
 half-quotient dual walk bijection, and R15(4)'s simple-quotient Burnside sum evaluation on `Q_n/⟨g⟩`
 are not yet formalized.
 

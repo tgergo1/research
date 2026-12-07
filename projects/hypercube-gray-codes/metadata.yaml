@@ -585,7 +585,7 @@ results:
   statement_ref: results.md#r9
   proof_ref: proof.md#proof-of-r9
   assumptions:
-  - Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 and the 2^(2s-1) factorization of part 4 have no unproved assumptions; the general 2^(s-1) sharpening in part 4 quotes Bodlaender-Cygan-Kratsch-Nederlof (Inform. and Comput. 243, 2015, 86-111)
+  - Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 and the 2^(2s-1) factorization of part 4 have no unproved assumptions; the general 2^(s-1) sharpening in part 4 quotes Cygan-Kratsch-Nederlof (J. ACM 65(3), 2018, Corollary 3.5 of arXiv:1211.1506)
   formalization:
     state: IN_PROGRESS
     declarations:

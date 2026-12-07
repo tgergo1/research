@@ -448,19 +448,20 @@ inclusion–exclusion (`dih_ie.c`) and independently by 128-bit Held–Karp dyna
    and its bipartite restriction B_s on K_(s,s) (size s! × s!) factor modulo 2 across the 2^(2s−1)
    cuts U ⊆ S′ \ {r_0}, giving rank_(F_2)(H_s) ≤ 2^(2s−1) unconditionally, and satisfy the sharper
    bound rank_(F_2)(H_s) ≤ 2^(s−1) and rank_(F_2)(B_s) ≤ 2^(s−1) (verified directly for 1 ≤ s ≤ 5 in
-   Computation R10(1) and proved in general by the rank-based reduction of
-   Bodlaender–Cygan–Kratsch–Nederlof, *Inform. and Comput.* **243** (2015), 86–111).
+   Computation R10(1); in general, H_s is the matchings connectivity matrix of Cygan–Kratsch–Nederlof,
+   whose rank over F_2 is 2^(s−1), *J. ACM* **65** (2018), no. 3, Corollary 3.5 of arXiv:1211.1506).
 
 **Assumptions.** Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3, and the 2^(2s−1)
 bilinear factorization of part 4, have no unproved or computational assumptions; the general 2^(s−1)
-sharpening in part 4 quotes Bodlaender–Cygan–Kratsch–Nederlof (*Inform. and Comput.* **243** (2015),
-86–111; bibliographic metadata checked, original text not consulted; verified directly for 1 ≤ s ≤ 5
-in Computation R10(1)).
+sharpening in part 4 quotes Cygan–Kratsch–Nederlof (*J. ACM* **65** (2018), no. 3, 12:1–12:46;
+Corollary 3.5 checked in arXiv:1211.1506; verified directly for 1 ≤ s ≤ 5 in Computation R10(1)).
+Corrected 2026-12-07: the earlier text attributed the bound to Bodlaender–Cygan–Kratsch–Nederlof
+(2015) via a rank bound on the cut-indicator matrix, which is false (`proof.md#proof-of-r9`).
 
 **Attribution.** Original to this project; part 3 adapts the Cut-and-Count parity principle of
 Cygan et al. (*ACM Trans. Algorithms* **18** (2022), Art. 17; FOCS 2011) to Z_2-holonomy quotient
-multigraphs, and part 4 combines Cut-and-Count bilinear gluing with the rank-based matching theorem
-of Bodlaender–Cygan–Kratsch–Nederlof (2015).
+multigraphs, and part 4 combines Cut-and-Count bilinear gluing with the rank theorem for the matchings
+connectivity matrix of Cygan–Kratsch–Nederlof (2018).
 
 **Proof.** See [proof.md](proof.md#proof-of-r9).
 

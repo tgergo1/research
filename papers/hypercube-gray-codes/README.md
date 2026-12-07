@@ -87,8 +87,6 @@ The numbers are those of the 39-page PDF built from the present source.
 1. Done for the earlier draft's results (proofs, 2026-12-06) and for the Lean statement
    correspondence (2026-12-07). Open: the author's check of the written proofs of the newer
    results (R7–R17); then update the verification statement and the AI declaration.
-2. Check the exact theorem numbering inside the full PDF of Bodlaender–Cygan–Kratsch–Nederlof
-   (2015) cited in Theorem 5.1(3) (verified computationally for 1 ≤ s ≤ 5 in Table 4), and
-   obtain a specialist's assessment of novelty of the n ≥ 7 results.
+2. Obtain a specialist's assessment of novelty of the n ≥ 7 results.
 3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
 4. Choose a venue and follow its policy on AI use.

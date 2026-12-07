@@ -633,3 +633,25 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   assessment by a specialist. The DOI of the Zenodo deposit of revision 9, to be recorded when
   available.
 - **AI involvement:** [`ai-contributions.md#ai-12`](ai-contributions.md#ai-12).
+
+## 2026-12-07 — Corrections after the automated review of PR #16
+
+- **Rank bound in R9 part 4 (proof corrected, statement unchanged).** The proof derived
+  rank_(F_2)(H_s) ≤ 2^(s−1) from a claimed bound rank_(F_2)(A_s) ≤ 2^(s−1) for the cut-indicator
+  matrix A_s(M, U) = I(M respects U), attributed to Bodlaender–Cygan–Kratsch–Nederlof (2015). That
+  bound is false: rank_(F_2)(A_2) = 3 (pointed out by an automated reviewer, Codex, on PR #16;
+  checked here by computing rank_(F_2)(A_s) = 1, 3, 10, 35 and rank_(F_2)(H_s) = 1, 2, 4, 8 for
+  s = 1, …, 4). The bound for H_s itself is true: H_s is the matchings connectivity matrix of
+  Cygan, Kratsch and Nederlof, whose rank over F_2 is exactly 2^(s−1) (J. ACM 65 (2018), no. 3;
+  Corollary 3.5 of arXiv:1211.1506). `proof.md`, `results.md`, `metadata.yaml`, `verification.md`,
+  the manuscript (Theorem 5.1(3), its proof, Section 8) and both `references.bib` now cite that
+  result and no longer use the false step. The statement of R9 is unchanged.
+- **Reproduction recipe of R8/R13.** `experiments/2026-12-06-general-quotients/README.md` called
+  `prep_gen.py dih_half`, a mode that does not exist; corrected to `dih` (checked: `prep_gen.py dih
+  8 8` gives the 21 jobs of `dih_n8_r8_mod64.txt`, first job identical).
+- **Thread count in four programs** (`dih_ie.c`, `count_cyc_mt.c`, `dih_fast_mt.c`,
+  `dih_v16_crt.c`): the worker count is now capped at 64, the size of the thread arrays; more
+  than 64 threads overflowed them. Results are unaffected for at most 64 threads (all recorded
+  runs; the researcher's computer has 18 cores). Checked: an AddressSanitizer build of `dih_ie.c`
+  run with 65 threads on the first n = 8 job gives the recorded 2024832 without error.
+- **AI involvement:** [`ai-contributions.md#ai-12`](ai-contributions.md#ai-12).

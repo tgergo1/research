@@ -552,12 +552,16 @@ S′ = {0, …, 2s−1} (r_0 = 0), applying the same identity modulo 2 expresses
     H_s(M_1, M_2) ≡ Σ_(U ⊆ S′ \ {0}) I(M_1 respects U) · I(M_2 respects U)   (mod 2),
 
 which immediately gives rank_(F_2)(H_s) ≤ 2^(2s−1) (and hence rank_(F_2)(B_s) ≤ 2^(2s−1) for its
-K_(s,s) submatrix). Moreover, the rank-based matching-connectivity reduction of
-Bodlaender–Cygan–Kratsch–Nederlof (*Inform. and Comput.* **243** (2015), 86–111,
-doi:10.1016/j.ic.2014.12.008; bibliographic details checked, full text not consulted; verified
-directly for 1 ≤ s ≤ 5 in `snf_gluing.py`) sharpens the F_2 row-space bound of I(M respects U) to
-2^(s−1), and `snf_gluing.py` shows that rank_(F_2)(H_s) = rank_(F_2)(B_s) = 2^(s−1) and
-rank_Q(H_s) = (2s−1)!! for 1 ≤ s ≤ 5. ∎
+K_(s,s) submatrix). This factorization through the indicator matrix A_s(M, U) = I(M respects U)
+does not give the sharper bound 2^(s−1): already rank_(F_2)(A_2) = 3 (the columns U = {1,2},
+{1,3}, {2,3} form a permutation matrix). The sharper bound is a theorem of Cygan, Kratsch and
+Nederlof (*J. ACM* **65** (2018), no. 3, 12:1–12:46, doi:10.1145/3148227; arXiv:1211.1506,
+Corollary 3.5): H_s is their matchings connectivity matrix H_(2s), whose rank over F_2 is exactly
+2^(s−1); since B_s is a principal submatrix, rank_(F_2)(B_s) ≤ 2^(s−1). Independently,
+`snf_gluing.py` shows that rank_(F_2)(H_s) = rank_(F_2)(B_s) = 2^(s−1) and
+rank_Q(H_s) = (2s−1)!! for 1 ≤ s ≤ 5. (Corrected 2026-12-07: an earlier version derived the
+bound 2^(s−1) from a rank bound for A_s attributed to Bodlaender–Cygan–Kratsch–Nederlof (2015);
+that rank bound for A_s is false.) ∎
 
 <a id="proof-of-r11"></a>
 ## Proof of Corollary R11 (divisibility of a(8) and a(9))
