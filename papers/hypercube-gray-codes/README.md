@@ -5,11 +5,11 @@ Manuscript draft for the project
 2026-12-07); all written proofs (R1–R17) checked by the author (2026-12-06 and 2026-12-07) and
 Lean statement correspondence reviewed by the author (2026-12-07); not submitted, not peer
 reviewed.** Source: [`main.tex`](main.tex), bibliography
-[`references.bib`](references.bib). Build with `make` (latexmk, pdfLaTeX). Once rebuilt with
-`make publish` on Ubuntu 24.04 (TeX Live 2023), the compiled PDF is
-[`../pdf/hypercube-gray-codes.pdf`](../pdf/hypercube-gray-codes.pdf) (the PDF currently on
-`main` precedes revision 10's edits and must be rebuilt with `make publish`, not `tectonic`,
-because the Papers workflow checks byte-identity with the TeX Live 2023 build).
+[`references.bib`](references.bib). Build with `make` (latexmk, pdfLaTeX). The PDF built from
+the present source is [`../pdf/hypercube-gray-codes.pdf`](../pdf/hypercube-gray-codes.pdf)
+(`make publish`, with the TeX Live 2023 of Ubuntu 24.04). Do not commit a PDF built with
+another engine (such as `tectonic`): the Papers workflow checks that the committed PDF is
+byte-identical to the `make publish` build.
 
 The version deposited on Zenodo is revision 9 of 2026-12-06 (repository commit `65c0bb7`),
 which covers R1–R6 only.
@@ -50,8 +50,7 @@ which covers R1–R6 only.
 | Section 8 | `background.md`, `references.bib` |
 | Section 9 | open questions (exact v_2(a(7)), top-tier orbit evenness, D_4(Q_8)/D_8(Q_9), A091299(6) and a(7)) |
 
-The numbers above reflect the `tectonic` build (42 pages); rebuild with `make publish` on
-Ubuntu 24.04 (TeX Live 2023) for exact pdfLaTeX page count and byte-identical CI PDF.
+The numbers are those of the 39-page PDF built from the present source.
 
 ## State of the draft
 
@@ -95,8 +94,7 @@ Ubuntu 24.04 (TeX Live 2023) for exact pdfLaTeX page count and byte-identical CI
 
 1. Done for all written proofs (2026-12-06 and 2026-12-07) and for the Lean statement
    correspondence (2026-12-07).
-2. Rebuild `papers/pdf/hypercube-gray-codes.pdf` on Ubuntu 24.04 (`make publish`) for revision 10.
-3. Obtain a specialist's assessment of novelty of the n ≥ 7 results and independent reproduction
+2. Obtain a specialist's assessment of novelty of the n ≥ 7 results and independent reproduction
    of the n ≥ 7 and P_2(6) counts.
-4. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
-5. Choose a venue and follow its policy on AI use.
+3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
+4. Choose a venue and follow its policy on AI use.

@@ -761,3 +761,18 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   `papers/pdf/hypercube-gray-codes.pdf` with `make publish` on Ubuntu 24.04 (TeX Live 2023), as
   only `tectonic` is installed on the local macOS machine.
 - **AI involvement:** [`ai-contributions.md#ai-14`](ai-contributions.md#ai-14).
+
+## 2026-12-07 — Revision 10 completed
+
+- **Defect found in the revision 10 commit (`945ba80`).** The `Verification status and limitations`
+  subsection had been inserted after each of the 8 tables of `main.tex`. Seven copies were removed;
+  one remains, as a paragraph at the end of the introduction (not in Section 6 as the entry above
+  says).
+- **Abstract.** Now attributes the stabilizer bound to Haanpää–Östergård and Gregor–Merino–Mütze,
+  states that the orbit counts are computational and not independently reproduced, says that only
+  parts of the involution, path-reflection, non-self-duality and Cut-and-Count results are
+  formalized, and no longer describes the 2-bit Cut-and-Count reduction as reducing the 2-adic
+  valuation of a(7) (it determines residues modulo 2 only; Section 9 needs residues modulo 2^8–2^11).
+- **PDF.** Rebuilt with `make publish` (TeX Live 2023): 39 pages.
+- **AI involvement:** [`ai-contributions.md#ai-15`](ai-contributions.md#ai-15).
+

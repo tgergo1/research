@@ -245,6 +245,24 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Purpose | Implement the researcher's pre-upload review fixes to trim `papers/hypercube-gray-codes/main.tex` into revision 10 on branch `rev10-trim` from `origin/main` (`9bb6fa8`) and add missing literature references. |
 | Nature of contribution | manuscript editing, bibliography verification, documentation updates |
 | Prompts or workflow | Verified `Kliem2021` (`arXiv:2110.07286`) and `DezaShklyar2010` (`arXiv:1003.4391`) via web search against arXiv/OEIS and added both entries to `papers/hypercube-gray-codes/references.bib` and `projects/hypercube-gray-codes/references.bib`. Updated `papers/hypercube-gray-codes/main.tex`: shortened the abstract and clarified that the Lean-checked $n = 7\text{--}10$ and $Q_6$-path divisibilities are conditional on the computed counts; cited `Kliem2021` and `DezaShklyar2010`; moved the immediate $|\mathrm{Stab}_{B_n}(P)| \mid 2$ and free-action divisibilities into `Remark 3.7` (`rem:path-trivial`); updated `Remark 2.1` (`rem:sharp`) to $4 \le n \le 10$; replaced `"calibrated"` SIS descriptions with `"heuristic"` and noted the ESS = 4,123 / 5M standard-error caveat; moved engineering details (threads, SIMD lanes, RNG streams, source filenames) to the experiment READMEs; removed `"A note on the bibliography of this draft"`, `"notably"`, and non-mathematical `"strictly"`; removed the duplicate sentence in Section 9; and added an explicit `Verification status and limitations` subsection at the end of Section 6. Updated `papers/hypercube-gray-codes/README.md` and `research-log.md`. |
-| Human modifications | The review items and editorial direction are the researcher's. |
+| Human modifications | The researcher chose which review items to apply; the items come from the pre-upload review recorded in [AI-15](#ai-15). |
 | Verification performed | Compiled a temporary copy (with `\pdfoutput=1` commented out only in `/tmp`) using `tectonic` with BibTeX (`0` undefined references/citations, `0` overfull boxes); verified `.venv/bin/python scripts/verify --metadata-only` passes (`errors: 0, warnings: 0`). |
 | Known limitations | `papers/pdf/hypercube-gray-codes.pdf` was intentionally not rebuilt locally because `.github/workflows/papers.yml` requires a byte-identical `make publish` build from TeX Live 2023 on Ubuntu 24.04 (not installed locally); must be rebuilt with `make publish` on Ubuntu 24.04 before merging/uploading revision 10. |
+
+<a id="ai-15"></a>
+## AI-15: pre-upload review of the draft and completion of revision 10
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None (manuscript and records only; statements, proofs, metadata statuses and Lean code unchanged) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | The researcher asked whether the draft is worth publishing as a preprint before the Zenodo upload, and then for the revision 10 edits (AI-14) to be completed. |
+| Nature of contribution | review, literature check, manuscript editing, build |
+| Prompts or workflow | Review of the 40-page draft at `9bb6fa8` against rev 9 (`65c0bb7`): checked the proofs of Theorem 1.1(4), Lemma 2.2 and Proposition 2.3 and the residue arithmetic of Theorem 1.2 from Table 1; searched OEIS (A066037, A091299, A003043), arXiv (2610.11941, 2506.21337, 2110.07286) and the web for prior divisibility results; found the missing Kliem citation; listed fixes (abstract length and conditional Lean wording, trivial path statements, SIS wording, engineering detail, Remark 2.1, Zenodo fields). On revision 10 (`945ba80`): removed seven duplicate copies of the verification-status paragraph (an edit had inserted it after every table) and kept one in Section 1; rewrote the abstract to attribute the stabilizer bound to Haanpää–Östergård and Gregor–Merino–Mütze, to state that the orbit counts are computational and not independently reproduced, to say that only parts of the involution, path-reflection, non-self-duality and Cut-and-Count results are formalized, and to stop presenting the Cut-and-Count parity reduction as a reduction of the 2-adic valuation of a(7) (it gives residues modulo 2 only); rebuilt the PDF with `make publish`; updated `papers/hypercube-gray-codes/README.md`. |
+| Human modifications | None yet; the edits await the researcher's review in the pull request. |
+| Verification performed | `make publish` with TeX Live 2023 (pdfTeX 1.40.25, Ubuntu packages): 39 pages, no undefined references, no overfull boxes; `grep` confirms one verification-status paragraph. The orbit counts were not recomputed. |
+| Known limitations | No independent recomputation of any orbit count; zbMATH and MathSciNet were not queried directly. |
+
