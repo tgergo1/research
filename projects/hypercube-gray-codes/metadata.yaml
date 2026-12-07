@@ -2,240 +2,1453 @@
 # schemas/project-metadata.schema.json. Status values and the evidence they require
 # are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
 # evidence does not support.
+#
+# Statement-correspondence sign-off (2026-12-07, at commit 1a1b2205e7b6c2f188dece4160006bd605e07669):
+# Gergely Várhelyi-Tóth reviewed the R1-R17 dossier and recorded statement_review entries (with
+# audited statement_fingerprint and definitions_fingerprint) across all formalized declarations:
+# - R1 is promoted to FORMALLY_VERIFIED (formalization.state: VERIFIED) within the formalized
+#   hyperoctahedral action of B n (the classical identification B n = Aut(Q_n) is external to Lean).
+# - R3, R5, R11, R14, and R17 (conditional deductions from explicit unformalized computational
+#   hypotheses) keep formalization.state IN_PROGRESS. R3 and R5 keep status PROOF_CANDIDATE
+#   (written proofs checked by the researcher on 2026-12-06, recorded on main in PR #15 and kept
+#   when this branch was merged with main on 2026-12-07); R11, R14 and R17 remain EXPLORATORY.
+# - R7, R9, R12, and R15 (partial formalizations with remaining paper-only arguments) remain
+#   status EXPLORATORY and formalization.state IN_PROGRESS.
+# - R2, R4, R6, R8, R10 (exact parts 1-4 and heuristic Monte Carlo SIS estimates part 5), R13,
+#   and R16 remain status EXPLORATORY and formalization.state NOT_STARTED.
 schema_version: 1
 id: hypercube-gray-codes
-title: "Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes"
+title: Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes
 lean_namespace: Research.Projects.HypercubeGrayCodes
-created: 2026-12-05
+created: '2026-12-05'
 researchers:
-  - name: "Gergely Várhelyi-Tóth"
-    orcid: 0009-0008-5899-6484
-    affiliation: "Independent Researcher, Budapest, Hungary"
-    role: "principal investigator"
-field: "combinatorics"
+- name: Gergely Várhelyi-Tóth
+  orcid: 0009-0008-5899-6484
+  affiliation: Independent Researcher, Budapest, Hungary
+  role: principal investigator
+field: combinatorics
 msc2020:
-  primary: ["05C45"]
-  secondary: ["05C30", "05E18", "94B25"]
+  primary:
+  - 05C45
+  secondary:
+  - 05C30
+  - 05E18
+  - 94B25
 keywords:
-  - "hypercube"
-  - "Hamiltonian cycle"
-  - "Gray code"
-  - "automorphism group"
-  - "orbit counting"
-research_question: "What can be proved about the unknown number a(7) of Hamiltonian cycles of the 7-cube from the action of the automorphism group of the cube on its Hamiltonian cycles?"
+- hypercube
+- Hamiltonian cycle
+- Gray code
+- automorphism group
+- orbit counting
+research_question: What can be proved about the unknown number a(7) of Hamiltonian cycles of the 7-cube from the action of the automorphism group of the cube on its Hamiltonian cycles?
 origin: original-question
 status: ACTIVE
 ai_involvement: material
 results:
-  - id: R1
-    title: "Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n); with Lemma 3.2 of Gregor-Merino-Mütze (quoted), 2^(n-ceil(log2 n)-1) n! divides a(n) for n >= 3"
-    kind: theorem
-    status: FORMALIZATION_IN_PROGRESS
-    statement_ref: results.md#r1
-    proof_ref: proof.md#proof-of-r1
-    assumptions: []
-    formalization:
-      state: IN_PROGRESS
-      declarations:
-        - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd
-          role: main
-          statement_fingerprint: sha256:aaa83d1bd303889e685c61f7c17e52ddbabf86be188ff0450169a6ede3327f29
-          definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
-          statement_review:
-            reviewer: "Gergely Várhelyi-Tóth"
-            date: 2026-12-06
-            correspondence: "For n >= 2 and every Hamiltonian cycle C of Q_n (an edge set of a cyclic vertex sequence through all of V n = Fin n -> ZMod 2), Nat.card of the stabilizer of C in B n divides 2^(Nat.log 2 n + 2), Nat.log 2 n = floor(log2 n). This gives the 2-group property of R1 part 1 and the bound of part 2. B n is the group of maps x -> t + x o pi^-1; that it is all of Aut(Q_n) is not formalized. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
-        - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd
-          role: main
-          statement_fingerprint: sha256:703ed86ca44524daad980bed91bc626d8c9f913293b60b416811464a4aad33a4
-          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
-          statement_review:
-            reviewer: "Gergely Várhelyi-Tóth"
-            date: 2026-12-06
-            correspondence: "For n >= 2, 2^n n! divides a(n) * 2^(floor(log2 n) + 2), where a n is the number of Hamiltonian cycles of Q_n as edge sets. Equivalent to R1 part 3 since 2^(floor(log2 n)+2) divides 2^n n! for n >= 2; the form avoids natural-number division. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
-        - name: Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven
-          role: main
-          statement_fingerprint: sha256:7fd5dffedf03ac971f60a9d6f018ea560ca3102b726eef386d564f69d8fc22e4
-          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
-          statement_review:
-            reviewer: "Gergely Várhelyi-Tóth"
-            date: 2026-12-06
-            correspondence: "8! divides a 7: the case n = 7 of R1 part 3. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
-        - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
-          role: auxiliary
-          statement_fingerprint: sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d
-          definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
-          statement_review:
-            reviewer: "Gergely Várhelyi-Tóth"
-            date: 2026-12-06
-            correspondence: "0 < a 7, by the binary reflected Gray code: the divisibility statements for n = 7 are not vacuous. Basis of the review: the statement correspondence in verification.md ('Formalization of R1'), prepared by an AI system. The researcher reported on 2026-12-06 that they had completed their personal review of the mathematical proofs and of the Lean statement correspondence; no notes per item were given (verification.md, 'Statement review of 2026-12-06')."
-      additional_axioms: []
-      notes: "Covers parts 1 to 3; part 4 (added 2026-12-05, rests on a quoted lemma) is not formalized, so the formalization of R1 as a whole stays IN_PROGRESS although the statement correspondence of the declarations (parts 1 to 3) was reviewed by the researcher on 2026-12-06. Formal proof complete; lake build, scripts/audit and leanchecker pass locally (2026-12-05); scripts/verify runs in CI."
-    novelty:
-      assessment: PARTIALLY_KNOWN
-      literature_search:
-        date: 2026-12-06
-        sources:
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
-          - "OEIS A066037, A159344, A091302"
-          - "arXiv:2205.08126 (Gregor, Merino, Mütze), section 3"
-          - "arXiv:2610.11941 (Perezhogin, Potapov), abstract"
-          - "Web searches of 2026-12-05 listed in background.md"
-        notes: "Parts 1 and 2 are in Haanpää and Östergård (2014): Lemma 1 and Corollary 1 (the stabilizer is a 2-group, embedded in the dihedral group) and Lemma 5 and Corollary 3 (order of an automorphism at most 2^(1+log2 n), of the group at most 2^(2+log2 n)). Part 4 is Lemma 3.2 of Gregor, Merino and Mütze combined with orbit counting. The divisibility of parts 3 and 4 was not found stated (Haanpää and Östergård use the orbit-stabilizer theorem, their eq. (8), but state no divisibility; OEIS records only n!/2); as an immediate consequence of known facts it may be folklore. MathSciNet and zbMATH were not consulted."
-      prior_work:
-        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Lemmas 1, 2, 5 and Corollaries 1, 3 (2-group, order bounds)"
-        - "arXiv:2205.08126, Lemma 3.2 and Theorem 3.8 (rotational symmetry of Hamiltonian cycles of Q_n)"
-    review:
-      state: NOT_REVIEWED
-      reviews: []
-    publication:
-      state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
-  - id: R2
-    title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)"
-    kind: computation
-    status: EXPLORATORY
-    statement_ref: results.md#r2
-    assumptions:
-      - "Correctness of the programs in experiments/2026-12-05-symmetric-cycles and of the machine that ran them"
-    formalization:
-      state: NOT_STARTED
-      declarations: []
-      additional_axioms: []
-    novelty:
-      assessment: PARTIALLY_KNOWN
-      literature_search:
-        date: 2026-12-06
-        sources:
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
-          - "OEIS A066037, A159344"
-          - "arXiv:2205.08126, arXiv:1003.4391 (abstract)"
-          - "Chebiryak and Kroening, ETH Zürich technical report 601 (2008)"
-        notes: "The values for n = 6 (R2: 20 and 568; R4: 220165) are in Table 4 of Haanpää and Östergård (2014), which classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms by the order of the automorphism group; our computation reproduces them by a different method. No such counts for n = 7 were found (that paper treats n <= 6 and tabulates only n = 6). Not a systematic search; see background.md."
-      prior_work:
-        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6)"
-    review:
-      state: NOT_REVIEWED
-      reviews: []
-    publication:
-      state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1"]
-  - id: R3
-    title: "a(7) is divisible by 4 · 8! = 161280"
-    kind: corollary
-    status: PROOF_CANDIDATE
-    statement_ref: results.md#r3
-    proof_ref: proof.md#proof-of-r3
-    assumptions:
-      - "Computation R2 for n = 7"
-    formalization:
-      state: NOT_STARTED
-      declarations: []
-      additional_axioms: []
-    novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
-      literature_search:
-        date: 2026-12-06
-        sources:
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
-          - "OEIS A066037, A091302"
-          - "Web searches of 2026-12-05 listed in background.md"
-        notes: "No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md."
-    review:
-      state: NOT_REVIEWED
-      reviews: []
-    publication:
-      state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-1"]
-  - id: R4
-    title: "For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 4 are 3, 90, 220165, 5524199587634"
-    kind: computation
-    status: EXPLORATORY
-    statement_ref: results.md#r4
-    assumptions:
-      - "Correctness of the programs in experiments/2026-12-05-order-four and of the compilers and machines that ran them"
-      - "Computation R2"
-    formalization:
-      state: NOT_STARTED
-      declarations: []
-      additional_axioms: []
-    novelty:
-      assessment: PARTIALLY_KNOWN
-      literature_search:
-        date: 2026-12-06
-        sources:
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
-          - "OEIS A066037, A159344"
-          - "Web searches of 2026-12-05 listed in background.md"
-        notes: "The values for n = 6 (R2: 20 and 568; R4: 220165) are in Table 4 of Haanpää and Östergård (2014), which classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms by the order of the automorphism group; our computation reproduces them by a different method. No such counts for n = 7 were found (that paper treats n <= 6 and tabulates only n = 6). Not a systematic search; see background.md."
-      prior_work:
-        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6)"
-    review:
-      state: NOT_REVIEWED
-      reviews: []
-    publication:
-      state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5"]
-  - id: R5
-    title: "a(7) is divisible by 8 · 8! = 322560"
-    kind: corollary
-    status: PROOF_CANDIDATE
-    statement_ref: results.md#r5
-    proof_ref: proof.md#proof-of-r5
-    assumptions:
-      - "Computations R2 and R4 for n = 7"
-    formalization:
-      state: NOT_STARTED
-      declarations: []
-      additional_axioms: []
-    novelty:
-      assessment: NO_PRIOR_RESULT_FOUND
-      literature_search:
-        date: 2026-12-06
-        sources:
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
-          - "OEIS A066037, A091302"
-          - "Web searches of 2026-12-05 listed in background.md"
-        notes: "No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md."
-    review:
-      state: NOT_REVIEWED
-      reviews: []
-    publication:
-      state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-2", "ai-contributions.md#ai-3", "ai-contributions.md#ai-5", "ai-contributions.md#ai-6"]
-  - id: R6
-    title: "The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20"
-    kind: computation
-    status: EXPLORATORY
-    statement_ref: results.md#r6
-    assumptions:
-      - "Correctness of the programs in experiments/2026-12-05-order-four and of the machines that ran them"
-      - "The value of a(6) (OEIS A066037, Haanpää and Östergård 2014)"
-      - "Computations R2 and R4 for n = 6"
-    formalization:
-      state: NOT_STARTED
-      declarations: []
-      additional_axioms: []
-    novelty:
-      assessment: KNOWN
-      literature_search:
-        date: 2026-12-06
-        sources:
-          - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)"
-          - "OEIS A066037, A159344"
-          - "Web searches of 2026-12-05 listed in background.md"
-        notes: "Known: Table 4 and eq. (8) of Haanpää and Östergård (2014) give exactly these numbers (2: 7001923981, 4: 220165, 8: 568, 16: 20; 1: 777739009575607980), obtained by classifying the cycles with nontrivial automorphisms via perfect matchings. Our computation, by Burnside's lemma and counts in quotients, reproduces all five independently; it is a check of our method, not a new result."
-      prior_work:
-        - "Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 and eq. (8)"
-    review:
-      state: NOT_REVIEWED
-      reviews: []
-    publication:
-      state: UNPUBLISHED
-    ai_contribution_refs: ["ai-contributions.md#ai-3"]
+- id: R1
+  title: 'Stabilizers of Hamiltonian cycles of Q_n are 2-groups of order at most 2^(floor(log2 n)+2); hence 2^n n!/2^(floor(log2 n)+2) divides a(n); sharper form: for n >= 3, |Stab(C)| <= 2^(ceil(log2 n)+1) and 2^(n-ceil(log2 n)-1) n! divides a(n)'
+  kind: theorem
+  status: FORMALLY_VERIFIED
+  statement_ref: results.md#r1
+  proof_ref: proof.md#proof-of-r1
+  assumptions: []
+  formalization:
+    state: VERIFIED
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.R
+      role: definition
+      statement_fingerprint: sha256:696459fab7e433fd10236d85a71762d109414cd404e673a5b8651985c467e296
+      definitions_fingerprint: sha256:91085b095836734f5e1bc0c938d821dd23b2ab5b567177aa9225fa291472cd3c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Defines the rotation subgroup (rot (2^n)).comap (Phi c hc) inside stabilizer (B n) (cyc c hc), matching the rotations of C in R1. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.cyc
+      role: definition
+      statement_fingerprint: sha256:48ecaf7b7333aad39881a67b4441963d83f2766aca61d87ed3cd76440eb340e0
+      definitions_fingerprint: sha256:889777927eaff075f81c1cca7c5f2e87ec1bf166621a9506d6b71da82f44416c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Packages the edge set edgesOf c of a valid cyclic Hamiltonian sequence c : ZMod (2^n) ≃ V n as a HamCycle n element; for n >= 2 each undirected cycle corresponds to 2^(n+1) sequences. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.toDihedral
+      role: definition
+      statement_fingerprint: sha256:34b4aec70784db70f2f6aa9ec82c179c5be6ff9fa565cd926818cf6509602e48
+      definitions_fingerprint: sha256:91085b095836734f5e1bc0c938d821dd23b2ab5b567177aa9225fa291472cd3c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Constructs the explicit group homomorphism from stabilizer (B n) (cyc c hc) into DihedralGroup (2^n) for 2 <= n, sending rotations to r(-(Phi c hc g 0)) and reflections to sr(Phi c hc g 0). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.toDihedral_injective
+      role: auxiliary
+      statement_fingerprint: sha256:cd6ad7f7c201906f4ca7ba01788fb1115d0a4efeda2fcd7c9c586ab599c6573b
+      definitions_fingerprint: sha256:9014ff9846d345ba6b980101fc3919ea7a85ca7a18f4df422ec226b9b2ecffaf
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves injectivity of toDihedral c hc hn for 2 <= n, establishing that stabilizer (B n) (cyc c hc) embeds into DihedralGroup (2^n) (R1 part 1). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.stabilizer_embeds_dihedral
+      role: main
+      statement_fingerprint: sha256:0fff58710b834e5287aa80b35e05fdab38833fb6382a77a88a857d1c0b3c5120
+      definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'States R1(1) directly for any C : HamCycle n (2 <= n): exists an injective MonoidHom from stabilizer (B n) C to DihedralGroup (2^n). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.isCyclic_R
+      role: main
+      statement_fingerprint: sha256:1e87b6e062bc35846c9f86c000f4b43db29ca714915d9e0dbd9b5388b252db45
+      definitions_fingerprint: sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Establishes R1(2) cyclicity: IsCyclic (R c hc) via injective homomorphism theta into Multiplicative (ZMod (2^n)). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.index_R_le_two
+      role: main
+      statement_fingerprint: sha256:acd3e3b2a358250fd79df904d677bb45b48758ab20c074dc3e8095341be6c6f4
+      definitions_fingerprint: sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Establishes R1(2) index bound: (R c hc).index <= 2 in stabilizer (B n) (cyc c hc) for 2 <= n. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.index_R_dvd_two
+      role: auxiliary
+      statement_fingerprint: sha256:feb395442674093978846d3b881a15e85924f7fc8c1420f49ea4a252b0d814b9
+      definitions_fingerprint: sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Refines the index bound to divisibility: (R c hc).index ∣ 2 in stabilizer (B n) (cyc c hc) for 2 <= n. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd
+      role: main
+      statement_fingerprint: sha256:aaa83d1bd303889e685c61f7c17e52ddbabf86be188ff0450169a6ede3327f29
+      definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R1(1)-(2) stabilizer order divisibility: for 2 <= n, |Stab_(B n)(C)| divides 2^(Nat.log 2 n + 2) (exact floor log_2 n), hence is a power of 2 at most 2^(floor(log2 n)+2). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd
+      role: main
+      statement_fingerprint: sha256:703ed86ca44524daad980bed91bc626d8c9f913293b60b416811464a4aad33a4
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R1(3) in multiplicative form 2^n * n! | a n * 2^(Nat.log 2 n + 2) for 2 <= n, avoiding truncated N-subtraction/division and equivalent to 2^n n! / 2^(floor(log2 n)+2) | a(n). a n matches OEIS A066037 for n >= 1. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven
+      role: main
+      statement_fingerprint: sha256:7fd5dffedf03ac971f60a9d6f018ea560ca3102b726eef386d564f69d8fc22e4
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Instantiates R1(3) at n = 7: Nat.factorial 8 | a 7 (40320 | a(7)). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.card_R_dvd_clog
+      role: main
+      statement_fingerprint: sha256:2838b4c00c1a7679ba06c6efc379d1f4c7dcb5cff252adc06db310af1077a0a6
+      definitions_fingerprint: sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R1(4) sharper rotation bound: for 3 <= n, |R c hc| divides 2^(Nat.clog 2 n) (= 2^(ceil(log2 n))). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd_sharp
+      role: main
+      statement_fingerprint: sha256:7a3871603a25d421df91233874fecf30f0284e9940787a92005296bdb29e25b8
+      definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R1(4) sharper stabilizer bound: for 3 <= n, |Stab_(B n)(C)| divides 2^(Nat.clog 2 n + 1). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_sharp
+      role: main
+      statement_fingerprint: sha256:be8fd8537dd414a7d694a55156dbc8ce0276b6c0e021cb50325f80e1568ba8f1
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R1(4) sharper divisibility in multiplicative form 2^n * n! | a n * 2^(Nat.clog 2 n + 1) for 3 <= n (since Nat.clog 2 n + 1 <= n for n >= 3, equivalent to 2^(n - ceil(log2 n) - 1) n! | a(n)). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.forty_eight_dvd_a_four
+      role: auxiliary
+      statement_fingerprint: sha256:bfaff638f2791ceeabc3d3ca8211011b038e15824f2da7ac5777144a7092b093
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Instantiates R1(4) at n = 4: 48 | a 4 (contrast with R1(3) giving 24). Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_eight_dvd_a_eight
+      role: auxiliary
+      statement_fingerprint: sha256:af27fd7201b69308fe4310b0a4c5c4be961a81044cf9b9fb307da2c8a917d082
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Instantiates R1(4) at n = 8: 16 * 8! | a 8. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.sixteen_mul_factorial_nine_dvd_a_nine
+      role: auxiliary
+      statement_fingerprint: sha256:1ff4c7053f345451d715316815f745a588d08db2c5ddcf14dd71bcefbbe6253e
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Instantiates R1(4) at n = 9: 16 * 9! | a 9. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_ten_dvd_a_ten
+      role: auxiliary
+      statement_fingerprint: sha256:d812a157b599e3639a6ef8a18e198b5b6555a6545fc5af76eeb437065600f03d
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Instantiates R1(4) at n = 10: 32 * 10! | a 10. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_seven_pos
+      role: auxiliary
+      statement_fingerprint: sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Non-vacuity witness for n = 7: 0 < a 7 by kernel evaluation of gray7. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_pos
+      role: auxiliary
+      statement_fingerprint: sha256:6fca3782db6e753309717dc604ce0932a5f7e9f06a664cf7406bc087606ebd80
+      definitions_fingerprint: sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Universal non-vacuity witness for 1 <= n: 0 < a n via doubleHamSeq induction (with a 1 = 1 via {s(0,1)} matching OEIS A066037). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Formally verified (status FORMALLY_VERIFIED, formalization.state VERIFIED) on 2026-12-07 within the explicit action of B n (|B n| = 2^n n!), following Gergely Várhelyi-Tóth's statement-correspondence review at commit 1a1b2205e7b6c2f188dece4160006bd605e07669. Covers all four parts of R1 unconditionally — explicit dihedral embedding (stabilizer_embeds_dihedral), cyclic rotation subgroup of index at most 2 (isCyclic_R, index_R_le_two, index_R_dvd_two), cardinality/divisibility bounds, and non-vacuity 0 < a(n) for every n >= 1 (a_pos). The classical identification B n = Aut(Q_n) remains external to Lean.
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2 (Lemmas 1, 5; Corollaries 1, 3; Eq. (8))
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437 (arXiv:2205.08126), Section 3
+      - OEIS A066037, A159344, A091302
+      - arXiv:2610.11941 (Perezhogin, Potapov), abstract
+      - Web searches of 2026-12-05 listed in background.md
+      notes: Parts 1 and 2 are proved in Haanpää and Östergård (2014), Lemma 1, Corollary 1, Lemma 5 and Corollary 3. Part 4 combines Lemma 3.2 of Gregor, Merino and Mütze with orbit counting. The divisibility statements of parts 3 and 4 follow immediately from those bounds and Eq. (8) of Haanpää and Östergård, though we did not find them written out explicitly; OEIS records only divisibility by n!/2. MathSciNet and zbMATH were not consulted.
+    prior_work:
+    - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2, Lemmas 1 and 5, Corollaries 1 and 3, Eq. (8)
+    - Gregor, Merino and Mütze, Ann. Comb. 28 (2024) 379-437 (arXiv:2205.08126), Lemma 3.2 and Theorem 3.8
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-1
+  - ai-contributions.md#ai-3
+  - ai-contributions.md#ai-5
+  - ai-contributions.md#ai-7
+- id: R2
+  title: For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 16 and 8 are (0, 2), (2, 16), (20, 568), (1326, 4166525)
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r2
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-05-symmetric-cycles and of the machine that ran them
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (p. 991) and p. 992
+      - OEIS A066037, A159344
+      - arXiv:2205.08126, arXiv:1003.4391 (abstract)
+      - Chebiryak and Kroening, ETH Zürich technical report 601 (2008)
+      notes: The n = 6 values (20 and 568, with 494 reflected) are published in Haanpää and Östergård (2014), Table 4, who also note on p. 992 that n < 6 was processed similarly without printing the stabilizer table. No values for n = 7 (1326 and 4166525) were found. Not a systematic database search; see background.md.
+    prior_work:
+    - 'Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6: 20 orbits with |Aut| = 16 and 568 with |Aut| = 8)'
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-1
+  - ai-contributions.md#ai-7
+- id: R3
+  title: a(7) is divisible by 4 · 8! = 161280
+  kind: corollary
+  status: PROOF_CANDIDATE
+  statement_ref: results.md#r3
+  proof_ref: proof.md#proof-of-r3
+  assumptions:
+  - Computation R2 for n = 7
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.orbitsWithStabCard
+      role: definition
+      statement_fingerprint: sha256:0107da455338a69060810018b8ec4331a3ab5f40305cdbeb76ed5f9ddb15c3e0
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Counts B n-orbits on HamCycle n whose representative stabilizer has cardinality s (conjugacy preserves stabilizer size along an orbit). Used in R3/R5/R9/R11/R14. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum
+      role: auxiliary
+      statement_fingerprint: sha256:fda047f8ad61c2e8a6dcd8b808b7ce77e36d71d14490b282dc6d17cecb188ec7
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditional orbit-stabilizer identity for Q_7 over B 7: a 7 = 8! * (O_16(7) + 2 O_8(7) + 4 O_4(7) + 8 O_2(7) + 16 O_1(7)). Underlying R2/R4 counts remain unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven
+      role: main
+      statement_fingerprint: sha256:c026f94e382c4fbbf88f398266d89c3e7b2dac42b9e4124e7aa7f807729f822b
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R3 implication: from explicit computational hypotheses O_16(7) = 1326 and O_8(7) = 4166525 (R2), deduces 4 * 8! | a 7. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:ee3c8ae7c72577d60d91ef12cd761fe5193c3d13d402cdc895aeb4bdfc475937
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R3 implication: deduces 4 * 8! | a 7 from O_16(7) % 4 = 2 and O_8(7) % 2 = 1 alone. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of all conditional and unconditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS (and result status EXPLORATORY) because the implication 4 * 8! | a(7) depends explicitly on unformalized R2 computational premises (exact counts or minimal modular residues).
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)
+      - OEIS A066037, A091302
+      - Web searches of 2026-12-05 listed in background.md
+      notes: No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-1
+  - ai-contributions.md#ai-7
+- id: R4
+  title: For n = 4, 5, 6, 7 the numbers of orbits of Hamiltonian cycles of Q_n with stabilizer of order 4 are 3, 90, 220165, 5524199587634
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r4
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-05-order-four and of the compilers and machines that ran them
+  - Computation R2
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (p. 991) and p. 992
+      - OEIS A066037, A159344
+      - Web searches of 2026-12-05 listed in background.md
+      notes: The n = 6 value (220165, with 195606 reflected) is published in Haanpää and Östergård (2014), Table 4. No value for n = 7 (5524199587634) was found. Not a systematic database search; see background.md.
+    prior_work:
+    - 'Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (n = 6: 220165 orbits with |Aut| = 4)'
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-2
+  - ai-contributions.md#ai-3
+  - ai-contributions.md#ai-5
+  - ai-contributions.md#ai-7
+- id: R5
+  title: a(7) is divisible by 8 · 8! = 322560
+  kind: corollary
+  status: PROOF_CANDIDATE
+  statement_ref: results.md#r5
+  proof_ref: proof.md#proof-of-r5
+  assumptions:
+  - Computations R2 and R4 for n = 7
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum
+      role: auxiliary
+      statement_fingerprint: sha256:fda047f8ad61c2e8a6dcd8b808b7ce77e36d71d14490b282dc6d17cecb188ec7
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditional orbit-stabilizer identity for Q_7 over B 7: a 7 = 8! * (O_16(7) + 2 O_8(7) + 4 O_4(7) + 8 O_2(7) + 16 O_1(7)). Underlying R2/R4 counts remain unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven
+      role: main
+      statement_fingerprint: sha256:f92495a8e06a3c5fcf501e65037c712e7a88e31c31c530901677caacd1ef1767
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R5 implication: from explicit computational hypotheses O_16(7) = 1326, O_8(7) = 4166525 (R2), and O_4(7) = 5524199587634 (R4), deduces 8 * 8! | a 7. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:67ff0674862a0b02ef390548c98d3621437882143164345578d8918a466348f4
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R5 implication: deduces 8 * 8! | a 7 from O_16(7) % 8 = 6, O_8(7) % 4 = 1, and O_4(7) % 2 = 0 alone. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of all conditional and unconditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS (and result status EXPLORATORY) because the implication 8 * 8! | a(7) depends explicitly on unformalized R2 and R4 computational premises.
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, doi:10.1090/S0025-5718-2013-02741-X (full text, read 2026-12-06)
+      - OEIS A066037, A091302
+      - Web searches of 2026-12-05 listed in background.md
+      notes: No residue of a(7) was found; Haanpää and Östergård (2014) do not treat n = 7. Not a systematic search; see background.md.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-2
+  - ai-contributions.md#ai-3
+  - ai-contributions.md#ai-5
+  - ai-contributions.md#ai-6
+  - ai-contributions.md#ai-7
+- id: R6
+  title: The orbits of Hamiltonian cycles of Q_6 with stabilizer of order 1, 2, 4, 8, 16 number 777739009575607980, 7001923981, 220165, 568, 20
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r6
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-05-order-four and of the machines that ran them
+  - The value of a(6) (OEIS A066037, Haanpää and Östergård 2014)
+  - Computations R2 and R4 for n = 6
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 (p. 991) and Eq. (8) (p. 992)
+      - OEIS A066037, A159344
+      - Web searches of 2026-12-05 listed in background.md
+      notes: Published in full in Haanpää and Östergård (2014), Table 4 (orders 2, 4, 8, 16) and p. 992 (order 1). Reproduced independently here via quotient counts and Burnside's lemma.
+    prior_work:
+    - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Table 4 and p. 992
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-3
+  - ai-contributions.md#ai-7
+- id: R7
+  title: For all n >= 3 and r >= 1, free cyclic and dihedral 2-subgroups of B_n correspond bijectively to odd-holonomy quotient cycles (Lemma Q1') and central half-quotient walks (Lemma Q3'), with closed-form wreath-product centralizer/normalizer orders and recursive Möbius orbit formulas
+  kind: theorem
+  status: EXPLORATORY
+  statement_ref: results.md#r7
+  proof_ref: proof.md#proof-of-r7
+  assumptions: []
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.no_fixed_vertex_of_involution_mem_stabilizer
+      role: auxiliary
+      statement_fingerprint: sha256:35dc352343687ed9c09aba4d7ef810296643b42489804d5174a5da15fcfdefb7
+      definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves Lemma Q0 (part of R7(1)): for 3 <= n, any non-identity involution g in stabilizer (B n) C has no fixed vertex. Partial formalization of R7. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.stabilizer_acts_freely
+      role: main
+      statement_fingerprint: sha256:d97cf97b1f1ce7de4d6fbcf2dbaa4c92077b496c81c22772f70a9918758b8375
+      definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R7(1): for 3 <= n, every non-identity element of stabilizer (B n) C acts freely on V n. Partial formalization of R7. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.parityV_eq_zero_of_mem_R
+      role: main
+      statement_fingerprint: sha256:a1ed4070623aef5b5aace097285253c1cfa79be099dc2dd9e4c0998c8475ffb9
+      definitions_fingerprint: sha256:86eb3fa30067a59850a4cb37383d1e1204f9ebe05744fccbfaeb92b070f0c23b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves the odd-translation vanishing premise of R7(2): for 3 <= n, any rotation affine t pi in R c hc has parityV t = 0. Quotient-multigraph bijection of R7(2) remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.rotation_ne_succ
+      role: main
+      statement_fingerprint: sha256:661963da561d6da31134544bd0a928b552ec529d715a5982c6a9c58f2a849d85
+      definitions_fingerprint: sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves quotient non-loop property (R7(2)): for 3 <= n, a cycle rotation never maps c i to c (i + 1). Quotient-multigraph bijection remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.refl_fixed_edges_card_eq_two
+      role: auxiliary
+      statement_fingerprint: sha256:7a838d7f72e22079ed04c5f4cbc372a82f626cb9f8e34710cf43b966678bad5f
+      definitions_fingerprint: sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves every cycle reflection g not in R c hc (3 <= n) fixes exactly 2 edges of C (needed for Lemma Q2/R7(3)). Dihedral walk bijection remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq
+      role: main
+      statement_fingerprint: sha256:e198bb404aefeea2d4da8b339e6459fb705dd6c68b07484cfeb871e22666a9dc
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Abstract group-theoretic core of R7(4): |N_G(<h>)| = 2^(r-1) |C_G(h)| when orderOf h = 2^r (1 <= r) and every odd power of h is conjugate to h in G. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.isConj_pow_of_odd_B
+      role: auxiliary
+      statement_fingerprint: sha256:0f7f010396a566a8b98fe3b3c4fdf413da41bfb1140c487ccf773eb1891fc304
+      definitions_fingerprint: sha256:64f39509313f674b1bd98cf850ba6df1ccde5a4319d54af43df9a5624b4abd8d
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditionally discharges the odd-power conjugacy premise inside B n: for any h in B n of order 2^r and odd a, exists g in B n with g * h * g^-1 = h^a. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_B_eq
+      role: main
+      statement_fingerprint: sha256:282f78bcaf0b7e2a488e6a629b3fcfb497b90bbc7bcb1bd4391288011380b3bf
+      definitions_fingerprint: sha256:64f39509313f674b1bd98cf850ba6df1ccde5a4319d54af43df9a5624b4abd8d
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditional R7(4) normalizer order formula inside B n: for 1 <= r and h in B n with orderOf h = 2^r, |N_(B n)(<h>)| = 2^(r-1) |C_(B n)(h)|. Centralizer product formula and R7(5) Möbius recurrences remain paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of all formalized parts (part 1 free action, part 2 odd-translation/non-loop laws, part 4 unconditional B n normalizer order formula) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS / EXPLORATORY) because the quotient-multigraph bijections (parts 2-3), explicit wreath centralizer product (part 4), and Möbius recurrences (part 5) are paper-only.
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437, Section 3
+      notes: Conjugacy classes and centralizers in hyperoctahedral groups Z_2 wr S_n are classical; the central half-turn quotient bijection Lemma Q3' for arbitrary D_(2^r) and the coupled Möbius recurrences for hypercube Hamiltonian cycle orbits were not found in the literature consulted.
+    prior_work:
+    - Classical wreath-product centralizer theory for hyperoctahedral groups B_n = Z_2 wr S_n
+    - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995, Section 3.2 (stabilizer structure of hypercube Hamiltonian cycles)
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R8
+  title: 'Top two stabilizer tiers of Hamiltonian cycles of Q_8 and Q_9: O_16(8) = 22122320, O_8^(C_8)(8) = 88261561764984, O_32(9) = 36777920, O_16^(C_16)(9) = 4114368379228704'
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r8
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-06-general-quotients and of the compilers and machine that ran them
+  - Theorems R1 (part 4) and R7
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437
+      - OEIS A066037, A159344
+      notes: No exact symmetry-class orbit counts of Hamiltonian cycles of Q_8 or Q_9 were found in the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R9
+  title: Exact modulo-16 bifurcation a(7)/8! === 8 O_2(7) (mod 16), reduction of B_7 free involutions to 10 active 64-vertex quotient jobs, 2-bit-per-slot Cut-and-Count parity reduction, and F_2-rank bound 2^(s-1) for matching gluing
+  kind: theorem
+  status: EXPLORATORY
+  statement_ref: results.md#r9
+  proof_ref: proof.md#proof-of-r9
+  assumptions:
+  - Part 1 assumes Computations R2 and R4 for n = 7; parts 2 and 3 and the 2^(2s-1) factorization of part 4 have no unproved assumptions; the general 2^(s-1) sharpening in part 4 quotes Cygan-Kratsch-Nederlof (J. ACM 65(3), 2018, Corollary 3.5 of arXiv:1211.1506)
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen
+      role: main
+      statement_fingerprint: sha256:5ead34c01284c7cafd194194aa013a094a12735e2e8362c1dc2e9b2a80e036af
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R9(1) bifurcation: assuming exact R2/R4 counts for n = 7, (a 7 / 8!) % 16 = (8 * O_2(7)) % 16. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:9e0fc3b7dfb8f960575da565b8a9830bd46bc5fe855c514bf87a02408e35764d
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R9(1) bifurcation: deduces (a 7 / 8!) % 16 = (8 * O_2(7)) % 16 from O_16(7) % 16 = 14, O_8(7) % 8 = 5, O_4(7) % 4 = 2. Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff
+      role: main
+      statement_fingerprint: sha256:291cd3d5294914e6f4d53b7c80d5e3b986f47fe13929c7949ea86e24001a3de6
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R9(1) valuation criterion: assuming exact R2/R4 counts, |B 7| | a 7 <-> Even O_2(7). Computational premises are not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:a059a06ec192335dbad6027afdd6eb78c693915d7598cca0a75ff62e24dfc961
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R9(1) valuation criterion: deduces |B 7| | a 7 <-> Even O_2(7) from O_16(7) % 16 = 14, O_8(7) % 8 = 5, O_4(7) % 4 = 2. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.negFixedCoords
+      role: definition
+      statement_fingerprint: sha256:ab040c79edbf97de649f2a9af2e297099f5e1e7d2f6b4d38f89aab344dbe62a2
+      definitions_fingerprint: sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Defines the set of negative fixed coordinates {i : pi i = i and t i = 1} of affine t pi, matching (1-) cycles in signed cycle notation (R9(2), R12, R15). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.affine_mul_self_eq_one_iff
+      role: auxiliary
+      statement_fingerprint: sha256:1710c29be3d46c0628e513daffae6c1d912cb0f20e084cb552cf9f73c328ae67
+      definitions_fingerprint: sha256:1fc5eb9634b13a3084f258e280bfd56f86c96f908f0e13f1d52b10c00762cd68
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Characterizes involutions in B n: (affine t pi)^2 = 1 iff t o pi^-1 = t and pi^2 = 1. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.affine_involution_free_iff
+      role: main
+      statement_fingerprint: sha256:8d0bf62376dd14fd28ae727510aa9fa87e2b507ad5de515beabd11b415a157d7
+      definitions_fingerprint: sha256:ade80a7f8545433cdf3d9814ff5cda8ccf61e36c30d283607cd67d0cc8477b54
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Constructive free-involution characterization (R9(2)): an involution affine t pi acts freely on V n iff negFixedCoords t pi is nonempty. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.parityV_eq_card_negFixedCoords
+      role: auxiliary
+      statement_fingerprint: sha256:e8f7043c74fbaa28fe411f5c0406df4722929d8cb31c3a7b884f8a06ec9d5cb5
+      definitions_fingerprint: sha256:0a997aeb36ccbcaaa1f3f4ee7a78f6ac451b2fc97fcf35babef928aedb4a9861
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Identifies parityV t in ZMod 2 with (#negFixedCoords t pi : ZMod 2) for any involution affine t pi. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.even_negFixedCoords_of_mem_R
+      role: auxiliary
+      statement_fingerprint: sha256:1f2ab2aebe7e09d3b3df2fa29f6d9d499e656108b47cd36881f1b27c07c35127
+      definitions_fingerprint: sha256:ba5990fbcdc3dc0a39d747d91c8683485cec98f8b051b61ee00a2fae0145f24a
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves any involution in R c hc (3 <= n) has evenly many (1-) coordinates. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.card_negFixedCoords_eq_one_of_not_mem_R
+      role: auxiliary
+      statement_fingerprint: sha256:8dc1bd0c2062118d959ec0f29259fc12fb4af43e99b7d6af6c023d3ced55926f
+      definitions_fingerprint: sha256:ba5990fbcdc3dc0a39d747d91c8683485cec98f8b051b61ee00a2fae0145f24a
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves any involution in Stab_(B n)(cyc c hc) outside R c hc (3 <= n) has #(negFixedCoords t pi) = 1. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.involution_mem_stabilizer_negFixed_even_or_one
+      role: main
+      statement_fingerprint: sha256:87e8b8c4d524355dd2c5986c53cea3962510a1627af0baeca26a5f7f0d338737
+      definitions_fingerprint: sha256:b89507975d09ace628cedc5b7fb3ff16050a330992f197c85f659c62e7ba7911
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R9(2) active involution necessary condition (3 <= n): a non-identity stabilizer involution has 1 <= k and (Even k or k = 1). Sufficient condition is not claimed or proved. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.not_mem_stabilizer_of_odd_negFixed_ge_three
+      role: main
+      statement_fingerprint: sha256:f9e9c37c74e91c63d3af02cb243775112c68fd418e0c6960b27d3688cad13f86
+      definitions_fingerprint: sha256:b89507975d09ace628cedc5b7fb3ff16050a330992f197c85f659c62e7ba7911
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R9(2) exclusion of odd k >= 3 involution classes (3 <= n): no involution with odd k >= 3 stabilizes any HamCycle n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.antipodal_not_mem_stabilizer_of_odd
+      role: auxiliary
+      statement_fingerprint: sha256:cc65bdfff56491e348dabfe2e0e539a6f5a01befbc693f775fea220d5ae13e45
+      definitions_fingerprint: sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves antipodal translation (all-1s, id) cannot stabilize any Hamiltonian cycle of Q_n for odd n >= 3. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.consistent_cuts_card_mod_two
+      role: main
+      statement_fingerprint: sha256:28729aa61b295be6e12bf3b0e984881174c5e8a50804698bee8f527c003234ee
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves Cut-and-Count parity cancellation core (R9(3)): the number of component cuts missing root r_0 is 1 mod 2 iff #K = 1 and 0 mod 2 otherwise. Full 2-bit frontier DP state bijection remains paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.respectsCut
+      role: definition
+      statement_fingerprint: sha256:a28d7a9d30c463a405a8f2c3f1c3091f94ff90c5b2179de202f0590c7c325d1a
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Defines when a boundary permutation m respects vertex cut U (x in U <-> m x in U) for Cut-and-Count bilinear gluing (R9(4)). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.gluing_cut_bilinear_mod_two
+      role: main
+      statement_fingerprint: sha256:9f91071a3d41ea09f7d7f2a67e29bfe8612b3b08c2b636326111718ebeff7764
+      definitions_fingerprint: sha256:37013283ca254f430f0d3918829db71e5563b769ec8e7e771b22082a9b9c46ac
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves F_2 bilinear factorization of single-cycle separator gluing across cuts U subset alpha \ {r_0} (R9(4)). BCKN 2^(s-1) rank compression bound remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    additional_axioms: []
+    notes: 'Statement correspondence of all supplied declarations (conditional part 1 modulo-16 bifurcation, unconditional part 2 involution classification, part 3 Cut-and-Count parity lemma, and part 4 F_2 bilinear gluing theorem) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial and conditional (IN_PROGRESS / EXPLORATORY): part 1 rests on R2/R4 computational premises, while DP state bijection, projection formulas, and BCKN 2^(s-1) rank compression remain paper-only.'
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Cygan et al., FOCS 2011 / TALG 2022 (Cut-and-Count technique)
+      - OEIS A066037, A091299, A091302
+      notes: Cut-and-Count modulo 2 and F_2 connectivity-matrix rank bounds are known in parameterized algorithms (Cygan et al.); their specialization to Z_2-holonomy cube quotients, the modulo-16 valuation bifurcation of a(7), and the classification/reductions of the 10 active B_7 involution quotients are new to this project.
+    prior_work:
+    - Cygan, Nederlof, Pilipczuk, Pilipczuk, van Rooij, Wojtaszczyk (2011), Cut-and-Count modulo 2 for connectivity constraints
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R10
+  title: Exact computational results (2-adic SNF spectrum of H_s and B_s for 1 <= s <= 5, 2-bit Cut-and-Count parity benchmarks, Q_7 involution layer profile, and 83267 S_7-canonical Level-2 structures on Q_7) and heuristic Monte Carlo SIS estimates of a(7), A091299(6), and O_2(7)
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r10
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-06-modular-gluing and experiments/2026-12-06-q7-feasibility and of the compilers and machine that ran them; parts 1-4 are exact computations, whereas part 5 consists solely of heuristic Monte Carlo statistical estimates subject to sampling variance and establishes no parity or modular residue
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - OEIS A066037, A091299, A159344
+      notes: Haanpää and Östergård (2014) stop at n = 6; no Level-2 canonical count on Q_7, SIS estimate of a(7), or 2-adic SNF spectrum of B_s / H_s in this context was found in the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R11
+  title: 'Improved divisibility beyond the stabilizer bound for Q_8 and Q_9: 32 · 8! = 1290240 divides a(8) and 32 · 9! = 11612160 divides a(9)'
+  kind: corollary
+  status: EXPLORATORY
+  statement_ref: results.md#r11
+  proof_ref: proof.md#proof-of-r11
+  assumptions:
+  - Computation R8 (O_16(8) = 22122320 and O_32(9) = 36777920)
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.a_eight_eq_orbit_sum
+      role: auxiliary
+      statement_fingerprint: sha256:c228e9013bb78e46eea83c7eac7c7b4717cf8cc5c43fd1d3f3660ea59b407d93
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Unconditional orbit-stabilizer decomposition of a 8 across stabilizer tiers 16, 8, 4, 2, 1 (using R1(4) sharp bound). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight_iff
+      role: auxiliary
+      statement_fingerprint: sha256:9d24fba8d5d06d2ee0834d753c2d202d1eab80eb5d78cfa2f29066f3eaafb008
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditional parity criterion for Q_8: 32 * 8! | a 8 <-> Even O_16(8). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight
+      role: main
+      statement_fingerprint: sha256:3f98cff48ca09a76fd3b98e9aee300c4c1720a1dd4773973dfd2586b269399a6
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R11(1) implication: from exact R8 premise O_16(8) = 22122320, deduces 32 * 8! | a 8. Computation R8 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four
+      role: auxiliary
+      statement_fingerprint: sha256:dcaf7f40955c9a05ae02bfd1f3a66e30c7b1bddb17ac529fa6c6ef2f916d32b4
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R11(1) mod-4 quotient residue: from O_16(8) = 22122320, deduces (a 8 / (16 * 8!)) % 4 = (2 * O_8(8)) % 4. Computation R8 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:355ef8771446a9ad671ea58340998183bda3ec3afb952ba70b2b69ddedcfebcc
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R11(1) mod-4 formula: assumes 4 | O_16(8) (strictly required for mod 4, unlike Even O_16 for divisibility) to deduce (a 8 / (16 * 8!)) % 4 = (2 * O_8(8)) % 4. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_nine_eq_orbit_sum
+      role: auxiliary
+      statement_fingerprint: sha256:14234ed56a2bf8e88a8b55380b23646ca75fa16e3e39b101c73338e8374242ad
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Unconditional orbit-stabilizer decomposition of a 9 across stabilizer tiers 32, 16, 8, 4, 2, 1. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine_iff
+      role: auxiliary
+      statement_fingerprint: sha256:0afa1dea87055a7267ee1f29ccc584ef45ece2308f2ab992706089661c75c95f
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditional parity criterion for Q_9: 32 * 9! | a 9 <-> Even O_32(9). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine
+      role: main
+      statement_fingerprint: sha256:5e459af6ea9188f7e8597d13b56e91e079aede85202630109612cdfb48baad5b
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R11(2) implication: from exact R8 premise O_32(9) = 36777920, deduces 32 * 9! | a 9. Computation R8 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four
+      role: auxiliary
+      statement_fingerprint: sha256:60a45b8ed9a56b32c5e478cdaa9aa2ba8afc88ae4671132f5342da06d8c9fc80
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R11(2) mod-4 quotient residue: from O_32(9) = 36777920, deduces (a 9 / (16 * 9!)) % 4 = (2 * O_16(9)) % 4. Computation R8 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:bdc470df5477302ece711062e7a4dc62fa60bc79541df2d9e2146d7689aaa0f2
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R11(2) mod-4 formula: assumes 4 | O_32(9) to deduce (a 9 / (16 * 9!)) % 4 = (2 * O_16(9)) % 4. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of all unconditional (orbit sums and Even O_top iff) and conditional (R8 or 4 | O_top) declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS / EXPLORATORY because improved divisibilities 32 * 8! | a(8) and 32 * 9! | a(9) depend explicitly on unformalized Computation R8.
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - OEIS A066037, A091302, A159344
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437
+      notes: No divisibility beyond n!/2 for a(8) or a(9) was found in the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R12
+  title: Exact path-cycle and prefix-divisibility identities for OEIS A091299, A284673, A006070, universal (1+)^n(1-) reflection-to-path facet bijection, and dihedral reflection dichotomy and universal non-self-duality across non-power-of-2 dimensions
+  kind: theorem
+  status: EXPLORATORY
+  statement_ref: results.md#r12
+  proof_ref: proof.md#proof-of-r12
+  assumptions: []
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.IsDirHamPath
+      role: definition
+      statement_fingerprint: sha256:0dcbe91d933c675c8fa9869ab53c66e6d0d2a68ee614388091c4975ffe001443
+      definitions_fingerprint: sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Defines directed Hamiltonian path p : Fin (2^n) ≃ V n via consecutive cube adjacency (R12, R15). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.dirPaths
+      role: definition
+      statement_fingerprint: sha256:edc3ae858b494fb22f1ecc619f8e5aab966d25ab8d126cf950ea97cf5ce8c1a2
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Counts directed Hamiltonian paths of Q_n (OEIS A091299 for 1 <= n). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.dirPathsFromZero
+      role: definition
+      statement_fingerprint: sha256:edc3ae858b494fb22f1ecc619f8e5aab966d25ab8d126cf950ea97cf5ce8c1a2
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Counts directed Hamiltonian paths of Q_n starting at 0 : V n (h_(0->*)(Q_n) = A003043 for 1 <= n). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.nonCycleDirPaths
+      role: definition
+      statement_fingerprint: sha256:edc3ae858b494fb22f1ecc619f8e5aab966d25ab8d126cf950ea97cf5ce8c1a2
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Counts directed Hamiltonian paths of Q_n whose endpoints are non-adjacent (OEIS A006070 for 1 <= n). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.undirPaths
+      role: definition
+      statement_fingerprint: sha256:edc3ae858b494fb22f1ecc619f8e5aab966d25ab8d126cf950ea97cf5ce8c1a2
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Counts undirected Hamiltonian paths of Q_n as edge sets (OEIS A284673 for 1 <= n). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.parityV_end_eq_one_of_start_zero
+      role: auxiliary
+      statement_fingerprint: sha256:1cd9d2792f408df161afdc990c90d48b7d676b1f6da0eecea9bbabfe537b0f04
+      definitions_fingerprint: sha256:1e3be1c5323ea5f32d97635945a106a8f1d51ac897215ebe7042ad7e38426c1e
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(1) endpoint parity flip (1 <= n): a directed path starting at 0 ends at an odd-Hamming-weight vertex. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_two_pow_mul_from_zero
+      role: main
+      statement_fingerprint: sha256:c874d6423705a2fb3bd13a9b86fa6346bbbcec49e6696d704726b5a8fef5120b
+      definitions_fingerprint: sha256:0109cad53c4d04e20e1f0fa6c48e71d7579d2f2e9e1815ee86faa41a1df37996
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(1): dirPaths n = 2^n * dirPathsFromZero n via translation action. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_two_mul_undirPaths
+      role: main
+      statement_fingerprint: sha256:2aa29daf366f99d1b75c090a4634391d5f4ecfe69f946e7adb5ad4234da785ea
+      definitions_fingerprint: sha256:7c17c9138a9f7ebde48137a5970754c01f6045daabcc66c165a1d2bbc0681686
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(1) for 1 <= n: dirPaths n = 2 * undirPaths n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_nonCycleDirPaths_add
+      role: main
+      statement_fingerprint: sha256:a19fd0092ebe7b6132e61f3b66bb6e219c9a368bb9154db2df8a42eefe00adbb
+      definitions_fingerprint: sha256:9d962efd44d084047c03700d99142de1b4a869f2f6acd148b3235afd0d3310fb
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(1) for 2 <= n: dirPaths n = nonCycleDirPaths n + 2^(n+1) * a n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.mul_pred_dvd_dirPathsFromZero
+      role: auxiliary
+      statement_fingerprint: sha256:9a3539f3ea680924e403b3c683ae0ad9f88d287ed90a81024caa73de9419e470
+      definitions_fingerprint: sha256:5751baa4349ff5a3ad725970e1468612a544e737360bb0b68076a0a904260342
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(1) prefix divisibility for 2 <= n: n * (n - 1) | dirPathsFromZero n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_pred_dvd_dirPaths
+      role: main
+      statement_fingerprint: sha256:94549ddef0ede75d4faf0ef90803aa0267c0d0aaedc8ab88e9188d296a3a1164
+      definitions_fingerprint: sha256:518d3088ea57b5a26dd49d2473e2f5362ba9f9b6768386dc9cd93d1939ae426b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(1) prefix divisibility for 2 <= n: 2^n * (n * (n - 1)) | dirPaths n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.reflZero
+      role: definition
+      statement_fingerprint: sha256:0f59930a3011287f3fb03ba6bb6611f318d0349c161307a2129beb1353d98d77
+      definitions_fingerprint: sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Canonical (1^+)^n(1^-) coordinate reflection affine (Pi.single 0 1) 1 flipping coordinate 0 on Q_(n+1) (R12(2), R15, R17). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.card_fixed_reflZero_eq_undirPaths
+      role: main
+      statement_fingerprint: sha256:9497451a87ced1ef1e3f214c9549cb8dec0820a46502ba07483c73070c2ddec3
+      definitions_fingerprint: sha256:01f6eb52eee66d257159af303c2f55977dc22553302c628e0a07a30afd94150c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(2) constructive bijection (2 <= n): #Fix_(hamCycles (n+1))(reflZero n) = undirPaths n via zeroFacetEdges and doubleHamSeq. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_mul_card_fixed_reflZero_eq_dirPaths
+      role: auxiliary
+      statement_fingerprint: sha256:b656757b251360dd44bc3d92459f44014d203ba6bddbf2d1d805ac89639934c6
+      definitions_fingerprint: sha256:7182db2aad0c805fb1dc2b47d49aa9d24651760dd1ec9e234c2241add959f700
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(2) directed-path form (2 <= n): 2 * #Fix_(hamCycles (n+1))(reflZero n) = dirPaths n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.same_negFixedCoord_imp_posFixed_of_mul
+      role: auxiliary
+      statement_fingerprint: sha256:29a56880d8623909f8ac6f7663a3408d0766d59de0dda2f2bef9e3a507717593
+      definitions_fingerprint: sha256:0f324f432bcda87aa703798b2479729d0f076a37f520db5c250497fe0f1c35cd
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(3) coincidence branch: if negFixedCoords(s) and negFixedCoords(h*s) share i_0, then pi_h fixes i_0 with t_h i_0 = 0. Half-quotient dual walk bijection W_Q~(h, hs) = W_Q~(h, s) remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.disjoint_orbit_of_ne_fixed_dihedral
+      role: main
+      statement_fingerprint: sha256:51ff0034dac866361b95b6cbecc911b62754f1b3288a9eec17e367bb9835412f
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R12(3) disjoint-orbit dichotomy: distinct fixed coordinates i_0 != i_1 of s and h*s lie in disjoint <pi_h>-orbits. Half-quotient walk bijection remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.orbit_card_eq_of_conj_dihedral
+      role: auxiliary
+      statement_fingerprint: sha256:ce11e0bed0a2dde51413b000f185a3dd691efe44f007d6e78c70bcf7398025b5
+      definitions_fingerprint: sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves any normalizer element conjugating s to h*s maps the <pi_h>-orbit of i_0 to an equicardinal orbit of i_1. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral
+      role: main
+      statement_fingerprint: sha256:6b2ba7b01f039e24cc54f16b98e6202cb3e03247d8fe63a8a0106df67729c752
+      definitions_fingerprint: sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R12(4) precursor: proves non-self-duality assuming explicit horb_max premise (one of i_0, i_1 has <pi_h>-orbit size 2^(r-1)). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.orderOf_perm_eq_half_of_maximal_affine
+      role: auxiliary
+      statement_fingerprint: sha256:eb8c7ac73f74136f07dd2c09ab3cfa65fd5eed901e7dde120c104a3f0a15314c
+      definitions_fingerprint: sha256:1fc5eb9634b13a3084f258e280bfd56f86c96f908f0e13f1d52b10c00762cd68
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves that when 2^(r-1) < n < 2^r (2 <= r) and orderOf (affine t pi) = 2^r, then orderOf pi = 2^(r-1). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.card_orbit_zpowers_eq_half_of_odd_sum
+      role: auxiliary
+      statement_fingerprint: sha256:044f5802fa049829bb19bbf8b31e901eee99f2d9ae0448115b887271a4f388d2
+      definitions_fingerprint: sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves an orbit with odd sum of t along its <pi>-cycle has full cardinality 2^m when orderOf pi = 2^m (1 <= m). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.negFixed_in_max_orbit_of_dihedral_even
+      role: auxiliary
+      statement_fingerprint: sha256:12bf89e2289157c79d9bd213a74c666a43ed4c20d00a0319374a984cdff3804b
+      definitions_fingerprint: sha256:ade80a7f8545433cdf3d9814ff5cda8ccf61e36c30d283607cd67d0cc8477b54
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves under dihedral parity conditions that negFixedCoords t_u pi_u lies in the maximal <pi_h>-orbit of size 2^b. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral_unconditional
+      role: main
+      statement_fingerprint: sha256:805fb2681eb0c4e28580152382c94de408380aaa5092b71e505664e4d3e5bdcd
+      definitions_fingerprint: sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'R12(4) non-self-duality theorem eliminating horb_max: for 2 <= r, non-power-of-2 dimensions 2^(r-1) < n < 2^r, orderOf(affine t_h pi_h) = 2^r, and active dihedral s, h*s with unique negFixedCoords i_0, i_1, no g in N_(B n)(<h>) conjugates s to h*s. Explicitly retains non-power-of-2 and active-dihedral premises as mathematically required; half-quotient walk identity remains paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of formalized parts 1-2, part 3 coordinate dichotomy, and part 4 non-self-duality reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS / EXPLORATORY) because part 3's half-quotient dual walk bijection W_Q~(h, hs) = W_Q~(h, s) is paper-only.
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - OEIS A091299, A284673, A006070, A066037
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437
+      notes: The path-cycle relations of part 1 and coordinate-reflection doubling of part 2 formalize elementary/OEIS-recorded properties in Lean 4; the dihedral reflection dichotomy and universal non-self-duality across non-power-of-2 dimensions (parts 3 and 4) were not found in the literature consulted.
+    prior_work:
+    - OEIS A091299, A284673, A006070 (elementary relations between directed, undirected, and cycle-closing Hamiltonian paths of Q_n)
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R13
+  title: Exact maximal-symmetry orbit count O_32(10) = 186477274069155456 on the 10-cube Q_10, middle-cut path verification for 2 <= n <= 5, and exact S_n-canonical Level-2 path-structure census on Q_6 and Q_7
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r13
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-06-general-quotients and experiments/2026-12-06-q6-paths and of the compilers and machine that ran them
+  - Theorems R1 (part 4), R7, and R12
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437
+      - OEIS A066037, A159344, A091299, A284673, A006070
+      notes: No exact symmetry-class orbit counts of Hamiltonian cycles of Q_10 or S_n-canonical Level-2 path-structure censuses on Q_6 and Q_7 were found in the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R14
+  title: 'Improved divisibility beyond the stabilizer bound for Q_10: 64 · 10! = 232243200 divides a(10)'
+  kind: corollary
+  status: EXPLORATORY
+  statement_ref: results.md#r14
+  proof_ref: proof.md#proof-of-r14
+  assumptions:
+  - Computation R13 (O_32(10) = 186477274069155456)
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.a_ten_eq_orbit_sum
+      role: auxiliary
+      statement_fingerprint: sha256:7f949305318f6c859f0d899838876d736338a1fa6a1ddaea504725dc519dd866
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Unconditional orbit-stabilizer decomposition of a 10 across stabilizer tiers 32, 16, 8, 4, 2, 1 (using R1(4) sharp bound). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_ten_dvd_a_ten_iff
+      role: auxiliary
+      statement_fingerprint: sha256:fd43c6ff0d1a15316ff817aa69cf614e2200fb23225341ce08d4e908b4c6cf36
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Unconditional parity criterion for Q_10: 64 * 10! | a 10 <-> Even O_32(10). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_ten_dvd_a_ten
+      role: main
+      statement_fingerprint: sha256:c8b04f1f4dfd179b952875305c16ca6d5e0b62c89d5682df92ada4f6aede88b5
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R14 implication: from exact R13 premise O_32(10) = 186477274069155456, deduces 64 * 10! | a 10. Computation R13 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four
+      role: auxiliary
+      statement_fingerprint: sha256:86996514e0fdaa54ea0ca2c85fc30680469d19e511c8a8507a77b5c7632c332f
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R14 mod-4 residue: from O_32(10) = 186477274069155456, deduces (a 10 / (32 * 10!)) % 4 = (2 * O_16(10)) % 4. Computation R13 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:be924a8090f72999ea96d9b24fcf0f45b8980003d7554c7f1d70371fadb1e5c0
+      definitions_fingerprint: sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R14 mod-4 formula: assumes 4 | O_32(10) (strictly required for mod 4, unlike Even O_32 for divisibility) to deduce (a 10 / (32 * 10!)) % 4 = (2 * O_16(10)) % 4. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of all unconditional and conditional declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS / EXPLORATORY because 64 * 10! | a(10) depends explicitly on unformalized Computation R13.
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-06'
+      sources:
+      - OEIS A066037, A091302, A159344
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437
+      notes: No divisibility beyond n!/2 for a(10) was found in the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-7
+- id: R15
+  title: 'Symmetry-orbit decomposition and universal divisibility for hypercube Hamiltonian paths: |Stab_(B_n)(P)| | 2, A284673(n) = 2^(n-1) n! (P_2(n) + 2 P_1(n)), 2^(n-1) n! | A284673(n), 2^n n! | A091299(n) and A006070(n), parity criterion 2^n n! | A284673(n) <-> Even P_2(n), and path-level reflZero bijection'
+  kind: theorem
+  status: EXPLORATORY
+  statement_ref: results.md#r15
+  proof_ref: proof.md#proof-of-r15
+  assumptions: []
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.UndirHamPath
+      role: definition
+      statement_fingerprint: sha256:f126dc63d5c492755981d991a9bf88486c318c365f2cd902054a60f6fbe94ccd
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Subtype of undirected Hamiltonian paths {P : Finset (Sym2 (V n)) // P in undirHamPaths n} with B n-action (R15). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.pathOrbitsWithStabCard
+      role: definition
+      statement_fingerprint: sha256:0107da455338a69060810018b8ec4331a3ab5f40305cdbeb76ed5f9ddb15c3e0
+      definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Counts B n-orbits on UndirHamPath n with stabilizer cardinality s (P_s(n) in R15-R17). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_undirHamPath_dvd_two
+      role: main
+      statement_fingerprint: sha256:bf1e342c3b593660e5693fef16e41fcbe9a026ef1bd41cb26315a9120594c9b2
+      definitions_fingerprint: sha256:055570ec1291dadaa7c473323ab9841cfa60d70633fdf13791233c38255bcf2e
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(1) stabilizer bound (1 <= n): Nat.card (stabilizer (B n) P) | 2. Formalized for the explicit hyperoctahedral group B n (affine t pi : x |-> t + x o pi^-1, |B n| = 2^n n!); the classical identification B n = Aut(Q_n) is external to Lean. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.path_stabilizer_involution_negFixed_eq_one
+      role: main
+      statement_fingerprint: sha256:69de75b0f0d8649e6b998589bf282d16fc17930dc8959c8447f99dc138cae51d
+      definitions_fingerprint: sha256:4b256082d0de9474f432b8a87206fd3718b2c52e6382fa117f103600854df7e5
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(1) involution classification (1 <= n): every non-identity stabilizer element of P is a free involution with #(negFixedCoords t pi) = 1. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.undirPaths_eq_orbit_sum
+      role: main
+      statement_fingerprint: sha256:80da54a418729efd36b49159def6db61d7e858d293e39d63252cc0ee47ad3249
+      definitions_fingerprint: sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(2) undirected orbit sum (1 <= n): undirPaths n = 2^(n-1) * n! * (P_2(n) + 2 P_1(n)). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.dirPaths_eq_orbit_sum
+      role: main
+      statement_fingerprint: sha256:50e5dadca1efc74a32ff1eddde86729866f358ba8c4b6f0b97a27e56f1f67bbd
+      definitions_fingerprint: sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(2) directed orbit sum (1 <= n): dirPaths n = 2^n * n! * (P_2(n) + 2 P_1(n)). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_pred_mul_factorial_dvd_undirPaths
+      role: main
+      statement_fingerprint: sha256:dfb7c43989bddd8f541d931f240a6c44946ee822ea512fabdd8742a4edb133b3
+      definitions_fingerprint: sha256:84aa30a8e6b3e982246794c83e1408b880f5a60bcdc4926265132b9fcb4455f1
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(3) universal divisibility (1 <= n): 2^(n-1) * n! | undirPaths n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_dirPaths
+      role: main
+      statement_fingerprint: sha256:fe8b1da7ecd3189700904d2d190962cd2d3a278e6cd3c918581c7b9bdca89e59
+      definitions_fingerprint: sha256:518d3088ea57b5a26dd49d2473e2f5362ba9f9b6768386dc9cd93d1939ae426b
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(3) universal divisibility (1 <= n): 2^n * n! | dirPaths n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.factorial_dvd_dirPathsFromZero
+      role: auxiliary
+      statement_fingerprint: sha256:6f6f5f0eb2eb30c608d19cd1416a1ccb586d7ace0b533d28ca63e0e73a24ddb8
+      definitions_fingerprint: sha256:5751baa4349ff5a3ad725970e1468612a544e737360bb0b68076a0a904260342
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(3) universal divisibility (1 <= n): n! | dirPathsFromZero n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_nonCycleDirPaths
+      role: main
+      statement_fingerprint: sha256:e3322a8698be6d5a89613b61dea3b0aa51fc1779a5f800e31a28da945624e02d
+      definitions_fingerprint: sha256:dbd0cf25a90645417ebd03b79224ab07a81a953e416899592e43fe0b265c83cd
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(3) non-cycle path divisibility (3 <= n): 2^n * n! | nonCycleDirPaths n. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_undirPaths_iff
+      role: main
+      statement_fingerprint: sha256:af548865a71dc9afe0d4c0bd76b68016a246b71ef34862ef6ca4210cf99e230f
+      definitions_fingerprint: sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(3) parity criterion (1 <= n): 2^n * n! | undirPaths n <-> Even P_2(n). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_succ_mul_factorial_dvd_dirPaths_iff
+      role: auxiliary
+      statement_fingerprint: sha256:b38f75101ac84a4c792ab9a47ae2035f233e5d36ff471a9b0faa1923bb881a48
+      definitions_fingerprint: sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(3) directed parity criterion (1 <= n): 2^(n+1) * n! | dirPaths n <-> Even P_2(n). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.doubleDirPath
+      role: definition
+      statement_fingerprint: sha256:ec80c786ba6e1b2bad06c46d4b65a6f8c800f6aa5075dc31a13150de0bfaef03
+      definitions_fingerprint: sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Constructive reflected Gray-code path doubling map Fin (2^n) ≃ V n -> Fin (2^(n+1)) ≃ V (n+1) (R15(4)). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.doubleDirPath_isDirHamPath
+      role: auxiliary
+      statement_fingerprint: sha256:cef38d983a9314fd72904831e4015d52371bfff95d8e80b551fc830659866b14
+      definitions_fingerprint: sha256:92bd8c2e1ade46ff502f09834c28c627e7e26f17836ce8d4f32f92165a3086ec
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: Proves doubleDirPath preserves IsDirHamPath (R15(4)). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+    - name: Research.Projects.HypercubeGrayCodes.card_fixed_path_reflZero_eq_dirPaths
+      role: main
+      statement_fingerprint: sha256:e2ee2fce332b75d1021b80ff4dc87563eda4f8b715b5c5cceb348b8daf7a067d
+      definitions_fingerprint: sha256:641503a4e5e11e5daab4e95482ec516d0750af18f7380414703215684dfa0f39
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Proves R15(4) constructive path-level reflZero bijection (1 <= n): #Fix_(undirHamPaths (n+1))(reflZero n) = dirPaths n. Simple-quotient Burnside sum evaluation of P_2(n) remains paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of formalized parts 1-3 and part 4's constructive path-level reflZero bijection reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS / EXPLORATORY) because the simple-quotient Burnside sum evaluation of P_2(n) (part 4) is paper-only.
+  novelty:
+    assessment: PARTIALLY_KNOWN
+    literature_search:
+      date: '2026-12-07'
+      sources:
+      - OEIS A091299, A284673, A003043, A342631, A006070
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      - Gregor, Merino, Mütze, Ann. Comb. 28 (2024) 379-437
+      notes: Elementary relations between A091299, A284673, A003043, and A342631 are recorded in OEIS; the path-stabilizer classification |Stab_(B_n)(P)| | 2, orbit-stabilizer decomposition in P_1(n) and P_2(n), universal 2^(n-1) n! / 2^n n! divisibilities, parity criterion, simple-quotient Burnside recursion, and path-level reflZero bijection were not found in the sources consulted.
+    prior_work:
+    - OEIS A091299, A284673, A003043, A342631 (vertex-transitivity and coordinate-permutation orbit identities)
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-8
+- id: R16
+  title: Exact symmetric Hamiltonian path orbit counts P_2(1..6) = 1, 1, 3, 24, 11854, 28739648360 and total path orbits P(1..5) = 1, 1, 3, 131, 24419945
+  kind: computation
+  status: EXPLORATORY
+  statement_ref: results.md#r16
+  assumptions:
+  - Correctness of the programs in experiments/2026-12-07-symmetric-paths and of the compilers and machine that ran them; Theorem R15 and OEIS A284673(1..5) for P_1(1..5)
+  formalization:
+    state: NOT_STARTED
+    declarations: []
+    additional_axioms: []
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-07'
+      sources:
+      - OEIS A091299, A284673, A003043, A342631, A006070
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      notes: No B_n-orbit counts P_2(n) or P(n) of undirected Hamiltonian paths of Q_n for 1 <= n <= 6 were found in OEIS or the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-8
+- id: R17
+  title: 'Improved divisibility of Q_6 Hamiltonian path counts beyond the universal bound: 46080 | A284673(6), 92160 | A091299(6), 92160 | A006070(6), 2 | A342631(6), and 2^10 | Fix_(H(Q_7))((1+)^6(1-))'
+  kind: corollary
+  status: EXPLORATORY
+  statement_ref: results.md#r17
+  proof_ref: proof.md#proof-of-r17
+  assumptions:
+  - Computation R16 (P_2(6) = 28739648360)
+  formalization:
+    state: IN_PROGRESS
+    declarations:
+    - name: Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_six_dvd_undirPaths_six
+      role: main
+      statement_fingerprint: sha256:5017ecd1f48279b141833052d26a8be095389b546b1dc2deb847081b90110fde
+      definitions_fingerprint: sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R17(1): from exact R16 premise P_2(6) = 28739648360, deduces 46080 | undirPaths 6 (OEIS A284673(6)). Computation R16 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.one_twenty_eight_mul_factorial_six_dvd_dirPaths_six
+      role: main
+      statement_fingerprint: sha256:8e90aa6cd26af3b70ad52fc24f82349a07f5b85a5c8e33d909564a5ab4c8532e
+      definitions_fingerprint: sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R17(2): from exact R16 premise P_2(6) = 28739648360, deduces 92160 | dirPaths 6 (OEIS A091299(6)). Computation R16 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six
+      role: main
+      statement_fingerprint: sha256:a8ffdef790150a9e4168a4ead102d5963993a3867014d9d7932686b48b2258c4
+      definitions_fingerprint: sha256:567c0b41a6272c892a33ebaaf1bbbdfb5e146fdd1262ff26b38a3c5f31091213
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R17(2): from exact R16 premise P_2(6) = 28739648360, deduces 92160 | nonCycleDirPaths 6 (OEIS A006070(6)). Computation R16 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_dvd_dirPathsFromZero_six_div_factorial_six
+      role: main
+      statement_fingerprint: sha256:d4f6987252777ee24de9277c9c7418fceac1ba2045b42319c2ce4b62c3a4db21
+      definitions_fingerprint: sha256:a9df892e112d596ae6aa5f1151c365ef5785a6f2c6afd715100bc24be2fa7501
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R17(3): from exact R16 premise P_2(6) = 28739648360, deduces 2 | dirPathsFromZero 6 / 6! (exact division by factorial_dvd_dirPathsFromZero). Computation R16 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six
+      role: main
+      statement_fingerprint: sha256:0a2854e4b92d91a1c8fc9ab1855118dd3ba583b0c9600e51300ec1c9697292f6
+      definitions_fingerprint: sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R17(4): from exact R16 premise P_2(6) = 28739648360, deduces 1024 | #Fix_(hamCycles (6+1))(reflZero 6). Computation R16 is not formalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six_of_even
+      role: auxiliary
+      statement_fingerprint: sha256:c2aef703eba4d4fc2d7fb23c0b11d9765dcac1fed3490ca01285254b9934f3b6
+      definitions_fingerprint: sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-parity R17(4): deduces 1024 | #Fix_(hamCycles (6+1))(reflZero 6) from Even P_2(6) alone. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff
+      role: auxiliary
+      statement_fingerprint: sha256:f6cd48547f2f40958e08947412b59a77b27c8f1bd0d79b56c766a9aef6e15aa9
+      definitions_fingerprint: sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Conditional R17(4) bifurcation: from exact R16 premise P_2(6) = 28739648360, deduces 2^11 | #Fix_(hamCycles (6+1))(reflZero 6) <-> Even P_1(6). Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    - name: Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod
+      role: auxiliary
+      statement_fingerprint: sha256:2848253bfc41cd862bf0f9de770fb50092b692bae28a8a9ca6f855df19759f83
+      definitions_fingerprint: sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47
+      statement_review:
+        reviewer: Gergely Várhelyi-Tóth
+        date: '2026-12-07'
+        correspondence: 'Minimal-residue R17(4) bifurcation: deduces 2^11 | #Fix_(hamCycles (6+1))(reflZero 6) <-> Even P_1(6) from 4 | P_2(6) alone. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
+    additional_axioms: []
+    notes: Statement correspondence of all conditional declarations (exact P_2(6) or minimal Even / 4 | P_2(6) hypotheses) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS / EXPLORATORY because all conclusions depend explicitly on unformalized Computation R16.
+  novelty:
+    assessment: NO_PRIOR_RESULT_FOUND
+    literature_search:
+      date: '2026-12-07'
+      sources:
+      - OEIS A091299, A284673, A003043, A342631, A006070
+      - Haanpää and Östergård, Math. Comp. 83 (2014) 979-995
+      notes: No divisibility of A284673(6), A091299(6), A006070(6), or A342631(6) at this strength was found in the literature consulted.
+  review:
+    state: NOT_REVIEWED
+    reviews: []
+  publication:
+    state: UNPUBLISHED
+  ai_contribution_refs:
+  - ai-contributions.md#ai-8
 open_questions:
-  - "The parity of the number of orbits with stabilizer of order 2, which decides whether 16 · 8! divides a(7). The cycles fixed by one involution correspond to Hamiltonian structures in a 64-vertex quotient, beyond the inclusion-exclusion used for R4."
-  - "An estimate of a(7) (for example by sequential importance sampling)."
+- The parity of O_2(7), which decides whether v_2(a(7)) = 10 exactly or v_2(a(7)) >= 11 (|B_7| = 645120 divides a(7)). By Theorem R9, Computation R10, and Corollary R17, Job 1 ((1+)^6(1-)) already achieves 2^10 | Fix and requires only the single bit P_1(6) mod 2 for modulo 2^11, leaving the 9 other active 64-vertex quotient jobs modulo 2^8 to 2^11.
+- 'Universal top-tier orbit evenness: for every computed dimension 5 <= n <= 10, the number O_(max)(n) of Hamiltonian cycle orbits of Q_n attaining the maximum stabilizer order 2^(ceil(log_2 n) + 1) is even (2, 20, 1326, 22122320, 36777920, 186477274069155456), giving an extra factor of 2 in a(n) beyond Theorem R1(4). Whether Even O_(max)(n) holds for all n >= 5 remains open; a check of all D_8 jobs for Q_5..Q_7 showed no larger quotient automorphism pairs the 14 orbits on Q_6 (2-)(4-) individually.'
+- 'Exact enumeration of A091299(6) and a(7): direct Hamming-weight Level-3 DP faces >2 * 10^9 canonical path states (~50+ core-years) on Q_6 (attempts/2026-12-06-q6-paths-level3-barrier.md) and >10^17 canonical cycle states on Q_7 (attempts/2026-12-06-q7-hamming-layer-explosion.md); rank-compressed gluing across B_s (rank C(2s-2, s-1) < s!) or distributed cluster DP remains open.'
+- Lean formalization of the remaining quotient-multigraph bijections, explicit wreath centralizers, Mobius recurrences, and simple-quotient Burnside sum for P_2(n).
 known_limitations:
-  - "R2 and R4, and therefore R3 and R5, rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md."
-  - "The proofs in proof.md were written by an AI system; the researcher reported on 2026-12-06 that they had checked them (research-log.md). No review by anyone other than the author."
+- R2, R4, R6, R8, R10, R13, and R16 (and therefore R3, R5, R9 part 1, R11, R14, and R17) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md.
+- The SIS values in R10(5) (a(7) approx (1.652 +- 0.026) * 10^53, A091299(6) approx (2.409 +- 0.022) * 10^25, and O_2(7) approx (4.390 +- 0.019) * 10^24) are statistical Monte Carlo estimates, not rigorous intervals.
+- The proofs in proof.md were written by AI systems. The researcher reported on 2026-12-06 that they had checked the proofs of R1 to R6 (research-log.md); the proofs of R7 to R17 have not yet been checked by the researcher. No review by anyone other than the author.

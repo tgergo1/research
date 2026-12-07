@@ -1,0 +1,86 @@
+============================================================
+Q_2 (N = 4, |S_2| = 2, cut layer V_1 of size 2)
+  [0.00s] T0 Level 1: 1 canonical states (mult = 1)
+  [0.00s] [Check] Glued cycles a(2) = 1
+  [0.00s] Cut z in V_1 (Way 1 table: 1 states)...
+  [0.00s] Cut z in V_1 (Way 2 table: 1 states)...
+  [0.00s] h_{0 -> V_1}(Q_2) = 2 (way1=0, way2=2, mod 2 = 0)
+  ------------------------------------------------------------
+  h_{0 -> *}(Q_2)                    = 2
+  A091299(2) [directed paths]        = 8
+  A284673(2) [undirected paths]      = 4
+  A006070(2) [non-cycle dir. paths]  = 0
+  [Verified] Matches exact OEIS A091299(2), A284673(2), and A006070(2).
+  Total time for Q_2: 0.00 s
+============================================================
+Q_3 (N = 8, |S_3| = 6, cut layer V_2 of size 3)
+  [0.00s] T0 Level 1: 1 canonical states (mult = 3)
+  [0.00s] T0 Level 2: 1 canonical states (mult = 6)
+  [0.00s] [Check] Glued cycles a(3) = 6
+  [0.00s] T1 Level 2: 1 canonical states (mult = 6)
+  [0.00s] h_{0 -> V_1}(Q_3) = 12 (= 2 * a(3))
+  [0.00s] h_{0 -> V_3}(Q_3) = 6
+  ------------------------------------------------------------
+  h_{0 -> *}(Q_3)                    = 18
+  A091299(3) [directed paths]        = 144
+  A284673(3) [undirected paths]      = 72
+  A006070(3) [non-cycle dir. paths]  = 48
+  h_{0->1->3}(Q_3) [prefix-reduced]  = 3 (rem mod 6 = 0)
+  [Verified] Matches exact OEIS A091299(3), A284673(3), and A006070(3).
+  Total time for Q_3: 0.00 s
+============================================================
+Q_4 (N = 16, |S_4| = 24, cut layer V_2 of size 6)
+  [0.00s] T0 Level 1: 1 canonical states (mult = 6)
+  [0.00s] T0 Level 2: 12 canonical states (mult = 384)
+  [0.00s] [Check] Glued cycles a(4) = 1344
+  [0.00s] T1 Level 2: 13 canonical states (mult = 312)
+  [0.00s] h_{0 -> V_1}(Q_4) = 2688 (= 2 * a(4))
+  [0.00s] T_V1_end Level 2: 18 canonical states
+  [0.00s] h_{0 -> V_3}(Q_4) = 3024 (mod 4 = 0)
+  ------------------------------------------------------------
+  h_{0 -> *}(Q_4)                    = 5712
+  A091299(4) [directed paths]        = 91392
+  A284673(4) [undirected paths]      = 45696
+  A006070(4) [non-cycle dir. paths]  = 48384
+  h_{0->1->3}(Q_4) [prefix-reduced]  = 476 (rem mod 12 = 0)
+  [Verified] Matches exact OEIS A091299(4), A284673(4), and A006070(4).
+  Total time for Q_4: 0.00 s
+============================================================
+Q_5 (N = 32, |S_5| = 120, cut layer V_3 of size 10)
+  [0.00s] T0 Level 1: 1 canonical states (mult = 10)
+  [0.00s] T0 Level 2: 170 canonical states (mult = 30750)
+  [0.02s] T0 Level 3: 306 canonical states (mult = 156967320)
+  [0.02s] [Check] Glued cycles a(5) = 906545760
+  [0.02s] T1 Level 2: 206 canonical states (mult = 25380)
+  [0.04s] T1 Level 3: 906 canonical states (mult = 105804360)
+  [0.04s] h_{0 -> V_1}(Q_5) = 1813091520 (= 2 * a(5))
+  [0.04s] Cut z in V_3 (Way 1 table: 312 states)...
+  [0.04s] Cut z in V_3 (Way 2 table: 468 states)...
+  [0.04s] h_{0 -> V_3}(Q_5) = 3676577760 (way1=2093944800, way2=1582632960, mod 10 = 0)
+  [0.04s] h_{0 -> V_5}(Q_5) = 369695040
+  ------------------------------------------------------------
+  h_{0 -> *}(Q_5)                    = 5859364320
+  A091299(5) [directed paths]        = 187499658240
+  A284673(5) [undirected paths]      = 93749829120
+  A006070(5) [non-cycle dir. paths]  = 129480729600
+  h_{0->1->3}(Q_5) [prefix-reduced]  = 292968216 (rem mod 20 = 0)
+  [Verified] Matches exact OEIS A091299(5), A284673(5), and A006070(5).
+  Total time for Q_5: 0.04 s
+============================================================
+Q_6 Level-2 S_6-Canonical Path-Structure Census (|S_6| = 720, |V_1| = 6, |V_2| = 15)
+  [0.00s] T0       Level 1:        1 canonical states, total mult = 15
+  [0.01s] T0       Level 2:     3446 canonical states, total mult = 3502620
+  [0.01s] T1       Level 1:        1 canonical states, total mult = 6
+  [0.04s] T1       Level 2:     4102 canonical states, total mult = 2965140  (ratio |T1|/|T0| = 1.190x)
+  [0.04s] T_V1_end Level 1:        2 canonical states, total mult = 90
+  [0.04s] T_V1_end Level 2:     6145 canonical states, total mult = 8576550  (ratio |T_V1|/|T0| = 1.783x)
+  [Verified] Exact S_6-canonical Level-2 path-structure census complete (0.04 s).
+============================================================
+Q_7 Level-2 S_7-Canonical Path-Structure Census (|S_7| = 5040, |V_1| = 7, |V_2| = 21)
+  [0.00s] T0       Level 1:        1 canonical states, total mult = 21
+  [1.74s] T0       Level 2:    83267 canonical states, total mult = 549262770
+  [1.74s] T1       Level 1:        1 canonical states, total mult = 7
+  [6.13s] T1       Level 2:    94970 canonical states, total mult = 475098540  (ratio |T1|/|T0| = 1.141x)
+  [6.13s] T_V1_end Level 1:        2 canonical states, total mult = 147
+  [7.06s] T_V1_end Level 2:   154994 canonical states, total mult = 1295182476  (ratio |T_V1|/|T0| = 1.861x)
+  [Verified] Exact S_7-canonical Level-2 path-structure census complete (7.06 s).

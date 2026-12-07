@@ -111,3 +111,106 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | `combine4.py` checks the identity a(n)/(|B_n|/16) ≡ 4 (T − #O8(D4) − #O16) (mod 8) for n = 4 to 7 (outputs otherwise unchanged); `certificate.py` gives 154 from `count4_n7.txt`, and the residues of `count5.c` modulo 2^10 equal those of the table; `cmp5.py` passes on both committed n = 7 runs and fails on an altered output, a missing key and a changed binary; a `run5.sh` run on n = 4 with a failing program leaves no output; the PDF builds without warnings. |
 | Known limitations | Until the pair count of `experiments/2026-12-06-dihedral-check/` (which agrees for n = 5, 6, 7), the parities of #O8(D4) and #O16 rested on the single C implementation of R2 for n = 7. At the time of this entry the proofs had not been checked by the researcher (the researcher reported a full check later on 2026-12-06; `research-log.md`). |
+
+<a id="ai-7"></a>
+## AI-7: Haanpää–Östergård full-text audit, research roadmap and Q_10 / dihedral dichotomy extension (R7–R14), and full manuscript expansion
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2, R3, R4, R5, R6 (novelty audit, attribution, self-contained and Lean-formalized proof of R1 part 4 including n = 10, conditional Lean proofs of R3 and R5), R7, R8, R9, R10, R11, R12, R13, R14 |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-06 |
+| Purpose | The researcher provided the full PDF of Haanpää and Östergård (*Math. Comp.* **83** (2014), 979–995), asked the system to execute a five-stage roadmap ("do all"), pointed out that Lean is available locally so that the new mathematical results could be formally verified in `Research.Projects.HypercubeGrayCodes`, and subsequently asked how to push the work further and requested both extensions (formalizing the Hamiltonian path / reflection bijection and dihedral non-self-duality theorem in Lean 4, and computing the exact maximal-symmetry orbits of Q_10 plus canonical path-structure censuses). |
+| Nature of contribution | literature check, proof, formalization, algorithm design, computation, failed-approach documentation, exposition |
+| Prompts or workflow | The system audited all 17 pages of Haanpää and Östergård (2014) and updated novelty classifications and attributions for R1, R2, R4, and R6; wrote a self-contained elementary bipartition proof of R1 part 4 and proved Theorem R7, Theorem R9, Corollary R11 (`32 · 8! ∣ a(8)` and `32 · 9! ∣ a(9)`), Theorem R12 (Hamiltonian path identities, `(1+)^n(1−)` coordinate-reflection bijection, and dihedral reflection dichotomy / universal non-self-duality across non-power-of-2 dimensions), and Corollary R14 (`64 · 10! ∣ a(10)`) in `proof.md`; extended `Research/Projects/HypercubeGrayCodes.lean` (~4,100 lines) to formalize R1 part 4 (including `thirty_two_mul_factorial_ten_dvd_a_ten`), general non-vacuity `a_pos` for all `n >= 1`, R7 parts 1, 2, and 4, R9 parts 1, 2, 3, and 4, R12 parts 1–4 (`dirPaths_eq_two_pow_mul_from_zero`, `dirPaths_eq_two_mul_undirPaths`, `dirPaths_eq_nonCycleDirPaths_add`, `mul_pred_dvd_dirPathsFromZero`, `two_pow_mul_pred_dvd_dirPaths`, `card_fixed_reflZero_eq_undirPaths`, `same_negFixedCoord_imp_posFixed_of_mul`, `disjoint_orbit_of_ne_fixed_dihedral`, `orbit_card_eq_of_conj_dihedral`, `non_self_dual_maximal_dihedral`), and conditional orbit-sum proofs of R3, R5, R11, and R14 (`a_ten_eq_orbit_sum`, `sixty_four_mul_factorial_ten_dvd_a_ten_iff`, `sixty_four_mul_factorial_ten_dvd_a_ten`, `a_ten_div_thirty_two_mul_factorial_ten_mod_four`); wrote and ran `experiments/2026-12-06-general-quotients/` to compute R8 on Q_8 and Q_9 and R13 on Q_10 (`dih_fast_mt.c` and `dih_v16_crt.c`, giving `O_32(10) = 186,477,274,069,155,456`); wrote and ran `experiments/2026-12-06-modular-gluing/`, `experiments/2026-12-06-q7-feasibility/`, and `experiments/2026-12-06-q6-paths/` (`q6_paths.cpp`) for R9–R10 and R13; documented the Q_7 and Q_6 Level-3 storage barriers in `attempts/2026-12-06-q7-hamming-layer-explosion.md` and `attempts/2026-12-06-q6-paths-level3-barrier.md`; drafted `oeis-notes.md`; and expanded `papers/hypercube-gray-codes/main.tex` into a complete self-contained research article covering R1–R14, compiled cleanly to `papers/pdf/hypercube-gray-codes.pdf` via `tectonic`. |
+| Human modifications | None. |
+| Verification performed | `lake build Research`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`; standard axioms `propext`, `Classical.choice`, `Quot.sound` only), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, and full `scripts/verify` all pass locally on Lean 4.36.0 / Mathlib v4.36.0; `prep_gen.py selftest` passes against brute-force B_n enumeration (n = 4, 5, 6); all D_8(Q_8) and D_16(Q_9) jobs agree across three evaluations (`dih_ie` mod 2^64, `dih_iep` mod 2^61 − 1, and 128-bit Held–Karp DP `dih_hk`); both active D_16(Q_10) classes agree between exact 128-bit `dih_fast_mt` (Jobs 0, 2) and independent 16-lane 32-bit SIMD `dih_v16_crt` on the dual reflection partner jobs (Jobs 1, 3, matching modulo 2^32); all C_8(Q_8) and C_16(Q_9) jobs agree across dual-modulus CRT (`count_cyc_mt` mod 2^64 and mod 2^61 − 1); `cc_mod2` matches exact `qfdp` modulo 2 on 60/60 random odd/even holonomy multigraphs and all benchmarked hypercube quotients; `level_census` and `q6_paths` reproduce a(2..5), OEIS A091299 / A284673 / A006070 (n <= 5), and Haanpää–Östergård's Q_6 Level-2 count (3,446); `sis_q7` calibrates within 0.9σ on Q_3..Q_6; `sis_q7_inv` calibrates within 1.2σ across all 6 Q_5 and 9 Q_6 involution jobs; bibliographic metadata of Bodlaender–Cygan–Kratsch–Nederlof (2015), Cygan et al. (2022), and OEIS A006070 verified; `papers/pdf/hypercube-gray-codes.pdf` compiles cleanly with `tectonic` (0 errors, 0 missing characters, 0 overfull boxes). Proofs, statement correspondences in `verification.md`, and manuscript edits have not yet been reviewed by the researcher. |
+| Known limitations | Statement correspondences in `verification.md` await the researcher's review; quotient-graph bijections, explicit wreath centralizer counts, and Möbius recurrences of R7, BCKN matching-cut compression in R9(4), and R12(3)'s half-quotient dual walk bijection and telescoping premise are not yet formalized in Lean, and the full PDF of Bodlaender–Cygan–Kratsch–Nederlof (2015) was checked bibliographically rather than in full text. The SIS estimates of a(7), A091299(6), and O_2(7) in R10(5) are statistical estimates, exact A091299(6) hits a multi-billion Level-3 state barrier (~50+ core-years), and the exact parity of O_2(7) (determining whether v_2(a(7)) = 10 or v_2(a(7)) ≥ 11) remains open. |
+
+<a id="ai-8"></a>
+## AI-8: symmetric Hamiltonian path theory (R15–R17), Q_6 path-orbit computation, and unconditional R12(4)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R12 (part 4 Lean formalization strengthened to be unconditional), R15, R16, R17, and `oeis-notes.md` (typo fix + OEIS A003043 / A342631 notes) |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | In response to the researcher's request to obtain high-impact, Lean-verified mathematical results bypassing intractable multi-year enumerations, the system investigated exact symmetry orbits of hypercube Hamiltonian paths on Q_1..Q_6, removed the remaining hypothesis from R12(4) in Lean 4, and corrected a stale Q_7 sub-split in `oeis-notes.md`. |
+| Nature of contribution | literature check, proof, formalization, algorithm design, computation, exposition |
+| Prompts or workflow | Proved Theorem R15 and Corollary R17 in `proof.md`; eliminated `horb_max` from R12(4) via `non_self_dual_maximal_dihedral_unconditional` and formalized all of R15 and R17 in `Research/Projects/HypercubeGrayCodes.lean`; implemented and ran `experiments/2026-12-07-symmetric-paths/` (`prep_paths.py`, `path_ie_mt.c`, `path_ie_v16.c`, `combine_paths.py`) across 1 <= n <= 6 (fixing a low-lane initialization bug `MASK_LO` -> `one & MASK_LO` in `path_ie_v16.c` after small-n cross-checks caught it); cross-checked Q_6 against `experiments/2026-12-05-order-four/result4_n7.txt`; empirically tested and reported a negative check on quotient-automorphism pairing for `2 | O_max(n)` on Q_6 `(2-)(4-)`; verified OEIS A003043 and A342631 online; fixed the stale Q_7 sub-split in `oeis-notes.md` lines 76–78; updated `results.md`, `verification.md`, `metadata.yaml`, `research-log.md`, and `papers/hypercube-gray-codes/main.tex` (rebuilding `papers/pdf/hypercube-gray-codes.pdf` via `tectonic`). |
+| Human modifications | None. |
+| Verification performed | `lake build Research`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`; standard axioms `propext`, `Classical.choice`, `Quot.sound` only), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, and full `scripts/verify` all pass locally on Lean 4.36.0 / Mathlib v4.36.0; `prep_paths.py selftest` passes against brute-force Held–Karp DP for Q_1..Q_5 and quotient simplicity checks for Q_1..Q_6; `combine_paths.py` confirms exact CRT agreement between `path_ie_mt.c` (`mod 2^64` and `2^61 - 1`) and `path_ie_v16.c` (`mod 2^32`, `268435399`, `268435367`) on all classes of Q_1..Q_6 and exact equality with `A091299(0..5)` on every `c = 0` class; all three Q_6 fixed-point counts match the corresponding Q_7 Klein-group rows in `result4_n7.txt`; `papers/pdf/hypercube-gray-codes.pdf` compiles cleanly with `tectonic` (0 errors, 0 missing characters, 0 overfull boxes). |
+| Known limitations | Statement correspondences in `verification.md`, proofs in `proof.md`, and manuscript edits await the researcher's review. R16 (and therefore R17) rests on unformalized C/Python code (dual-algorithm and three-way cross-verified); `2 | O_max(n)` for all `n >= 5` remains open; exact `P_1(6) mod 2` and the other 9 active Q_7 involution quotients modulo `2^8..2^11` remain open. |
+
+<a id="ai-9"></a>
+## AI-9: response to adversarial Lean statement-correspondence review
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R3, R5, R7, R9, R11, R12, R14, R17 (additional Lean declarations and stricter separation of unconditional vs conditional formalizations) |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Address the adversarial statement-correspondence review's open items: add explicit Lean theorems for R1's dihedral embedding and cyclic index-≤2 rotation subgroup, prove R7(4)'s normalizer order law unconditionally inside `B n`, add minimal modular/parity versions of the conditional divisibilities for Q_7–Q_10 and Q_6 paths, separate unconditional vs conditional declarations across metadata/docs, and produce a self-contained review dossier. |
+| Nature of contribution | formalization, proof, documentation, manuscript update |
+| Prompts or workflow | Added `toDihedral`, `toDihedral_injective`, `stabilizer_embeds_dihedral`, `isCyclic_R`, `index_R_le_two`, `index_R_dvd_two`, `isConj_pow_of_odd_B`, `card_normalizer_zpowers_B_eq`, and minimal modular/parity refinements (`*_of_mod`, `*_of_even`, `*_iff`) in `Research/Projects/HypercubeGrayCodes.lean`; separated unconditional vs conditional declarations in `results.md`, `verification.md`, `metadata.yaml`, and `papers/hypercube-gray-codes/main.tex` (rebuilding `papers/pdf/hypercube-gray-codes.pdf`); documented the review closure in `research-log.md`; and assembled a self-contained review dossier (`statement_review_dossier.md`) with verbatim definitions and full SHA-256 fingerprints. |
+| Human modifications | None. |
+| Verification performed | `lake build Research` (`warningAsError = true`), `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic` PDF build, and full post-commit `scripts/verify` (`errors: 0, warnings: 0, skipped: none`). |
+| Known limitations | Formal statement correspondence across R1–R17 still awaits the researcher's human review (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |
+
+<a id="ai-10"></a>
+## AI-10: second adversarial review cleanup (OEIS n=1 note, 110-row reconciliation, mutation test, terminology)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R3, R10, R11, R14, R15, R17 (documentation, metadata reconciliation, and disposable mutation test) |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Resolve issues 6A–6E from the second adversarial review: correct the OEIS A066037 `n = 1` note, verify theorem-level definition fingerprint coverage via a disposable mutation test, reconcile the 110 tracked declarations between `verification.md` and `metadata.yaml`, replace "exact divisibility" with "improved divisibility" in R11/R14/R17, and further separate heuristic SIS estimates in R10 from exact computations. |
+| Nature of contribution | documentation, verification audit testing, manuscript revision |
+| Prompts or workflow | Executed an APFS clone mutation test in `/tmp/hg_mutation_test` wrapping `a`, `R`, `dirPaths`, and `orbitsWithStabCard` in `let _mut : ℕ := 42; ...` and verified via `scripts/audit --json` that all four referencing theorem `definitions` fingerprints changed; repaired the 63-hex truncated hash on line 206 of `verification.md` and added `orbitsWithStabCard` to `R3` in `metadata.yaml`; updated wording in `results.md`, `proof.md`, `oeis-notes.md`, `HypercubeGrayCodes.lean` section comments, `papers/hypercube-gray-codes/main.tex` (rebuilding `papers/pdf/hypercube-gray-codes.pdf`), `research-log.md`, and `statement_review_dossier.md`. |
+| Human modifications | None. |
+| Verification performed | Disposable `/tmp` mutation test (`lake build Research.Projects.HypercubeGrayCodes` + `scripts/audit --json`), `tectonic` PDF build, and full post-commit `scripts/verify` and `scripts/audit` on `HEAD`. |
+| Known limitations | Formal statement correspondence and promotion of R1 still await the researcher's human sign-off (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |
+
+<a id="ai-11"></a>
+## AI-11: recording researcher statement-correspondence review and archival preparation
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 (promoted to `FORMALLY_VERIFIED` within `B n`), R3/R5/R11/R14/R17 (conditional formalizations reviewed), R7/R9/R12/R15 (partial formalizations reviewed), and `CHANGELOG.md` |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Transcribe Gergely Várhelyi-Tóth's personal statement-correspondence review at commit `1a1b2205e7b6c2f188dece4160006bd605e07669` into `metadata.yaml`, promote `R1` to `FORMALLY_VERIFIED`, update `verification.md`, `results.md`, `research-log.md`, and `CHANGELOG.md`, run `scripts/verify --report`, and prepare archival release instructions without performing external actions. |
+| Nature of contribution | metadata transcription, documentation, archival release preparation |
+| Prompts or workflow | Recorded `statement_review`, `statement_fingerprint`, and `definitions_fingerprint` for all 111 declaration entries in `metadata.yaml` from `scripts/audit` output; promoted `R1` to `FORMALLY_VERIFIED` (`VERIFIED`) while preserving `IN_PROGRESS` / `EXPLORATORY` on conditional and partial results and `NOT_STARTED` / `EXPLORATORY` on unformalized computations and heuristic SIS estimates; updated `verification.md`, `results.md`, `research-log.md`, and `CHANGELOG.md` with zero edits to Lean code. |
+| Human modifications | Statement correspondence personally reviewed and signed off by Gergely Várhelyi-Tóth (2026-12-07). |
+| Verification performed | Full post-commit `scripts/verify --report` (`errors: 0, warnings: 0, skipped: none`) and empty `git diff` on `Research/` relative to `1a1b220`. |
+| Known limitations | External release actions (`git push` to `main`, creating an annotated Git tag, GitHub release, and Zenodo archival) are left for the researcher per `AGENTS.md` §6 and `PUBLISHING.md`. |
+
+<a id="ai-12"></a>
+## AI-12: merge of the local branch `hypercube-roadmap` with `main`
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1–R17 (records only; no statement, proof or Lean change), manuscript |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | coding agent (Claude Code, cloud session in a Claude project, with read access to the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | The researcher asked to resolve the conflicts between the unpushed branch `hypercube-roadmap` (Gemini, AI-7 to AI-11) and `main`, on current `main`, and to explain the events for the other agent. |
+| Nature of contribution | merge, documentation, manuscript edits |
+| Prompts or workflow | The system copied the branch from the researcher's computer as a git bundle, renumbered the branch's AI records, merged it into a branch from `main`, resolved the conflicts as described in `research-log.md` (2026-12-07, "Merge of the local branch"), ported `main`'s manuscript changes into the expanded draft, and rebuilt the PDF with `make publish`. |
+| Human modifications | None. |
+| Verification performed | Before the merge, on the researcher's computer at `b85adeb`: `lake build Research` passed; `scripts/verify` (run with the repository's `.venv` Python) passed, `errors: 0, warnings: 0`; `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`: 256 declarations, `Findings: none`. After the merge: the manuscript builds with pdfLaTeX without undefined references or overfull boxes; `metadata.yaml` parses. The gate on the merge commit is run by CI on the pull request. |
+| Later the same day | After the automated review of PR #16: corrected the proof of the rank bound in R9 part 4 (citation of Cygan–Kratsch–Nederlof 2018 instead of a false step), the R8/R13 reproduction recipe and a thread-array overflow in four programs (`research-log.md`, "Corrections after the automated review"). |
+| Known limitations | The manuscript edits merge two independently revised texts and have not been checked by the researcher. |
