@@ -231,3 +231,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | Arithmetic recomputed in Python; `scripts/verify --metadata-only` passes (errors 0); the manuscript builds with pdfLaTeX (`make publish`) without undefined references or overfull boxes. The counterexamples on Q_5 (R7) and B_4 (R7(5)) were taken from the report and not recomputed. |
 | Later the same day | The researcher re-checked the corrected proofs and found them complete; the system recorded the statuses (`PROOF_CANDIDATE`) and fixed the undefined β_(−1) in `results.md` R7(5) that the re-check pointed out. |
 | Known limitations | None known beyond those in `metadata.yaml`. |
+
+<a id="ai-14"></a>
+## AI-14: revision 10 manuscript trim and missing citations
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None (manuscript presentation and bibliography only; `R1`–`R17` statements/proofs in `results.md`, `proof.md`, `metadata.yaml`, and Lean code unchanged) |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Implement the researcher's pre-upload review fixes to trim `papers/hypercube-gray-codes/main.tex` into revision 10 on branch `rev10-trim` from `origin/main` (`9bb6fa8`) and add missing literature references. |
+| Nature of contribution | manuscript editing, bibliography verification, documentation updates |
+| Prompts or workflow | Verified `Kliem2021` (`arXiv:2110.07286`) and `DezaShklyar2010` (`arXiv:1003.4391`) via web search against arXiv/OEIS and added both entries to `papers/hypercube-gray-codes/references.bib` and `projects/hypercube-gray-codes/references.bib`. Updated `papers/hypercube-gray-codes/main.tex`: shortened the abstract and clarified that the Lean-checked $n = 7\text{--}10$ and $Q_6$-path divisibilities are conditional on the computed counts; cited `Kliem2021` and `DezaShklyar2010`; moved the immediate $|\mathrm{Stab}_{B_n}(P)| \mid 2$ and free-action divisibilities into `Remark 3.7` (`rem:path-trivial`); updated `Remark 2.1` (`rem:sharp`) to $4 \le n \le 10$; replaced `"calibrated"` SIS descriptions with `"heuristic"` and noted the ESS = 4,123 / 5M standard-error caveat; moved engineering details (threads, SIMD lanes, RNG streams, source filenames) to the experiment READMEs; removed `"A note on the bibliography of this draft"`, `"notably"`, and non-mathematical `"strictly"`; removed the duplicate sentence in Section 9; and added an explicit `Verification status and limitations` subsection at the end of Section 6. Updated `papers/hypercube-gray-codes/README.md` and `research-log.md`. |
+| Human modifications | The review items and editorial direction are the researcher's. |
+| Verification performed | Compiled a temporary copy (with `\pdfoutput=1` commented out only in `/tmp`) using `tectonic` with BibTeX (`0` undefined references/citations, `0` overfull boxes); verified `.venv/bin/python scripts/verify --metadata-only` passes (`errors: 0, warnings: 0`). |
+| Known limitations | `papers/pdf/hypercube-gray-codes.pdf` was intentionally not rebuilt locally because `.github/workflows/papers.yml` requires a byte-identical `make publish` build from TeX Live 2023 on Ubuntu 24.04 (not installed locally); must be rebuilt with `make publish` on Ubuntu 24.04 before merging/uploading revision 10. |
