@@ -13,8 +13,8 @@ R12, R14, R15 and R17 have Lean formalizations, conditional on computed counts o
 whose statement correspondence the researcher also reviewed on 2026-12-07 (`verification.md`);
 the computational results are not formalized. The written proofs of R1–R6 were checked by the
 researcher on 2026-12-06 and those of R7–R17 on 2026-12-07; that check found the proof of R14
-complete and gaps in R7, R9, R11, R12, R15 and R17, corrected the same day (see the
-"Corrections" paragraphs below) and not yet re-checked.
+complete and gaps in R7, R9, R11, R12, R15 and R17, which were corrected the same day (see the
+"Corrections" paragraphs below); the researcher re-checked the corrected proofs that day.
 
 <a id="r1"></a>
 ## Theorem R1: stabilizers of Hamiltonian cycles and a divisibility of a(n)
@@ -350,8 +350,9 @@ resulting modulo-16 bifurcation of v₂(a(7)), see Theorem R9 and Computation R1
    ⟨h, s⟩ ≅ D_(2^r) acts freely, and W(h, s) = 0 otherwise (by parts 2 and 3 these equal the
    quotient counts (W_1 − W_χ)/4 and W_Q̃(h, s) when r ≤ n − 2). Define
    Σ_(C_(2^r))(n) = Σ_([H] ≅ C_(2^r)) 2^r F(C_(2^r); H) / |N_(B_n)(H)|
-   and Σ_(D_(2^r))(n) = Σ_([h] : ord(h)=2^r, ⟨h⟩ free) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W(h, s).
-   Then for all r ≥ 2,
+   and Σ_(D_(2^r))(n) = Σ_([h] : ord(h)=2^r, ⟨h⟩ free) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W(h, s),
+   where β_(−1) ∈ B_n is any element with β_(−1) h β_(−1)^(−1) = h^(−1) (it exists by part 4), so
+   that the coset β_(−1) C_(B_n)(h) is the set of elements inverting h. Then for all r ≥ 2,
    O_(2^(r+1))^(D_(2^r))(n) = Σ_(D_(2^r))(n) − Σ_(D_(2^(r+1)))(n) and
    O_(2^r)^(C_(2^r))(n) = Σ_(C_(2^r))(n) − (1/2) Σ_(C_(2^(r+1)))(n) − (1/2) O_(2^(r+1))^(D_(2^r))(n).
 

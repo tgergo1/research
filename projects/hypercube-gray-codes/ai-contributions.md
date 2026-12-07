@@ -229,4 +229,5 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Prompts or workflow | The researcher sent a per-result report (gaps, counterexamples and suggested fixes). The system checked the arithmetic it could check directly (the R11 factorization, the R9, R14 and R17 numbers), checked in the job generator and in `cc_mod2.cpp` that the computations do not depend on the corrected statements, and wrote the corrections following the researcher's suggested fixes (`research-log.md`, 2026-12-07, "The researcher's check"). |
 | Human modifications | The gaps, counterexamples and fixes are the researcher's. |
 | Verification performed | Arithmetic recomputed in Python; `scripts/verify --metadata-only` passes (errors 0); the manuscript builds with pdfLaTeX (`make publish`) without undefined references or overfull boxes. The counterexamples on Q_5 (R7) and B_4 (R7(5)) were taken from the report and not recomputed. |
-| Known limitations | The corrected proofs have not yet been re-checked by the researcher. |
+| Later the same day | The researcher re-checked the corrected proofs and found them complete; the system recorded the statuses (`PROOF_CANDIDATE`) and fixed the undefined β_(−1) in `results.md` R7(5) that the re-check pointed out. |
+| Known limitations | None known beyond those in `metadata.yaml`. |

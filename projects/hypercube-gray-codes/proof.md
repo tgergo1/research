@@ -17,7 +17,7 @@ later entries) and checked by the researcher on 2026-12-06 (`research-log.md`). 
 R7 to R17 were written by an AI system (`ai-contributions.md#ai-7` to `#ai-10`). The researcher
 checked them on 2026-12-07: the proof of R14 was found complete; the gaps found in the proofs of
 R7, R9, R11, R12, R15 and R17 were corrected the same day (`ai-contributions.md#ai-13`,
-`research-log.md`), and the corrected proofs have not yet been re-checked.
+`research-log.md`), and the researcher re-checked the corrected proofs the same day.
 
 **Quoted fact.** B_n = Aut(Q_n) consists of the maps g(x) = P(x) ⊕ t, where P permutes the
 coordinates and t ∈ {0,1}^n, and |B_n| = 2^n n! (see `background.md`).

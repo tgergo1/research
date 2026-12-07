@@ -709,3 +709,28 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **Statuses.** R14 is `PROOF_CANDIDATE`. R7, R9, R11, R12, R15 and R17 stay `EXPLORATORY` until
   the researcher re-checks the corrected proofs (`METHODOLOGY.md`, section 3).
 - **AI involvement:** [`ai-contributions.md#ai-13`](ai-contributions.md#ai-13).
+
+## 2026-12-07 — The researcher's re-check of the corrected proofs
+
+- **The re-check.** The researcher re-checked the corrected proofs of R7, R9, R11, R12, R15 and
+  R17 (in `proof.md`, `results.md` and the manuscript) and reported each as checked:
+  - R11: the factorization 32 · 128,574,011,850,897 and the justification of the cyclic/dihedral
+    splittings.
+  - R17: item 3 via R12(1) and 6! | a(6); the updated remark.
+  - R9: the direct fixed-vertex argument in part 2; part 3 with M ≥ 3 and the proof of
+    equal-holonomy cancellation.
+  - R12: the two-step dual walk map and the centralizer argument for |[hs]| = |[s]|.
+  - R15: the n ≥ 2 form of the Burnside formula; the quotient simplicity, both directions of
+    Fix_P(g) = W_P(g) (valid for all n ≥ 1), the factor 2, |C(g_c)| and the c = 0 term; part 5.
+  - R7: part 3 with the ±2M condition, the disjointness check and the edge-walk convention;
+    part 5 with terms defined as cycle counts, checked by the researcher in all regimes:
+    r ≤ n − 2 (the quotient formulas apply), r = n − 1 (M = 1; the two cycle-count definitions,
+    in `results.md` and in the manuscript, agree; Q_3 at r = 2 gives Σ_(D_4)(3) = 1 = O_8^(D_4)(3)),
+    and r ≥ n (no element of order 2^r exists in B_n for n ≥ 3, so all terms vanish).
+- **Editorial point raised and fixed.** `results.md` R7(5) used β_(−1) without defining it; it now
+  states β_(−1) h β_(−1)^(−1) = h^(−1) (such β_(−1) exists by R7(4)).
+- **Statuses.** R7, R9, R11, R12, R15 and R17 are now `PROOF_CANDIDATE` (formalization stays
+  `IN_PROGRESS`). With R3, R5 and R14, every theorem and corollary of the project except R1
+  (`FORMALLY_VERIFIED`) is now `PROOF_CANDIDATE`; the computations R2, R4, R6, R8, R10, R13 and
+  R16 remain `EXPLORATORY`. No review by anyone other than the author.
+- **AI involvement:** [`ai-contributions.md#ai-13`](ai-contributions.md#ai-13).

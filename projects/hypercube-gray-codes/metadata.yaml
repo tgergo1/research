@@ -11,9 +11,11 @@
 # - R3, R5, R11, R14, and R17 (conditional deductions from explicit unformalized computational
 #   hypotheses) keep formalization.state IN_PROGRESS. R3 and R5 keep status PROOF_CANDIDATE
 #   (written proofs checked by the researcher on 2026-12-06, recorded on main in PR #15 and kept
-#   when this branch was merged with main on 2026-12-07); R11, R14 and R17 remain EXPLORATORY.
-# - R7, R9, R12, and R15 (partial formalizations with remaining paper-only arguments) remain
-#   status EXPLORATORY and formalization.state IN_PROGRESS.
+#   when this branch was merged with main on 2026-12-07); R11, R14 and R17 are PROOF_CANDIDATE
+#   since the researcher's proof check of 2026-12-07 (R11 and R17 after corrections).
+# - R7, R9, R12, and R15 (partial formalizations with remaining paper-only arguments) have
+#   status PROOF_CANDIDATE (written proofs checked by the researcher on 2026-12-07, after the
+#   corrections of that day) and formalization.state IN_PROGRESS.
 # - R2, R4, R6, R8, R10 (exact parts 1-4 and heuristic Monte Carlo SIS estimates part 5), R13,
 #   and R16 remain status EXPLORATORY and formalization.state NOT_STARTED.
 schema_version: 1
@@ -459,7 +461,7 @@ results:
 - id: R7
   title: For all n >= 3 and r >= 1, free cyclic and dihedral 2-subgroups of B_n correspond bijectively to odd-holonomy quotient cycles (Lemma Q1') and central half-quotient walks (Lemma Q3'), with closed-form wreath-product centralizer/normalizer orders and recursive Möbius orbit formulas
   kind: theorem
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r7
   proof_ref: proof.md#proof-of-r7
   assumptions: []
@@ -531,7 +533,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Unconditional R7(4) normalizer order formula inside B n: for 1 <= r and h in B n with orderOf h = 2^r, |N_(B n)(<h>)| = 2^(r-1) |C_(B n)(h)|. Centralizer product formula and R7(5) Möbius recurrences remain paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of all formalized parts (part 1 free action, part 2 odd-translation/non-loop laws, part 4 unconditional B n normalizer order formula) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS / EXPLORATORY) because the quotient-multigraph bijections (parts 2-3), explicit wreath centralizer product (part 4), and Möbius recurrences (part 5) are paper-only.
+    notes: Statement correspondence of all formalized parts (part 1 free action, part 2 odd-translation/non-loop laws, part 4 unconditional B n normalizer order formula) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS) because the quotient-multigraph bijections (parts 2-3), explicit wreath centralizer product (part 4), and Möbius recurrences (part 5) are paper-only. The written proof was checked by the researcher on 2026-12-07, after the corrections of that day (research-log.md).
   novelty:
     assessment: PARTIALLY_KNOWN
     literature_search:
@@ -581,7 +583,7 @@ results:
 - id: R9
   title: Exact modulo-16 bifurcation a(7)/8! === 8 O_2(7) (mod 16), reduction of B_7 free involutions to 10 active 64-vertex quotient jobs, 2-bit-per-slot Cut-and-Count parity reduction, and F_2-rank bound 2^(s-1) for matching gluing
   kind: theorem
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r9
   proof_ref: proof.md#proof-of-r9
   assumptions:
@@ -716,9 +718,9 @@ results:
       statement_review:
         reviewer: Gergely Várhelyi-Tóth
         date: '2026-12-07'
-        correspondence: Proves F_2 bilinear factorization of single-cycle separator gluing across cuts U subset alpha \ {r_0} (R9(4)). BCKN 2^(s-1) rank compression bound remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
+        correspondence: Proves F_2 bilinear factorization of single-cycle separator gluing across cuts U subset alpha \ {r_0} (R9(4)). the 2^(s-1) rank compression (quoted from Cygan-Kratsch-Nederlof 2018) bound remains unformalized. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.
     additional_axioms: []
-    notes: 'Statement correspondence of all supplied declarations (conditional part 1 modulo-16 bifurcation, unconditional part 2 involution classification, part 3 Cut-and-Count parity lemma, and part 4 F_2 bilinear gluing theorem) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial and conditional (IN_PROGRESS / EXPLORATORY): part 1 rests on R2/R4 computational premises, while DP state bijection, projection formulas, and BCKN 2^(s-1) rank compression remain paper-only.'
+    notes: 'Statement correspondence of all supplied declarations (conditional part 1 modulo-16 bifurcation, unconditional part 2 involution classification, part 3 Cut-and-Count parity lemma, and part 4 F_2 bilinear gluing theorem) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial and conditional (IN_PROGRESS): part 1 rests on R2/R4 computational premises, while DP state bijection, projection formulas, and the 2^(s-1) rank compression (quoted from Cygan-Kratsch-Nederlof 2018) remain paper-only. The written proof was checked by the researcher on 2026-12-07, after the corrections of that day (research-log.md).'
   novelty:
     assessment: PARTIALLY_KNOWN
     literature_search:
@@ -766,7 +768,7 @@ results:
 - id: R11
   title: 'Improved divisibility beyond the stabilizer bound for Q_8 and Q_9: 32 · 8! = 1290240 divides a(8) and 32 · 9! = 11612160 divides a(9)'
   kind: corollary
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r11
   proof_ref: proof.md#proof-of-r11
   assumptions:
@@ -855,7 +857,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Minimal-residue R11(2) mod-4 formula: assumes 4 | O_32(9) to deduce (a 9 / (16 * 9!)) % 4 = (2 * O_16(9)) % 4. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of all unconditional (orbit sums and Even O_top iff) and conditional (R8 or 4 | O_top) declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS / EXPLORATORY because improved divisibilities 32 * 8! | a(8) and 32 * 9! | a(9) depend explicitly on unformalized Computation R8.
+    notes: Statement correspondence of all unconditional (orbit sums and Even O_top iff) and conditional (R8 or 4 | O_top) declarations reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS because improved divisibilities 32 * 8! | a(8) and 32 * 9! | a(9) depend explicitly on unformalized Computation R8. The written proof was checked by the researcher on 2026-12-07, after the corrections of that day (research-log.md).
   novelty:
     assessment: NO_PRIOR_RESULT_FOUND
     literature_search:
@@ -875,7 +877,7 @@ results:
 - id: R12
   title: Exact path-cycle and prefix-divisibility identities for OEIS A091299, A284673, A006070, universal (1+)^n(1-) reflection-to-path facet bijection, and dihedral reflection dichotomy and universal non-self-duality across non-power-of-2 dimensions
   kind: theorem
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r12
   proof_ref: proof.md#proof-of-r12
   assumptions: []
@@ -1059,7 +1061,7 @@ results:
         date: '2026-12-07'
         correspondence: 'R12(4) non-self-duality theorem eliminating horb_max: for 2 <= r, non-power-of-2 dimensions 2^(r-1) < n < 2^r, orderOf(affine t_h pi_h) = 2^r, and active dihedral s, h*s with unique negFixedCoords i_0, i_1, no g in N_(B n)(<h>) conjugates s to h*s. Explicitly retains non-power-of-2 and active-dihedral premises as mathematically required; half-quotient walk identity remains paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of formalized parts 1-2, part 3 coordinate dichotomy, and part 4 non-self-duality reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS / EXPLORATORY) because part 3's half-quotient dual walk bijection W_Q~(h, hs) = W_Q~(h, s) is paper-only.
+    notes: Statement correspondence of formalized parts 1-2, part 3 coordinate dichotomy, and part 4 non-self-duality reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS) because part 3's half-quotient dual walk bijection W_Q~(h, hs) = W_Q~(h, s) is paper-only. The written proof was checked by the researcher on 2026-12-07, after the corrections of that day (research-log.md).
   novelty:
     assessment: PARTIALLY_KNOWN
     literature_search:
@@ -1178,7 +1180,7 @@ results:
 - id: R15
   title: 'Symmetry-orbit decomposition and universal divisibility for hypercube Hamiltonian paths: |Stab_(B_n)(P)| | 2, A284673(n) = 2^(n-1) n! (P_2(n) + 2 P_1(n)), 2^(n-1) n! | A284673(n), 2^n n! | A091299(n) and A006070(n), parity criterion 2^n n! | A284673(n) <-> Even P_2(n), and path-level reflZero bijection'
   kind: theorem
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r15
   proof_ref: proof.md#proof-of-r15
   assumptions: []
@@ -1306,7 +1308,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Proves R15(4) constructive path-level reflZero bijection (1 <= n): #Fix_(undirHamPaths (n+1))(reflZero n) = dirPaths n. Simple-quotient Burnside sum evaluation of P_2(n) remains paper-only. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of formalized parts 1-3 and part 4's constructive path-level reflZero bijection reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS / EXPLORATORY) because the simple-quotient Burnside sum evaluation of P_2(n) (part 4) is paper-only.
+    notes: Statement correspondence of formalized parts 1-3 and part 4's constructive path-level reflZero bijection reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains partial (IN_PROGRESS) because the simple-quotient Burnside sum evaluation of P_2(n) (part 4) is paper-only. The written proof was checked by the researcher on 2026-12-07, after the corrections of that day (research-log.md).
   novelty:
     assessment: PARTIALLY_KNOWN
     literature_search:
@@ -1354,7 +1356,7 @@ results:
 - id: R17
   title: 'Improved divisibility of Q_6 Hamiltonian path counts beyond the universal bound: 46080 | A284673(6), 92160 | A091299(6), 92160 | A006070(6), 2 | A342631(6), and 2^10 | Fix_(H(Q_7))((1+)^6(1-))'
   kind: corollary
-  status: EXPLORATORY
+  status: PROOF_CANDIDATE
   statement_ref: results.md#r17
   proof_ref: proof.md#proof-of-r17
   assumptions:
@@ -1427,7 +1429,7 @@ results:
         date: '2026-12-07'
         correspondence: 'Minimal-residue R17(4) bifurcation: deduces 2^11 | #Fix_(hamCycles (6+1))(reflZero 6) <-> Even P_1(6) from 4 | P_2(6) alone. Reviewed by Gergely Várhelyi-Tóth on 2026-12-07 against the R1-R17 dossier at commit 1a1b2205e7b6c2f188dece4160006bd605e07669.'
     additional_axioms: []
-    notes: Statement correspondence of all conditional declarations (exact P_2(6) or minimal Even / 4 | P_2(6) hypotheses) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS / EXPLORATORY because all conclusions depend explicitly on unformalized Computation R16.
+    notes: Statement correspondence of all conditional declarations (exact P_2(6) or minimal Even / 4 | P_2(6) hypotheses) reviewed and approved by Gergely Várhelyi-Tóth on 2026-12-07 (commit 1a1b2205e7b6c2f188dece4160006bd605e07669). Formalization remains IN_PROGRESS because all conclusions depend explicitly on unformalized Computation R16. The written proof was checked by the researcher on 2026-12-07, after the corrections of that day (research-log.md).
   novelty:
     assessment: NO_PRIOR_RESULT_FOUND
     literature_search:
@@ -1451,4 +1453,4 @@ open_questions:
 known_limitations:
 - R2, R4, R6, R8, R10, R13, and R16 (and therefore R3, R5, R9 part 1, R11, R14, and R17) rest on computer programs that are not formally verified; the evidence for their correctness is listed in results.md.
 - The SIS values in R10(5) (a(7) approx (1.652 +- 0.026) * 10^53, A091299(6) approx (2.409 +- 0.022) * 10^25, and O_2(7) approx (4.390 +- 0.019) * 10^24) are statistical Monte Carlo estimates, not rigorous intervals.
-- The proofs in proof.md were written by AI systems. The researcher reported on 2026-12-06 that they had checked the proofs of R1 to R6 (research-log.md); on 2026-12-07 they checked the proofs of R7, R9, R11, R12, R14, R15 and R17, found R14 complete and gaps in the others, which were corrected the same day (research-log.md) and await the researcher's re-check, so these results remain EXPLORATORY. No review by anyone other than the author.
+- The proofs in proof.md were written by AI systems. The researcher reported on 2026-12-06 that they had checked the proofs of R1 to R6 (research-log.md); on 2026-12-07 they checked the proofs of R7, R9, R11, R12, R14, R15 and R17, found R14 complete and gaps in the others, which were corrected and then re-checked by the researcher the same day (research-log.md). No review by anyone other than the author.

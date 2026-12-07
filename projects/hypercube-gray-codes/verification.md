@@ -19,11 +19,11 @@ Formal verification record for this project, following
   1–4 plus `a_pos` / `a_seven_pos`), within the formalized hyperoctahedral action of `B n` (`|B n| = 2^n n!`;
   the classical identification `B n = Aut(Q_n)` remains external to Lean), personally reviewed and
   signed off by Gergely Várhelyi-Tóth on 2026-12-07.
-- **Conditional formalizations (`EXPLORATORY` / `formalization.state: IN_PROGRESS`, reviewed
+- **Conditional formalizations (`PROOF_CANDIDATE` / `formalization.state: IN_PROGRESS`, reviewed
   2026-12-07):** **Corollaries R3, R5, R11, R14, R17** — all conditional and unconditional
   declarations reviewed and approved; status remains `IN_PROGRESS` because the underlying orbit counts
   (`R2`, `R4`, `R8`, `R13`, `R16`) remain unformalized computational premises.
-- **Partial formalizations (`EXPLORATORY` / `formalization.state: IN_PROGRESS`, reviewed 2026-12-07):**
+- **Partial formalizations (`PROOF_CANDIDATE` / `formalization.state: IN_PROGRESS`, reviewed 2026-12-07):**
   **Theorems R7, R9, R12, R15** — formalized portions reviewed and approved; status remains
   `IN_PROGRESS` because quotient-multigraph bijections (`R7`, `R12(3)`), the DP state bijection and the quoted rank 2^(s−1) of H_s (`R9`),
   and the Burnside simple-quotient sum (`R15(4)`) remain paper-only.

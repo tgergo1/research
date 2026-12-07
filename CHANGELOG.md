@@ -63,8 +63,9 @@ the results it contains and their statuses. Versions follow the scheme in
   statement-reviewed (`formalization.state: IN_PROGRESS`); R3 and R5 are `PROOF_CANDIDATE`
   (written proofs checked by the researcher on 2026-12-06), and R14 since the researcher's check
   of 2026-12-07, which found gaps in the proofs of R7, R9, R11, R12, R15 and R17; these were
-  corrected (with changes to the statements of R7(3), R7(5), R9(3), R12(3) and R15(4)) and the
-  results stay `EXPLORATORY` until re-checked. The proof
+  corrected (with changes to the statements of R7(3), R7(5), R9(3), R12(3) and R15(4)) and
+  re-checked by the researcher the same day, so R7, R9, R11, R12, R15 and R17 are also
+  `PROOF_CANDIDATE`. The proof
   of 8 · 8! ∣ a(7) needs only three parities, with a parity certificate, and each input rests
   on two independent programs. Exact orbit and
   matrix-rank computations (**R2**, **R4**, **R6**, **R8**, **R10** parts 1–4, **R13**, **R16**)
