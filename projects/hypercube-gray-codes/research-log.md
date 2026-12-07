@@ -384,3 +384,28 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Verification:** `lake build Research` (`0` warnings/errors), `scripts/audit` (`Findings: none`),
   `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic`, and `scripts/verify` pass cleanly.
 - **AI involvement:** [`ai-contributions.md#ai-8`](ai-contributions.md#ai-8).
+
+## 2026-12-07 — Closure of second adversarial review items (6A–6E) and mutation test
+
+- **Goal:** Resolve the five documentation and verification-audit questions (`6A`–`6E`) from the
+  second adversarial review without altering any verified theorem statements or verification scripts.
+- **Work done:**
+  - *6A (OEIS A066037 at `n = 1`):* Corrected `verification.md` and `statement_review_dossier.md` to
+    note that `a 1 = 1` agrees with OEIS A066037 (offset `1`: `1, 1, 6, 1344, ...`) and differs only
+    from strict simple-graph cycle counting (`≥ 3` vertices).
+  - *6B (Disposable mutation test in `/tmp/hg_mutation_test`):* Temporarily wrapped the bodies of
+    `a`, `R`, `dirPaths`, and `orbitsWithStabCard` in `let _mut : ℕ := 42; ...` in an APFS clone and
+    ran `scripts/audit --json`. Confirmed empirically that `defText` changed and all four referencing
+    theorems (`factorial_eight_dvd_a_seven`, `card_R_dvd_clog`, `dirPaths_eq_orbit_sum`,
+    `four_mul_factorial_eight_dvd_a_seven`) changed their `definitions` SHA-256 fingerprints, while
+    documenting why standalone `def` rows hash only repo constants appearing in `ci.type`.
+  - *6C (110-row reconciliation):* Fixed the truncated 63-hex `definitions` hash on line 206 of
+    `verification.md` and added `orbitsWithStabCard` under `R3` in `metadata.yaml` so both
+    `verification.md` and `metadata.yaml` track the exact same 110 unique declarations.
+  - *6D & 6E (Terminology & heuristic separation):* Replaced `"Exact divisibility"` with
+    `"Improved divisibility"` in `R11`, `R14`, and `R17` across `metadata.yaml`, `results.md`,
+    `proof.md`, `oeis-notes.md`, `HypercubeGrayCodes.lean` comments, and `papers/hypercube-gray-codes/main.tex`
+    (rebuilding `papers/pdf/hypercube-gray-codes.pdf`), and explicitly separated exact computations
+    (`R10` parts 1–4) from heuristic Monte Carlo SIS estimates (`R10` part 5) that establish no
+    parity or modular residue.
+- **AI involvement:** [`ai-contributions.md#ai-9`](ai-contributions.md#ai-9).

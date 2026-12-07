@@ -10,7 +10,7 @@
 
 **Target field:** `FORMULA` / `COMMENTS`
 
-**Exact divisibility theorem (`R1`, parts 3–4, formally proved in Lean 4):**
+**Universal divisibility theorem (`R1`, parts 3–4, formally proved in Lean 4):**
 - For all $n \ge 3$, $2^{n - \lceil \log_2 n \rceil - 1} \, n! \mid a(n)$ (and for all $n \ge 2$,
   $2^{n - \lfloor \log_2 n \rfloor - 2} \, n! \mid a(n)$), improving the existing OEIS formula
   "$a(n)$ is divisible by $n!/2$ for $n > 2$" by a factor of $2^{n - \lceil \log_2 n \rceil}$:

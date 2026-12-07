@@ -473,8 +473,7 @@ review).
    21) and **83,267** canonical structures on Level 2 (|V_2| = 21, compressed from 26,062,800 raw
    structures, total multiplicity 549,262,770), distributed across s = 1, …, 6 open paths as
    69, 1895, 13033, 31750, 28737, 7783 (verified distinct under exhaustive S_7 canonicalization).
-5. *Calibrated Sequential Importance Sampling estimates of a(7), A091299(6), and O_2(7) (`sis_q7.c`,
-   `sis_q7_inv.c`).*
+5. *Heuristic Monte Carlo Sequential Importance Sampling estimates (part 5; statistical estimates establishing no parity or modular residue):*
    - On Q_7 (`sis_q7.c`, 5,000,000 trials, seed 20261206, α = 1.2, 180,180 hits, ESS = 4123.3,
      calibrated within 0.9σ of exact a(3), …, a(6) and +0.08σ on Q_6):
      a(7) ≈ (1.652 ± 0.026) × 10^53 (relative SE 1.56%), log₁₀ a(7) ≈ 53.218 ± 0.007,
@@ -490,8 +489,9 @@ review).
 **Assumptions.** Correctness of the programs in
 [`experiments/2026-12-06-modular-gluing/`](experiments/2026-12-06-modular-gluing/) and
 [`experiments/2026-12-06-q7-feasibility/`](experiments/2026-12-06-q7-feasibility/) and of the
-compilers and machine that ran them. Part 5 is a Monte Carlo statistical estimate (unbiased in
-expectation, subject to sampling variance), not an exact bound.
+compilers and machine that ran them. Parts 1–4 are exact computational checks; part 5 consists
+strictly of heuristic Monte Carlo statistical estimates subject to sampling variance and establishes
+no parity, modular residue, or exact divisibility bound.
 
 **Attribution.** Original to this project (computed here).
 
@@ -519,7 +519,7 @@ and [`attempts/2026-12-06-q7-hamming-layer-explosion.md`](attempts/2026-12-06-q7
 level-structure representation in part 4).
 
 <a id="r11"></a>
-## Corollary R11: exact divisibility of a(8) and a(9) beyond the stabilizer bound
+## Corollary R11: improved divisibility of a(8) and a(9) beyond the stabilizer bound
 
 **Statement.** Assuming Computation R8:
 
@@ -686,7 +686,7 @@ cycles for Q_10 or `S_n`-canonical Level-2 path-structure censuses on Q_6 and Q_
 **Dependencies.** Theorem R1 (part 4), Theorem R7, Theorem R12.
 
 <a id="r14"></a>
-## Corollary R14: exact divisibility of a(10) beyond the stabilizer bound
+## Corollary R14: improved divisibility of a(10) beyond the stabilizer bound
 
 **Statement.** Assuming Computation R13:
 
@@ -827,7 +827,7 @@ for `1 ≤ n ≤ 6`, strictly exceeding the `Q_6` walk bound `32 · 6^31 < 2^86`
 **Dependencies.** Theorem R12(2), Theorem R15.
 
 <a id="r17"></a>
-## Corollary R17: exact divisibility of A284673(6), A091299(6), A006070(6), and A342631(6) beyond the universal bound
+## Corollary R17: improved divisibility of A284673(6), A091299(6), A006070(6), and A342631(6) beyond the universal bound
 
 **Statement.** Assuming Computation R16 (`P_2(6) = 28,739,648,360` is even), without computing
 `A091299(6)` itself:

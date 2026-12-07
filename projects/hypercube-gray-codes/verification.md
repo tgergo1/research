@@ -203,7 +203,7 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.path_stabilizer_involution_negFixed_eq_one` | main | `sha256:69de75b0f0d8649e6b998589bf282d16fc17930dc8959c8447f99dc138cae51d` | `sha256:4b256082d0de9474f432b8a87206fd3718b2c52e6382fa117f103600854df7e5` |
 | `Research.Projects.HypercubeGrayCodes.undirPaths_eq_orbit_sum` | main | `sha256:80da54a418729efd36b49159def6db61d7e858d293e39d63252cc0ee47ad3249` | `sha256:1b946278a5e86b43ad0dffef902b38cce97015d4fc96215d38454b5d37745f63` |
 | `Research.Projects.HypercubeGrayCodes.dirPaths_eq_orbit_sum` | main | `sha256:50e5dadca1efc74a32ff1eddde86729866f358ba8c4b6f0b97a27e56f1f67bbd` | `sha256:c5aa0f3d97ff6db0ac2829eb2101502b057ef638f21bc22e796ae52edf05f2f6` |
-| `Research.Projects.HypercubeGrayCodes.two_pow_pred_mul_factorial_dvd_undirPaths` | main | `sha256:dfb7c43989bddd8f541d931f240a6c44946ee822ea512fabdd8742a4edb133b3` | `sha256:84aa30a8e6b3e982246794c83e1408b880f5a60bcdc4926265132b9fcb4455f` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_pred_mul_factorial_dvd_undirPaths` | main | `sha256:dfb7c43989bddd8f541d931f240a6c44946ee822ea512fabdd8742a4edb133b3` | `sha256:84aa30a8e6b3e982246794c83e1408b880f5a60bcdc4926265132b9fcb4455f1` |
 | `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_dirPaths` | main | `sha256:fe8b1da7ecd3189700904d2d190962cd2d3a278e6cd3c918581c7b9bdca89e59` | `sha256:518d3088ea57b5a26dd49d2473e2f5362ba9f9b6768386dc9cd93d1939ae426b` |
 | `Research.Projects.HypercubeGrayCodes.factorial_dvd_dirPathsFromZero` | auxiliary | `sha256:6f6f5f0eb2eb30c608d19cd1416a1ccb586d7ace0b533d28ca63e0e73a24ddb8` | `sha256:5751baa4349ff5a3ad725970e1468612a544e737360bb0b68076a0a904260342` |
 | `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd_nonCycleDirPaths` | main | `sha256:e3322a8698be6d5a89613b61dea3b0aa51fc1779a5f800e31a28da945624e02d` | `sha256:dbd0cf25a90645417ebd03b79224ab07a81a953e416899592e43fe0b265c83cd` |
@@ -242,8 +242,19 @@ not before.
   `hammingDist x y = 1`. This is `Q_n`.
 - *Hamiltonian cycles.* `IsHamSeq n c` for `c : ZMod (2^n) ≃ V n` says `c i` and `c (i + 1)` are
   adjacent for every `i` modulo `2^n`. `edgesOf c` is its set of unordered edges (`Sym2`),
-  `hamCycles n` is the `Finset` of all such edge sets, and `a n = (hamCycles n).card` (OEIS
-  A066037 for `n ≥ 2`).
+  `hamCycles n` is the `Finset` of all such edge sets, and `a n = (hamCycles n).card` (which gives
+  `a 1 = 1` via `{s(0, 1)}`, matching OEIS A066037 offset `1`: `1, 1, 6, 1344, ...`, while differing
+  from the strict simple-graph convention requiring cycle length `≥ 3` where `K_2` has `0` cycles;
+  all cycle divisibility theorems assume `2 ≤ n` or `3 ≤ n`).
+- *Definition fingerprint coverage (`AxiomAudit.lean`):* Each declaration's `definitions` SHA-256
+  hash hashes the elaborated types and values of every repository constant reachable from its type
+  (closure seeded from `ci.type.getUsedConstants`). Consequently, standalone `def` rows whose
+  type mentions no other repo constant have empty-input `definitions` hash `sha256:e3b0c442...`,
+  whereas every theorem referencing those definitions transitively includes their bodies in its
+  `definitions` hash. Confirmed by a disposable mutation test in `/tmp` (`let`-wrapping `a`, `R`,
+  `dirPaths`, and `orbitsWithStabCard`): all 4 referencing theorems (`factorial_eight_dvd_a_seven`,
+  `card_R_dvd_clog`, `dirPaths_eq_orbit_sum`, `four_mul_factorial_eight_dvd_a_seven`) changed their
+  `definitions` fingerprints.
 - *The group.* `B n` is the subgroup of `Equiv.Perm (V n)` consisting of maps
   `affine t π : x ↦ t + x ∘ π⁻¹`, with `card_B : Nat.card (B n) = 2^n * n!`. That `B n` is the
   entire abstract automorphism group `Aut(Q_n)` is classical and not formalized; the divisibility

@@ -139,6 +139,8 @@ results:
     formalization:
       state: IN_PROGRESS
       declarations:
+        - name: Research.Projects.HypercubeGrayCodes.orbitsWithStabCard
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven
@@ -388,12 +390,12 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-6"]
   - id: R10
-    title: "2-adic Smith Normal Form spectrum of H_s and B_s (1 <= s <= 5), 2-bit Cut-and-Count parity benchmarks, bipartite vs non-bipartite layer profile of the 10 active Q_7 involution quotients, exact 83267 S_7-canonical Level-2 structures on Q_7, and calibrated SIS estimates of a(7), A091299(6), and O_2(7)"
+    title: "Exact computational results (2-adic SNF spectrum of H_s and B_s for 1 <= s <= 5, 2-bit Cut-and-Count parity benchmarks, Q_7 involution layer profile, and 83267 S_7-canonical Level-2 structures on Q_7) and heuristic Monte Carlo SIS estimates of a(7), A091299(6), and O_2(7)"
     kind: computation
     status: EXPLORATORY
     statement_ref: results.md#r10
     assumptions:
-      - "Correctness of the programs in experiments/2026-12-06-modular-gluing and experiments/2026-12-06-q7-feasibility and of the compilers and machine that ran them; part 5 consists of Monte Carlo statistical estimates subject to sampling variance"
+      - "Correctness of the programs in experiments/2026-12-06-modular-gluing and experiments/2026-12-06-q7-feasibility and of the compilers and machine that ran them; parts 1-4 are exact computations, whereas part 5 consists solely of heuristic Monte Carlo statistical estimates subject to sampling variance and establishes no parity or modular residue"
     formalization:
       state: NOT_STARTED
       declarations: []
@@ -413,7 +415,7 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-6"]
   - id: R11
-    title: "Exact divisibility beyond the stabilizer bound for Q_8 and Q_9: 32 · 8! = 1290240 divides a(8) and 32 · 9! = 11612160 divides a(9)"
+    title: "Improved divisibility beyond the stabilizer bound for Q_8 and Q_9: 32 · 8! = 1290240 divides a(8) and 32 · 9! = 11612160 divides a(9)"
     kind: corollary
     status: EXPLORATORY
     statement_ref: results.md#r11
@@ -561,7 +563,7 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-6"]
   - id: R14
-    title: "Exact divisibility beyond the stabilizer bound for Q_10: 64 · 10! = 232243200 divides a(10)"
+    title: "Improved divisibility beyond the stabilizer bound for Q_10: 64 · 10! = 232243200 divides a(10)"
     kind: corollary
     status: EXPLORATORY
     statement_ref: results.md#r14
@@ -683,7 +685,7 @@ results:
       state: UNPUBLISHED
     ai_contribution_refs: ["ai-contributions.md#ai-7"]
   - id: R17
-    title: "Exact divisibility of Q_6 Hamiltonian path counts beyond the universal bound: 46080 | A284673(6), 92160 | A091299(6), 92160 | A006070(6), 2 | A342631(6), and 2^10 | Fix_(H(Q_7))((1+)^6(1-))"
+    title: "Improved divisibility of Q_6 Hamiltonian path counts beyond the universal bound: 46080 | A284673(6), 92160 | A091299(6), 92160 | A006070(6), 2 | A342631(6), and 2^10 | Fix_(H(Q_7))((1+)^6(1-))"
     kind: corollary
     status: EXPLORATORY
     statement_ref: results.md#r17

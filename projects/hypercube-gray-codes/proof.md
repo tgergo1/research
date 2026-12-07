@@ -731,7 +731,7 @@ in `experiments/2026-12-05-order-four/result4_n7.txt`. Thus:
 ---
 
 <a id="proof-of-r17"></a>
-## Proof of Corollary R17 (exact divisibility for Q_6 paths and 2^10 | Fix_H((1^+)^6(1^-)) in Q_7)
+## Proof of Corollary R17 (improved divisibility for Q_6 paths and 2^10 | Fix_H((1^+)^6(1^-)) in Q_7)
 
 By Computation R16, `P_2(6) = 28,739,648,360 = 2 · 14,369,824,180 = 8 · 3,592,456,045` is **even** (`v_2(P_2(6)) = 3`).
 Applying Theorem R15(3)–(4) at `n = 6` (`2^6 · 6! = 46,080`, `2^7 · 6! = 92,160`) immediately yields:

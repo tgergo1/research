@@ -145,3 +145,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | `lake build Research` (`warningAsError = true`), `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic` PDF build, and full post-commit `scripts/verify` (`errors: 0, warnings: 0, skipped: none`). |
 | Known limitations | Formal statement correspondence across R1–R17 still awaits the researcher's human review (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |
+
+<a id="ai-9"></a>
+## AI-9: second adversarial review cleanup (OEIS n=1 note, 110-row reconciliation, mutation test, terminology)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R3, R10, R11, R14, R15, R17 (documentation, metadata reconciliation, and disposable mutation test) |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Resolve issues 6A–6E from the second adversarial review: correct the OEIS A066037 `n = 1` note, verify theorem-level definition fingerprint coverage via a disposable mutation test, reconcile the 110 tracked declarations between `verification.md` and `metadata.yaml`, replace "exact divisibility" with "improved divisibility" in R11/R14/R17, and further separate heuristic SIS estimates in R10 from exact computations. |
+| Nature of contribution | documentation, verification audit testing, manuscript revision |
+| Prompts or workflow | Executed an APFS clone mutation test in `/tmp/hg_mutation_test` wrapping `a`, `R`, `dirPaths`, and `orbitsWithStabCard` in `let _mut : ℕ := 42; ...` and verified via `scripts/audit --json` that all four referencing theorem `definitions` fingerprints changed; repaired the 63-hex truncated hash on line 206 of `verification.md` and added `orbitsWithStabCard` to `R3` in `metadata.yaml`; updated wording in `results.md`, `proof.md`, `oeis-notes.md`, `HypercubeGrayCodes.lean` section comments, `papers/hypercube-gray-codes/main.tex` (rebuilding `papers/pdf/hypercube-gray-codes.pdf`), `research-log.md`, and `statement_review_dossier.md`. |
+| Human modifications | None. |
+| Verification performed | Disposable `/tmp` mutation test (`lake build Research.Projects.HypercubeGrayCodes` + `scripts/audit --json`), `tectonic` PDF build, and full post-commit `scripts/verify` and `scripts/audit` on `HEAD`. |
+| Known limitations | Formal statement correspondence and promotion of R1 still await the researcher's human sign-off (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |

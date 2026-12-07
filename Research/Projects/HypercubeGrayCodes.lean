@@ -2275,7 +2275,7 @@ theorem gluing_cut_bilinear_mod_two {α : Type*} [Fintype α] [DecidableEq α] (
     rw [Nat.card_congr eKQ.symm, Nat.card_eq_fintype_card, Fintype.card_coe]
   rw [hqcard]
 
-/-! ### Corollary R11 and Lemma Q2: Exact divisibility of `a 8` and `a 9` and reflection fixed edges -/
+/-! ### Corollary R11 and Lemma Q2: Improved divisibility of `a 8` and `a 9` and reflection fixed edges -/
 
 /-- Instance of Theorem R1(4) for `n = 9`: `16 * 9! ∣ a 9`. -/
 theorem sixteen_mul_factorial_nine_dvd_a_nine : 16 * Nat.factorial 9 ∣ a 9 := by
@@ -5566,7 +5566,7 @@ theorem card_fixed_path_reflZero_eq_dirPaths {n : ℕ} (hn : 1 ≤ n) :
     exact ⟨p, hp_mem, hp_eq.symm⟩
 
 
-/-! ### Corollary R17: Exact divisibility for Q_6 Hamiltonian paths from P_2(6) = 28739648360 -/
+/-! ### Corollary R17: Improved divisibility for Q_6 Hamiltonian paths from P_2(6) = 28739648360 -/
 
 /-- Corollary R17(1): Conditional on `pathOrbitsWithStabCard 6 2 = 28739648360` (even),
 `64 * 6! = 46080` divides `undirPaths 6` (`OEIS A284673(6)`). -/

@@ -193,7 +193,7 @@ $32$-orbit quotient multigraphs for $n=7$, $8$, $9$ and $10$ (\cref{sec:main,sec
 we go strictly beyond the universal bound of \cref{thm:stab}(4) in all four dimensions.
 
 \begin{theorem}\label{thm:main}
-The numbers $a(7)$, $a(8)$, $a(9)$ and $a(10)$ satisfy the following exact divisibilities and
+The numbers $a(7)$, $a(8)$, $a(9)$ and $a(10)$ satisfy the following improved divisibilities and
 modular relations:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item $8\cdot 8! = 322\,560 = 2^{10}\cdot 315$ divides $a(7)$ (equivalently,
@@ -863,7 +863,7 @@ fixed by $(1^+)^n(1^-)$, since any such path traverses all $2^n$ vertices in one
 crossing its unique coordinate-$1$ midpoint edge.
 \end{proof}
 
-\begin{corollary}[Exact divisibilities for $Q_6$ Hamiltonian paths and Job~1 of $Q_7$]\label{cor:q6-paths}
+\begin{corollary}[Improved divisibilities for $Q_6$ Hamiltonian paths and Job~1 of $Q_7$]\label{cor:q6-paths}
 Assuming the exact $Q_6$ reversible orbit count $P_2(6)=28\,739\,648\,360$ \textup{(\cref{tab:paths})}:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item $64\cdot 6! = 46\,080$ divides $\mathrm{A284673}(6)$;
@@ -1374,7 +1374,10 @@ sample size $4\,123.3$), gives
   \log_{10} a(7)\approx 53.218\pm 0.007, \qquad \log_2 a(7)\approx 176.79\pm 0.02,
 \end{gather*}
 whence $\#O_1(Q_7) \approx \mathrm{A159344}(7) \approx a(7)/|B_7| \approx (2.561\pm 0.040)
-\times 10^{47}$.
+\times 10^{47}$. Importantly, the Warnsdorff SIS estimates in this section and \cref{tab:census}
+are heuristic Monte Carlo estimates of order of magnitude rather than exact bounds: they carry
+no information on parities, modular residues, or $2$-adic valuations, and are kept strictly
+separate from our exact enumerations and proved divisibility theorems.
 
 \begin{table}[ht]
 \centering
@@ -1644,7 +1647,7 @@ elementary observation could exist elsewhere.
     middle-cut gluing substantially smaller than naive frontier dynamic programming, whereas the
     $3$ non-bipartite reflection quotients encounter full rank $(2s-1)!!$ modulo $2^8$--$2^{10}$.
 In \cref{sec:computations}, exact inclusion--exclusion on the $32$-vertex reflection quotients of
-$Q_6$ evaluates $P_2(1),\dots,P_2(6)$, proving exact divisibility bounds on $\mathrm{A091299}(6)$
+$Q_6$ evaluates $P_2(1),\dots,P_2(6)$, proving improved divisibility bounds on $\mathrm{A091299}(6)$
 and $\mathrm{A284673}(6)$ and reducing the modulo-$2^{11}$ requirement of $(1^+)^6(1^-)$ on $Q_7$ to
 the single bit $P_1(6)\pmod 2$.
   \item \emph{Universal top-tier evenness and sub-maximal dihedral tiers.} Across all six
