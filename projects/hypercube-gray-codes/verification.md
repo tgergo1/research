@@ -14,12 +14,24 @@ Formal verification record for this project, following
 
 ## Reports
 
-No result of this project is `VERIFIED`. The formalizations below are complete as Lean 4.36.0
-proofs (compiling without warnings under `warningAsError = true`, passing `scripts/audit`,
-`leanchecker`, and the full `scripts/verify`), but their statement correspondence awaits the
-researcher's review, so their `formalization.state` is `IN_PROGRESS`.
+**Summary of verification status (2026-12-07, reviewed at commit `1a1b2205e7b6c2f188dece4160006bd605e07669`):**
+- **Formally verified (`FORMALLY_VERIFIED` / `formalization.state: VERIFIED`):** **Theorem R1** (parts
+  1–4 plus `a_pos` / `a_seven_pos`), within the formalized hyperoctahedral action of `B n` (`|B n| = 2^n n!`;
+  the classical identification `B n = Aut(Q_n)` remains external to Lean), personally reviewed and
+  signed off by Gergely Várhelyi-Tóth on 2026-12-07.
+- **Conditional formalizations (`EXPLORATORY` / `formalization.state: IN_PROGRESS`, reviewed
+  2026-12-07):** **Corollaries R3, R5, R11, R14, R17** — all conditional and unconditional
+  declarations reviewed and approved; status remains `IN_PROGRESS` because the underlying orbit counts
+  (`R2`, `R4`, `R8`, `R13`, `R16`) remain unformalized computational premises.
+- **Partial formalizations (`EXPLORATORY` / `formalization.state: IN_PROGRESS`, reviewed 2026-12-07):**
+  **Theorems R7, R9, R12, R15** — formalized portions reviewed and approved; status remains
+  `IN_PROGRESS` because quotient-multigraph bijections (`R7`, `R12(3)`), DP/BCKN compression (`R9`),
+  and the Burnside simple-quotient sum (`R15(4)`) remain paper-only.
+- **Not formalized (`EXPLORATORY` / `formalization.state: NOT_STARTED`):** **Computations R2, R4, R6,
+  R8, R10 (parts 1–4 exact computations), R13, R16**, and **heuristic Monte Carlo SIS estimates
+  R10 (part 5)**.
 
-### 1. Formalization of Theorem R1 (parts 1–4, complete; not yet reviewed) — 2026-12-05 / 2026-12-06
+### 1. Formalization of Theorem R1 (parts 1–4, `FORMALLY_VERIFIED` within `B n`) — reviewed 2026-12-07
 
 **Result.** Theorem R1 ([`results.md#r1`](results.md#r1)):
 - Parts 1–3 (`n ≥ 2`): `|Stab(C)|` divides `2^(⌊log₂ n⌋ + 2)`, hence `2^n n! / 2^(⌊log₂ n⌋ + 2)`
@@ -55,7 +67,7 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.a_seven_pos` | auxiliary | `sha256:de2a35aa85c38b76adb11126ac13fbe96113befe594c09b91fee0fec1732190d` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.a_pos` | auxiliary | `sha256:6fca3782db6e753309717dc604ce0932a5f7e9f06a664cf7406bc087606ebd80` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 
-### 2. Conditional Formalizations of Corollaries R3, R5, R11, and R14 (not yet reviewed) — 2026-12-06
+### 2. Conditional Formalizations of Corollaries R3, R5, R11, and R14 (statement-reviewed; `IN_PROGRESS` pending R2/R4/R8/R13) — 2026-12-07
 
 **Results.** Orbit-sum decompositions (unconditional) and exact-count / minimal-residue deductions (conditional on explicit computational hypotheses) for Corollary R3 ([`results.md#r3`](results.md#r3), `4 · 8! ∣ a(7)` assuming R2 for `n = 7`), Corollary R5 ([`results.md#r5`](results.md#r5), `8 · 8! ∣ a(7)` assuming R2 and R4 for `n = 7`), Corollary R11 ([`results.md#r11`](results.md#r11), `32 · 8! ∣ a(8)` and `32 · 9! ∣ a(9)` assuming R8 for `n = 8, 9`), and Corollary R14 ([`results.md#r14`](results.md#r14), `64 · 10! ∣ a(10)` assuming R13 for `n = 10`).
 
@@ -85,7 +97,7 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four` | auxiliary | `sha256:86996514e0fdaa54ea0ca2c85fc30680469d19e511c8a8507a77b5c7632c332f` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four_of_mod` | auxiliary | `sha256:be924a8090f72999ea96d9b24fcf0f45b8980003d7554c7f1d70371fadb1e5c0` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 
-### 3. Partial Formalizations of Theorems R7 and R9 (not yet reviewed) — 2026-12-06
+### 3. Partial Formalizations of Theorems R7 and R9 (statement-reviewed; `IN_PROGRESS`) — 2026-12-07
 
 **Results.**
 - Theorem R7 ([`results.md#r7`](results.md#r7)): part 1 (free vertex action of every non-identity
@@ -137,7 +149,7 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.respectsCut` | definition | `sha256:a28d7a9d30c463a405a8f2c3f1c3091f94ff90c5b2179de202f0590c7c325d1a` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `Research.Projects.HypercubeGrayCodes.gluing_cut_bilinear_mod_two` | main | `sha256:9f91071a3d41ea09f7d7f2a67e29bfe8612b3b08c2b636326111718ebeff7764` | `sha256:37013283ca254f430f0d3918829db71e5563b769ec8e7e771b22082a9b9c46ac` |
 
-### 4. Formalization of Theorem R12 (parts 1–4, not yet reviewed) — 2026-12-06
+### 4. Formalization of Theorem R12 (parts 1–4; statement-reviewed; `IN_PROGRESS` pending `W_Q~` walk bijection) — 2026-12-07
 
 **Result.** Theorem R12 ([`results.md#r12`](results.md#r12)):
 - Parts 1–2: exact directed/undirected/non-cycle Hamiltonian path identities (`OEIS A091299`,
@@ -179,7 +191,7 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.negFixed_in_max_orbit_of_dihedral_even` | auxiliary | `sha256:12bf89e2289157c79d9bd213a74c666a43ed4c20d00a0319374a984cdff3804b` | `sha256:ade80a7f8545433cdf3d9814ff5cda8ccf61e36c30d283607cd67d0cc8477b54` |
 | `Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral_unconditional` | main | `sha256:805fb2681eb0c4e28580152382c94de408380aaa5092b71e505664e4d3e5bdcd` | `sha256:82bc6bec2477c3838fbc9dded9fd05fccb8134f29c47c054e8a181377a4e3044` |
 
-### 5. Formalization of Theorem R15 and Corollary R17 (not yet reviewed) — 2026-12-07
+### 5. Formalization of Theorem R15 and Corollary R17 (statement-reviewed; `IN_PROGRESS` pending R16 / `P_2` Burnside sum) — 2026-12-07
 
 **Results.**
 - Theorem R15 ([`results.md#r15`](results.md#r15)): path-stabilizer dichotomy `|Stab_(B_n)(P)| ∣ 2`
@@ -222,8 +234,8 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod` | auxiliary | `sha256:2848253bfc41cd862bf0f9de770fb50092b692bae28a8a9ca6f855df19759f83` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
 
 The fingerprints above were printed by `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`
-on 2026-12-07; they are to be recorded in `metadata.yaml` together with the researcher's review,
-not before.
+at commit `1a1b2205e7b6c2f188dece4160006bd605e07669` on 2026-12-07 and recorded together with
+Gergely Várhelyi-Tóth's statement-correspondence review in [`metadata.yaml`](metadata.yaml).
 
 **Environment.** Lean 4.36.0 (`611c117bfaf7`), Mathlib v4.36.0
 (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), macOS arm64 (Apple M5 Pro).
@@ -236,7 +248,7 @@ not before.
 - `lake env leanchecker Research.Projects.HypercubeGrayCodes`: exit status 0.
 - `scripts/verify`: full verification gate passed locally with 0 errors.
 
-**Statement correspondence (draft prepared by AI systems for the researcher's review).**
+**Statement correspondence (reviewed and accepted by Gergely Várhelyi-Tóth on 2026-12-07 at commit `1a1b2205e7b6c2f188dece4160006bd605e07669`).**
 
 - *Vertices and graph.* `V n = Fin n → ZMod 2`; `cube n` joins `x` and `y` when
   `hammingDist x y = 1`. This is `Q_n`.
@@ -378,7 +390,7 @@ not before.
     `Q_7` is written `hamCycles (6 + 1)` to match `card_fixed_reflZero_eq_undirPaths (n := 6)`
     directly (`6 + 1 = 7` definitionally).
 
-**Reviewer.** Not yet reviewed.
+**Reviewer.** Gergely Várhelyi-Tóth (`2026-12-07`, personally reviewed against the `R1`–`R17` dossier at commit `1a1b2205e7b6c2f188dece4160006bd605e07669`): `R1` promoted to `FORMALLY_VERIFIED` within `B n` (`B n = Aut(Q_n)` external to Lean); supplied conditional declarations (`R3`, `R5`, `R11`, `R14`, `R17`) and formalized portions (`R7`, `R9`, `R12`, `R15`) approved while retaining conditional / partial classifications (`formalization.state: IN_PROGRESS`).
 
 **Limitations.** Computations R2, R4, R6, R8, R10, R13, and R16 are not formally verified in Lean;
 R3, R5, R9(1), R11, R14, and R17 formalize deductions *from* explicit computational premises. R7's

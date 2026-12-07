@@ -409,3 +409,26 @@ by adding a new entry that references the earlier one, not by rewriting history.
     (`R10` parts 1–4) from heuristic Monte Carlo SIS estimates (`R10` part 5) that establish no
     parity or modular residue.
 - **AI involvement:** [`ai-contributions.md#ai-9`](ai-contributions.md#ai-9).
+
+## 2026-12-07 — Researcher statement-correspondence review and promotion of `R1` to `FORMALLY_VERIFIED`
+
+- **Goal:** Record Gergely Várhelyi-Tóth's personal statement-correspondence review of the `R1`–`R17`
+  dossier at commit `1a1b2205e7b6c2f188dece4160006bd605e07669`, promote `R1` to `FORMALLY_VERIFIED`,
+  preserve the conditional, partial, computational, and heuristic classifications of `R2`–`R17`, and
+  prepare the archival release artifacts (`verification-report.json` and `CHANGELOG.md`).
+- **Work done:**
+  - Recorded `statement_review` (`reviewer: "Gergely Várhelyi-Tóth"`, `date: 2026-12-07`) together
+    with full audited 64-hex `statement_fingerprint` and `definitions_fingerprint` values for all `111`
+    declaration entries (`110` unique declarations) in `metadata.yaml`.
+  - Promoted `R1` to `status: FORMALLY_VERIFIED` (`formalization.state: VERIFIED`) within the
+    formalized action of `B n`, noting that the classical identification `B n = Aut(Q_n)` remains
+    external to Lean.
+  - Preserved `status: EXPLORATORY` and `formalization.state: IN_PROGRESS` on the conditional results
+    (`R3`, `R5`, `R11`, `R14`, `R17`) and partially formalized results (`R7`, `R9`, `R12`, `R15`), and
+    `formalization.state: NOT_STARTED` on `R2`, `R4`, `R6`, `R8`, `R10` (exact parts 1–4 and heuristic
+    Monte Carlo SIS estimates part 5), `R13`, and `R16`.
+  - Updated `verification.md`, `results.md`, and `CHANGELOG.md` without modifying any Lean definitions
+    or theorem statements.
+- **Verification:** `scripts/verify --report verification-report.json` passed after committing
+  (`errors: 0, warnings: 0, skipped: none`), with zero diff on `Research/` relative to `1a1b220`.
+- **AI involvement:** [`ai-contributions.md#ai-10`](ai-contributions.md#ai-10).

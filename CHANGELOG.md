@@ -51,15 +51,15 @@ the results it contains and their statuses. Versions follow the scheme in
   definitions). R5 and R6 are `EXPLORATORY`; they are proved in Lean only in an external repository, on
   top of an unreviewed development.
 - Research project `hypercube-gray-codes` (symmetric Hamiltonian cycles of the hypercube and
-  the number of 7-bit Gray codes): a written proof that the stabilizer of a Hamiltonian cycle
-  of Q_n has order at most 2^(⌊log₂ n⌋+2), so that 8! divides the unknown number a(7) (R1);
-  a computation of the orbits with stabilizer of order 8 and 16 for n ≤ 7 (R2); and the
-  consequence that 4 · 8! divides a(7) (R3); the orbits with stabilizer of order 4 for
-  n ≤ 7 (R4) and the consequence that 8 · 8! divides a(7) (R5). All five are `EXPLORATORY`.
-  R1 has a Lean formalization in `Research.Projects.HypercubeGrayCodes` (stabilizer bound,
-  divisibility, 8! ∣ a(7), and 0 < a(7)) whose statement correspondence awaits review
-  (formalization `IN_PROGRESS`). After an external review: R1 part 4 (the sharper bound
-  from Lemma 3.2 of Gregor, Merino and Mütze, quoted, n ≥ 3); proofs of the quotient
-  correspondences and an argument that R5 needs only the residues computed; a second, exact
-  counter; a Burnside check against the published numbers of orbits for n ≤ 6; and the
-  distribution of the orbits of Q_6 by stabilizer order (R6, `EXPLORATORY`).
+  the number of 7-bit Gray codes): Lean development in `Research.Projects.HypercubeGrayCodes`,
+  project record, experiments, and manuscript draft. Following the researcher's
+  statement-correspondence review on 2026-12-07 (commit `1a1b2205e7b6c2f188dece4160006bd605e07669`),
+  **R1** (dihedral cycle-stabilizer embedding, cyclic index-`≤ 2` rotation subgroup, universal
+  divisibilities including `8! ∣ a(7)` and the sharper `2^(n - ⌈log₂ n⌉ - 1) n! ∣ a(n)` bound for
+  `n ≥ 3`, and non-vacuity `a(n) > 0` for `n ≥ 1`) is `FORMALLY_VERIFIED` within the formalized
+  action of `B n` (the classical identification `B n = Aut(Q_n)` remains external to Lean).
+  All formalized declarations of the conditional deductions (**R3**, **R5**, **R11**, **R14**,
+  **R17**) and partially formalized results (**R7**, **R9**, **R12**, **R15**) have likewise been
+  statement-reviewed and remain `EXPLORATORY` (`formalization.state: IN_PROGRESS`). Exact orbit and
+  matrix-rank computations (**R2**, **R4**, **R6**, **R8**, **R10** parts 1–4, **R13**, **R16**)
+  and heuristic Monte Carlo SIS estimates (**R10** part 5) remain `EXPLORATORY` (`NOT_STARTED`).

@@ -162,3 +162,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | Disposable `/tmp` mutation test (`lake build Research.Projects.HypercubeGrayCodes` + `scripts/audit --json`), `tectonic` PDF build, and full post-commit `scripts/verify` and `scripts/audit` on `HEAD`. |
 | Known limitations | Formal statement correspondence and promotion of R1 still await the researcher's human sign-off (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |
+
+<a id="ai-10"></a>
+## AI-10: recording researcher statement-correspondence review and archival preparation
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 (promoted to `FORMALLY_VERIFIED` within `B n`), R3/R5/R11/R14/R17 (conditional formalizations reviewed), R7/R9/R12/R15 (partial formalizations reviewed), and `CHANGELOG.md` |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Transcribe Gergely Várhelyi-Tóth's personal statement-correspondence review at commit `1a1b2205e7b6c2f188dece4160006bd605e07669` into `metadata.yaml`, promote `R1` to `FORMALLY_VERIFIED`, update `verification.md`, `results.md`, `research-log.md`, and `CHANGELOG.md`, run `scripts/verify --report`, and prepare archival release instructions without performing external actions. |
+| Nature of contribution | metadata transcription, documentation, archival release preparation |
+| Prompts or workflow | Recorded `statement_review`, `statement_fingerprint`, and `definitions_fingerprint` for all 111 declaration entries in `metadata.yaml` from `scripts/audit` output; promoted `R1` to `FORMALLY_VERIFIED` (`VERIFIED`) while preserving `IN_PROGRESS` / `EXPLORATORY` on conditional and partial results and `NOT_STARTED` / `EXPLORATORY` on unformalized computations and heuristic SIS estimates; updated `verification.md`, `results.md`, `research-log.md`, and `CHANGELOG.md` with zero edits to Lean code. |
+| Human modifications | Statement correspondence personally reviewed and signed off by Gergely Várhelyi-Tóth (2026-12-07). |
+| Verification performed | Full post-commit `scripts/verify --report` (`errors: 0, warnings: 0, skipped: none`) and empty `git diff` on `Research/` relative to `1a1b220`. |
+| Known limitations | External release actions (`git push` to `main`, creating an annotated Git tag, GitHub release, and Zenodo archival) are left for the researcher per `AGENTS.md` §6 and `PUBLISHING.md`. |

@@ -44,18 +44,19 @@ divisibility by n!/2. All four parts are formalized in Lean (`verification.md`).
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** In progress: all four parts (1 to 4) — including the explicit dihedral
-embedding (`toDihedral`, `toDihedral_injective`, `stabilizer_embeds_dihedral`), cyclic rotation
-subgroup of index at most `2` (`R`, `isCyclic_R`, `index_R_le_two`, `index_R_dvd_two`), sharp
-stabilizer and divisibility bounds (`card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`,
-`factorial_eight_dvd_a_seven`, `card_R_dvd_clog`, `card_stabilizer_dvd_sharp`,
-`two_pow_mul_factorial_dvd_sharp`, `forty_eight_dvd_a_four`,
+**Formal verification.** **Formally verified** (`FORMALLY_VERIFIED` within the explicit action of
+`B n`) on 2026-12-07 following statement-correspondence review by Gergely Várhelyi-Tóth at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669` ([`verification.md`](verification.md)): all four parts
+(1 to 4) — including the explicit dihedral embedding (`toDihedral`, `toDihedral_injective`,
+`stabilizer_embeds_dihedral`), cyclic rotation subgroup of index at most `2` (`R`, `isCyclic_R`,
+`index_R_le_two`, `index_R_dvd_two`), sharp stabilizer and divisibility bounds (`card_stabilizer_dvd`,
+`two_pow_mul_factorial_dvd`, `factorial_eight_dvd_a_seven`, `card_R_dvd_clog`,
+`card_stabilizer_dvd_sharp`, `two_pow_mul_factorial_dvd_sharp`, `forty_eight_dvd_a_four`,
 `sixteen_mul_factorial_eight_dvd_a_eight`, `sixteen_mul_factorial_nine_dvd_a_nine`,
 `thirty_two_mul_factorial_ten_dvd_a_ten`), and non-vacuity for all `n ≥ 1` (`a_pos`, `a_seven_pos`) —
-are formalized in `Research.Projects.HypercubeGrayCodes`. `lake build Research`, `scripts/audit`,
-`leanchecker`, and `scripts/verify` pass locally with zero errors; the statement correspondence awaits
-the researcher's review (`verification.md`). The group is `B n` (`x ↦ t + x∘π⁻¹`), not `Aut(Q_n)`
-defined abstractly (`verification.md`).
+are proved in `Research.Projects.HypercubeGrayCodes`, with `lake build Research`, `scripts/audit`,
+`leanchecker`, and `scripts/verify` passing cleanly. The formalized group is `B n` (`x ↦ t + x∘π⁻¹`);
+the classical identification `B n = Aut(Q_n)` remains external to Lean (`verification.md`).
 
 **Dependencies.** |B_n| = 2^n n! and the description of B_n (quoted).
 
@@ -128,11 +129,13 @@ literature we consulted (`background.md`).
 
 **Proof.** See [proof.md](proof.md#proof-of-r3).
 
-**Formal verification.** In progress (unconditional orbit-sum `a_seven_eq_orbit_sum`, plus conditional
-deductions): `four_mul_factorial_eight_dvd_a_seven` (from exact R2 counts `1326` and `4166525`) and
-`four_mul_factorial_eight_dvd_a_seven_of_mod` (from minimal modular congruences `O_16(7) % 4 = 2` and
-`O_8(7) % 2 = 1`) in `Research.Projects.HypercubeGrayCodes` formalize `4 · 8! ∣ a(7)`; statement
-correspondence awaits review (`verification.md`).
+**Formal verification.** Conditional formalization (`formalization.state: IN_PROGRESS`; statement
+correspondence reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`): unconditional orbit-sum `a_seven_eq_orbit_sum`, plus
+conditional deductions `four_mul_factorial_eight_dvd_a_seven` (from exact R2 counts `1326` and
+`4166525`) and `four_mul_factorial_eight_dvd_a_seven_of_mod` (from minimal modular congruences
+`O_16(7) % 4 = 2` and `O_8(7) % 2 = 1`) in `Research.Projects.HypercubeGrayCodes`. Remains
+conditional / `IN_PROGRESS` because Computation R2 is not formalized (`verification.md`).
 
 **Dependencies.** Theorem R1, Computation R2 (n = 7).
 
@@ -232,11 +235,13 @@ literature we consulted (`background.md`).
 
 **Proof.** See [proof.md](proof.md#proof-of-r5).
 
-**Formal verification.** In progress (unconditional orbit-sum `a_seven_eq_orbit_sum`, plus conditional
-deductions): `eight_mul_factorial_eight_dvd_a_seven` (from exact R2/R4 counts) and
+**Formal verification.** Conditional formalization (`formalization.state: IN_PROGRESS`; statement
+correspondence reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`): unconditional orbit-sum `a_seven_eq_orbit_sum`, plus
+conditional deductions `eight_mul_factorial_eight_dvd_a_seven` (from exact R2/R4 counts) and
 `eight_mul_factorial_eight_dvd_a_seven_of_mod` (from minimal modular congruences `O_16(7) % 8 = 6`,
-`O_8(7) % 4 = 1`, and `O_4(7) % 2 = 0`) in `Research.Projects.HypercubeGrayCodes` formalize
-`8 · 8! ∣ a(7)`; statement correspondence awaits review (`verification.md`).
+`O_8(7) % 4 = 1`, and `O_4(7) % 2 = 0`) in `Research.Projects.HypercubeGrayCodes`. Remains
+conditional / `IN_PROGRESS` because Computations R2 and R4 are not formalized (`verification.md`).
 
 **Dependencies.** Theorem R1, Computations R2 and R4 (n = 7).
 
@@ -328,7 +333,9 @@ orbits were developed for this project.
 
 **Proof.** See [proof.md](proof.md#proof-of-r7).
 
-**Formal verification.** In progress (partial): part 1 (`stabilizer_acts_freely` and Lemma Q0
+**Formal verification.** Partial formalization (`formalization.state: IN_PROGRESS`; formalized portions
+reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`): part 1 (`stabilizer_acts_freely` and Lemma Q0
 `no_fixed_vertex_of_involution_mem_stabilizer`), the odd-translation zero-count law and quotient
 non-loop property of part 2 (`parityV_eq_zero_of_mem_R` and `rotation_ne_succ`), and the normalizer
 order law `|N_G(⟨h⟩)| = 2^(r−1) |C_G(h)|` of part 4 both abstractly (`card_normalizer_zpowers_eq`)
@@ -433,7 +440,9 @@ of Bodlaender–Cygan–Kratsch–Nederlof (2015).
 
 **Proof.** See [proof.md](proof.md#proof-of-r9).
 
-**Formal verification.** In progress (partial; part 1 conditional on R2 and R4):
+**Formal verification.** Partial and conditional formalization (`formalization.state: IN_PROGRESS`;
+supplied declarations reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`):
 - *Unconditional:* `a_seven_eq_orbit_sum`, `refl_fixed_edges_card_eq_two`, `affine_involution_free_iff`,
   `involution_mem_stabilizer_negFixed_even_or_one`, `not_mem_stabilizer_of_odd_negFixed_ge_three`,
   `antipodal_not_mem_stabilizer_of_odd`, `consistent_cuts_card_mod_two`, and `gluing_cut_bilinear_mod_two`.
@@ -441,8 +450,7 @@ of Bodlaender–Cygan–Kratsch–Nederlof (2015).
   `a_seven_div_factorial_eight_mod_sixteen_of_mod`, `card_B_seven_dvd_a_seven_iff`, and
   `card_B_seven_dvd_a_seven_iff_of_mod`.
 The DP state bijection of part 3, coordinate-projection formulas of part 2, and `2^(s−1)` row-space
-compression bound of part 4 are not yet formalized (`verification.md`; statement correspondence awaits
-review).
+compression bound of part 4 are not yet formalized (`verification.md`).
 
 **Dependencies.** Theorem R1; Lemmas Q0–Q2 and `zero-counts` (`proof.md`); Computations R2 and R4
 (for part 1 only).
@@ -541,8 +549,10 @@ OEIS A066037 / A091302 or the literature consulted.
 
 **Proof.** See [proof.md](proof.md#proof-of-r11).
 
-**Formal verification.** In progress (separating unconditional orbit-sum/parity theorems from R8-conditional
-deductions) in `Research.Projects.HypercubeGrayCodes`:
+**Formal verification.** Conditional formalization (`formalization.state: IN_PROGRESS`; statement
+correspondence reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`), separating unconditional orbit-sum/parity theorems from
+R8-conditional deductions in `Research.Projects.HypercubeGrayCodes`:
 - *Unconditional:* `a_eight_eq_orbit_sum`, `thirty_two_mul_factorial_eight_dvd_a_eight_iff`,
   `a_nine_eq_orbit_sum`, and `thirty_two_mul_factorial_nine_dvd_a_nine_iff`.
 - *Conditional (on R8 counts or `4 ∣ O_top`):* `thirty_two_mul_factorial_eight_dvd_a_eight`,
@@ -550,7 +560,7 @@ deductions) in `Research.Projects.HypercubeGrayCodes`:
   `a_eight_div_sixteen_mul_factorial_eight_mod_four_of_mod`, `thirty_two_mul_factorial_nine_dvd_a_nine`,
   `a_nine_div_sixteen_mul_factorial_nine_mod_four`, and
   `a_nine_div_sixteen_mul_factorial_nine_mod_four_of_mod`
-(`verification.md`; statement correspondence awaits researcher review).
+(`verification.md`; remains conditional / `IN_PROGRESS` pending R8).
 
 **Dependencies.** Theorem R1 (part 4), Computation R8.
 
@@ -604,9 +614,11 @@ original to this project.
 
 **Proof.** See [proof.md](proof.md#proof-of-r12).
 
-**Formal verification.** In progress (parts 1 and 2 complete; parts 3 and 4 core group-theoretic
-dichotomy and unconditional non-self-duality complete; only part 3's half-quotient dual walk bijection
-`W_Q̃(h, hs) = W_Q̃(h, s)` remains unformalized in Lean): `parityV_end_of_dirHamPath`,
+**Formal verification.** Partial formalization (`formalization.state: IN_PROGRESS`; formalized parts
+reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`; parts 1 and 2 complete, parts 3 and 4 core
+group-theoretic dichotomy and unconditional non-self-duality complete; only part 3's half-quotient
+dual walk bijection `W_Q̃(h, hs) = W_Q̃(h, s)` remains unformalized in Lean): `parityV_end_of_dirHamPath`,
 `parityV_end_eq_one_of_start_zero`, `dirPaths_eq_two_pow_mul_from_zero`, `pathEdgesOf_eq_iff`,
 `dirPaths_eq_two_mul_undirPaths`, `card_isHamSeq_eq_two_pow_succ_mul_a`,
 `dirPaths_eq_nonCycleDirPaths_add`, `mul_pred_dvd_dirPathsFromZero`,
@@ -617,8 +629,7 @@ dichotomy and unconditional non-self-duality complete; only part 3's half-quotie
 `card_orbit_zpowers_eq_half_of_odd_sum`, `negFixed_in_max_orbit_of_dihedral_even`, and
 `non_self_dual_maximal_dihedral_unconditional` (eliminating the `horb_max` premise, while retaining
 as stated the non-power-of-2 dimension hypothesis `2^(r-1) < n < 2^r` and active maximal dihedral
-hypotheses) in `Research.Projects.HypercubeGrayCodes` (`verification.md`; statement correspondence awaits
-researcher review).
+hypotheses) in `Research.Projects.HypercubeGrayCodes` (`verification.md`).
 
 **Dependencies.** Theorem R1, Theorem R7, Theorem R9(2).
 
@@ -704,14 +715,16 @@ OEIS A066037 / A091302 or the literature consulted.
 
 **Proof.** See [proof.md](proof.md#proof-of-r14).
 
-**Formal verification.** In progress (separating unconditional vs conditional results) in
+**Formal verification.** Conditional formalization (`formalization.state: IN_PROGRESS`; statement
+correspondence reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`), separating unconditional vs. conditional results in
 `Research.Projects.HypercubeGrayCodes`:
 - *Unconditional:* `thirty_two_mul_factorial_ten_dvd_a_ten` (`R1(4)`), `a_ten_eq_orbit_sum`, and
   `sixty_four_mul_factorial_ten_dvd_a_ten_iff` (`64 · 10! ∣ a 10 ↔ Even O_32(10)`).
 - *Conditional (on exact `R13` count or `4 ∣ O_32(10)`):* `sixty_four_mul_factorial_ten_dvd_a_ten`,
   `a_ten_div_thirty_two_mul_factorial_ten_mod_four`, and
   `a_ten_div_thirty_two_mul_factorial_ten_mod_four_of_mod`
-(`verification.md`; statement correspondence awaits researcher review).
+(`verification.md`; remains conditional / `IN_PROGRESS` pending R13).
 
 **Dependencies.** Theorem R1 (part 4), Computation R13.
 
@@ -753,16 +766,17 @@ original to this project (not found in the OEIS entries or Gray-code literature 
 
 **Proof.** See [proof.md](proof.md#proof-of-r15).
 
-**Formal verification.** Complete unconditional formalization of parts 1–3 and the path-level
-`reflZero` bijection of part 4 (excluding the simple-quotient Burnside sum evaluation on `Q_n/⟨g⟩`):
-`UndirHamPath`, `pathOrbitsWithStabCard`, `card_stabilizer_undirHamPath_dvd_two`,
+**Formal verification.** Partial formalization (`formalization.state: IN_PROGRESS`; formalized portions
+reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`): complete unconditional formalization of parts 1–3 and the
+path-level `reflZero` bijection of part 4 (excluding the simple-quotient Burnside sum evaluation on
+`Q_n/⟨g⟩`): `UndirHamPath`, `pathOrbitsWithStabCard`, `card_stabilizer_undirHamPath_dvd_two`,
 `path_stabilizer_involution_negFixed_eq_one`, `undirPaths_eq_orbit_sum`, `dirPaths_eq_orbit_sum`,
 `two_pow_pred_mul_factorial_dvd_undirPaths`, `two_pow_mul_factorial_dvd_dirPaths`,
 `factorial_dvd_dirPathsFromZero`, `two_pow_mul_factorial_dvd_nonCycleDirPaths`,
 `two_pow_mul_factorial_dvd_undirPaths_iff`, `two_pow_succ_mul_factorial_dvd_dirPaths_iff`,
 `doubleDirPath`, `doubleDirPath_isDirHamPath`, and `card_fixed_path_reflZero_eq_dirPaths` in
-`Research.Projects.HypercubeGrayCodes` (`verification.md`; statement correspondence awaits researcher
-review).
+`Research.Projects.HypercubeGrayCodes` (`verification.md`).
 
 **Dependencies.** Theorem R1 (part 4, used via `two_pow_mul_factorial_dvd_sharp` for `A006070(n)`),
 Theorem R9(2), Theorem R12(1)–(2).
@@ -849,14 +863,16 @@ for `1 ≤ n ≤ 6`, strictly exceeding the `Q_6` walk bound `32 · 6^31 < 2^86`
 
 **Proof.** See [proof.md](proof.md#proof-of-r17).
 
-**Formal verification.** Complete conditional formalization in `Research.Projects.HypercubeGrayCodes`
-(assuming either exact `P_2(6) = 28739648360` from R16 or minimal parity / mod-4 hypotheses):
+**Formal verification.** Conditional formalization (`formalization.state: IN_PROGRESS`; statement
+correspondence reviewed by Gergely Várhelyi-Tóth on 2026-12-07 at commit
+`1a1b2205e7b6c2f188dece4160006bd605e07669`) in `Research.Projects.HypercubeGrayCodes` (assuming either
+exact `P_2(6) = 28739648360` from R16 or minimal parity / mod-4 hypotheses):
 `sixty_four_mul_factorial_six_dvd_undirPaths_six`, `one_twenty_eight_mul_factorial_six_dvd_dirPaths_six`,
 `one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six`,
 `two_dvd_dirPathsFromZero_six_div_factorial_six`, `ten_twenty_four_dvd_card_fixed_reflZero_six`,
 `ten_twenty_four_dvd_card_fixed_reflZero_six_of_even`,
 `two_pow_eleven_dvd_card_fixed_reflZero_six_iff`, and
-`two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod` (`verification.md`; statement correspondence awaits
-researcher review).
+`two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod` (`verification.md`; remains conditional /
+`IN_PROGRESS` pending R16).
 
 **Dependencies.** Theorem R1(4), Theorem R12(2), Theorem R15, Computation R16.
