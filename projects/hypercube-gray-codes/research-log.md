@@ -364,3 +364,23 @@ by adding a new entry that references the earlier one, not by rewriting history.
   active $Q_7$ involution quotients modulo $2^8..2^{11}$ (noting Job 1 now only needs $P_1(6) \bmod 2$);
   determining whether $2 \mid O_{\max}(n)$ holds for all $n \ge 5$; optional manual submission of
   `oeis-notes.md`.
+
+## 2026-12-07 — Response to adversarial Lean statement-correspondence review
+
+- **Goal:** Close every missing Lean declaration and definition/statement gap identified in the
+  researcher-supplied adversarial statement-correspondence review: (1) explicit structural R1 theorems
+  (dihedral embedding, cyclic rotation subgroup of index at most 2); (2) unconditional R7(4)
+  normalizer formula in $B_n$ (`card_normalizer_zpowers_B_eq`); (3) minimal modular/parity conditional
+  theorems for $Q_7$, $Q_8$, $Q_9$, $Q_{10}$, and $Q_6$ paths; (4) stricter separation between
+  unconditional and conditional formalizations across `results.md`, `verification.md`, and `metadata.yaml`;
+  and (5) a 100% self-contained review dossier (`statement_review_dossier.md`).
+- **Work done:** Added `toDihedral`, `toDihedral_injective`, `stabilizer_embeds_dihedral`, `isCyclic_R`,
+  `index_R_le_two`, `index_R_dvd_two`, `orbLen`/`isConj_pow_of_odd_B`/`card_normalizer_zpowers_B_eq`,
+  and the minimal modular/parity refinements (`*_of_mod`, `*_of_even`, `*_iff`) to
+  `Research/Projects/HypercubeGrayCodes.lean`. Tightened the `mod 4` residue refinements on $Q_8$–$Q_{10}$
+  to require `4 ∣ O_top` (while the `dvd` biconditionals require only `Even O_top`). Updated
+  `verification.md`, `results.md`, `metadata.yaml`, `papers/hypercube-gray-codes/main.tex`, and
+  rebuilt `papers/pdf/hypercube-gray-codes.pdf`.
+- **Verification:** `lake build Research` (`0` warnings/errors), `scripts/audit` (`Findings: none`),
+  `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic`, and `scripts/verify` pass cleanly.
+- **AI involvement:** [`ai-contributions.md#ai-8`](ai-contributions.md#ai-8).

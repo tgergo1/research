@@ -43,14 +43,17 @@ is built from the current [`main.tex`](main.tex) and [`references.bib`](referenc
 | Section 8 | `background.md`, `references.bib` |
 | Section 9 | open questions (exact v_2(a(7)), top-tier orbit evenness, D_4(Q_8)/D_8(Q_9), A091299(6) and a(7)) |
 
-The numbers are those of the 36-page PDF built from the present source.
+The numbers are those of the 37-page PDF built from the present source.
 
 ## State of the draft
 
 - Initially drafted by Claude (`ai-contributions.md#ai-4`), expanded on 2026-12-06 to cover
-  `R1`–`R14` (`ai-contributions.md#ai-6`), and updated on 2026-12-07 (`ai-contributions.md#ai-7`)
-  to incorporate `R15`–`R17` and unconditional `R12(4)`, at the researcher's request, from the
-  project's `results.md`, `proof.md`, `verification.md`, and experiment outputs.
+  `R1`–`R14` (`ai-contributions.md#ai-6`), updated on 2026-12-07 (`ai-contributions.md#ai-7`)
+  to incorporate `R15`–`R17` and unconditional `R12(4)`, and further updated on 2026-12-07
+  (`ai-contributions.md#ai-8`) to incorporate the adversarial review additions (`stabilizer_embeds_dihedral`,
+  `isCyclic_R`, `index_R_le_two`, unconditional `card_normalizer_zpowers_B_eq`, and minimal
+  modular/parity refinements) from the project's `results.md`, `proof.md`, `verification.md`,
+  and experiment outputs.
 - The AI declaration states the researcher's fifteen-year line of research and summarizes the
   AI contributions, including that the symmetry-orbit approach to residues of a(7) was among the
   tools' suggestions (`problem.md`, `ai-contributions.md#ai-1`).

@@ -34,6 +34,14 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 
 | Declaration | Role | Statement fingerprint | Definitions fingerprint |
 |---|---|---|---|
+| `Research.Projects.HypercubeGrayCodes.R` | definition | `sha256:696459fab7e433fd10236d85a71762d109414cd404e673a5b8651985c467e296` | `sha256:91085b095836734f5e1bc0c938d821dd23b2ab5b567177aa9225fa291472cd3c` |
+| `Research.Projects.HypercubeGrayCodes.cyc` | definition | `sha256:48ecaf7b7333aad39881a67b4441963d83f2766aca61d87ed3cd76440eb340e0` | `sha256:889777927eaff075f81c1cca7c5f2e87ec1bf166621a9506d6b71da82f44416c` |
+| `Research.Projects.HypercubeGrayCodes.toDihedral` | definition | `sha256:34b4aec70784db70f2f6aa9ec82c179c5be6ff9fa565cd926818cf6509602e48` | `sha256:91085b095836734f5e1bc0c938d821dd23b2ab5b567177aa9225fa291472cd3c` |
+| `Research.Projects.HypercubeGrayCodes.toDihedral_injective` | auxiliary | `sha256:cd6ad7f7c201906f4ca7ba01788fb1115d0a4efeda2fcd7c9c586ab599c6573b` | `sha256:9014ff9846d345ba6b980101fc3919ea7a85ca7a18f4df422ec226b9b2ecffaf` |
+| `Research.Projects.HypercubeGrayCodes.stabilizer_embeds_dihedral` | main | `sha256:0fff58710b834e5287aa80b35e05fdab38833fb6382a77a88a857d1c0b3c5120` | `sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe` |
+| `Research.Projects.HypercubeGrayCodes.isCyclic_R` | main | `sha256:1e87b6e062bc35846c9f86c000f4b43db29ca714915d9e0dbd9b5388b252db45` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
+| `Research.Projects.HypercubeGrayCodes.index_R_le_two` | main | `sha256:acd3e3b2a358250fd79df904d677bb45b48758ab20c074dc3e8095341be6c6f4` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
+| `Research.Projects.HypercubeGrayCodes.index_R_dvd_two` | auxiliary | `sha256:feb395442674093978846d3b881a15e85924f7fc8c1420f49ea4a252b0d814b9` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
 | `Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd` | main | `sha256:aaa83d1bd303889e685c61f7c17e52ddbabf86be188ff0450169a6ede3327f29` | `sha256:75c36c312af721f6259451d370c12865140c2fcefc21a399a304d2aff99a7dfe` |
 | `Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd` | main | `sha256:703ed86ca44524daad980bed91bc626d8c9f913293b60b416811464a4aad33a4` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
 | `Research.Projects.HypercubeGrayCodes.factorial_eight_dvd_a_seven` | main | `sha256:7fd5dffedf03ac971f60a9d6f018ea560ca3102b726eef386d564f69d8fc22e4` | `sha256:210e95f5aa290ac5e4dc29fa0fd45faf63043dbab68ce1b3e2785dac89c72365` |
@@ -49,11 +57,7 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 
 ### 2. Conditional Formalizations of Corollaries R3, R5, R11, and R14 (not yet reviewed) — 2026-12-06
 
-**Results.** Corollary R3 ([`results.md#r3`](results.md#r3), `4 · 8! ∣ a(7)` assuming R2 for
-`n = 7`), Corollary R5 ([`results.md#r5`](results.md#r5), `8 · 8! ∣ a(7)` assuming R2 and R4 for
-`n = 7`), Corollary R11 ([`results.md#r11`](results.md#r11), `32 · 8! ∣ a(8)` and
-`32 · 9! ∣ a(9)` assuming R8 for `n = 8, 9`), and Corollary R14 ([`results.md#r14`](results.md#r14),
-`64 · 10! ∣ a(10)` assuming R13 for `n = 10`).
+**Results.** Orbit-sum decompositions (unconditional) and exact-count / minimal-residue deductions (conditional on explicit computational hypotheses) for Corollary R3 ([`results.md#r3`](results.md#r3), `4 · 8! ∣ a(7)` assuming R2 for `n = 7`), Corollary R5 ([`results.md#r5`](results.md#r5), `8 · 8! ∣ a(7)` assuming R2 and R4 for `n = 7`), Corollary R11 ([`results.md#r11`](results.md#r11), `32 · 8! ∣ a(8)` and `32 · 9! ∣ a(9)` assuming R8 for `n = 8, 9`), and Corollary R14 ([`results.md#r14`](results.md#r14), `64 · 10! ∣ a(10)` assuming R13 for `n = 10`).
 
 **Formal declarations.**
 
@@ -62,17 +66,24 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.orbitsWithStabCard` | definition | `sha256:0107da455338a69060810018b8ec4331a3ab5f40305cdbeb76ed5f9ddb15c3e0` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `Research.Projects.HypercubeGrayCodes.a_seven_eq_orbit_sum` | auxiliary | `sha256:fda047f8ad61c2e8a6dcd8b808b7ce77e36d71d14490b282dc6d17cecb188ec7` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven` | main | `sha256:c026f94e382c4fbbf88f398266d89c3e7b2dac42b9e4124e7aa7f807729f822b` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven_of_mod` | auxiliary | `sha256:ee3c8ae7c72577d60d91ef12cd761fe5193c3d13d402cdc895aeb4bdfc475937` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven` | main | `sha256:f92495a8e06a3c5fcf501e65037c712e7a88e31c31c530901677caacd1ef1767` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven_of_mod` | auxiliary | `sha256:67ff0674862a0b02ef390548c98d3621437882143164345578d8918a466348f4` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_eight_eq_orbit_sum` | auxiliary | `sha256:c228e9013bb78e46eea83c7eac7c7b4717cf8cc5c43fd1d3f3660ea59b407d93` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight_iff` | auxiliary | `sha256:9d24fba8d5d06d2ee0834d753c2d202d1eab80eb5d78cfa2f29066f3eaafb008` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight` | main | `sha256:3f98cff48ca09a76fd3b98e9aee300c4c1720a1dd4773973dfd2586b269399a6` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four` | auxiliary | `sha256:dcaf7f40955c9a05ae02bfd1f3a66e30c7b1bddb17ac529fa6c6ef2f916d32b4` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four_of_mod` | auxiliary | `sha256:355ef8771446a9ad671ea58340998183bda3ec3afb952ba70b2b69ddedcfebcc` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_nine_eq_orbit_sum` | auxiliary | `sha256:14234ed56a2bf8e88a8b55380b23646ca75fa16e3e39b101c73338e8374242ad` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine_iff` | auxiliary | `sha256:0afa1dea87055a7267ee1f29ccc584ef45ece2308f2ab992706089661c75c95f` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine` | main | `sha256:5e459af6ea9188f7e8597d13b56e91e079aede85202630109612cdfb48baad5b` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four` | auxiliary | `sha256:60a45b8ed9a56b32c5e478cdaa9aa2ba8afc88ae4671132f5342da06d8c9fc80` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four_of_mod` | auxiliary | `sha256:bdc470df5477302ece711062e7a4dc62fa60bc79541df2d9e2146d7689aaa0f2` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_ten_eq_orbit_sum` | auxiliary | `sha256:7f949305318f6c859f0d899838876d736338a1fa6a1ddaea504725dc519dd866` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_ten_dvd_a_ten_iff` | auxiliary | `sha256:fd43c6ff0d1a15316ff817aa69cf614e2200fb23225341ce08d4e908b4c6cf36` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.sixty_four_mul_factorial_ten_dvd_a_ten` | main | `sha256:c8b04f1f4dfd179b952875305c16ca6d5e0b62c89d5682df92ada4f6aede88b5` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four` | auxiliary | `sha256:86996514e0fdaa54ea0ca2c85fc30680469d19e511c8a8507a77b5c7632c332f` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four_of_mod` | auxiliary | `sha256:be924a8090f72999ea96d9b24fcf0f45b8980003d7554c7f1d70371fadb1e5c0` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 
 ### 3. Partial Formalizations of Theorems R7 and R9 (not yet reviewed) — 2026-12-06
 
@@ -81,11 +92,14 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
   element of `Stab_(B_n)(C)` for `n ≥ 3`, together with Lemma Q0 for involutions), part 2's
   even-translation zero-count law (`parityV t = 0` for every rotation in `R c hc` when `n ≥ 3`) and
   quotient non-loop property (`rotation_ne_succ`: consecutive cycle vertices never lie in the same
-  rotation orbit), and part 4's wreath normalizer order law (`|N_G(⟨h⟩)| = 2^(r−1) |C_G(h)|` for
-  elements of order `2^r` conjugate to their odd powers). The quotient-graph bijections, explicit
-  wreath centralizer product, and Möbius recurrences are not yet formalized.
+  rotation orbit), and part 4's wreath normalizer order law both abstractly (`card_normalizer_zpowers_eq`)
+  and **unconditionally for `B n`** (`isConj_pow_of_odd_B` and `card_normalizer_zpowers_B_eq`:
+  `|N_(B_n)(⟨h⟩)| = 2^(r−1) |C_(B_n)(h)|` for every `h ∈ B_n` of order `2^r`, `1 ≤ r`). The
+  quotient-graph bijections, explicit wreath centralizer product, and Möbius recurrences are not yet
+  formalized.
 - Theorem R9 ([`results.md#r9`](results.md#r9)): part 1 (exact modulo-16 bifurcation of `a(7)/8!`
-  and equivalence `|B_7| ∣ a(7) ↔ Even O_2(7)`, conditional on explicit premises from R2 and R4),
+  and equivalence `|B_7| ∣ a(7) ↔ Even O_2(7)`, conditionally on exact-count or minimal modular
+  hypotheses from R2 and R4),
   part 2's constructive free-involution characterization (`affine_involution_free_iff`), active
   half-turn (`Even k`) / reflection (`k = 1`) classification
   (`involution_mem_stabilizer_negFixed_even_or_one`), and elimination of all odd `k ≥ 3` involution
@@ -104,8 +118,12 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.rotation_ne_succ` | main | `sha256:661963da561d6da31134544bd0a928b552ec529d715a5982c6a9c58f2a849d85` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
 | `Research.Projects.HypercubeGrayCodes.refl_fixed_edges_card_eq_two` | auxiliary | `sha256:7a838d7f72e22079ed04c5f4cbc372a82f626cb9f8e34710cf43b966678bad5f` | `sha256:3637673bbe678eefd7910e2dd1ad9be9249ae3c32c3c89e51fa0bde74fe908c0` |
 | `Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq` | main | `sha256:e198bb404aefeea2d4da8b339e6459fb705dd6c68b07484cfeb871e22666a9dc` | `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `Research.Projects.HypercubeGrayCodes.isConj_pow_of_odd_B` | auxiliary | `sha256:0f7f010396a566a8b98fe3b3c4fdf413da41bfb1140c487ccf773eb1891fc304` | `sha256:64f39509313f674b1bd98cf850ba6df1ccde5a4319d54af43df9a5624b4abd8d` |
+| `Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_B_eq` | main | `sha256:282f78bcaf0b7e2a488e6a629b3fcfb497b90bbc7bcb1bd4391288011380b3bf` | `sha256:64f39509313f674b1bd98cf850ba6df1ccde5a4319d54af43df9a5624b4abd8d` |
 | `Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen` | main | `sha256:5ead34c01284c7cafd194194aa013a094a12735e2e8362c1dc2e9b2a80e036af` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen_of_mod` | auxiliary | `sha256:9e0fc3b7dfb8f960575da565b8a9830bd46bc5fe855c514bf87a02408e35764d` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff` | main | `sha256:291cd3d5294914e6f4d53b7c80d5e3b986f47fe13929c7949ea86e24001a3de6` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
+| `Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff_of_mod` | auxiliary | `sha256:a059a06ec192335dbad6027afdd6eb78c693915d7598cca0a75ff62e24dfc961` | `sha256:f5104af45d631ac72d80d71efe0a7692e6bd0d513faa053afe41f8a873c82a9b` |
 | `Research.Projects.HypercubeGrayCodes.negFixedCoords` | definition | `sha256:ab040c79edbf97de649f2a9af2e297099f5e1e7d2f6b4d38f89aab344dbe62a2` | `sha256:b74960644c7be6e050e9562e3353c70d644fa6bf471072281bcfa591912fc63c` |
 | `Research.Projects.HypercubeGrayCodes.affine_mul_self_eq_one_iff` | auxiliary | `sha256:1710c29be3d46c0628e513daffae6c1d912cb0f20e084cb552cf9f73c328ae67` | `sha256:1fc5eb9634b13a3084f258e280bfd56f86c96f908f0e13f1d52b10c00762cd68` |
 | `Research.Projects.HypercubeGrayCodes.affine_involution_free_iff` | main | `sha256:8d0bf62376dd14fd28ae727510aa9fa87e2b507ad5de515beabd11b415a157d7` | `sha256:ade80a7f8545433cdf3d9814ff5cda8ccf61e36c30d283607cd67d0cc8477b54` |
@@ -199,10 +217,12 @@ researcher's review, so their `formalization.state` is `IN_PROGRESS`.
 | `Research.Projects.HypercubeGrayCodes.one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six` | main | `sha256:a8ffdef790150a9e4168a4ead102d5963993a3867014d9d7932686b48b2258c4` | `sha256:567c0b41a6272c892a33ebaaf1bbbdfb5e146fdd1262ff26b38a3c5f31091213` |
 | `Research.Projects.HypercubeGrayCodes.two_dvd_dirPathsFromZero_six_div_factorial_six` | main | `sha256:d4f6987252777ee24de9277c9c7418fceac1ba2045b42319c2ce4b62c3a4db21` | `sha256:a9df892e112d596ae6aa5f1151c365ef5785a6f2c6afd715100bc24be2fa7501` |
 | `Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six` | main | `sha256:0a2854e4b92d91a1c8fc9ab1855118dd3ba583b0c9600e51300ec1c9697292f6` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
+| `Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six_of_even` | auxiliary | `sha256:c2aef703eba4d4fc2d7fb23c0b11d9765dcac1fed3490ca01285254b9934f3b6` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
 | `Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff` | auxiliary | `sha256:f6cd48547f2f40958e08947412b59a77b27c8f1bd0d79b56c766a9aef6e15aa9` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
+| `Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod` | auxiliary | `sha256:2848253bfc41cd862bf0f9de770fb50092b692bae28a8a9ca6f855df19759f83` | `sha256:16e551c4391ac3c7b7a9f323dc1aa386c54e0bdd04316ff9a0b1869a22bb3e47` |
 
 The fingerprints above were printed by `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes`
-on 2026-12-06; they are to be recorded in `metadata.yaml` together with the researcher's review,
+on 2026-12-07; they are to be recorded in `metadata.yaml` together with the researcher's review,
 not before.
 
 **Environment.** Lean 4.36.0 (`611c117bfaf7`), Mathlib v4.36.0
@@ -229,7 +249,12 @@ not before.
   entire abstract automorphism group `Aut(Q_n)` is classical and not formalized; the divisibility
   theorems require only this action of order `2^n n!`, whereas reading the stabilizer theorems as
   bounds on `Stab_(Aut(Q_n))(C)` uses `Aut(Q_n) = B_n`.
-- *Theorem R1, parts 1–3:* `card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`, and
+- *Theorem R1, parts 1–4:* `stabilizer_embeds_dihedral` (`toDihedral`, `toDihedral_injective`)
+  proves explicitly for every `2 ≤ n` and `C : HamCycle n` that `stabilizer (B n) C` embeds
+  injectively into `DihedralGroup (2 ^ n)`; `isCyclic_R`, `index_R_le_two`, and `index_R_dvd_two`
+  prove explicitly that `R c hc` is cyclic of index at most `2` (dividing `2`) in
+  `stabilizer (B n) (cyc c hc)` (where `cyc c hc = ⟨edgesOf c, _⟩` and `R c hc = (rot (2^n)).comap (Φ c hc)`
+  collects the `+1`-step stabilizer elements). `card_stabilizer_dvd`, `two_pow_mul_factorial_dvd`, and
   `factorial_eight_dvd_a_seven` use `Nat.log 2 n = ⌊log₂ n⌋` and state the divisibility without
   truncated `ℕ`-subtraction or division.
 - *Theorem R1, part 4:* `Nat.clog 2 n` in Mathlib satisfies `Nat.clog 2 n ≤ m ↔ n ≤ 2^m`, so for
@@ -262,9 +287,12 @@ not before.
   `a_eight_div_sixteen_mul_factorial_eight_mod_four` (`R11` part 1),
   `thirty_two_mul_factorial_nine_dvd_a_nine` and `a_nine_div_sixteen_mul_factorial_nine_mod_four`
   (`R11` part 2), and `sixty_four_mul_factorial_ten_dvd_a_ten` and
-  `a_ten_div_thirty_two_mul_factorial_ten_mod_four` (`R14`, alongside the unconditional parity
-  equivalence `sixty_four_mul_factorial_ten_dvd_a_ten_iff`); in every exact quotient the
-  denominator is first proved to divide the numerator.
+  `a_ten_div_thirty_two_mul_factorial_ten_mod_four` (`R14`). In addition, unconditional orbit-sum
+  equivalences (`sixty_four_mul_factorial_ten_dvd_a_ten_iff`, `thirty_two_mul_factorial_eight_dvd_a_eight_iff`,
+  `thirty_two_mul_factorial_nine_dvd_a_nine_iff`) and minimal-modular-premise variants
+  (`*_of_mod`) isolate the exact finite modular congruences (`% 4`, `% 8`, `% 16`, `4 ∣`, `Even`)
+  needed from the computations; in every exact quotient the denominator is first proved to divide
+  the numerator.
 - *Theorem R7(1), (2), (4) and R9(2), (3), (4):*
   - `stabilizer_acts_freely` proves `g.1.1 x ≠ x` for all `3 ≤ n`, `C : HamCycle n`,
     `g ∈ stabilizer (B n) C` with `g ≠ 1`, and `x : V n` (implying free vertex action of every
@@ -277,7 +305,9 @@ not before.
   - `card_normalizer_zpowers_eq` proves in any `[Group G] [Finite G]` that if `orderOf h = 2 ^ r`
     (`1 ≤ r`, so `r - 1` is exact subtraction) and `h` is conjugate in `G` to `h ^ a` for every odd
     `a < 2 ^ r`, then `Nat.card (Subgroup.normalizer (Subgroup.zpowers h : Set G)) = 2 ^ (r - 1) *
-    Nat.card (Subgroup.centralizer {h})`.
+    Nat.card (Subgroup.centralizer {h})`. `isConj_pow_of_odd_B` proves that odd-power conjugacy
+    property unconditionally for every `h ∈ B n` of order `2 ^ r`, yielding
+    `card_normalizer_zpowers_B_eq` unconditionally for `B n`.
   - `negFixedCoords t π` is the `Finset` of coordinates `i : Fin n` with `π i = i ∧ t i = 1` (the
     `(1−)` signed cycles of an involution `affine t π`). `affine_involution_free_iff` proves that an
     involution `affine t π` acts freely on `V n` iff `(negFixedCoords t π).Nonempty`.
@@ -324,8 +354,13 @@ not before.
     `two_pow_succ_mul_factorial_dvd_dirPaths_iff` use exact `ℕ`-subtraction `n - 1` (valid for
     `1 ≤ n`). `card_fixed_path_reflZero_eq_dirPaths` constructs the path-level bijection
     `#((undirHamPaths (n + 1)).filter (fixed by reflZero n)) = dirPaths n` (`1 ≤ n`).
-  - All Corollary R17 theorems take `hP2 : pathOrbitsWithStabCard 6 2 = 28739648360` (from the
-    three-way verified Computation R16) as an explicit premise (not an axiom). In
+  - All Corollary R17 theorems take either `hP2 : pathOrbitsWithStabCard 6 2 = 28739648360` (from the
+    three-way verified Computation R16) or the minimal parity/mod-4 hypothesis (`Even (pathOrbitsWithStabCard 6 2)`
+    in `ten_twenty_four_dvd_card_fixed_reflZero_six_of_even`; `4 ∣ pathOrbitsWithStabCard 6 2` in
+    `two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod`) as an explicit premise (not an axiom). In
+    `non_self_dual_maximal_dihedral_unconditional`, "unconditional" means without the auxiliary `horb_max`
+    hypothesis: it remains restricted to non-power-of-2 dimensions `2^(r-1) < n < 2^r` and active maximal
+    dihedral hypotheses (`orderOf h = 2^r`, unique `1^-` coordinates). In
     `two_dvd_dirPathsFromZero_six_div_factorial_six`, `ℕ`-division by `Nat.factorial 6 = 720` is
     exact because `720 ∣ dirPathsFromZero 6` (`factorial_dvd_dirPathsFromZero`). In
     `ten_twenty_four_dvd_card_fixed_reflZero_six` and `two_pow_eleven_dvd_card_fixed_reflZero_six_iff`,

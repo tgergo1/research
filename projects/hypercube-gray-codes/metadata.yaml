@@ -37,6 +37,22 @@ results:
     formalization:
       state: IN_PROGRESS
       declarations:
+        - name: Research.Projects.HypercubeGrayCodes.R
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.cyc
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.toDihedral
+          role: definition
+        - name: Research.Projects.HypercubeGrayCodes.toDihedral_injective
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.stabilizer_embeds_dihedral
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.isCyclic_R
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.index_R_le_two
+          role: main
+        - name: Research.Projects.HypercubeGrayCodes.index_R_dvd_two
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.card_stabilizer_dvd
           role: main
         - name: Research.Projects.HypercubeGrayCodes.two_pow_mul_factorial_dvd
@@ -62,7 +78,7 @@ results:
         - name: Research.Projects.HypercubeGrayCodes.a_pos
           role: auxiliary
       additional_axioms: []
-      notes: "Covers all four parts (1 to 4) of R1 together with non-vacuity 0 < a(n) for every n >= 1 (a_pos). lake build Research, scripts/audit, leanchecker, and scripts/verify pass locally (2026-12-06). The statement correspondence drafted in verification.md awaits the researcher's review."
+      notes: "Covers all four parts (1 to 4) of R1 unconditionally — including explicit dihedral embedding (stabilizer_embeds_dihedral), cyclic rotation subgroup of index at most 2 (isCyclic_R, index_R_le_two, index_R_dvd_two), cardinality/divisibility bounds, and non-vacuity 0 < a(n) for every n >= 1 (a_pos). lake build Research, scripts/audit, leanchecker, and scripts/verify pass locally (2026-12-07). The statement correspondence drafted in verification.md awaits the researcher's review."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -127,8 +143,10 @@ results:
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.four_mul_factorial_eight_dvd_a_seven_of_mod
+          role: auxiliary
       additional_axioms: []
-      notes: "Formalizes the exact orbit-stabilizer decomposition of a(7) and the deduction 4 * 8! | a(7) conditionally on explicit hypotheses orbitsWithStabCard 7 16 = 1326 and orbitsWithStabCard 7 8 = 4166525 (Computation R2). Awaits researcher review of verification.md."
+      notes: "Unconditional orbit-stabilizer decomposition a_seven_eq_orbit_sum plus conditional deduction 4 * 8! | a(7) from either exact R2 hypotheses (four_mul_factorial_eight_dvd_a_seven) or minimal modular congruences O_16(7) % 4 = 2 and O_8(7) % 2 = 1 (four_mul_factorial_eight_dvd_a_seven_of_mod). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -187,8 +205,10 @@ results:
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.eight_mul_factorial_eight_dvd_a_seven_of_mod
+          role: auxiliary
       additional_axioms: []
-      notes: "Formalizes the deduction 8 * 8! | a(7) from the exact orbit-stabilizer sum conditionally on explicit hypotheses from R2 and R4 (n = 7). Awaits researcher review of verification.md."
+      notes: "Unconditional orbit-stabilizer decomposition a_seven_eq_orbit_sum plus conditional deduction 8 * 8! | a(7) from either exact R2/R4 counts or minimal modular congruences O_16(7) % 8 = 6, O_8(7) % 4 = 1, O_4(7) % 2 = 0 (eight_mul_factorial_eight_dvd_a_seven_of_mod). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -255,8 +275,12 @@ results:
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_eq
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.isConj_pow_of_odd_B
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.card_normalizer_zpowers_B_eq
+          role: main
       additional_axioms: []
-      notes: "Partial formalization covering part 1 (free vertex action of all stabilizer elements for n >= 3, including Lemma Q0), part 2's even-translation zero-count law and quotient non-loop property (consecutive cycle vertices never lie in the same rotation orbit), and part 4's wreath normalizer order formula |N_G(<h>)| = 2^(r-1) |C_G(h)|. Quotient-multigraph bijections, explicit wreath centralizer counts, and Mobius recurrences remain to be formalized."
+      notes: "Partial formalization covering part 1 (free vertex action of all stabilizer elements for n >= 3, including Lemma Q0), part 2's even-translation zero-count law and quotient non-loop property, and part 4's wreath normalizer order formula both abstractly (card_normalizer_zpowers_eq) and unconditionally in B_n (card_normalizer_zpowers_B_eq via isConj_pow_of_odd_B). Quotient-multigraph bijections, explicit wreath centralizer counts, and Mobius recurrences remain to be formalized."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -314,8 +338,12 @@ results:
       declarations:
         - name: Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.a_seven_div_factorial_eight_mod_sixteen_of_mod
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.card_B_seven_dvd_a_seven_iff_of_mod
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.negFixedCoords
           role: definition
         - name: Research.Projects.HypercubeGrayCodes.affine_mul_self_eq_one_iff
@@ -341,7 +369,7 @@ results:
         - name: Research.Projects.HypercubeGrayCodes.gluing_cut_bilinear_mod_two
           role: main
       additional_axioms: []
-      notes: "Formalizes part 1 (exact modulo-16 bifurcation of a(7)/8! and |B_7| | a(7) <-> Even O_2(7), conditional on explicit premises from R2 and R4), part 2's constructive free-involution characterization, active half-turn/reflection classification, and elimination of odd-k >= 3 involution classes (including the antipodal map for odd n >= 3), part 3's combinatorial Cut-and-Count parity cancellation, and part 4's bilinear ZMod 2 Cut-and-Count separator-gluing factorization. Coordinate-projection formulas and the 2^(s-1) BCKN row-space compression bound remain unformalized."
+      notes: "Partial formalization: part 1 formalizes the modulo-16 bifurcation of a(7)/8! and |B_7| | a(7) <-> Even O_2(7) conditionally on either exact R2/R4 counts or minimal modular congruences (*_of_mod); parts 2, 3, and 4 formalize unconditionally the free-involution classification, elimination of odd-k >= 3 involutions, Cut-and-Count parity cancellation, and bilinear ZMod 2 Cut-and-Count gluing factorization. Coordinate-projection formulas and the 2^(s-1) BCKN row-space compression bound remain unformalized."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -397,18 +425,26 @@ results:
       declarations:
         - name: Research.Projects.HypercubeGrayCodes.a_eight_eq_orbit_sum
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight_iff
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_eight_dvd_a_eight
           role: main
         - name: Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.a_eight_div_sixteen_mul_factorial_eight_mod_four_of_mod
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.a_nine_eq_orbit_sum
+          role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine_iff
           role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.thirty_two_mul_factorial_nine_dvd_a_nine
           role: main
         - name: Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.a_nine_div_sixteen_mul_factorial_nine_mod_four_of_mod
+          role: auxiliary
       additional_axioms: []
-      notes: "Formalizes the exact orbit-stabilizer decompositions of a(8) and a(9) (using card_stabilizer_dvd_sharp for n = 8, 9) and deduces 32 * 8! | a(8) and 32 * 9! | a(9) conditionally on explicit hypotheses O_16(8) = 22122320 and O_32(9) = 36777920 from R8. Awaits researcher review of verification.md."
+      notes: "Separates unconditional orbit-stabilizer decompositions and parity iff criteria (*_eq_orbit_sum, *_dvd_a_*_iff) from conditional deductions assuming either exact R8 counts or mod-4 congruences (*_of_mod). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -479,7 +515,7 @@ results:
         - name: Research.Projects.HypercubeGrayCodes.non_self_dual_maximal_dihedral_unconditional
           role: main
       additional_axioms: []
-      notes: "Complete Lean 4 formalization of parts 1 and 2 (directed/undirected Hamiltonian path identities, prefix divisibility, and constructive facet bijection between reflZero-fixed cycles of Q_(n+1) and undirected Hamiltonian paths of Q_n for all n >= 2), of part 3's coordinate dichotomy, and of part 4's unconditional non-self-duality theorem (non_self_dual_maximal_dihedral_unconditional, eliminating the horb_max premise). Awaits researcher review of verification.md."
+      notes: "Complete Lean 4 formalization of parts 1 and 2, part 3's coordinate dichotomy, and part 4's non-self-duality theorem without the horb_max premise (non_self_dual_maximal_dihedral_unconditional, restricted as stated to non-power-of-2 dimensions 2^(r-1) < n < 2^r and active maximal dihedral subgroups). Half-quotient dual walk bijection remains unformalized. Awaits researcher review of verification.md."
     novelty:
       assessment: PARTIALLY_KNOWN
       literature_search:
@@ -543,8 +579,10 @@ results:
           role: main
         - name: Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.a_ten_div_thirty_two_mul_factorial_ten_mod_four_of_mod
+          role: auxiliary
       additional_axioms: []
-      notes: "Formalizes the exact orbit-stabilizer decomposition of a(10), the parity criterion 64 * 10! | a(10) <-> Even O_32(10), and the deduction 64 * 10! | a(10) conditionally on the explicit hypothesis O_32(10) = 186477274069155456 from R13. Awaits researcher review of verification.md."
+      notes: "Separates the unconditional orbit-sum and parity equivalence (a_ten_eq_orbit_sum, sixty_four_mul_factorial_ten_dvd_a_ten_iff) from the conditional deduction 64 * 10! | a(10) and mod-4 refinements assuming either exact O_32(10) from R13 or 4 | O_32(10) (*_of_mod). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:
@@ -665,10 +703,14 @@ results:
           role: main
         - name: Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six
           role: main
+        - name: Research.Projects.HypercubeGrayCodes.ten_twenty_four_dvd_card_fixed_reflZero_six_of_even
+          role: auxiliary
         - name: Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff
           role: auxiliary
+        - name: Research.Projects.HypercubeGrayCodes.two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod
+          role: auxiliary
       additional_axioms: []
-      notes: "Formalizes all divisibilities of Corollary R17 and the Q_7 Job 1 parity equivalence conditionally on the explicit hypothesis pathOrbitsWithStabCard 6 2 = 28739648360 from Computation R16. Awaits researcher review of verification.md."
+      notes: "Formalizes all divisibilities of Corollary R17 and the Q_7 Job 1 parity equivalence conditionally on either exact pathOrbitsWithStabCard 6 2 = 28739648360 from Computation R16 or the minimal parity / mod-4 hypotheses (*_of_even, *_of_mod). Awaits researcher review of verification.md."
     novelty:
       assessment: NO_PRIOR_RESULT_FOUND
       literature_search:

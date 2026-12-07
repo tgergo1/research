@@ -128,3 +128,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. |
 | Verification performed | `lake build Research`, `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`; standard axioms `propext`, `Classical.choice`, `Quot.sound` only), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, and full `scripts/verify` all pass locally on Lean 4.36.0 / Mathlib v4.36.0; `prep_paths.py selftest` passes against brute-force Held–Karp DP for Q_1..Q_5 and quotient simplicity checks for Q_1..Q_6; `combine_paths.py` confirms exact CRT agreement between `path_ie_mt.c` (`mod 2^64` and `2^61 - 1`) and `path_ie_v16.c` (`mod 2^32`, `268435399`, `268435367`) on all classes of Q_1..Q_6 and exact equality with `A091299(0..5)` on every `c = 0` class; all three Q_6 fixed-point counts match the corresponding Q_7 Klein-group rows in `result4_n7.txt`; `papers/pdf/hypercube-gray-codes.pdf` compiles cleanly with `tectonic` (0 errors, 0 missing characters, 0 overfull boxes). |
 | Known limitations | Statement correspondences in `verification.md`, proofs in `proof.md`, and manuscript edits await the researcher's review. R16 (and therefore R17) rests on unformalized C/Python code (dual-algorithm and three-way cross-verified); `2 | O_max(n)` for all `n >= 5` remains open; exact `P_1(6) mod 2` and the other 9 active Q_7 involution quotients modulo `2^8..2^11` remain open. |
+
+<a id="ai-8"></a>
+## AI-8: response to adversarial Lean statement-correspondence review
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R3, R5, R7, R9, R11, R12, R14, R17 (additional Lean declarations and stricter separation of unconditional vs conditional formalizations) |
+| System and provider | Gemini, Google DeepMind |
+| Model identifier / version | not available |
+| Interface | coding agent (Antigravity, local session on the researcher's computer) |
+| Date(s) of use | 2026-12-07 |
+| Purpose | Address the adversarial statement-correspondence review's open items: add explicit Lean theorems for R1's dihedral embedding and cyclic index-≤2 rotation subgroup, prove R7(4)'s normalizer order law unconditionally inside `B n`, add minimal modular/parity versions of the conditional divisibilities for Q_7–Q_10 and Q_6 paths, separate unconditional vs conditional declarations across metadata/docs, and produce a self-contained review dossier. |
+| Nature of contribution | formalization, proof, documentation, manuscript update |
+| Prompts or workflow | Added `toDihedral`, `toDihedral_injective`, `stabilizer_embeds_dihedral`, `isCyclic_R`, `index_R_le_two`, `index_R_dvd_two`, `isConj_pow_of_odd_B`, `card_normalizer_zpowers_B_eq`, and minimal modular/parity refinements (`*_of_mod`, `*_of_even`, `*_iff`) in `Research/Projects/HypercubeGrayCodes.lean`; separated unconditional vs conditional declarations in `results.md`, `verification.md`, `metadata.yaml`, and `papers/hypercube-gray-codes/main.tex` (rebuilding `papers/pdf/hypercube-gray-codes.pdf`); documented the review closure in `research-log.md`; and assembled a self-contained review dossier (`statement_review_dossier.md`) with verbatim definitions and full SHA-256 fingerprints. |
+| Human modifications | None. |
+| Verification performed | `lake build Research` (`warningAsError = true`), `scripts/audit --no-build --module Research.Projects.HypercubeGrayCodes` (`Findings: none`), `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic` PDF build, and full post-commit `scripts/verify` (`errors: 0, warnings: 0, skipped: none`). |
+| Known limitations | Formal statement correspondence across R1–R17 still awaits the researcher's human review (`statement_review` left unset and `formalization.state: IN_PROGRESS`). |

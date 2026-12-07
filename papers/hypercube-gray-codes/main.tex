@@ -1467,8 +1467,9 @@ theorem signatures verbatim.
 \toprule
 Paper statement & Lean declarations in \lean{Research.Projects.HypercubeGrayCodes} \\
 \midrule
-\Cref{thm:stab}(1)--(3) & \lean{card_stabilizer_dvd}, \lean{two_pow_mul_factorial_dvd},
-  \lean{factorial_eight_dvd_a_seven} \\
+\Cref{thm:stab}(1)--(3) & \lean{toDihedral}, \lean{stabilizer_embeds_dihedral},
+  \lean{isCyclic_R}, \lean{index_R_le_two}, \lean{card_stabilizer_dvd},
+  \lean{two_pow_mul_factorial_dvd}, \lean{factorial_eight_dvd_a_seven} \\
 \Cref{thm:stab}(4) & \lean{card_R_dvd_clog}, \lean{card_stabilizer_dvd_sharp},
   \lean{two_pow_mul_factorial_dvd_sharp}, \lean{forty_eight_dvd_a_four},
   \lean{sixteen_mul_factorial_eight_dvd_a_eight},
@@ -1514,19 +1515,38 @@ Paper statement (continued) & Lean declarations in \lean{Research.Projects.Hyper
   \lean{one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six},
   \lean{two_dvd_dirPathsFromZero_six_div_factorial_six},
   \lean{ten_twenty_four_dvd_card_fixed_reflZero_six},
-  \lean{two_pow_eleven_dvd_card_fixed_reflZero_six_iff} (with $P_2(6)$ as premise) \\
-\Cref{prop:wreath}(1), eq.~\eqref{eq:normalizer} & \lean{card_normalizer_zpowers_eq} \\
+  \lean{ten_twenty_four_dvd_card_fixed_reflZero_six_of_even},
+  \lean{two_pow_eleven_dvd_card_fixed_reflZero_six_iff},
+  \lean{two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod} (with $P_2(6)$ or parity/mod-$4$ premise) \\
+\Cref{prop:wreath}(1), eq.~\eqref{eq:normalizer} & \lean{card_normalizer_zpowers_eq},
+  \lean{isConj_pow_of_odd_B}, \lean{card_normalizer_zpowers_B_eq} \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Paper statement (continued) & Lean declarations in \lean{Research.Projects.HypercubeGrayCodes} \\
+\midrule
 \Cref{thm:main}(1) & \lean{a_seven_eq_orbit_sum}, \lean{four_mul_factorial_eight_dvd_a_seven},
-  \lean{eight_mul_factorial_eight_dvd_a_seven}, \lean{a_seven_div_factorial_eight_mod_sixteen},
-  \lean{card_B_seven_dvd_a_seven_iff} (with orbit counts as explicit premises) \\
+  \lean{four_mul_factorial_eight_dvd_a_seven_of_mod}, \lean{eight_mul_factorial_eight_dvd_a_seven},
+  \lean{eight_mul_factorial_eight_dvd_a_seven_of_mod}, \lean{a_seven_div_factorial_eight_mod_sixteen},
+  \lean{a_seven_div_factorial_eight_mod_sixteen_of_mod}, \lean{card_B_seven_dvd_a_seven_iff},
+  \lean{card_B_seven_dvd_a_seven_iff_of_mod} (with orbit counts or modular residues as premises) \\
 \Cref{thm:main}(2)--(4) & \lean{a_eight_eq_orbit_sum},
+  \lean{thirty_two_mul_factorial_eight_dvd_a_eight_iff},
   \lean{thirty_two_mul_factorial_eight_dvd_a_eight},
-  \lean{a_eight_div_sixteen_mul_factorial_eight_mod_four}, \lean{a_nine_eq_orbit_sum},
+  \lean{a_eight_div_sixteen_mul_factorial_eight_mod_four},
+  \lean{a_eight_div_sixteen_mul_factorial_eight_mod_four_of_mod}, \lean{a_nine_eq_orbit_sum},
+  \lean{thirty_two_mul_factorial_nine_dvd_a_nine_iff},
   \lean{thirty_two_mul_factorial_nine_dvd_a_nine},
-  \lean{a_nine_div_sixteen_mul_factorial_nine_mod_four}, \lean{a_ten_eq_orbit_sum},
+  \lean{a_nine_div_sixteen_mul_factorial_nine_mod_four},
+  \lean{a_nine_div_sixteen_mul_factorial_nine_mod_four_of_mod}, \lean{a_ten_eq_orbit_sum},
   \lean{sixty_four_mul_factorial_ten_dvd_a_ten_iff},
   \lean{sixty_four_mul_factorial_ten_dvd_a_ten},
-  \lean{a_ten_div_thirty_two_mul_factorial_ten_mod_four} (with top-tier counts as premises) \\
+  \lean{a_ten_div_thirty_two_mul_factorial_ten_mod_four},
+  \lean{a_ten_div_thirty_two_mul_factorial_ten_mod_four_of_mod} (with top-tier counts or mod-$4$ residues as premises) \\
 \Cref{thm:cutcount}(1), (3) & \lean{consistent_cuts_card_mod_two},
   \lean{gluing_cut_bilinear_mod_two} \\
 \bottomrule
@@ -1665,8 +1685,22 @@ source:
 
 {\footnotesize
 \begin{alltt}
+theorem stabilizer_embeds_dihedral \{n : \(\N\)\} (hn : 2 \(\le\) n) (C : HamCycle n) :
+    \(\exists\) \(\varphi\) : stabilizer (B n) C \(\to\)* DihedralGroup (2 ^ n), Injective \(\varphi\)
+
+theorem isCyclic_R \{n : \(\N\)\} (c : ZMod (2 ^ n) \(\simeq\) V n) (hc : IsHamSeq n c) :
+    IsCyclic (R c hc)
+
+theorem index_R_le_two \{n : \(\N\)\} (hn : 2 \(\le\) n) (c : ZMod (2 ^ n) \(\simeq\) V n)
+    (hc : IsHamSeq n c) : (R c hc).index \(\le\) 2
+
 theorem two_pow_mul_factorial_dvd_sharp \{n : \(\N\)\} (hn : 3 \(\le\) n) :
     2 ^ n * n.factorial \(\mid\) a n * 2 ^ (Nat.clog 2 n + 1)
+
+theorem card_normalizer_zpowers_B_eq \{n r : \(\N\)\} (hr : 1 \(\le\) r) (h : B n)
+    (hord : orderOf h = 2 ^ r) :
+    Nat.card (Subgroup.normalizer (Subgroup.zpowers h : Set (B n))) =
+      2 ^ (r - 1) * Nat.card (Subgroup.centralizer (\{h\} : Set (B n)))
 
 theorem a_pos \{n : \(\N\)\} (hn : 1 \(\le\) n) : 0 < a n
 
@@ -1690,6 +1724,12 @@ theorem card_B_seven_dvd_a_seven_iff
     (h16 : orbitsWithStabCard 7 16 = 1326)
     (h8 : orbitsWithStabCard 7 8 = 4166525)
     (h4 : orbitsWithStabCard 7 4 = 5524199587634) :
+    Nat.card (B 7) \(\mid\) a 7 \(\leftrightarrow\) Even (orbitsWithStabCard 7 2)
+
+theorem card_B_seven_dvd_a_seven_iff_of_mod
+    (h16 : orbitsWithStabCard 7 16 % 16 = 14)
+    (h8 : orbitsWithStabCard 7 8 % 8 = 5)
+    (h4 : orbitsWithStabCard 7 4 % 4 = 2) :
     Nat.card (B 7) \(\mid\) a 7 \(\leftrightarrow\) Even (orbitsWithStabCard 7 2)
 
 theorem thirty_two_mul_factorial_eight_dvd_a_eight
