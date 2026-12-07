@@ -1,0 +1,25 @@
+=== Random Holonomy Multigraph Verification (seed=20261206) ===
+  60/60 exact parity matches (odd=27, even=33), max state compression = 44.45x
+
+=== Q_5 Order-4 C-quotients (M=8) (qfdp 0.042s vs cc_mod2 0.041s) ===
+  C 1+1+1-2-         | exact=96                 (w= 5, states=      16) | mod2=0 (w= 5, states=      21) | compression=0.76x
+  C 1+2-2-           | exact=144                (w= 5, states=      16) | mod2=0 (w= 5, states=       4) | compression=4.00x
+  C 1-1-1-2-         | exact=240                (w= 5, states=      45) | mod2=0 (w= 5, states=      21) | compression=2.14x
+  C 1-2+2-           | exact=136                (w= 5, states=      15) | mod2=0 (w= 5, states=      21) | compression=0.71x
+
+=== Q_6 Order-4 C-quotients (M=16) (qfdp 0.206s vs cc_mod2 0.187s) ===
+  C 1+1+1+1-2-       | exact=181632             (w= 8, states=     850) | mod2=0 (w= 8, states=     901) | compression=0.94x
+  C 1+1+2-2-         | exact=326400             (w= 8, states=     850) | mod2=0 (w= 8, states=     146) | compression=5.82x
+  C 1+1-1-1-2-       | exact=404544             (w= 9, states=    1944) | mod2=0 (w= 8, states=     901) | compression=2.16x
+  C 1+1-2+2-         | exact=278112             (w= 8, states=     703) | mod2=0 (w= 8, states=     901) | compression=0.78x
+  C 1-1-2-2-         | exact=510720             (w=10, states=    9211) | mod2=0 (w=10, states=   11845) | compression=0.78x
+  C 2+2-2-           | exact=420096             (w= 8, states=     626) | mod2=0 (w= 8, states=     244) | compression=2.57x
+
+=== Q_7 Order-8 C-quotients (M=16) (qfdp 0.136s vs cc_mod2 0.105s) ===
+  C 1+1+1-4-         | exact=2747136            (w= 8, states=     850) | mod2=0 (w= 5, states=      28) | compression=30.36x
+  C 1+2-4-           | exact=4432320            (w= 9, states=    1944) | mod2=0 (w= 9, states=     936) | compression=2.08x
+  C 1-1-1-4-         | exact=5341440            (w= 9, states=    1636) | mod2=0 (w= 5, states=      28) | compression=58.43x
+  C 1-2+4-           | exact=3763200            (w= 8, states=    1044) | mod2=0 (w= 5, states=      28) | compression=37.29x
+
+=== Q_6 Involution M=32 Scaling Check (cc_mod2 0.706s vs qfdp >120s) ===
+  C 1+1+1+1+1-1- 15 0 (mod 2, width 14, states 867248) [exact inv_n6.txt = 109675232256]

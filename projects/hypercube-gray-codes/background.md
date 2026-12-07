@@ -29,13 +29,28 @@ The following statements are known and are not results of this project.
 
 ## Related work
 
-- [`HaanpaaOstergard2014`] (Math. Comp. 83 (2014) 979–995) computed a(6) by dynamic
-  programming with the automorphism group of the graph. Their abstract (read 2026-12-05; the
-  full text was not read) gives 35 838 213 722 570 883 870 720 Hamiltonian cycles of the
-  6-cube and 777 739 016 577 752 714 equivalence classes, "obtained via a classification",
-  the values recorded in A066037 and A159344. Whether the paper reports the classes by the
-  order of their automorphism group, which would allow a comparison with R2 and R4 for n = 6,
-  could not be checked.
+- [`HaanpaaOstergard2014`] (Math. Comp. 83 (2014), no. 286, 979–995; full PDF read on
+  2026-12-06) computed a(6) = 35 838 213 722 570 883 870 720 (Theorem 1, Table 2) by
+  bidirectional dynamic programming over the Hamming-weight partition (V_0, …, V_6) modulo
+  S_6 (Section 2 and Section 3.1; 424 087 628 canonical structures on Level 3, Table 1). In
+  Section 3.2 they study Hamiltonian cycles of Q_n with prescribed automorphisms:
+  - Lemma 1 and Corollary 1: Aut(C) is a 2-group (part 1 of R1).
+  - Lemma 2 and Corollary 2: for n > 2 no order-2 automorphism of a Hamiltonian cycle fixes
+    a vertex of Q_n (Lemma Q0).
+  - Lemma 3 and Lemma 4: for n ≥ 3 no order-2 automorphism of a Hamiltonian cycle has odd
+    number of complemented coordinates b ≥ 3 (reflections fix two edges so b = 1; half-turns
+    shift by 2^(n-1) steps so b is even), and at most two edges are fixed.
+  - Lemma 5 and Corollary 3: an automorphism of a Hamiltonian cycle of Q_n has order at most
+    2^(1 + ⌊log₂ n⌋), and |Aut(C)| ≤ 2^(2 + ⌊log₂ n⌋) (part 2 of R1).
+  - Lemma 6: for n ≥ 3 every automorphism of C stabilizes each of the two alternating perfect
+    matchings of C.
+  - Table 4 (p. 991) and Eq. (8) (p. 992): for Q_6 the numbers of equivalence classes with
+    |Aut(C)| = 1, 2, 4, 8, 16 are 777 739 009 575 607 980, 7 001 923 981 (4 369 328 232
+    reflected), 220 165 (195 606 reflected), 568 (494 reflected), and 20 (all 20 reflected),
+    totalling 777 739 016 577 752 714; Table 5 gives the directed equivalence classes. This
+    means R6 (and the n = 6 rows of R2 and R4) were already published there, and our quotient
+    and Burnside computations reproduce every entry of Table 4 and Table 5 independently. No
+    results or estimates for n ≥ 7 appear in [`HaanpaaOstergard2014`].
 - Chebiryak and Kroening, "Towards a classification of Hamiltonian cycles in the 6-cube",
   ETH Zürich technical report (2008): classify cycles by their change sequences, a coarser
   equivalence than B_n; no counts by stabilizer (read through an AI summary on 2026-12-05).
@@ -53,7 +68,7 @@ The following statements are known and are not results of this project.
 | 2026-12-05 | Web search (standard mode) | Haanpää Östergård "Counting Hamiltonian cycles in bipartite graphs" Mathematics of Computation hypercube | Abstract and metadata of [`HaanpaaOstergard2014`] (via unpaywall.org); arXiv:2610.11941 checked again: asymptotic bounds only, no value or residue for n = 7. |
 | 2026-12-06 | Web search (standard mode); publisher page | Gregor Merino Mütze "Hamilton compression" hypercube Annals of Combinatorics | Journal version: Ann. Comb. 28 (2024), no. 2, 379–437, doi 10.1007/s00026-023-00674-y (Springer page; Lemma 3.2 as in arXiv v2). |
 | 2026-12-06 | Web search (standard mode); ams.org | Haanpää Östergård "Counting Hamiltonian cycles in bipartite graphs" Mathematics of Computation 2014 pdf | Full text not obtained by the system (proxy 403 in the container; bot check from the researcher's computer). |
-| 2026-12-06 | Full text of [`HaanpaaOstergard2014`] (PDF provided by the researcher; not committed) | — | R1 parts 1–2 and R6 known; R2, R4 known for n = 6; see the paragraph below. |
+| 2026-12-06 | Full text of [`HaanpaaOstergard2014`] (PDF provided by the researcher; not committed) | — | Read in full (independently in two sessions): R1 parts 1–2 and R6 known; R2, R4 known for n = 6; see the paragraph below. |
 
 **Haanpää and Östergård, full text (read 2026-12-06, copy provided by the researcher).**
 Section 3.2 classifies the Hamiltonian cycles of Q_6 with nontrivial automorphisms. It
@@ -68,16 +83,21 @@ the two perfect matchings of the cycle); Table 4 (n = 6: orbits with automorphis
 and the following lines (orbits with trivial group 777739009575607980, total
 777739016577752714); Table 5 (directed cycles). It states that n < 6 was processed in the same
 way but tabulates no numbers for n < 6, does not treat n = 7, and states no divisibility of
-a(n). Consequences: R1 parts 1 and 2 and R6 are known (see `results.md`); R2 and R4 are known
-for n = 6.
+a(n) beyond Eq. (8). Consequences: R1 parts 1 and 2 and R6 are known (see `results.md`); R2 and
+R4 are known for n = 6.
 
-**Limits of the search.** Web searches and OEIS, and the full text of Haanpää–Östergård;
-MathSciNet and zbMATH were not consulted, and the Mütze survey was not read. Theorem R1 is
-an elementary consequence of item 4 and the orbit–stabilizer theorem, and may be known to
-specialists. An assessment by a specialist in Gray codes is needed before any claim of novelty.
+**Limits of the search.** Web searches and OEIS, the full text of Haanpää–Östergård and
+Section 3 of [`GregorMerinoMutze2022`]; MathSciNet and zbMATH were not consulted, and the Mütze
+survey was not read. Parts 3 and 4 of Theorem R1 follow directly from [`HaanpaaOstergard2014`]
+(Corollary 3 and Eq. (8)) and [`GregorMerinoMutze2022`] (Lemma 3.2) with the orbit–stabilizer
+theorem, and may be folklore. An assessment by a specialist in Gray codes is needed before any
+claim of novelty.
 
 ## Attribution notes
 
-- The rotation bound of R1, part 2 is due, in a sharper form, to [`GregorMerinoMutze2022`].
-- The method, the programs and the texts were produced with an AI system; see
+- Parts 1 and 2 of R1, Lemma Q0 and the involution selection rule appear in
+  [`HaanpaaOstergard2014`], Section 3.2; the sharper rotation bound of R1, part 4 is due to
+  [`GregorMerinoMutze2022`], Lemma 3.2; R6 (and the n = 6 rows of R2 and R4) appear in
+  [`HaanpaaOstergard2014`], Table 4 and p. 992.
+- The method, the programs and the texts were produced with AI systems; see
   [`ai-contributions.md`](ai-contributions.md).

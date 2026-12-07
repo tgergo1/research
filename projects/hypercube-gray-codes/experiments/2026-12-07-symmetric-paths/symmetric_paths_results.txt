@@ -1,0 +1,42 @@
+Symmetry-orbit enumeration of undirected Hamiltonian paths of Q_n (1 <= n <= 6)
+================================================================================
+
+=== Q_1 (|B_1|/2 = 1, M = 1, walk bound <= 1 < 2^1) ===
+  P 1-             |C(g)|=     2  Fix_P(g)=                         1  orbits=                     1
+  Total reversible path orbits P_2(1) = 1 (parity: ODD)
+  Rigid path orbits            P_1(1) = 0
+  Total path orbits            P(1)   = 1
+
+=== Q_2 (|B_2|/2 = 4, M = 2, walk bound <= 4 < 2^3) ===
+  P 1+1-           |C(g)|=     4  Fix_P(g)=                         2  orbits=                     1
+  Total reversible path orbits P_2(2) = 1 (parity: ODD)
+  Rigid path orbits            P_1(2) = 0
+  Total path orbits            P(2)   = 1
+
+=== Q_3 (|B_3|/2 = 24, M = 4, walk bound <= 108 < 2^7) ===
+  P 1+1+1-         |C(g)|=    16  Fix_P(g)=                         8  orbits=                     1
+  P 1-2+           |C(g)|=     8  Fix_P(g)=                         8  orbits=                     2
+  Total reversible path orbits P_2(3) = 3 (parity: ODD)
+  Rigid path orbits            P_1(3) = 0
+  Total path orbits            P(3)   = 3
+
+=== Q_4 (|B_4|/2 = 192, M = 8, walk bound <= 131072 < 2^18) ===
+  P 1+1+1+1-       |C(g)|=    96  Fix_P(g)=                       144  orbits=                     3
+  P 1+1-2+         |C(g)|=    16  Fix_P(g)=                       168  orbits=                    21
+  Total reversible path orbits P_2(4) = 24 (parity: EVEN)
+  Rigid path orbits            P_1(4) = 107
+  Total path orbits            P(4)   = 131
+
+=== Q_5 (|B_5|/2 = 1920, M = 16, walk bound <= 488281250000 < 2^39) ===
+  P 1+1+1+1+1-     |C(g)|=   768  Fix_P(g)=                     91392  orbits=                   238
+  P 1+1+1-2+       |C(g)|=    64  Fix_P(g)=                    166464  orbits=                  5202
+  P 1-2+2+         |C(g)|=    64  Fix_P(g)=                    205248  orbits=                  6414
+  Total reversible path orbits P_2(5) = 11854 (parity: EVEN)
+  Rigid path orbits            P_1(5) = 24408091
+  Total path orbits            P(5)   = 24419945
+
+=== Q_6 (|B_6|/2 = 23040, M = 32, walk bound <= 42446192586380804716756992 < 2^86) ===
+  P 1+1+1+1+1+1-   |C(g)|=  7680  Fix_P(g)=              187499658240  orbits=              48828036
+  P 1+1+1+1-2+     |C(g)|=   384  Fix_P(g)=              795005945856  orbits=            4140655968
+  P 1+1-2+2+       |C(g)|=   128  Fix_P(g)=             1571210518784  orbits=           24550164356
+  Total reversible path orbits P_2(6) = 28739648360 (parity: EVEN)

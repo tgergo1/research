@@ -335,3 +335,301 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Statement changes:** None.
 - **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
 
+## 2026-12-06 — Full-text audit of Haanpää and Östergård (2014) and five-stage research roadmap
+
+- **Goal:** Audit the full text of Haanpää and Östergård (*Math. Comp.* **83** (2014), 979–995,
+  provided by the researcher) against R1–R6, and execute the five-stage research roadmap:
+  (1) generalize the mathematical quotient/Möbius framework to arbitrary dimensions $n \ge 3$,
+  (2) compute high-order symmetry classes of $Q_8$ and $Q_9$, (3) develop a specialized modular
+  counting algorithm and analyze $2$-adic matching-gluing rank compression, (4) analyze the exact
+  $2$-adic valuation of $a(7)$ via the remaining involution classes of $B_7$, and (5) evaluate
+  exact enumeration of $a(7)$ alongside an unbiased calibrated SIS estimate.
+- **Work done:**
+  1. *Literature audit:* Read all 17 pages of Haanpää and Östergård (2014). Confirmed digit-for-digit
+     agreement of all $n = 6$ numbers in R2, R4, and R6 (including the cyclic/reflected splits
+     `74/494` at order 8 and `24559/195606` at order 4) with their Table 4 (p. 991) and Eq. (8)
+     (p. 992), and of R1 parts 1–2 with their Section 3.2 (Lemmas 1 and 5, Corollaries 1 and 3).
+     Updated `background.md`, `references.bib`, `results.md`, and `metadata.yaml` accordingly.
+  2. *Generalized framework (Theorem R7 and R1 part 4):* Wrote a self-contained elementary
+     bipartition proof of R1 part 4 (excluding rotation order $2n$ when $n = 2^m \ge 4$ because
+     elements of order $2^{m+1}$ in $B_{2^m}$ are negative $n$-cycles of odd translation weight while
+     $N/(2n)$ is even), and proved Theorem R7 (`proof.md#proof-of-r7`): free vertex action for
+     $n \ge 3$, arbitrary cyclic rotation bijection Lemma Q1′, arbitrary dihedral central half-turn
+     quotient bijection Lemma Q3′, closed-form wreath-product centralizers and normalizers, and
+     coupled recursive Möbius formulas.
+  3. *High-order symmetry classes of $Q_8$ and $Q_9$ (Computation R8):* Implemented `prep_gen.py`
+     (verified against brute-force $B_n$ enumeration for $n = 4, 5, 6$), 18-thread SIMD dihedral
+     half-quotient inclusion–exclusion `dih_ie.c` (`mod 2^64` and `mod (2^61-1)`), independent
+     128-bit Held–Karp DP `dih_hk.c`, and 18-thread bipartite-accelerated cyclic inclusion–exclusion
+     `count_cyc_mt.c` (`mod 2^64` and `mod (2^61-1)`) in `experiments/2026-12-06-general-quotients/`.
+  4. *Modular counting & $2$-adic valuation of $a(7)$ (Theorem R9, Computation R10):* Proved the
+     modulo-16 bifurcation $a(7)/8! \equiv 8 O_2(7) \pmod{16}$, reduced the 16 free involution
+     classes of $B_7$ to 10 active 64-vertex quotient jobs (9 of palindromic BFS layer width 20, 1 of
+     width 24), proved the doubled-cut and `OEIS A091299(6)` reductions, proved and implemented the
+     2-bit-per-slot Cut-and-Count parity solver (`cc_mod2.cpp`), and computed the exact $2$-adic
+     Smith Normal Form rank spectrum of $H_s$ and $B_s$ for $1 \le s \le 5$ (`snf_gluing.py`).
+  5. *Feasibility and statistical study of $a(7)$ (Computation R10, `attempts/`):* Implemented
+     18-thread $S_n$-canonical Hamming-weight level census `level_census.cpp` (with exhaustive
+     $S_n$-orbit distinctness verification for $n = 4, 5, 6, 7$), recorded the Level-3 storage
+     barrier ($>10^{17}$ canonical states) in `attempts/2026-12-06-q7-hamming-layer-explosion.md`,
+     and implemented unbiased Warnsdorff Sequential Importance Sampling `sis_q7.c` with
+     `xoshiro256**` $2^{128}$-jumped thread streams.
+- **Results:**
+  - *Novelty updates:* `R6` lowered from `NO_PRIOR_RESULT_FOUND` to `KNOWN` (published in Haanpää and
+    Östergård 2014, Table 4 and p. 992); `R1`, `R2`, `R4` updated to `PARTIALLY_KNOWN` (their $n = 6$
+    values and R1 parts 1–2 are in Haanpää and Östergård 2014; all $n \ge 7$ results remain new).
+  - *Proved and formalized in Lean 4.36.0 (`Research.Projects.HypercubeGrayCodes`, `Findings: none`,
+    `leanchecker` and `scripts/verify` passing; statement correspondences drafted in
+    `verification.md` and awaiting researcher review):* R1 part 4 (`card_R_dvd_clog`,
+    `card_stabilizer_dvd_sharp`, `two_pow_mul_factorial_dvd_sharp`, `forty_eight_dvd_a_four`,
+    `sixteen_mul_factorial_eight_dvd_a_eight`), general non-vacuity `a_pos` (`0 < a(n)` for all
+    `n >= 1`), R7 part 1 and part 2 zero-count law (`no_fixed_vertex_of_involution_mem_stabilizer`,
+    `stabilizer_acts_freely`, `parityV_eq_zero_of_mem_R`), R9 part 1 and part 3
+    (`a_seven_div_factorial_eight_mod_sixteen`, `card_B_seven_dvd_a_seven_iff`,
+    `consistent_cuts_card_mod_two`), and conditional orbit-sum proofs of R3 and R5
+    (`a_seven_eq_orbit_sum`, `four_mul_factorial_eight_dvd_a_seven`,
+    `eight_mul_factorial_eight_dvd_a_seven`). Written proofs of all of R7 and R9 in `proof.md`.
+  - *Computational (R8):* $O_{16}(8) = O_{16}^{D_8}(8) = 22{,}122{,}320$ (triple-verified);
+    $O_8^{C_8}(8) = 88{,}261{,}561{,}764{,}984$ (CRT-verified); $O_{32}(9) = O_{32}^{D_{16}}(9) = 36{,}777{,}920$
+    (triple-verified); $O_{16}^{C_{16}}(9) = 4{,}114{,}368{,}379{,}228{,}704$ (CRT-verified).
+  - *Computational & statistical (R10):* $\mathrm{rank}_{\mathbb{F}_2}(H_s) = \mathrm{rank}_{\mathbb{F}_2}(B_s) = 2^{s-1}$
+    and $\mathrm{rank}_{\mathbb{Q}}(B_s) = \binom{2s-2}{s-1}$ ($1 \le s \le 5$); exact $Q_7$ Level-2
+    census = `83,267` $S_7$-canonical structures (multiplicity `549,262,770`); calibrated SIS estimate
+    $a(7) \approx (1.652 \pm 0.026) \times 10^{53}$ ($\log_{10} a(7) \approx 53.218 \pm 0.007$,
+    calibrated within $+0.08\sigma$ of exact $a(6)$).
+- **Problems and failed approaches:**
+  - Direct Hamming-weight DP on $Q_7$ hits a combinatorially proved Level-3 memory obstruction
+    ($\approx 1.53 \times 10^{19}$ Burnside upper bound; recorded in
+    `attempts/2026-12-06-q7-hamming-layer-explosion.md`).
+  - An initial `splitmix64` thread-seeding stride (`base_seed + (t+1)*GAMMA`) in `sis_q7.c` collided
+    with `splitmix64`'s internal Weyl increment `GAMMA`, overlapping thread streams and causing an
+    apparent $5\sigma$ discrepancy on $Q_4$ (`1334.7` vs `1344`); exact tree-expectation verification
+    on $Q_4$ confirmed $\mathbb{E}[W] = 1344.0$ and replacing the RNG with $2^{128}$-jumped
+    `xoshiro256**` eliminated the overlap ($< 0.9\sigma$ across $Q_3..Q_6$).
+  - TeX (`latexmk`/`pdflatex`) is not installed locally, so `main.pdf` was initially not rebuilt; subsequently rebuilt cleanly via `/opt/homebrew/bin/tectonic` (commenting out `\pdfoutput=1` in a temporary build copy while retaining `\pdfoutput=1` in `papers/hypercube-gray-codes/main.tex` for arXiv).
+- **Follow-up extension (same date, 2026-12-06):**
+  - Extended `Research/Projects/HypercubeGrayCodes.lean` with `rotation_ne_succ` (R7 part 2 non-loop property), `card_normalizer_zpowers_eq` (R7 part 4 normalizer order formula `|N_G(<h>)| = 2^(r-1) |C_G(h)|`), `negFixedCoords`, `affine_mul_self_eq_one_iff`, `affine_involution_free_iff`, `parityV_eq_card_negFixedCoords`, `even_negFixedCoords_of_mem_R`, `card_negFixedCoords_eq_one_of_not_mem_R`, `involution_mem_stabilizer_negFixed_even_or_one`, `not_mem_stabilizer_of_odd_negFixed_ge_three`, `antipodal_not_mem_stabilizer_of_odd` (R9 part 2 active/inactive involution classification), and `respectsCut`, `gluing_cut_bilinear_mod_two` (R9 part 4 bilinear `ZMod 2` Cut-and-Count gluing factorization).
+  - Corrected two wording slips in `results.md` under R9(2) to match `proof.md` and `inv_n4.txt` / `burnside.py` (`m(D) >= 2` is the even number of coordinate-(n-1) edges of `D`, not half the number; and `F_refl((1+)^(n-1)(1-)) = A284673(n-1) = A091299(n-1)/2 = 960 * h_{0->1->3}(Q_6)` for `n = 7`, while the directed `P`-job count is `W_P = 2 F_refl = 1920 * h_{0->1->3}(Q_6) = A091299(6)`).
+  - Refined `q7_involution_profile.py` to distinguish the 7 bipartite pure-independent-layer quotients (`0` intra-layer edges) from the 3 non-bipartite `P` quotients (`16, 24, 28` intra-layer edges), and wrote/ran 18-thread `sis_q7_inv.c` (`1,000,000` trials/job on `Q_7`, calibrated within `1.2σ` across all 15 active `Q_5`/`Q_6` involution jobs and `-0.46σ` on the `Q_6` Burnside sum), obtaining `A091299(6) ≈ (2.409 ± 0.022) × 10^25` (`A284673(6) ≈ (1.204 ± 0.011) × 10^25`) and `O_2(7) ≈ (4.390 ± 0.019) × 10^24`.
+  - Drafted local OEIS notes in `oeis-notes.md`, added Corollary R11 (`32 · 8! = 1,290,240 ∣ a(8)` and `32 · 9! = 11,612,160 ∣ a(9)` from R8's top-tier orbit counts `O_16(8) = 22,122,320` and `O_32(9) = 36,777,920`, together with `a_eight_eq_orbit_sum`, `thirty_two_mul_factorial_eight_dvd_a_eight`, `a_eight_div_sixteen_mul_factorial_eight_mod_four`, `a_nine_eq_orbit_sum`, `thirty_two_mul_factorial_nine_dvd_a_nine`, `a_nine_div_sixteen_mul_factorial_nine_mod_four`, `sixteen_mul_factorial_nine_dvd_a_nine`, and `refl_fixed_edges_card_eq_two` in `Research/Projects/HypercubeGrayCodes.lean`), verified bibliographic entries for Bodlaender–Cygan–Kratsch–Nederlof (*Inform. and Comput.* **243** (2015), 86–111) and Cygan et al. (*ACM Trans. Algorithms* **18** (2022), Art. 17), and expanded `papers/hypercube-gray-codes/main.tex` into a full 26-page self-contained research article covering R1–R11, compiled cleanly to `papers/pdf/hypercube-gray-codes.pdf` via `tectonic`.
+  - Added Theorem R12, Computation R13, and Corollary R14 (same date, 2026-12-06):
+    - *Theorem R12 (`proof.md#proof-of-r12`, `Research/Projects/HypercubeGrayCodes.lean`):* proved and
+      machine-checked in Lean 4 the exact path-cycle and prefix-divisibility identities for `OEIS A091299`,
+      `A284673`, and `A006070` (`dirPaths_eq_two_pow_mul_from_zero`, `dirPaths_eq_two_mul_undirPaths`,
+      `dirPaths_eq_nonCycleDirPaths_add`, `mul_pred_dvd_dirPathsFromZero`, `two_pow_mul_pred_dvd_dirPaths`),
+      the constructive zero-facet bijection `|Fix_(H(Q_(n+1)))((1+)^n(1-))| = A284673(n)` for all `n >= 2`
+      (`card_fixed_reflZero_eq_undirPaths`, `two_mul_card_fixed_reflZero_eq_dirPaths`), and the dihedral
+      reflection dichotomy and universal non-self-duality across all non-power-of-2 dimensions
+      `2^(r-1) < n < 2^r` (`same_negFixedCoord_imp_posFixed_of_mul`, `disjoint_orbit_of_ne_fixed_dihedral`,
+      `orbit_card_eq_of_conj_dihedral`, `non_self_dual_maximal_dihedral`).
+    - *Computation R13 & Corollary R14 (`experiments/2026-12-06-general-quotients/`, `experiments/2026-12-06-q6-paths/`):*
+      computed and dual-verified the exact number of maximal-symmetry (`|Stab| = 32`, `D_16`) Hamiltonian
+      cycle orbits on the 10-cube `Q_10` (`1,024` vertices), `O_32(10) = 186,477,274,069,155,456 = 128 * 1,456,853,703,665,277`,
+      via 18-thread exact 128-bit `dih_fast_mt.c` (`Jobs 0, 2`) cross-checked modulo `2^32` against an
+      independent 16-lane SIMD solver `dih_v16_crt.c` on the dual reflection partner jobs (`Jobs 1, 3`),
+      proving `64 * 10! = 232,243,200 | a(10)` (`128 | A091302(10)`) and formalizing `thirty_two_mul_factorial_ten_dvd_a_ten`,
+      `a_ten_eq_orbit_sum`, `sixty_four_mul_factorial_ten_dvd_a_ten_iff`, `sixty_four_mul_factorial_ten_dvd_a_ten`,
+      and `a_ten_div_thirty_two_mul_factorial_ten_mod_four` in Lean 4; implemented `q6_paths.cpp` to verify
+      exact middle-cut path gluing on `Q_2..Q_5`, compute the exact `S_6`- and `S_7`-canonical Level-2
+      path-structure censuses (`4,102` and `6,145` states on `Q_6`; `94,970` and `154,994` states on `Q_7`),
+      and document the `Q_6` Level-3 cluster barrier (`attempts/2026-12-06-q6-paths-level3-barrier.md`, while
+      correcting a stale `13,135,252` figure in `main.tex` to Haanpää–Östergård's `424,087,628`, Table 1, p. 985).
+- **Statement changes:** R1 part 4 no longer depends on quoting Lemma 3.2 of Gregor, Merino and Mütze
+  as an unproved assumption and is now formalized in Lean (`Research.Projects.HypercubeGrayCodes`,
+  statement unchanged, with `thirty_two_mul_factorial_ten_dvd_a_ten` added as an `n = 10` instance).
+  Novelty classifications of R1, R2, R4, R6 updated as above. Added R7, R8, R9, R10, R11, R12, R13, R14
+  (with R9(2) wording in `results.md` aligned to `proof.md` and R9(4) citation corrected to *Inform. and
+  Comput.* **243** (2015), 86–111).
+- **AI involvement:** [`ai-contributions.md#ai-7`](ai-contributions.md#ai-7).
+- **Next steps:** Researcher review of `proof.md` and `verification.md` (to authorize `statement_review`
+  and promotion of R1 to `FORMALLY_VERIFIED`); exact evaluation of the 10 active $Q_7$ involution
+  quotients modulo $2^8..2^{11}$ (starting with bidirectional layer DP on the 6 width-20 bipartite
+  quotients) to decide $v_2(a(7)) = 10$ vs $\ge 11$; investigation of the empirical top-tier orbit
+  evenness law `Even O_max(n)` (`5 <= n <= 10`); optional manual submission of `oeis-notes.md`.
+
+## 2026-12-07 — Symmetric Hamiltonian paths (R15–R17) and unconditional dihedral non-self-duality
+
+- **Goal:** After identifying the $> 2 \times 10^9$ Level-3 state barrier for exact enumeration of
+  $\mathrm{A091299}(6)$ (~50+ core-years), obtain an unconditional all-dimension symmetry theory for
+  hypercube Hamiltonian paths, compute exact symmetric path orbit counts $P_2(1..6)$ on simple
+  32-vertex quotients to unlock stronger arithmetic divisibility on $Q_6$ without enumerating
+  $\mathrm{A091299}(6)$, eliminate the remaining `horb_max` premise in Lean 4 for `R12(4)`, and fix
+  a stale $Q_7$ sub-split typo spotted in `oeis-notes.md`.
+- **Work done:**
+  1. *Theorem R15 & Corollary R17 (`proof.md`, `Research/Projects/HypercubeGrayCodes.lean`):* Proved
+     and formalized in Lean 4 that every undirected Hamiltonian path $P$ of $Q_n$ ($n \ge 1$) has
+     $|\operatorname{Stab}_{B_n}(P)| \mid 2$, with any non-identity element a free reversing reflection
+     of signed cycle type $(1^+)^f (1^-)^1 (2^+)^c$ (`#(negFixedCoords) = 1`), giving exact formulas
+     $\mathrm{A284673}(n) = 2^{n-1} n! (P_2(n) + 2 P_1(n))$,
+     $\mathrm{A091299}(n) = 2^n n! (P_2(n) + 2 P_1(n))$,
+     $\mathrm{A003043}(n) = n! (P_2(n) + 2 P_1(n))$, $\mathrm{A342631}(n) = P_2(n) + 2 P_1(n)$,
+     unconditional divisibilities ($2^{n-1} n! \mid \mathrm{A284673}(n)$,
+     $2^n n! \mid \mathrm{A091299}(n)$, $2^n n! \mid \mathrm{A006070}(n)$ for $n \ge 3$), the parity
+     criterion $2^n n! \mid \mathrm{A284673}(n) \iff \operatorname{Even} P_2(n)$, the path-level
+     bijection $|\operatorname{Fix}_{\mathcal{P}(Q_{n+1})}(\mathrm{reflZero}\;n)| = \mathrm{A091299}(n)$,
+     and all divisibilities of Corollary R17 conditionally on `pathOrbitsWithStabCard 6 2 = 28739648360`.
+  2. *Unconditional `R12(4)` in Lean 4:* Formalized `orderOf_perm_eq_half_of_maximal_affine`,
+     `card_orbit_zpowers_eq_half_of_odd_sum`, `negFixed_in_max_orbit_of_dihedral_even`, and
+     `non_self_dual_maximal_dihedral_unconditional`, eliminating the `horb_max` premise completely.
+  3. *Computation R16 (`experiments/2026-12-07-symmetric-paths/`):* Built `prep_paths.py`,
+     `path_ie_mt.c` (8-lane `v8` meet-in-the-middle IE mod $2^{64}$ & $2^{61}-1$), `path_ie_v16.c`
+     (16-lane `v16` full-length IE mod $2^{32}$, $268435399$, $268435367$), and `combine_paths.py`.
+     All active classes for $1 \le n \le 6$ agree across both independent CRT reconstructions and with
+     `A091299(0..5)` on every $c = 0$ job; all three $Q_6$ counts also match the corresponding
+     $Q_7$ Klein-group `P`-rows in `experiments/2026-12-05-order-four/result4_n7.txt`.
+  4. *OEIS & negative check on $O_{\max}(n)$ evenness:* Verified `OEIS-A003043` and `OEIS-A342631`,
+     corrected `oeis-notes.md` lines 76–78 (`O_16(7) = 1326` all $D_8$, `O_8(7) = 4166525` split as
+     `326191 C_8 + 3840334 D_4`, `O_4(7) = 5524199587634`), and investigated whether $2 \mid O_{\max}(n)$
+     ($n \ge 5$) could be proved directly via quotient automorphisms on $Q_6\;(2^-)(4^-)$.
+- **Results:**
+  - *Computation R16:* $P_2(1..6) = 1, 1, 3, 24, 11{,}854, 28{,}739{,}648{,}360$;
+    $P_1(1..5) = 0, 0, 0, 107, 24{,}408{,}091$; $P(1..5) = 1, 1, 3, 131, 24{,}419{,}945$.
+  - *Corollary R17 (from even $P_2(6) = 8 \cdot 3{,}592{,}456{,}045$):*
+    $46{,}080 = 2^6 \cdot 6! \mid \mathrm{A284673}(6)$ ($48\times$ sharper than our prior $960$ bound),
+    $92{,}160 = 2^7 \cdot 6! \mid \mathrm{A091299}(6)$ and $\mathrm{A006070}(6)$,
+    $2 \mid \mathrm{A342631}(6)$ ($1{,}440 \mid \mathrm{A003043}(6)$),
+    $2^{10} \mid |\operatorname{Fix}_{\mathcal{H}(Q_7)}((1^+)^6(1^-))|$ (reducing Job 1 of $O_2(7)$
+    modulo $2^{11}$ to the single bit $P_1(6) \bmod 2$).
+- **Problems and failed approaches:**
+  - *`path_ie_v16.c` low-lane initialization bug:* Initial runs for $n \ge 3$ disagreed because `MASK_LO[v]`
+    equals `0xFFFFFFFF` (`-1` mod $2^{32}$) rather than `+1`; changing `lo_v` initialization to
+    `one & MASK_LO[v]` fixed the solver, after which all $1 \le n \le 6$ jobs agreed across all five
+    moduli and three algorithms.
+  - *Negative check on $2 \mid O_{\max}(n)$:* On $Q_6\;(2^-)(4^-)$, the $14$ $B_6$-orbits split into
+    distinct invariant profiles with pairwise profile multiplicity $1$, so no extra automorphism of the
+    marked central half-quotient pairs them in general; universal evenness of $O_{\max}(n)$ ($n \ge 5$)
+    remains open and is kept labeled as a conjecture.
+- **Statement changes:** `R12(4)` strengthened in Lean 4 by eliminating its `horb_max` premise
+  (`non_self_dual_maximal_dihedral_unconditional`). Added `R15`, `R16`, `R17`. Fixed stale $Q_7$
+  sub-split typo in `oeis-notes.md` lines 76–78.
+- **AI involvement:** [`ai-contributions.md#ai-8`](ai-contributions.md#ai-8).
+- **Next steps:** Researcher review of `proof.md` and `verification.md`; exact evaluation of the 10
+  active $Q_7$ involution quotients modulo $2^8..2^{11}$ (noting Job 1 now only needs $P_1(6) \bmod 2$);
+  determining whether $2 \mid O_{\max}(n)$ holds for all $n \ge 5$; optional manual submission of
+  `oeis-notes.md`.
+
+## 2026-12-07 — Response to adversarial Lean statement-correspondence review
+
+- **Goal:** Close every missing Lean declaration and definition/statement gap identified in the
+  researcher-supplied adversarial statement-correspondence review: (1) explicit structural R1 theorems
+  (dihedral embedding, cyclic rotation subgroup of index at most 2); (2) unconditional R7(4)
+  normalizer formula in $B_n$ (`card_normalizer_zpowers_B_eq`); (3) minimal modular/parity conditional
+  theorems for $Q_7$, $Q_8$, $Q_9$, $Q_{10}$, and $Q_6$ paths; (4) stricter separation between
+  unconditional and conditional formalizations across `results.md`, `verification.md`, and `metadata.yaml`;
+  and (5) a 100% self-contained review dossier (`statement_review_dossier.md`).
+- **Work done:** Added `toDihedral`, `toDihedral_injective`, `stabilizer_embeds_dihedral`, `isCyclic_R`,
+  `index_R_le_two`, `index_R_dvd_two`, `orbLen`/`isConj_pow_of_odd_B`/`card_normalizer_zpowers_B_eq`,
+  and the minimal modular/parity refinements (`*_of_mod`, `*_of_even`, `*_iff`) to
+  `Research/Projects/HypercubeGrayCodes.lean`. Tightened the `mod 4` residue refinements on $Q_8$–$Q_{10}$
+  to require `4 ∣ O_top` (while the `dvd` biconditionals require only `Even O_top`). Updated
+  `verification.md`, `results.md`, `metadata.yaml`, `papers/hypercube-gray-codes/main.tex`, and
+  rebuilt `papers/pdf/hypercube-gray-codes.pdf`.
+- **Verification:** `lake build Research` (`0` warnings/errors), `scripts/audit` (`Findings: none`),
+  `lake env leanchecker Research.Projects.HypercubeGrayCodes`, `tectonic`, and `scripts/verify` pass cleanly.
+- **AI involvement:** [`ai-contributions.md#ai-9`](ai-contributions.md#ai-9).
+
+## 2026-12-07 — Closure of second adversarial review items (6A–6E) and mutation test
+
+- **Goal:** Resolve the five documentation and verification-audit questions (`6A`–`6E`) from the
+  second adversarial review without altering any verified theorem statements or verification scripts.
+- **Work done:**
+  - *6A (OEIS A066037 at `n = 1`):* Corrected `verification.md` and `statement_review_dossier.md` to
+    note that `a 1 = 1` agrees with OEIS A066037 (offset `1`: `1, 1, 6, 1344, ...`) and differs only
+    from strict simple-graph cycle counting (`≥ 3` vertices).
+  - *6B (Disposable mutation test in `/tmp/hg_mutation_test`):* Temporarily wrapped the bodies of
+    `a`, `R`, `dirPaths`, and `orbitsWithStabCard` in `let _mut : ℕ := 42; ...` in an APFS clone and
+    ran `scripts/audit --json`. Confirmed empirically that `defText` changed and all four referencing
+    theorems (`factorial_eight_dvd_a_seven`, `card_R_dvd_clog`, `dirPaths_eq_orbit_sum`,
+    `four_mul_factorial_eight_dvd_a_seven`) changed their `definitions` SHA-256 fingerprints, while
+    documenting why standalone `def` rows hash only repo constants appearing in `ci.type`.
+  - *6C (110-row reconciliation):* Fixed the truncated 63-hex `definitions` hash on line 206 of
+    `verification.md` and added `orbitsWithStabCard` under `R3` in `metadata.yaml` so both
+    `verification.md` and `metadata.yaml` track the exact same 110 unique declarations.
+  - *6D & 6E (Terminology & heuristic separation):* Replaced `"Exact divisibility"` with
+    `"Improved divisibility"` in `R11`, `R14`, and `R17` across `metadata.yaml`, `results.md`,
+    `proof.md`, `oeis-notes.md`, `HypercubeGrayCodes.lean` comments, and `papers/hypercube-gray-codes/main.tex`
+    (rebuilding `papers/pdf/hypercube-gray-codes.pdf`), and explicitly separated exact computations
+    (`R10` parts 1–4) from heuristic Monte Carlo SIS estimates (`R10` part 5) that establish no
+    parity or modular residue.
+- **AI involvement:** [`ai-contributions.md#ai-10`](ai-contributions.md#ai-10).
+
+## 2026-12-07 — Researcher statement-correspondence review and promotion of `R1` to `FORMALLY_VERIFIED`
+
+- **Goal:** Record Gergely Várhelyi-Tóth's personal statement-correspondence review of the `R1`–`R17`
+  dossier at commit `1a1b2205e7b6c2f188dece4160006bd605e07669`, promote `R1` to `FORMALLY_VERIFIED`,
+  preserve the conditional, partial, computational, and heuristic classifications of `R2`–`R17`, and
+  prepare the archival release artifacts (`verification-report.json` and `CHANGELOG.md`).
+- **Work done:**
+  - Recorded `statement_review` (`reviewer: "Gergely Várhelyi-Tóth"`, `date: 2026-12-07`) together
+    with full audited 64-hex `statement_fingerprint` and `definitions_fingerprint` values for all `111`
+    declaration entries (`110` unique declarations) in `metadata.yaml`.
+  - Promoted `R1` to `status: FORMALLY_VERIFIED` (`formalization.state: VERIFIED`) within the
+    formalized action of `B n`, noting that the classical identification `B n = Aut(Q_n)` remains
+    external to Lean.
+  - Preserved `status: EXPLORATORY` and `formalization.state: IN_PROGRESS` on the conditional results
+    (`R3`, `R5`, `R11`, `R14`, `R17`) and partially formalized results (`R7`, `R9`, `R12`, `R15`), and
+    `formalization.state: NOT_STARTED` on `R2`, `R4`, `R6`, `R8`, `R10` (exact parts 1–4 and heuristic
+    Monte Carlo SIS estimates part 5), `R13`, and `R16`.
+  - Updated `verification.md`, `results.md`, and `CHANGELOG.md` without modifying any Lean definitions
+    or theorem statements.
+- **Verification:** `scripts/verify --report verification-report.json` passed after committing
+  (`errors: 0, warnings: 0, skipped: none`), with zero diff on `Research/` relative to `1a1b220`.
+- **AI involvement:** [`ai-contributions.md#ai-11`](ai-contributions.md#ai-11).
+
+## 2026-12-07 — Merge of the local branch `hypercube-roadmap` with `main` (notes for agents)
+
+This entry explains what happened, for any agent (in particular the Gemini/Antigravity session on
+the researcher's computer) that continues from the local branch `hypercube-roadmap`.
+
+- **What happened.** `hypercube-roadmap` (9 commits, 2026-12-06 14:28 to 2026-12-07 12:38 CET,
+  AI-7 to AI-11) branched from commit `2f2e9c4`, a merge into the then-open branch of PR #15. The
+  local clone had not fetched since 2026-12-03, so the branch did not contain the 7 later commits
+  of PR #15, which was merged into `main` on 2026-12-06 (merge commit `65c0bb7`). Revision 9 of the
+  manuscript built from `65c0bb7` (R1–R6 only) is the version prepared for Zenodo.
+- **What `main` had gained in PR #15 after `2f2e9c4`.**
+  - `eab7248`: attribution of R1 parts 1–2, Lemma Q0 and R6 to Haanpää–Östergård (2014), after
+    a full-text reading (the branch had done the same audit independently).
+  - `de78d72`: at the researcher's request, removal from the manuscript's AI declaration of the
+    clause that the symmetry approach was among the system's suggestions ("remove the suggestion
+    as it is well written on my side as well"). The branch had reintroduced this clause.
+  - `402f6bc`, `18d3bc5`, `d672f19`: responses to reviews of revisions 5–7. Above all, the proof
+    of R5 (8 · 8! ∣ a(7)) was reduced to three parities (T, #O8(D4), #O16; the reviewer's
+    reduction), with a parity certificate (Σ q_j r_j = 154, `certificate.py`, Table 3 of rev 9),
+    an ordered-pair derivation of the Klein-group term (k_c, k_V), and stricter checks.
+  - `906dc68`: the researcher's review of 2026-12-06 of the proofs of R1–R6 and of the Lean
+    statements of R1 parts 1–3; R3 and R5 became `PROOF_CANDIDATE`.
+  - `0da0076`: an independent pair count of the orbits with stabilizer of order 8 and 16
+    (`experiments/2026-12-06-dihedral-check/`), so each input of R5 rests on two programs.
+- **How the conflicts were resolved** (merge commit on `claude/project-thread-72c1bu`):
+  - The branch's Gemini records AI-6 to AI-10 were renumbered AI-7 to AI-11 (separate commit
+    `47faf89`), since `main` already had an AI-6 (Claude, review of revision 6). All links in
+    the project and in `papers/hypercube-gray-codes/README.md` were updated.
+  - Lean code, experiments, attempts, `oeis-notes.md` and `proof.md` R7–R17: taken from the branch
+    unchanged. `main` changed no Lean file after `2f2e9c4`, so the statement and definitions
+    fingerprints recorded on the branch on 2026-12-07 stand.
+  - `metadata.yaml`: the branch's version (including its reformatting and the 2026-12-07
+    statement reviews) with `main`'s evidence restored: R3 and R5 are `PROOF_CANDIDATE` (the
+    researcher checked their proofs on 2026-12-06; their statements did not change), with
+    `formalization.state: IN_PROGRESS`; Haanpää–Östergård added to the literature search of R3
+    and R5; AI-6 added to R5; the open question on statement review removed (done); the known
+    limitation on proofs now says that R1–R6 were checked and R7–R17 not yet.
+  - `results.md`, `verification.md`, `background.md`, `references.bib`: the branch's text, with
+    `main`'s additional attributions and the record of the 2026-12-06 review kept (in
+    `verification.md` as a superseded earlier review).
+  - Manuscript: the branch's expanded draft, into which `main`'s changes were ported: the
+    ordered-pair derivation of the Klein term and `eq:T`; Remark 4.1 (three parities and the
+    certificate, replacing the branch's "modular sufficiency" remark); Appendix A (parity
+    certificate); the dihedral pair-count program and the Haanpää–Östergård citations (Lemmas 2
+    and 3) in Section 6; the AI-declaration clause removed again; the verification statement and
+    abstract updated to the researcher's review of 2026-12-07. The PDF was rebuilt with
+    `make publish` (pdfLaTeX, TeX Live 2023 as on Ubuntu 24.04): the Papers workflow requires the
+    committed PDF to be byte-identical to that build, so a PDF built with `tectonic` fails CI.
+- **For further work on the local branch.** Fetch and start from `main` once this merge is
+  merged (or from `claude/project-thread-72c1bu` until then), not from `hypercube-roadmap`. Run
+  the gate with the repository's virtual environment (`.venv/bin/python scripts/verify`): the
+  system `python3` on the researcher's computer has no PyYAML. Rebuild the paper PDF only with
+  `make publish`. Do not reintroduce the AI-declaration clause on the symmetry approach.
+- **Still open.** The researcher's check of the written proofs of R7–R17 (announced). Novelty
+  assessment by a specialist. The DOI of the Zenodo deposit of revision 9, to be recorded when
+  available.
+- **AI involvement:** [`ai-contributions.md#ai-12`](ai-contributions.md#ai-12).
