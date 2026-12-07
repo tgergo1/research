@@ -14,8 +14,10 @@ Conventions:
 
 The proofs of R1 to R6 below were written by an AI system (`ai-contributions.md#ai-1` and
 later entries) and checked by the researcher on 2026-12-06 (`research-log.md`). The proofs of
-R7 to R17 were written by an AI system (`ai-contributions.md#ai-7` to `#ai-10`) and have not yet
-been checked by the researcher.
+R7 to R17 were written by an AI system (`ai-contributions.md#ai-7` to `#ai-10`). The researcher
+checked them on 2026-12-07: the proof of R14 was found complete; the gaps found in the proofs of
+R7, R9, R11, R12, R15 and R17 were corrected the same day (`ai-contributions.md#ai-13`,
+`research-log.md`), and the corrected proofs have not yet been re-checked.
 
 **Quoted fact.** B_n = Aut(Q_n) consists of the maps g(x) = P(x) ⊕ t, where P permutes the
 coordinates and t ∈ {0,1}^n, and |B_n| = 2^n n! (see `background.md`).
@@ -415,7 +417,9 @@ of order 2^r by ±2M positions (2M = N/2^r). Because r ≥ 2, 2M ≢ −2M (mod 
 orientation C = (c_0, …, c_(N−1)) satisfies h(c_i) = c_(i + 2M). In that orientation, s reverses
 exactly two opposite edges of C, exchanged by the central half-turn z = h^(2^(r−1)) (which shifts
 indices by N/2). Choosing {c_0, c_1} to be either of those two edges with s(c_0) = c_1 gives
-s(c_i) = c_(1−i) for all i, and therefore (hs)(c_M) = h(c_(1−M)) = c_(M+1). Thus (v_1, …, v_M) =
+s(c_i) = c_(1−i) for all i, and therefore (hs)(c_M) = h(c_(1−M)) = c_(M+1). The D-orbit of c_i is
+{c_(i+2Mj), c_(1−i+2Mj) : j ∈ Z}; for 1 ≤ i, i′ ≤ M, i′ ≡ i (mod 2M) forces i′ = i, and
+i′ ≡ 1 − i (mod 2M) is impossible since 2 ≤ i + i′ ≤ 2M. Thus (v_1, …, v_M) =
 (c_1, …, c_M) is a walk in Q_n visiting each of the M D-orbits once, with v_1 ~ s(v_1) and
 v_M ~ (hs)(v_M); the two choices of s-reversed edge give two such walks (v_1, …, v_M) and
 (zv_1, …, zv_M).
@@ -433,7 +437,9 @@ hence distinct. On the resulting cycle C, h shifts by +2M and s maps position i 
 to the central half-turn quotient Q̃ = Q_n/⟨z⟩ (whose vertices have size 2, since z is central in D:
 szs = sh^(2^(r−1))s = h^(−2^(r−1)) = z) identifies each pair (v_1, …, v_M) and (zv_1, …, zv_M) into
 a single walk of the multigraph Q̃ from {[x]_z : x ~ s(x)} to {[y]_z : y ~ (hs)(y)} visiting each
-D-orbit once. Note that x ~ s(x) forces dist(x, s(x)) = 1, so s (and likewise hs) must have
+D-orbit once. Walks in Q̃ are edge-walks (sequences of vertices together with the edges used): Q̃ has
+parallel edges whenever d_H(x, z(x)) = 2 (for example h = (2−)(1+)(1−) on Q_4), and the two lifts
+of an edge of Q̃ are distinct edges of Q_n. Note that x ~ s(x) forces dist(x, s(x)) = 1, so s (and likewise hs) must have
 signed cycle type with exactly one `(1−)` cycle (and zero `(L−)` cycles for L ≥ 2).
 
 *4. Wreath-product centralizers and normalizers.* Identify B_n ≅ Z_2 ≀ S_n. Every element h ∈ B_n
@@ -455,12 +461,24 @@ length L and its sign s·u mod 2 = s), so h is conjugate in B_n to all 2^(r−1)
 The conjugation homomorphism N_(B_n)(⟨h⟩) → Aut(⟨h⟩) ≅ (Z/2^r Z)^× is therefore surjective with
 kernel C_(B_n)(h), yielding |N_(B_n)(⟨h⟩)| = 2^(r−1) |C_(B_n)(h)|.
 
-*5. Recursive Möbius formulas.* Let r ≥ 2. Define
+*5. Recursive Möbius formulas.* Let r ≥ 2. Here F(C_(2^r); H) denotes the number of Hamiltonian
+cycles C of Q_n with H ≤ Stab(C) on which h acts as a rotation (by part 2 it equals (W_1 − W_χ)/4
+when M = 2^(n−r) ≥ 3, that is, r ≤ n − 2). For h with ord(h) = 2^r and s ∈ B_n, let W(h, s) be the
+number of unoriented Hamiltonian cycles C of Q_n with ⟨h, s⟩ ≤ Stab(C) on which h acts as a rotation
+by ±2M positions (2M = N/2^r), if s² = 1 and ⟨h, s⟩ ≅ D_(2^r) acts freely on V(Q_n), and W(h, s) = 0
+otherwise. By part 3, W(h, s) = W_Q̃(h, s), the walk count in Q̃ = Q_n/⟨z⟩, whenever
+M = N/2^(r+1) ≥ 2, that is, r ≤ n − 2. Define
 
     Σ_(C_(2^r))(n) = Σ_([H] ≅ C_(2^r)) 2^r F(C_(2^r); H) / |N_(B_n)(H)|,
-    Σ_(D_(2^r))(n) = Σ_([h] : ord(h) = 2^r) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W_Q̃(h, s),
+    Σ_(D_(2^r))(n) = Σ_([h] : ord(h) = 2^r, ⟨h⟩ free) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W(h, s),
 
-where β_(−1) h β_(−1)^(−1) = h^(−1) and W_Q̃(h, s) is the walk count of part 3 in Q̃ = Q_n/⟨z⟩.
+where β_(−1) h β_(−1)^(−1) = h^(−1). Only the involutions s of the coset with ⟨h, s⟩ free contribute;
+the coset may contain elements of order 4 or 8 (for example, in B_4 with h = (2−)(1+)^2, 8 of its 32
+elements have order 4), and these contribute 0. (Corrected 2026-12-07 after the researcher's review:
+the earlier text summed the walk count of part 3 over the whole coset, where it is undefined for
+non-involutions, and did not cover r ≥ n − 1, where M < 2. The dihedral job generator
+`prep_gen.py` already enumerates only involutions s, with ⟨h⟩ free and a single `(1−)` cycle in s
+and in hs, so the computed counts are unaffected.)
 Fix an orbit O of B_n on Hamiltonian cycles with stabilizer L.
 - In Σ_(C_(2^r))(n): if L is cyclic C_(2^t) (t ≥ r, |L| = 2^t) or dihedral D_(2^t) (t ≥ r,
   |L| = 2^(t+1)), L contains a unique cyclic rotation subgroup of order 2^r, so O is counted with
@@ -503,8 +521,9 @@ Hence a(7)/8! ≡ 8 O_2(7) (mod 16). Since v_2(8!) = 7:
 
 *2. Classification and structural reductions of the Q_7 involution classes.* An involution g ∈ B_n
 has signed cycles only of types `1+`, `1−`, and `2+` (since `(2−)` has order 4); write f, k, c for
-their multiplicities, with f + k + 2c = n. By Lemma Q0, g fixes a vertex of Q_n if and only if
-k = 0; for n = 7 there are 16 classes with k ≥ 1.
+their multiplicities, with f + k + 2c = n. Such g fixes a vertex of Q_n if and only if k = 0 (a
+`1−` coordinate is flipped at every vertex; for k = 0 a conjugate of g fixes 0), so by Lemma Q0
+only classes with k ≥ 1 can lie in a stabilizer; for n = 7 there are 16 classes with k ≥ 1.
 - *Half-turn (`C`) jobs:* By `zero-counts` (m = 2, n ≥ 3), F_half(g) = 0 unless k is even. For
   n = 7, k ∈ {2, 4, 6} leaves 6 classes: `(5,2,0)`, `(3,4,0)`, `(1,6,0)`, `(3,2,1)`, `(1,4,1)`,
   `(1,2,2)`.
@@ -537,6 +556,16 @@ component of r_0 must lie in V_0 and each of the remaining c(F) − 1 components
 are 2^(c(F)−1) consistent cuts for F: 1 if c(F) = 1 (F is a Hamiltonian cycle) and an even number
 if c(F) ≥ 2. Summing (−1)^0 = 1 modulo 2 over pairs (F, (V_0, V_1)) with odd total holonomy
 Σ_(e ∈ F) λ(e) ≡ 1 (mod 2) therefore yields the exact parity of odd-holonomy Hamiltonian cycles.
+
+Parallel edges of equal holonomy cancel in pairs. Let e ≠ e′ join the same two vertices with
+λ(e) = λ(e′). Exchanging e and e′ is an involution without fixed points on the pairs (F,
+(V_0, V_1)) in which F contains exactly one of e, e′; it preserves the total holonomy and the
+consistency of the cut, so these pairs contribute 0 modulo 2. If F contains both, then {e, e′} is a
+2-cycle component of F and, since M ≥ 3, c(F) ≥ 2, so F has an even number 2^(c(F)−1) of consistent
+cuts. Hence deleting e and e′ does not change the count modulo 2, and in every bundle of parallel
+edges the edges of each holonomy may be reduced modulo 2 before elimination. Edges of different
+holonomy do not cancel: on a 4-cycle with one edge doubled into parallel edges of holonomy 0 and 1,
+there is exactly one odd-holonomy Hamiltonian cycle, while deleting the pair leaves none.
 
 In dynamic programming over an edge elimination order, an active frontier vertex v needs only 4
 states (2 bits): `0` (degree 0 so far), `1` (degree 1 in V_0), `2` (degree 1 in V_1), and `3`
@@ -591,8 +620,15 @@ By Computation R8, O_32(9) = 36,777,920 = 64 · 574,655 ≡ 0 (mod 64). Therefor
     a(9) / (16 · 9!) ≡ 2 O_16(9)   (mod 4),
 
 which is even regardless of O_16(9), so 2 · (16 · 9!) = 32 · 9! = 11,612,160 divides a(9). Moreover,
-since O_16^(C_16)(9) = 4,114,368,379,228,704 = 512 · 8,035,875,740,681 by Computation R8, we have
-2 O_16^(C_16)(9) ≡ 0 (mod 32), so a(9) / (16 · 9!) ≡ 2 O_16^(D_8)(9) (mod 4). ∎
+since O_16^(C_16)(9) = 4,114,368,379,228,704 = 32 · 128,574,011,850,897 by Computation R8, we have
+2 O_16^(C_16)(9) ≡ 0 (mod 64), so a(9) / (16 · 9!) ≡ 2 O_16^(D_8)(9) (mod 4). ∎
+
+In both cases the splittings O_8(8) = O_8^(C_8)(8) + O_8^(D_4)(8) and
+O_16(9) = O_16^(C_16)(9) + O_16^(D_8)(9) use that, by Theorem R1, every stabilizer is a subgroup of a
+dihedral group, and a subgroup of order 2^k ≥ 4 of a dihedral group is cyclic or dihedral (as in the
+proof of Corollary R3). (Corrected 2026-12-07 after the researcher's review: the factorization of
+O_16^(C_16)(9) was given as 512 · 8,035,875,740,681, which is false; v_2(O_16^(C_16)(9)) = 5. The
+conclusion needs only that O_16^(C_16)(9) is even.)
 
 <a id="proof-of-r12"></a>
 ## Proof of Theorem R12 (Hamiltonian path identities, reflection bijection, and dihedral dichotomy)
@@ -653,7 +689,10 @@ path `p` of `Q_n` with `C = edgesOf(doubleHamSeq(p))`, proving `card_fixed_reflZ
   and `Ã_s` onto `Ã_s`. Reversing a walk `(u_1, …, u_M)` from `Ã_s` to `Ã_(hs)` and applying `ψ` yields
   `(ψ(u_M), …, ψ(u_1))` from `Ã_(s'')` to `Ã_s = Ã_(h s'')`, proving `W_Q̃(h, s'') = W_Q̃(h, s)`. Conjugating by
   `h ∈ C_(B_n)(h)` carries `(h, s'')` to `(h, hs)` via the `D`-orbit-preserving cube automorphism `[x]_z ↦ [h(x)]_z`,
-  giving `W_Q̃(h, hs) = W_Q̃(h, s'') = W_Q̃(h, s)` and `|[hs]_(C_(B_n)(h))| = |[s]_(C_(B_n)(h))|`.
+  giving `W_Q̃(h, hs) = W_Q̃(h, s'') = W_Q̃(h, s)`. Finally, every `c ∈ C_(B_n)(h)` commutes with `h`, so
+  `c s c⁻¹ = s` if and only if `c (hs) c⁻¹ = hs`; thus `s` and `hs` have the same centralizer in
+  `C_(B_n)(h)` and `|[hs]_(C_(B_n)(h))| = |[s]_(C_(B_n)(h))|`. (Corrected 2026-12-07 after the
+  researcher's review: the conjugation by `h` gives only `|[hs]_(C_(B_n)(h))| = |[s'']_(C_(B_n)(h))|`.)
 
 *4. Universal non-self-duality in non-power-of-2 dimensions.* Let `2^(r−1) < n < 2^r` (`r ≥ 2`) and `ord(h) = 2^r`.
 Since every cycle of `π_h` has 2-power length `≤ n < 2^r` and `ord(h) ≤ 2 ord(π_h)`, `ord(π_h) = 2^(r−1)` and
@@ -700,9 +739,9 @@ which is even regardless of O_16(10), so 2 · (32 · 10!) = 64 · 10! = 232,243,
 
 1. **Path stabilizer dichotomy (`card_stabilizer_undirHamPath_dvd_two`, `path_stabilizer_involution_negFixed_eq_one`).**
    For `n ≥ 1`, let `P` be an undirected Hamiltonian path of `Q_n` realized by `p : Fin (2^n) ≃ V n`.
-   Every `g ∈ Stab_{B_n}(P)` induces either `p ∘ g = p` or the endpoint reversal `revFinEquiv p` (`pathEdgesOf_eq_iff`),
-   since an undirected path determines its vertex ordering up to reversal. Because `p` is bijective, `p ∘ g = p`
-   implies `g = 1`. Thus the map `Stab_{B_n}(P) → Fin 2` distinguishing `p` from `revFinEquiv p` is injective,
+   Every `g ∈ Stab_{B_n}(P)` satisfies either `g ∘ p = p` or `g ∘ p = p ∘ rev` (the endpoint reversal
+   `revFinEquiv p`, `pathEdgesOf_eq_iff`), since an undirected path determines its vertex ordering up to
+   reversal. Because `p` is bijective, `g ∘ p = p` implies `g = 1`. Thus the map `Stab_{B_n}(P) → Fin 2` distinguishing `p` from `revFinEquiv p` is injective,
    proving `|Stab_{B_n}(P)| ∣ 2`.
    If `g ∈ Stab_{B_n}(P)` and `g ≠ 1`, then `g` reverses `P`, acting as `k ↦ 2^n - 1 - k` along `p`, so `g² = 1`
    and `g` has no fixed point on `V n` (if `p(k) = p(2^n - 1 - k)` then `2k = 2^n - 1`, impossible). Writing
@@ -720,7 +759,7 @@ which is even regardless of O_16(10), so 2 · (32 · 10!) = 64 · 10! = 232,243,
    `dirPaths_eq_orbit_sum`, `two_pow_pred_mul_factorial_dvd_undirPaths`, `two_pow_mul_factorial_dvd_dirPaths`,
    `factorial_dvd_dirPathsFromZero`, `two_pow_mul_factorial_dvd_nonCycleDirPaths`).**
    Partitioning `UndirHamPath n` into `B_n`-orbits where `|Stab_{B_n}(P)| ∈ {1, 2}` and `|B_n| = 2^n n!` yields:
-   - `P_2^{raw}(n) = |UndirHamPath n| = 2^{n-1} n! · (P_2(n) + 2 P_1(n))`,
+   - `A284673(n) = |UndirHamPath n| = 2^{n-1} n! · (P_2(n) + 2 P_1(n))`,
    - `A091299(n) = 2 · |UndirHamPath n| = 2^n n! · (P_2(n) + 2 P_1(n))`.
    Hence `2^{n-1} n! ∣ A284673(n)`, `2^n n! ∣ A091299(n)`, and dividing by `2^n` (`dirPaths_eq_two_pow_mul_from_zero`)
    gives `n! ∣ h_{0 → *}(Q_n)` (`OEIS A003043(n)`). Subtracting `2^{n+1} a(n)` (`n ≥ 3`, where by Theorem R1(4)
@@ -729,27 +768,54 @@ which is even regardless of O_16(10), so 2 · (32 · 10!) = 64 · 10! = 232,243,
 
 3. **Sharp 2-adic parity criterion (`two_pow_mul_factorial_dvd_undirPaths_iff`,
    `two_pow_succ_mul_factorial_dvd_dirPaths_iff`).**
-   Since `P_2^{raw}(n) / (2^{n-1} n!) = P_2(n) + 2 P_1(n) ≡ P_2(n) (mod 2)`, we obtain
+   Since `A284673(n) / (2^{n-1} n!) = P_2(n) + 2 P_1(n) ≡ P_2(n) (mod 2)`, we obtain
    `2^n n! ∣ A284673(n) ↔ 2^{n+1} n! ∣ A091299(n) ↔ Even(P_2(n))`.
 
 4. **Simple quotient-graph walk reduction (`prep_paths.py`).**
    For `g = (1^+)^f (1^-)^1 (2^+)^c ∈ B_n`, every `x ∈ V(Q_n)` satisfies `d_H(x, g(x)) = 1` (bridge edge) iff
    `x_i = x_{π(i)} + t_i` for every `2^+`-cycle of `π`, giving `2^{f + c} = 2^{n-1-c}` bridge pairs `{x, g(x)}`
-   (so `|A_g| = 2^{n-1-c}` in `Q_n / ⟨g⟩`, `M = 2^{n-1}`). If `y ~ x` and `y' = g(x) ~ x` in `Q_n` then
-   `g(x) = y` implies `d_H(x, g(x)) = 1`, which collapses to the self-loop on the bridge pair itself; no two
-   distinct orbits `{x, g(x)}` and `{y, g(y)}` can have parallel edges between them because `d_H(x, y) = 1` and
-   `d_H(x, g(y)) = 1` would force `d_H(y, g(y)) ∈ {0, 2}`, contradicting that `d_H(y, g(y)) = 1 + 2c'`
-   is always odd for every `y ∈ V(Q_n)` (the unique `1^-` coordinate contributes `1` and each `2^+`-cycle
-   contributes `0` or `2`). Hence `Q_n / ⟨g⟩` is simple! Any `g`-fixed undirected Hamiltonian path of
-   `Q_n` crosses a unique midpoint bridge `{x, g(x)}` and projects on each half to the same Hamiltonian path of
-   `Q_n / ⟨g⟩` starting in `A_g`, giving `Fix_P(g) = W_P(g)` and `P_2(n) = ∑_c 2 Fix_P(g_c) / |C_{B_n}(g_c)|`.
+   (so `|A_g| = 2^{n-1-c}` in `Q_n / ⟨g⟩`, `M = 2^{n-1}`), where `A_g` is the set of orbits `{x, g(x)}` with
+   `x ~ g(x)`. The only edges of `Q_n` inside an orbit are these bridges; they become loops of the quotient and
+   are omitted. Two distinct orbits `{x, g(x)}` and `{y, g(y)}` are joined in `Q_n / ⟨g⟩` by at most one edge:
+   the edges of `Q_n` between them are `{x, y}, {g(x), g(y)}` and `{x, g(y)}, {g(x), y}`, and if both kinds
+   occurred, `d_H(x, y) = d_H(x, g(y)) = 1` would force `d_H(y, g(y)) ∈ {0, 2}`, contradicting that
+   `d_H(y, g(y))` is odd for every `y ∈ V(Q_n)` (the unique `1^-` coordinate contributes `1` and each
+   `2^+`-cycle contributes `0` or `2`). Hence `Q_n / ⟨g⟩` is a simple graph, and for adjacent orbits each
+   element of one orbit has exactly one neighbour in the other.
+
+   Let `W_P(g)` be the number of directed Hamiltonian paths `([u_1], …, [u_M])` of `Q_n / ⟨g⟩` with
+   `[u_1] ∈ A_g`. *Claim: `Fix_P(g) = W_P(g)`.* If `P = (v_1, …, v_(2M))` is fixed by `g`, then by part 1
+   `g(v_k) = v_(2M+1−k)` for all `k`, the midpoint edge `{v_M, v_(M+1)}` is a bridge, and each orbit meets
+   `{v_(M+1), …, v_(2M)}` exactly once. So `([v_(M+1)], …, [v_(2M)])` is a directed Hamiltonian path of the
+   quotient starting in `A_g`; reversing the orientation of `P` gives the same sequence, because
+   `[v_k] = [v_(2M+1−k)]`. Conversely, given `([u_1], …, [u_M])` with `[u_1] ∈ A_g`, choose `v_1 ∈ [u_1]` and
+   let `v_(k+1)` be the unique neighbour of `v_k` in `[u_(k+1)]`. Then `g(v_M), …, g(v_1), v_1, …, v_M` is a
+   Hamiltonian path of `Q_n` (its vertices are the `2M` elements of the `M` orbits, `g(v_1) ~ v_1` since
+   `[v_1] ∈ A_g`, and consecutive vertices are adjacent since `g ∈ B_n`) and is fixed by `g`. Choosing
+   `g(v_1)` instead of `v_1` replaces every `v_k` by `g(v_k)` and gives the same path reversed. The two maps
+   are mutually inverse.
+
+   *Burnside step.* Count the pairs `(P, g)` with `g ≠ 1` and `g ∈ Stab_{B_n}(P)`. By part 1 each `P` with
+   `|Stab_{B_n}(P)| = 2` gives one pair, and there are `P_2(n) · |B_n| / 2` such `P`. Grouping by `g`, and
+   using that `g` runs over the conjugacy classes `g_c = (1^+)^(n−1−2c) (1^-) (2^+)^c`
+   (`0 ≤ c ≤ ⌊(n−1)/2⌋`) of sizes `|B_n| / |C_{B_n}(g_c)|`, gives
+   `P_2(n) |B_n| / 2 = Σ_c |B_n| Fix_P(g_c) / |C_{B_n}(g_c)|`, that is,
+   `P_2(n) = Σ_c 2 Fix_P(g_c) / |C_{B_n}(g_c)|`. By Theorem R7(4), with signed cycle type
+   `(1+)^f (1−)^1 (2+)^c` (`f = n − 1 − 2c`), `|C_{B_n}(g_c)| = 2^f f! · 2 · 4^c c! = 2^n f! c!`.
+   For `n ≥ 2` the term `c = 0` is `2 A091299(n − 1) / (2^n (n − 1)!) = A342631(n − 1)` by part 5
+   (`Fix_P(g_0) = A091299(n − 1)`) and part 2 at `n − 1 ≥ 1`. This gives the formula of R15(4) for `n ≥ 2`.
+   For `n = 1` it would need `A342631(0)`, which is not defined; directly, `P_2(1) = 1`.
 
 5. **Recursive reflection doubling (`card_fixed_path_reflZero_eq_dirPaths`).**
    For `n ≥ 1`, `doubleDirPath` sends a directed Hamiltonian path `p` of `Q_n` to the `2^{n+1}`-vertex path
    `(0, p(0)), ..., (0, p(2^n - 1)), (1, p(2^n - 1)), ..., (1, p(0))` in `Q_{n+1}`, whose undirected edge set is
-   fixed by `reflZero n`. Injectivity holds up to vertex `0` vs `2^{n+1} - 1` having distinct `x_0` coordinates
-   (`0 ≠ 1`), and surjectivity follows from forcing the unique midpoint rung `{ (0, p(2^n-1)), (1, p(2^n-1)) }`
-   to stay on `x_0 = 0` for the first `2^n` steps (`exists_doubleDirPath_of_fixed_reflZero`). Hence
+   fixed by `reflZero n`. The doubled path has exactly one edge that changes `x_0`, the midpoint rung
+   `{(0, p(2^n - 1)), (1, p(2^n - 1))}`, and `p` is read off as the half lying in `x_0 = 0`, ordered from the
+   endpoint towards the rung; this gives injectivity. Conversely, if an undirected Hamiltonian path of
+   `Q_{n+1}` is fixed by `reflZero n`, then by part 1 `reflZero n` reverses it, and an edge changing `x_0`
+   joins `v_j` to `v_(j+1) = reflZero n (v_j) = v_(2^(n+1) − 1 − j)`, so `j = 2^n − 1`: only the midpoint
+   edge changes `x_0`. Each half therefore lies in one facet; orienting the path so that its first half lies
+   in `x_0 = 0` exhibits it as `doubleDirPath p` (`exists_doubleDirPath_of_fixed_reflZero`). Hence
    `|Fix_{P(Q_{n+1})}((1^+)^n(1^-))| = A091299(n)`. ∎
 
 ---
@@ -776,10 +842,13 @@ in `experiments/2026-12-05-order-four/result4_n7.txt`. Thus:
 ## Proof of Corollary R17 (improved divisibility for Q_6 paths and 2^10 | Fix_H((1^+)^6(1^-)) in Q_7)
 
 By Computation R16, `P_2(6) = 28,739,648,360 = 2 · 14,369,824,180 = 8 · 3,592,456,045` is **even** (`v_2(P_2(6)) = 3`).
-Applying Theorem R15(3)–(4) at `n = 6` (`2^6 · 6! = 46,080`, `2^7 · 6! = 92,160`) immediately yields:
+Applying Theorem R15(2)–(3) at `n = 6` (`2^6 · 6! = 46,080`, `2^7 · 6! = 92,160`) yields:
 1. `64 · 6! = 46,080 ∣ A284673(6)` (`sixty_four_mul_factorial_six_dvd_undirPaths_six`);
 2. `128 · 6! = 92,160 ∣ A091299(6)` (`one_twenty_eight_mul_factorial_six_dvd_dirPaths_six`);
-3. `128 · 6! = 92,160 ∣ A006070(6)` (`one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six`);
+3. `128 · 6! = 92,160 ∣ A006070(6)` (`one_twenty_eight_mul_factorial_six_dvd_nonCycleDirPaths_six`): by
+   Theorem R12(1), `A006070(6) = A091299(6) − 2^7 a(6)`, and `6! ∣ a(6)` (indeed `4 · 6! ∣ a(6)` by
+   Theorem R1(4)), so `2^7 · 6! ∣ 2^7 a(6)`; combine with item 2. (Corrected 2026-12-07 after the
+   researcher's review: R15(3) alone gives only `2^6 · 6! ∣ A006070(6)`.)
 4. `2 ∣ A342631(6) = h_{0 → *}(Q_6) / 6!` (`two_dvd_dirPathsFromZero_six_div_factorial_six`), whence
    `2 · 6! = 1,440 ∣ A003043(6)`;
 5. On `Q_7`, combining `|Fix_H((1^+)^6(1^-))| = A284673(6)` (`Theorem R12(2)`, `card_fixed_reflZero_eq_undirPaths`)
@@ -790,5 +859,6 @@ Applying Theorem R15(3)–(4) at `n = 6` (`2^6 · 6! = 46,080`, `2^7 · 6! = 92,
    and `14,369,824,180` is even, `2^{11} ∣ |Fix_H((1^+)^6(1^-))|` holds if and only if `P_1(6)` is even
    (`two_pow_eleven_dvd_card_fixed_reflZero_six_iff`), reducing Job 1's full `mod 2^{11}` requirement in
    `#O_2(Q_7)` to the single parity bit `P_1(6) (mod 2)`.
-All six consequences are machine-checked in Lean (`HypercubeGrayCodes.lean`, statement correspondence
-awaits researcher review) conditional on the single explicit hypothesis `hP2 : pathOrbitsWithStabCard 6 2 = 28739648360` from R16. ∎
+All six consequences are machine-checked in Lean (`HypercubeGrayCodes.lean`; statement correspondence
+reviewed by the researcher on 2026-12-07) conditional on the single explicit hypothesis
+`hP2 : pathOrbitsWithStabCard 6 2 = 28739648360` from R16. ∎

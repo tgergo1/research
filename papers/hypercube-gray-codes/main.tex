@@ -686,7 +686,9 @@ $\widetilde{A}_s$ onto $\widetilde{A}_s$. Reversing a walk from $\widetilde{A}_s
 $\widetilde{A}_{hs}$ and applying $\psi$ produces a bijection onto walks from
 $\widetilde{A}_{s''}$ to $\widetilde{A}_s=\widetilde{A}_{hs''}$, so
 $W_{\widetilde{Q}}(h,s'')=W_{\widetilde{Q}}(h,s)$. Conjugation by $h\in C_{B_n}(h)$ carries
-$(h,s'')$ to $(h,hs)$, giving $W_{\widetilde{Q}}(h,hs)=W_{\widetilde{Q}}(h,s)$ and
+$(h,s'')$ to $(h,hs)$, giving $W_{\widetilde{Q}}(h,hs)=W_{\widetilde{Q}}(h,s)$. Finally, every
+$c\in C_{B_n}(h)$ commutes with $h$, so $csc^{-1}=s$ if and only if $c(hs)c^{-1}=hs$; thus $s$
+and $hs$ have the same centralizer in $C_{B_n}(h)$, and
 $|[hs]_{C_{B_n}(h)}|=|[s]_{C_{B_n}(h)}|$.
 
 (3) Assume $2^{r-1}<n<2^r$. Because every cycle length of $P_h$ is a power of $2$ at most
@@ -724,12 +726,16 @@ Let $n\ge 3$ and $B_n \cong \Z_2\wr S_n$.
     \begin{equation}\label{eq:normalizer}
       |N_{B_n}(\langle h\rangle)| = 2^{r-1}\,|C_{B_n}(h)|.
     \end{equation}
-  \item For $r\ge 2$ with $N/2^{r+1}\ge 2$, define
+  \item For $r\ge 2$, let $F(C_{2^r};H)$ be the number of Hamiltonian cycles $C$ of $Q_n$ with
+    $H\le\Stab(C)$ on which $h$ acts as a rotation, and let $W(h,s)$ be the number of
+    Hamiltonian cycles $C$ of $Q_n$ admitting a cyclic numbering with $h(c_i)=c_{i+2M}$ and
+    $s(c_i)=c_{1-i}$, where $M=N/2^{r+1}$; by \cref{lem:rot,lem:dih} these equal $(W_1-W_\chi)/4$
+    and $W_{\widetilde{Q}}(h,s)$ when $r\le n-2$. Define
     \begin{align}
       \Sigma_{C_{2^r}}(n) &= \sum_{[H]\cong C_{2^r}} \frac{2^r\,F(C_{2^r}; H)}{|N_{B_n}(H)|},
         \label{eq:sigma-cyc}\\
       \Sigma_{D_{2^r}}(n) &= \sum_{[h]\,:\,\ord(h)=2^r} \frac{1}{|C_{B_n}(h)|}
-        \sum_{s} W_{\widetilde{Q}}(h,s), \label{eq:sigma-dih}
+        \sum_{s} W(h,s), \label{eq:sigma-dih}
     \end{align}
     where $[H]$ runs over conjugacy classes of free cyclic subgroups of order $2^r$, $[h]$ runs
     over conjugacy classes of elements of order $2^r$ whose involution power acts freely, and
@@ -774,8 +780,8 @@ $L\cong C_{2^t}$ ($t\ge r$), and $2^{r-t-1}$ if $L\cong D_{2^t}$ ($t\ge r$). Sub
 $\frac{1}{2}\Sigma_{C_{2^{r+1}}}(n)$ cancels every term with $t\ge r+1$ and leaves
 $\#O_{2^r}^{C_{2^r}}(Q_n) + \frac{1}{2}\#O_{2^{r+1}}^{D_{2^r}}(Q_n)$, proving~\eqref{eq:mobius-cyc}.
 
-In $\Sigma_{D_{2^r}}(n)$, by \cref{lem:dih}, a triple $(C,\tilde{h},\tilde{s})$ contributes $1$
-to the unfolded sum $\frac{1}{|B_n|}\sum_{\tilde{h},\tilde{s}} W_{\widetilde{Q}}(\tilde{h},\tilde{s})
+In $\Sigma_{D_{2^r}}(n)$, by the definition of $W$, a triple $(C,\tilde{h},\tilde{s})$ contributes $1$
+to the unfolded sum $\frac{1}{|B_n|}\sum_{\tilde{h},\tilde{s}} W(\tilde{h},\tilde{s})
 = \Sigma_{D_{2^r}}(n)$ if and only if $\tilde{h}\in\Stab(C)$ rotates $C$ by $+2M$ in one of
 its two orientations (two choices of $\tilde{h}$ in $\Stab(C)$ when $\Stab(C)\cong D_{2^t}$
 with $t\ge r$, and none otherwise) and $\tilde{s}\in\Stab(C)$ is a reflection ($2^t$ choices of
@@ -847,16 +853,25 @@ $2^n n!\mid 2^{\lceil\log_2 n\rceil+1}\cdot 2^{n-\lceil\log_2 n\rceil-1}n!\mid 2
 (since $\lceil\log_2 n\rceil+1\le n$), so $2^n n!\mid \mathrm{A006070}(n)$ by~\eqref{eq:path-cycle}.
 Factoring out $2^{n-1}n!$ leaves $P_2(n)+2P_1(n)\equiv P_2(n)\pmod 2$, proving (3).
 
-(4) No pair of distinct $\langle g\rangle$-orbits $\{x,g(x)\}\ne\{y,g(y)\}$ has two edges between
-them, since $d_H(x,y)=1$ and $d_H(x,g(y))=1$ would give $d_H(y,g(y))\in\{0,2\}$, contradicting the
+(4) The edges of $Q_n$ inside an orbit $\{x,g(x)\}$ are the bridges $x\adj g(x)$; they become
+loops and are omitted. No pair of distinct $\langle g\rangle$-orbits $\{x,g(x)\}\ne\{y,g(y)\}$ has
+two edges between them, since $d_H(x,y)=1$ and $d_H(x,g(y))=1$ would give $d_H(y,g(y))\in\{0,2\}$, contradicting the
 fact that if $y_i\ne y_j\oplus t_i$ on $c'\ge 0$ of the $2^+$-cycles, then $d_H(y,g(y))=1+2c'$ is
 always odd (never $0$ or $2$). Thus $Q_n/\langle g\rangle$ is simple. Moreover, $d_H(x,g(x))=1$ iff $x_i=x_{P(i)}\oplus t_i$ on all $c$ $2$-cycles, giving
-$2^{n-1-c}$ bridge orbits in $A_g$. Any $g$-fixed path cuts a unique midpoint bridge
-$\{x,g(x)\}$ and projects identically on its two halves to a Hamiltonian path of
-$Q_n/\langle g\rangle$ starting in $A_g$, and every such path lifts uniquely. Summing over the
-$\lfloor(n-1)/2\rfloor+1$ active classes (of centralizer order $2^n(n-1-2c)!c!$) yields the Burnside
-formula for $P_2(n)$ because each fixed path lies in an orbit with $|\Stab|=2$ and is reversed by
-a unique involution in $B_n$.
+$2^{n-1-c}$ bridge orbits in $A_g$. Since the quotient is simple, each vertex of an orbit has
+exactly one neighbour in each adjacent orbit. Let $W_P(g)$ count the directed Hamiltonian paths
+$([u_1],\dots,[u_M])$ of $Q_n/\langle g\rangle$ with $[u_1]\in A_g$. If $P=(v_1,\dots,v_{2M})$ is
+fixed by $g$, then by (1) $g(v_k)=v_{2M+1-k}$, the midpoint edge $\{v_M,v_{M+1}\}$ is a bridge,
+and $([v_{M+1}],\dots,[v_{2M}])$ is such a path; the reversed orientation of $P$ gives the same
+sequence because $[v_k]=[v_{2M+1-k}]$. Conversely, given $([u_1],\dots,[u_M])$, choose
+$v_1\in[u_1]$ and let $v_{k+1}$ be the neighbour of $v_k$ in $[u_{k+1}]$; then
+$g(v_M),\dots,g(v_1),v_1,\dots,v_M$ is a $g$-fixed Hamiltonian path of $Q_n$, and choosing $g(v_1)$
+instead gives the same path reversed. These maps are inverse, so $\Fix_{\mathcal{P}_2}(g)=W_P(g)$.
+For the Burnside formula, count pairs $(P,g)$ with $1\ne g\in\Stab_{B_n}(P)$: by (1) there are
+$P_2(n)\,|B_n|/2$ of them, and grouping by $g$ over the classes
+$g_c=(1^+)^{n-1-2c}(1^-)(2^+)^c$ of size $|B_n|/|C_{B_n}(g_c)|$ gives
+$P_2(n)=\sum_c 2\Fix_{\mathcal{P}_2}(g_c)/|C_{B_n}(g_c)|$, with
+$|C_{B_n}(g_c)|=2^{n-1-2c}(n-1-2c)!\cdot 2\cdot 4^c c!=2^n(n-1-2c)!\,c!$ by~\eqref{eq:centralizer}.
 
 (5) Sending a directed path $p(0),\dots,p(2^n-1)$ of $Q_n$ to
 $(0,p(0))$, $\dots$, $(0,p(2^n-1))$, $(1,p(2^n-1))$, $\dots$, $(1,p(0))$ in $Q_{n+1}$ gives a
@@ -879,8 +894,11 @@ Assuming the exact $Q_6$ reversible orbit count $P_2(6)=28\,739\,648\,360$ \text
 \end{corollary}
 
 \begin{proof}
-Since $P_2(6)=28\,739\,648\,360 = 2\cdot 14\,369\,824\,180$ is even, (1)--(3) follow immediately from
-\cref{thm:paths-orbit}(2)--(3) at $n=6$ and $\mathrm{A091299}(6)=2^6 h_{0\to *}(Q_6)$. For (4),
+Since $P_2(6)=28\,739\,648\,360 = 2\cdot 14\,369\,824\,180$ is even, (1), (3) and the
+statement for $\mathrm{A091299}(6)$ in (2) follow from \cref{thm:paths-orbit}(2)--(3) at $n=6$ and
+$\mathrm{A091299}(6)=2^6 h_{0\to *}(Q_6)$. For $\mathrm{A006070}(6)$, \eqref{eq:path-cycle} gives
+$\mathrm{A006070}(6)=\mathrm{A091299}(6)-2^7a(6)$, and $6!\mid a(6)$ by \cref{thm:stab}, so
+$2^7\cdot 6!$ divides both terms. For (4),
 \cref{lem:refl}(3) and \cref{thm:paths-orbit}(2) give
 $F_{\mathrm{refl}}((1^+)^6(1^-)) = \mathrm{A284673}(6) = 2^{10}\cdot 45\cdot (14\,369\,824\,180 + P_1(6))$,
 where $14\,369\,824\,180$ is even.
@@ -1058,7 +1076,7 @@ giving~\eqref{eq:mod4-q8}.
 From \cref{tab:orbits,tab:q8q9}, $\#O_{32}(Q_9)=36\,777\,920 = 64\cdot 574\,655 \equiv 0
 \pmod{64}$. Therefore $a(9)/(16\cdot 9!) \equiv 2\,\#O_{16}(Q_9)\pmod 4$, proving
 $32\cdot 9! = 11\,612\,160 \mid a(9)$ ($64\mid\mathrm{A091302}(9)$); since
-$\#O_{16}^{C_{16}}(Q_9)=4\,114\,368\,379\,228\,704 = 512\cdot 8\,035\,875\,740\,681$ is even,
+$\#O_{16}^{C_{16}}(Q_9)=4\,114\,368\,379\,228\,704 = 32\cdot 128\,574\,011\,850\,897$ is even,
 \eqref{eq:mod4-q9} follows as well.
 
 (4) By \cref{thm:stab}(4), every stabilizer on $Q_{10}$ has order dividing
@@ -1739,10 +1757,12 @@ formalization, writing and running the Python/C/C++ computation suites, checking
 and drafting this manuscript. All AI contributions are documented in
 \path{projects/hypercube-gray-codes/ai-contributions.md}. The author checked the proofs of
 the results of the earlier draft (\cref{thm:stab} and $8\cdot8!\mid a(7)$) on 6 December 2026
-and reviewed the Lean statement correspondence on 7 December 2026; the written proofs of the
-other results had not yet been checked by the author at the time of this draft, and no external
-peer review had taken place. The author takes responsibility for the repository and any future
-submission. AI systems are not authors of this work.
+and reviewed the Lean statement correspondence on 7 December 2026. On 7 December 2026 the
+author also checked the written proofs of the newer results in the repository; that check
+found the proof of $64\cdot 10!\mid a(10)$ in \cref{thm:main} complete and gaps in the others,
+which were corrected in the repository and in this draft and have not yet been re-checked by
+the author. No external peer review had taken place. The author takes responsibility for the
+repository and any future submission. AI systems are not authors of this work.
 
 \appendix
 \section{The parity certificate}\label{app:certificate}

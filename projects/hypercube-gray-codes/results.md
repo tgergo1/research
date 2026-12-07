@@ -11,7 +11,10 @@ non-vacuity) is formally verified: the researcher reviewed its statement corresp
 2026-12-07 (parts 1 to 3 had first been reviewed on 2026-12-06). Parts of R3, R5, R7, R9, R11,
 R12, R14, R15 and R17 have Lean formalizations, conditional on computed counts or partial,
 whose statement correspondence the researcher also reviewed on 2026-12-07 (`verification.md`);
-the computational results are not formalized.
+the computational results are not formalized. The written proofs of R1–R6 were checked by the
+researcher on 2026-12-06 and those of R7–R17 on 2026-12-07; that check found the proof of R14
+complete and gaps in R7, R9, R11, R12, R15 and R17, corrected the same day (see the
+"Corrections" paragraphs below) and not yet re-checked.
 
 <a id="r1"></a>
 ## Theorem R1: stabilizers of Hamiltonian cycles and a divisibility of a(n)
@@ -333,7 +336,7 @@ resulting modulo-16 bifurcation of v₂(a(7)), see Theorem R9 and Computation R1
 3. *Dihedral subgroups (Lemma Q3′).* Let r ≥ 2, ord(h) = 2^r, s² = 1, shs = h^(−1), such that
    D = ⟨h, s⟩ ≅ D_(2^r) acts freely on V(Q_n) (equivalently, z = h^(2^(r−1)) and sh^j have no fixed
    vertex) and M = N/2^(r+1) ≥ 2. Hamiltonian cycles C of Q_n with D ≤ Stab(C) on which h acts as a
-   rotation of order 2^r correspond bijectively to walks of length M − 1 in the central half-turn
+   rotation by ±2M positions (2M = N/2^r) correspond bijectively to (edge-)walks of length M − 1 in the central half-turn
    quotient Q̃ = Q_n/⟨z⟩ visiting each D-orbit once from {[x]_z : x ~ s(x)} to {[y]_z : y ~ (hs)(y)};
    this count vanishes unless both s and hs have signed cycle type with exactly one `(1−)` cycle and
    no `(L−)` cycle for L ≥ 2.
@@ -341,9 +344,14 @@ resulting modulo-16 bifurcation of v₂(a(7)), see Theorem R9 and Computation R1
    Π_(L,s) (L, s)^(μ_(L,s)) (with Σ L μ_(L,s) = n and s ∈ {0, 1}), then
    |C_(B_n)(h)| = Π_(L,s) (2L)^(μ_(L,s)) (μ_(L,s))!. If ord(h) = 2^r (r ≥ 1), every odd power of h is
    conjugate to h in B_n and |N_(B_n)(⟨h⟩)| = 2^(r−1) |C_(B_n)(h)|.
-5. *Recursive Möbius identities.* Define Σ_(C_(2^r))(n) = Σ_([H] ≅ C_(2^r)) 2^r F(C_(2^r); H) / |N_(B_n)(H)|
-   and Σ_(D_(2^r))(n) = Σ_([h] : ord(h)=2^r) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W_Q̃(h, s)
-   for r ≥ 2. Then for all r ≥ 2,
+5. *Recursive Möbius identities.* For r ≥ 2, let F(C_(2^r); H) be the number of Hamiltonian cycles
+   C with H ≤ Stab(C) on which h acts as a rotation, and let W(h, s) be the number of Hamiltonian
+   cycles C with ⟨h, s⟩ ≤ Stab(C) on which h acts as a rotation by ±2M positions if s² = 1 and
+   ⟨h, s⟩ ≅ D_(2^r) acts freely, and W(h, s) = 0 otherwise (by parts 2 and 3 these equal the
+   quotient counts (W_1 − W_χ)/4 and W_Q̃(h, s) when r ≤ n − 2). Define
+   Σ_(C_(2^r))(n) = Σ_([H] ≅ C_(2^r)) 2^r F(C_(2^r); H) / |N_(B_n)(H)|
+   and Σ_(D_(2^r))(n) = Σ_([h] : ord(h)=2^r, ⟨h⟩ free) (1 / |C_(B_n)(h)|) Σ_(s ∈ β_(−1) C_(B_n)(h)) W(h, s).
+   Then for all r ≥ 2,
    O_(2^(r+1))^(D_(2^r))(n) = Σ_(D_(2^r))(n) − Σ_(D_(2^(r+1)))(n) and
    O_(2^r)^(C_(2^r))(n) = Σ_(C_(2^r))(n) − (1/2) Σ_(C_(2^(r+1)))(n) − (1/2) O_(2^(r+1))^(D_(2^r))(n).
 
@@ -368,6 +376,13 @@ and unconditionally in `B n` (`isConj_pow_of_odd_B`, `card_normalizer_zpowers_B_
 wreath-product centralizer counts, and Möbius recurrences are not yet formalized.
 
 **Dependencies.** Theorem R1; Lemmas Q0 and Q1 (`proof.md#quotients`).
+
+**Corrections.** 2026-12-07, after the researcher's proof review: part 3 now requires h to rotate C
+by ±2M positions (without it the statement is false for r ≥ 3; the review's example: on Q_5 with
+h = (4−)(1−), four further cycles with the same D ≤ Stab(C) have h rotating by ±12, and are
+counted by W_Q̃(h³, s));
+part 5 now sums only over involutions s with ⟨h, s⟩ free and defines its terms directly as cycle
+counts, so that it also holds for r ≥ n − 1, where the quotient correspondences need M ≥ 2 or 3.
 
 <a id="r8"></a>
 ## Computation R8: top two stabilizer tiers of Hamiltonian cycles of Q_8 and Q_9
@@ -437,12 +452,13 @@ inclusion–exclusion (`dih_ie.c`) and independently by 128-bit Held–Karp dyna
    - for g of type (1+)^(n−1)(1−) (n ≥ 3), F_refl(g) = A284673(n−1) = (1/2) A091299(n−1) =
      2^(n−2) (n − 1)(n − 2) · h_(0→1→3)(Q_(n−1)) (for n = 7, F_refl((1+)^6(1−)) = 960 · h_(0→1→3)(Q_6),
      while the directed `P`-job count is W_P = 2 F_refl = 1920 · h_(0→1→3)(Q_6) = A091299(6)).
-3. *2-bit-per-slot Cut-and-Count parity reduction.* For any quotient multigraph G = (V, E) with
-   holonomy signs λ : E → {0, 1} and fixed root r_0 ∈ V, the number of 2-factors F of G of odd
+3. *2-bit-per-slot Cut-and-Count parity reduction.* For any quotient multigraph G = (V, E) on
+   M ≥ 3 vertices with holonomy signs λ : E → {0, 1} and fixed root r_0 ∈ V, the number of 2-factors F of G of odd
    holonomy coated with a component-consistent vertex cut (V_0, V_1) satisfying r_0 ∈ V_0 is
    congruent modulo 2 to the number of odd-holonomy Hamiltonian cycles of G, and can be evaluated
    by frontier dynamic programming with 4 states (2 bits) per active frontier vertex and no
-   partner-matching labels; parallel edge bundles of even multiplicity cancel before elimination.
+   partner-matching labels; within a bundle of parallel edges, pairs of edges of equal holonomy λ
+   cancel before elimination (pairs of different holonomy do not).
 4. *2-adic rank bound for matching gluing.* Across any separator carrying s open paths (2s
    endpoints), the single-cycle perfect-matching gluing matrix H_s (size (2s − 1)!! × (2s − 1)!!)
    and its bipartite restriction B_s on K_(s,s) (size s! × s!) factor modulo 2 across the 2^(2s−1)
@@ -479,6 +495,12 @@ compression bound of part 4 are not yet formalized (`verification.md`).
 
 **Dependencies.** Theorem R1; Lemmas Q0–Q2 and `zero-counts` (`proof.md`); Computations R2 and R4
 (for part 1 only).
+
+**Corrections.** 2026-12-07, after the researcher's proof review: part 3 said that parallel edge
+bundles of even multiplicity cancel; this is false without equal holonomy (a 4-cycle with one edge
+doubled into edges of holonomy 0 and 1 has one odd-holonomy Hamiltonian cycle, none after
+cancelling), and the cancellation was not proved. Part 3 now states cancellation for pairs of equal
+holonomy, with the hypothesis M ≥ 3 it needs; the proof is in `proof.md#proof-of-r9`.
 
 <a id="r10"></a>
 ## Computation R10: modular gluing spectrum, Q_7 involution profile, Level-2 census, and SIS estimate of a(7)
@@ -589,6 +611,10 @@ R8-conditional deductions in `Research.Projects.HypercubeGrayCodes`:
 
 **Dependencies.** Theorem R1 (part 4), Computation R8.
 
+**Corrections.** 2026-12-07, after the researcher's proof review: the proof gave
+O_16^(C_16)(9) = 512 · 8,035,875,740,681, which is false (the exact factorization is
+32 · 128,574,011,850,897); the statement is unchanged, since only the parity of O_16^(C_16)(9) is used.
+
 <a id="r12"></a>
 ## Theorem R12: Hamiltonian path identities, coordinate-reflection bijection, and dihedral reflection dichotomy
 
@@ -616,10 +642,13 @@ R8-conditional deductions in `Research.Projects.HypercubeGrayCodes`:
      `Fin n`, or `i_0 = i_1` is a `(1+)` fixed coordinate of `h` (`π_h(i_0) = i_0` and `t_h(i_0) = 0`).
      Moreover, whenever `h` possesses at least one negative cycle `(2^b −)` (`b ≥ 1`) preserved setwise
      by `π_s`, the case `i_0 = i_1` is impossible.
-   - *(Dual walk identity.)* On the central half-turn quotient `Q̃ = Q_n / ⟨h^(2^(r−1))⟩`, the involution
-     `[x]_z ↦ [(hs)(x)]_z` is a `D`-orbit-preserving graph automorphism mapping `(Ã_s, Ã_(hs))` to
-     `(Ã_(hs), Ã_s)` when combined with walk reversal, so `W_Q̃(h, hs) = W_Q̃(h, s)` and
-     `|[hs]_(C_(B_n)(h))| = |[s]_(C_(B_n)(h))|` in all dimensions.
+   - *(Dual walk identity.)* On the central half-turn quotient `Q̃ = Q_n / ⟨h^(2^(r−1))⟩`, write
+     `W_Q̃(h, s)` for the number of walks from `Ã_s` to `Ã_(hs)` of Theorem R7(3). The `D`-orbit-preserving
+     automorphism `[x]_z ↦ [s(x)]_z`, combined with walk reversal, maps the walks counted by `W_Q̃(h, s)`
+     bijectively onto those counted by `W_Q̃(h, sh)`, and the automorphism `[x]_z ↦ [h(x)]_z` maps the
+     latter onto those counted by `W_Q̃(h, hs)` (since `h(sh)h⁻¹ = hs`). Hence `W_Q̃(h, hs) = W_Q̃(h, s)`.
+     Moreover `C_(C_(B_n)(h))(hs) = C_(C_(B_n)(h))(s)`, so `|[hs]_(C_(B_n)(h))| = |[s]_(C_(B_n)(h))|`
+     in all dimensions.
 4. *Universal non-self-duality in non-power-of-2 dimensions.* Suppose `2^(r−1) < n < 2^r` (`r ≥ 2`), and
    let `⟨h, s⟩ ≅ D_(2^r)` be a maximal-order active dihedral subgroup in `B_n` (`ord(h) = 2^r`,
    `negFixedCoords(s) = {i_0}`, `negFixedCoords(hs) = {i_1}`). Then `ord(π_h) = 2^(r−1)` with a unique
@@ -657,6 +686,12 @@ as stated the non-power-of-2 dimension hypothesis `2^(r-1) < n < 2^r` and active
 hypotheses) in `Research.Projects.HypercubeGrayCodes` (`verification.md`).
 
 **Dependencies.** Theorem R1, Theorem R7, Theorem R9(2).
+
+**Corrections.** 2026-12-07, after the researcher's proof review: part 3 said that
+`[x]_z ↦ [(hs)(x)]_z` with walk reversal maps `(Ã_s, Ã_(hs))` to `(Ã_(hs), Ã_s)`; this is false for
+`r ≥ 2` (`hs` fixes `Ã_(hs)` setwise and sends `Ã_s` to `Ã_(h²s)`). The statement now describes the
+two-step map used in the proof, which was correct. The equality of the `C_(B_n)(h)`-class sizes is now
+proved directly; the earlier argument gave only `|[hs]| = |[sh]|`.
 
 <a id="r13"></a>
 ## Computation R13: exact maximal-symmetry orbit count on Q_10 and S_n-canonical path-structure census on Q_2..Q_7
@@ -777,10 +812,13 @@ stabilizer has order `s`.
    `2^n n! ∣ A284673(n) ⟺ 2^(n+1) n! ∣ A091299(n) ⟺ 2 ∣ A342631(n) ⟺ P_2(n) is even`.
 4. *Recursive Burnside formula and path-level `reflZero` bijection.* For every `n ≥ 1`,
    `|Fix_(𝒫(Q_(n+1)))(reflZero n)| = A091299(n)` (constructive bijection via reflected Gray-code
-   path doubling `doubleDirPath`), and
-   `P_2(n) = A342631(n − 1) + Σ_(c = 1)^⌊(n−1)/2⌋ 2 · Fix_(𝒫(Q_n))((1^+)^(n−1−2c)(1^-)(2^+)^c) / (2^n (n − 1 − 2c)! c!)`.
+   path doubling `doubleDirPath`), and for every `n ≥ 2`
+   `P_2(n) = A342631(n − 1) + Σ_(c = 1)^⌊(n−1)/2⌋ 2 · Fix_(𝒫(Q_n))((1^+)^(n−1−2c)(1^-)(2^+)^c) / (2^n (n − 1 − 2c)! c!)`,
+   where `Fix_(𝒫(Q_n))(g)` equals the number of directed Hamiltonian paths of the simple quotient
+   `Q_n/⟨g⟩` that start at an orbit `{x, g(x)}` with `x ~ g(x)`. (For `n = 1`, `P_2(1) = 1`.)
 
-**Assumptions.** None (for `n ≥ 1`, or `n ≥ 3` for `A006070(n)`).
+**Assumptions.** None (for `n ≥ 1`; `n ≥ 3` for `A006070(n)`; `n ≥ 2` for the Burnside formula of
+part 4).
 
 **Attribution.** The identity `A003043(n) = n! · A342631(n)` is recorded in [`OEIS-A342631`] and
 `A091299(n) = 2^n · A003043(n) = 2 · A284673(n)` in [`OEIS-A091299`], [`OEIS-A284673`],
@@ -804,7 +842,12 @@ path-level `reflZero` bijection of part 4 (excluding the simple-quotient Burnsid
 `Research.Projects.HypercubeGrayCodes` (`verification.md`).
 
 **Dependencies.** Theorem R1 (part 4, used via `two_pow_mul_factorial_dvd_sharp` for `A006070(n)`),
-Theorem R9(2), Theorem R12(1)–(2).
+Theorem R7(4) (for `|C_(B_n)(g)|`), Theorem R9(2), Theorem R12(1)–(2).
+
+**Corrections.** 2026-12-07, after the researcher's proof review: the Burnside formula of part 4 was
+stated for `n ≥ 1`, but at `n = 1` it uses `A342631(0)`, which is not defined; it is now stated for
+`n ≥ 2`. The proof now defines the walk count `W_P(g)`, proves both directions of `Fix_P(g) = W_P(g)`,
+derives the factor 2 and `|C_(B_n)(g_c)| = 2^n f! c!`, and evaluates the term `c = 0`.
 
 <a id="r16"></a>
 ## Computation R16: exact symmetric Hamiltonian path orbit counts P_2(1..6) and Q_1..Q_5 total path orbits
@@ -900,4 +943,8 @@ exact `P_2(6) = 28739648360` from R16 or minimal parity / mod-4 hypotheses):
 `two_pow_eleven_dvd_card_fixed_reflZero_six_iff_of_mod` (`verification.md`; remains conditional /
 `IN_PROGRESS` pending R16).
 
-**Dependencies.** Theorem R1(4), Theorem R12(2), Theorem R15, Computation R16.
+**Dependencies.** Theorem R1(4), Theorem R12(1)–(2), Theorem R15(2)–(3), Computation R16.
+
+**Corrections.** 2026-12-07, after the researcher's proof review: the proof of `2^7 · 6! ∣ A006070(6)`
+cited Theorem R15(3)–(4), which gives only `2^6 · 6!`; it now uses `A091299(6) = A006070(6) + 2^7 a(6)`
+(Theorem R12(1)) and `6! ∣ a(6)`. The statement is unchanged.
