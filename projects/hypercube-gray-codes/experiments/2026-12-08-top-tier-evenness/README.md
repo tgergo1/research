@@ -1,0 +1,75 @@
+# Top-tier Hamiltonian cycles of Q_5, Q_6, Q_7 by maximal dihedral class (2026-12-08)
+
+## Purpose
+
+Supporting computations for the attempt
+[`../../attempts/2026-12-08-top-tier-evenness.md`](../../attempts/2026-12-08-top-tier-evenness.md)
+on the open question whether the number O_max(n) of B_n-orbits of Hamiltonian cycles of Q_n
+with the largest possible stabilizer (order 2^(⌈log₂ n⌉ + 1), Theorem R1(4)) is even for every
+n ≥ 5. The program is new and shares no code with the earlier counters
+(`2026-12-05-symmetric-cycles`, `2026-12-06-dihedral-check`, `2026-12-06-general-quotients`).
+
+## Method
+
+Notation as in the docstring of `toptier.py`. For n = 5, 6, 7 we have r = ⌈log₂ n⌉ = 3, and a
+top-tier cycle has stabilizer D = ⟨h, s⟩ ≅ D_8 of order 16, with h a rotation of order 8.
+
+1. `classes n`: lists one rotation h per signed cycle type for which ⟨h⟩ is cyclic of order
+   2^r and acts freely, all reflections s with s² = 1, shs = h⁻¹ and all h^k s free, and the
+   C(h)-classes of these s, computing C(h) and C(h, s) by brute force over B_n. For each class
+   it enumerates G(h, s) by depth-first search over paths that meet each D-orbit once, closes
+   every path under D, checks that the result is a Hamiltonian cycle, and counts the B_n-orbits
+   among the cycles of G(h, s) by a canonical form of the transition word (least word under
+   rotation, reversal and relabelling of coordinates in order of first appearance).
+2. `pairing n`: for each class, lists every g ∈ B_n with g(Paths) = Paths or
+   g(reversed Paths) = Paths, and how many of them do not normalize D (brute force over B_n).
+3. `exchange n`: the Pósa-rotation exchange graph on the set T of D-transversal paths that start
+   at a vertex y with s(y) adjacent to y. Rotations at the far end keep the start; a path P with
+   end w has n − 1 − λ_A(w) − λ_B(w) − λ_rot(w) rotations, where λ_A, λ_B count reflections of the
+   classes of s and of hs that move w to a neighbour, and λ_rot counts non-trivial rotations of D
+   that do so. The program computes the orbits of N_s = {g : gs = sg, ghg⁻¹ ∈ ⟨h⟩} on T, checks
+   that the action is free, and evaluates the terms of the identity in the attempt record, together
+   with the number of pairs (P, A-reflection) fixed up to N_s by the reversal involution.
+
+## Environment
+
+- Hardware: cloud container (Linux, x86-64); run on 2026-12-08.
+- Python 3 (standard library only).
+
+## Reproduction commands
+
+From this directory:
+
+```sh
+for n in 5 6 7; do python3 toptier.py classes $n > classes_n$n.txt; done   # ~70 s
+for n in 5 6;   do python3 toptier.py pairing $n > pairing_n$n.txt; done   # ~15 s
+for n in 5 6 7; do python3 toptier.py exchange $n > exchange_n$n.txt; done # ~40 s
+```
+
+## Randomness
+
+None.
+
+## Results
+
+- `classes_n5.txt`, `classes_n6.txt`, `classes_n7.txt`: O_max(5) = 2, O_max(6) = 20,
+  O_max(7) = 1326, both as Σ |G(h,s)| / |C(h,s)| over all classes (as in the Burnside formula of
+  the earlier counters) and as the number of distinct canonical forms. These agree with
+  Computation R2 and with `2026-12-06-dihedral-check`. In every class, the number of B_n-orbits
+  among the cycles of G(h, s) equals 2 |G(h,s)| / |C(h,s)|, and |C(h,s)| divides |G(h,s)|:
+  n = 5: 1 (one class); n = 6: 7, 3; n = 7: 60, 112, 219, 28, 104, 140 (each value listed once,
+  the class of hs repeats it).
+- `pairing_n5.txt`, `pairing_n6.txt`: for n = 6 the only g ∈ B_n with g(Paths) = Paths are the
+  |C(h,s)| elements of C(h, s), and no g ∈ B_n maps the reversed paths onto Paths. For n = 5 there
+  are such maps that do not normalize D (8 forward, 8 reversed); they exist because the quotient
+  has only 2 vertices.
+- `exchange_n5.txt`, `exchange_n6.txt`, `exchange_n7.txt`: N_s acts freely on T in every class;
+  Σ λ_B over the N_s-orbits equals the number of B_n-orbits of the class (2; 14, 6; 120, 224, 438,
+  56, 208, 280); the parity identity holds in every class; the reversal involution on pairs
+  (P, A-reflection) has fixed orbits in every class (between 1 and 58), and half-edge orbits occur
+  for n = 5 and n = 7.
+
+## Interpretation
+
+The counts reproduce known values and add per-class data. They do not prove anything for
+n ≥ 8; see the attempt record for what they show about possible proofs.

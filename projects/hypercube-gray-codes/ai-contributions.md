@@ -283,3 +283,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | `cmp` of the uploaded PDF with the committed PDF at `63e4088`; Zenodo record page read on 2026-12-08; `scripts/verify --metadata-only` (errors: 0). |
 | Known limitations | The concept DOI (all versions) was not shown on the record page and is not recorded. |
 
+<a id="ai-17"></a>
+## AI-17: attempt on the evenness of the number of top-tier orbits
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None (open question in `metadata.yaml`; attempt record and experiment added) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked for a meaningful, checkable next advance, chose an attempt to prove that O_max(n) is even for all n ≥ 5, and asked for the outcome to be reported whether or not a proof was found. |
+| Nature of contribution | literature search, mathematical reformulation, programs and computations, write-up of the attempt |
+| Prompts or workflow | Web search for prior results on parity or symmetry classes of hypercube Hamiltonian cycles (OEIS A091299, arXiv:2610.11941, arXiv:2110.07286, the Chebiryak–Kroening classification; nothing relevant found). Wrote `toptier.py` (enumeration of the classes of maximal dihedral pairs and of G(h, s), canonical forms, search for pairing symmetries, Pósa-rotation exchange graph), derived the class-by-class reformulation and the parity identity, and wrote the attempt record. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | The program reproduces O_max(5..7) = 2, 20, 1326 both by the Burnside sum and by distinct canonical forms, every constructed cycle is checked to be a Hamiltonian cycle of Q_n, and the exchange-graph degree formula is asserted for every path. The reformulation and the identity were checked numerically in every class for n = 5, 6, 7. The proofs in the attempt record have not been checked by anyone else. |
+| Known limitations | No proof of the target. The freeness of the action of N_s in the identity is checked by computation only (n ≤ 7). The Thomason reference was checked against a bibliography entry, not the original paper. |
+

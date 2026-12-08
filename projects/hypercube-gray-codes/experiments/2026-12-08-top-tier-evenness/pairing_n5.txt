@@ -1,0 +1,2 @@
+h (4-)(1-) s (1, (0, 3, 2, 1, 4)): |Paths| 8 |C(h,s)| 4 maps g(P)=P: 8, g(rev P)=P: 8, not normalizing <h,s>: 8
+h (4-)(1-) s (19, (1, 0, 3, 2, 4)): |Paths| 8 |C(h,s)| 4 maps g(P)=P: 8, g(rev P)=P: 8, not normalizing <h,s>: 8

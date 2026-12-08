@@ -1,0 +1,4 @@
+h (4-)(2-) s (1, (0, 3, 2, 1, 5, 4)): |Paths| 56 |C(h,s)| 4 maps g(P)=P: 4, g(rev P)=P: 0, not normalizing <h,s>: 0
+h (4-)(2-) s (19, (1, 0, 3, 2, 4, 5)): |Paths| 56 |C(h,s)| 4 maps g(P)=P: 4, g(rev P)=P: 0, not normalizing <h,s>: 0
+h (4-)(1-)(1+) s (1, (0, 3, 2, 1, 4, 5)): |Paths| 48 |C(h,s)| 8 maps g(P)=P: 8, g(rev P)=P: 0, not normalizing <h,s>: 0
+h (4-)(1-)(1+) s (19, (1, 0, 3, 2, 4, 5)): |Paths| 48 |C(h,s)| 8 maps g(P)=P: 8, g(rev P)=P: 0, not normalizing <h,s>: 0
