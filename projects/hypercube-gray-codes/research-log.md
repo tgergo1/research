@@ -936,9 +936,10 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   1 ∈ im L, K = 6, …, 18, no violation; both bounds are attained); `parity.py small` reports
   three twin pairs in all 420 graphs for (6, 3). The enumerations are kept as independent
   checks. `parity_steps.txt` and `parity_small.txt` were regenerated.
-- **Provenance:** the review does not name its author or say whether an AI system was used
-  in preparing it; this is to be stated by the researcher and recorded in
-  [`ai-contributions.md#ai-21`](ai-contributions.md#ai-21).
+- **Provenance:** the review did not name its author. Asked on 2026-12-08 who wrote it and
+  whether an AI system was used in preparing it, the researcher answered: "I wrote it."
+  The two arguments are therefore recorded as the researcher's
+  ([`ai-contributions.md#ai-21`](ai-contributions.md#ai-21)).
 - **Outcome:** Theorem T has a proof draft without machine enumeration. It is still not
   confirmed by a person, and its novelty is not assessed. The target (evenness for all n) is
   unchanged: 23 of 62 classes for 7 ≤ n ≤ 13 are settled; the rest need a statement modulo 4.

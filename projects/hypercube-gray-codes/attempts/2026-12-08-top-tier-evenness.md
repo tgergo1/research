@@ -300,7 +300,7 @@ their inverses; M_ij² = M_ij), so
 
 a polynomial of degree at most ⌊ρ/2⌋ in k.
 
-*The bound improves to ⌊(ρ−1)/2⌋* (argument proposed in the review of 2026-12-08, see the
+*The bound improves to ⌊(ρ−1)/2⌋* (argument of the researcher, from the review of 2026-12-08, see the
 last section). Since S is invertible and Uᵀ is onto, im L = im U and ker L = ker Uᵀ. In the
 case at hand 1 ∈ im L, so there is q ≠ 0 with U q = 1. For k ∈ C,
 
@@ -319,7 +319,7 @@ sums to 0. So Ham(u, v) is even whenever ⌊(ρ−1)/2⌋ < K − ρ − 2. By (
 1 ∈ im L remain, and ρ ≤ K/2. For K ≥ 8 we have ⌊(ρ−1)/2⌋ ≤ (K−2)/4 < K/2 − 2 ≤ K − ρ − 2.
 For K = 6 the inequality holds for ρ ≤ 2 and fails only for ρ = 3.
 
-*The case (K, ρ) = (6, 3)* (argument proposed in the same review). Here im L ⊆ ker L have the
+*The case (K, ρ) = (6, 3)* (argument of the researcher, same review). Here im L ⊆ ker L have the
 same dimension 3, and ker L = (im L)^⊥ because L is symmetric, so C = im L is a self-dual
 code of length 6. All its words have even weight and 1 ∈ C; the six other words are three of
 weight 2 and their complements. Two different words of weight 2 are orthogonal, so their
@@ -676,9 +676,9 @@ of its two terms is observed, not proved. The target remains open.
 ## Revision of the proof of Theorem T (same day): no computational case
 
 On 2026-12-08 the researcher supplied a written review of this record (of the state of
-commit 454f1c5). The review does not name its author; who wrote it, and whether an AI system
-was used in preparing it, is to be stated by the researcher (see `ai-contributions.md`,
-AI-21). It proposed two arguments that remove the enumerations from the proof of Theorem T:
+commit 454f1c5). Asked on the same day who wrote the review and whether an AI system was used
+in preparing it, the researcher answered: "I wrote it." (see `ai-contributions.md`, AI-21).
+It proposed two arguments that remove the enumerations from the proof of Theorem T:
 
 1. *Common kernel vector.* When 1 ∈ im L there is q with U q = 1, and G_k q = 0 for all
    k ∈ C, so the degree bound of step (v) improves from ⌊ρ/2⌋ to ⌊(ρ−1)/2⌋. This covers
