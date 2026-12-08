@@ -1,0 +1,9 @@
+n 7 h [(4, 1), (1, 0), (1, 0), (1, 1)] K 8 |W-bar| 16 |Aut(Gamma_odd)| 128
+n 7 h [(4, 1), (1, 0), (1, 0), (1, 1)] K 8 |W-bar| 8 |Aut(Gamma_odd)| 32
+n 7 h [(4, 1), (1, 0), (2, 1)] K 8 |W-bar| 8 |Aut(Gamma_odd)| 48
+    pairs   24: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 0, v2 Ham_odd 99
+    pairs   24: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 2, v2 Ham_odd 2
+    pairs    8: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 3, v2 Ham_odd 1
+n 7 h [(4, 1), (1, 1), (1, 1), (1, 1)] K 8 |W-bar| 8 |Aut(Gamma_odd)| 32
+n 7 h [(4, 1), (1, 1), (2, 0)] K 8 |W-bar| 8 |Aut(Gamma_odd)| 32
+n 7 h [(4, 1), (1, 1), (2, 0)] K 8 |W-bar| 8 |Aut(Gamma_odd)| 128

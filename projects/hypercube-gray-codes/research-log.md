@@ -890,3 +890,31 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **Next steps:** as in the previous entry (the researcher's review of Theorem T, now also of
   point 13); a proof or refutation of Conjecture F; a description of N(D) for general n.
 - **AI involvement:** [`ai-contributions.md#ai-19`](ai-contributions.md#ai-19).
+
+## 2026-12-08 — Follow-up on top-tier evenness: literature, refutation of Conjecture F as stated
+
+- **Goal:** the researcher asked to check recent progress in the area and to propose new
+  ideas to continue.
+- **Literature:** four further web queries (path counts modulo 4, symmetric Hamiltonian
+  cycles of hypercubes, parity theorems via Laplacians). Read through automated summaries of
+  arXiv pages only: arXiv:1301.7250 (a local-degree formula for Hamiltonian cycle counts
+  modulo K), arXiv:2512.08600 (a signed spanning-tree formula for Hamiltonian path counts),
+  arXiv:1607.04002, arXiv:2609.11982, arXiv:2609.39062 (algorithms), arXiv:2506.21337
+  (Hamiltonian cycles up to automorphisms). No statement of Theorem T or of the conjectures
+  was found; the novelty remains unassessed.
+- **Correction (conjecture changed, reason: counterexample):** Conjecture F of the previous
+  entry (L² ≡ 0 mod 2, an automorphism of order 2, two fixed vertices, K ≥ 10: the number of
+  Hamiltonian paths between them is divisible by 4) is false. The earlier sampling had not
+  covered involutions that move only four vertices; there, counts ≡ 2 (mod 4) occur for
+  K = 10 and K = 12 (one 10-vertex example with 42 paths is given in the record and was
+  recounted by a direct search). Corrected form (Conjecture F\*): the involution moves at
+  least 6 vertices. No failure in 2460 sampled graphs of that kind.
+- **Further results (computation unless stated):** the analogous statement for a 2-group P
+  (2|P| divides the count) holds on all Cayley graphs of Z_2^4 and on 600 perturbed
+  16-vertex graphs, |P| up to 16 (64 for Cayley graphs). An identity (proved) splits the
+  count modulo 4 into a term from free orbits of vertex sets and a term counting spanning
+  trees with restricted leaves; both vanish in all samples with at least 6 moved vertices.
+  Γ_odd has automorphisms that do not come from N(D) (n = 7, 8).
+- **Outcome:** no proof; the target remains open. Approaches for a continuation are listed in
+  the record (points 16–19). No status or Lean code changed.
+- **AI involvement:** [`ai-contributions.md#ai-20`](ai-contributions.md#ai-20).

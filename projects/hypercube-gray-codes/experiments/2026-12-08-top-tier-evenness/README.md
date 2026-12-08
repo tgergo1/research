@@ -71,6 +71,20 @@ Fourth attempt (two further programs):
    invariant symmetric S) and reports the minimum 2-adic valuation of the Hamiltonian path
    counts between two fixed vertices (Conjecture F of the record).
 
+Follow-up to the fourth attempt (three further programs; `fixedpairs.py` gained the option
+`show`):
+
+10. `groupform.py` tests, on 16-vertex graphs, whether 2|P| divides the number of Hamiltonian
+    u–v paths when L² = 0 (mod 2) and P is a 2-group of automorphisms fixing u and v: mode
+    `cayley` on all Cayley graphs of Z_2^4 (P from the linear maps fixing the connection set
+    and v), mode `perturbed SEED T` on graphs obtained from them by toggling cliques on
+    P-orbits of kernel vectors of L.
+11. `split.py K F TRIALS SEED` evaluates the tree formula exactly on the sampled graphs of
+    `fixedpairs.py` and reports the two terms of point 17 of the record (free orbits of sets Y
+    modulo 2, sum over invariant sets Y modulo 4), for the pairs (0, v) of fixed vertices.
+12. `hidden.py n` (n ≤ 9) computes Aut(Γ_odd) by backtracking and compares it with the image
+    of W: orders, stabilizers of the pairs (U, V), automorphisms exchanging U and V.
+
 ## Environment
 
 - Hardware: cloud container (Linux, x86-64); run on 2026-12-08.
@@ -97,13 +111,21 @@ for n in 10 11 12 13; do python3 oddpart.py classes $n > oddpart_classes_n$n.txt
 (python3 fixedpairs.py 8 2 300 5; python3 fixedpairs.py 8 4 300 6; python3 fixedpairs.py 10 2 300 7; \
  python3 fixedpairs.py 10 4 300 1; python3 fixedpairs.py 12 2 200 8; python3 fixedpairs.py 12 4 200 2; \
  python3 fixedpairs.py 12 6 200 3; python3 fixedpairs.py 14 4 100 9; python3 fixedpairs.py 14 6 100 4) > fixedpairs.txt
+(for a in "8 6 300 11" "10 8 300 12" "12 10 200 13" "10 6 300 14 show" "12 8 300 15 show" "14 10 150 16" \
+ "12 6 300 17" "14 8 200 18" "14 6 200 19" "16 8 60 20"; do python3 fixedpairs.py $a; done) > fixedpairs_more.txt
+python3 groupform.py cayley > groupform_cayley.txt                                                  # ~2 s
+python3 groupform.py perturbed 1 600 > groupform_perturbed.txt                                      # ~12 s
+(python3 split.py 8 4 80 3; python3 split.py 10 2 100 2; python3 split.py 10 4 100 1; python3 split.py 10 6 100 5; \
+ python3 split.py 12 2 60 6; python3 split.py 12 4 60 4; python3 split.py 12 6 60 7; python3 split.py 14 4 30 8; \
+ python3 split.py 14 6 30 9; python3 split.py 12 8 100 10; python3 split.py 14 8 40 11) > split.txt
+for n in 7 8; do python3 hidden.py $n > hidden_n$n.txt; done                                        # ~4 s
 ```
 
 ## Randomness
 
 `parity.py` uses Python's `random` with the fixed seeds given on the command line (`steps`) or
-in the program (`tree`: 1, `al`: 11); `fixedpairs.py` uses it with the seed given on the
-command line. The other programs use none.
+in the program (`tree`: 1, `al`: 11); `fixedpairs.py`, `split.py` and `groupform.py perturbed`
+use it with the seed given on the command line. The other programs use none.
 
 ## Results
 
@@ -160,6 +182,22 @@ command line. The other programs use none.
 - `fixedpairs.txt`: for K = 10, 12, 14 (1400 graphs) every count between two fixed vertices is
   divisible by 4; for K = 8 with 4 fixed vertices, 12 of 300 graphs have a count ≡ 2 (mod 4).
 
+- `fixedpairs_more.txt`: further samples, including involutions that move only 2 or 4
+  vertices. Counts ≢ 0 (mod 4) between two fixed vertices occur for K = 10 with 6 fixed
+  vertices (33 of 300 graphs) and K = 12 with 8 fixed vertices (5 of 300), so the statement of
+  the previous item fails for K ≥ 10 when the involution moves exactly 4 vertices (two
+  examples are printed in the file). Over both files: 0 of 800 graphs fail when 2 vertices are
+  moved, 50 of 1050 when 4 are moved, 0 of 1300 when 6 are moved, 0 of 1160 when 8 or more
+  are moved.
+- `groupform_cayley.txt`, `groupform_perturbed.txt`: no failure of the 2-group form (645 pairs
+  on the 43 Cayley classes with |S| ≥ 3, stabilizer 2-parts 2 to 64; 600 perturbed graphs,
+  574 not translation invariant, |P| = 2, …, 16).
+- `split.txt`: the tree formula agrees with the direct count for every pair. With at least 6
+  moved vertices both terms vanish in all 1460 pairs; with 4 moved vertices they fail in 45
+  of 1440 pairs.
+- `hidden_n7.txt`, `hidden_n8.txt`: |Aut(Γ_odd)| exceeds the order of the image of W in every
+  class (for example 384 against 32, 4608 against 96, 256 against 8 for n = 8).
+
 ## Interpretation
 
 The counts reproduce known values and add per-class data. The outputs of `parity.py` support
@@ -169,4 +207,6 @@ evenness of the class count (free action on the semi-edges) and in which it does
 enumeration of the groups D in `quotient.py` is not proved complete; it is supported by the
 agreement of Σ O_D with the known values for n = 5, …, 9 only. The outputs of `oddpart.py`
 extend this to the criteria of point 13 and show the classes that remain open;
-`fixedpairs.txt` is sampling evidence for Conjecture F, not a proof.
+`fixedpairs.txt` is sampling evidence for Conjecture F, not a proof. The follow-up outputs refute the
+first form of Conjecture F and support, by sampling only, the corrected form and the form for
+2-groups stated in the record.

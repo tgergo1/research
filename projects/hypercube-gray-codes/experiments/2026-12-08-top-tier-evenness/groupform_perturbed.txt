@@ -1,0 +1,32 @@
+graphs 600 not translation invariant 574
+  |P| 2, Cayley False, slack 0: 15
+  |P| 2, Cayley False, slack 1: 28
+  |P| 2, Cayley False, slack 2: 33
+  |P| 2, Cayley False, slack 3: 78
+  |P| 2, Cayley False, zero: 14
+  |P| 4, Cayley False, slack 0: 11
+  |P| 4, Cayley False, slack 1: 68
+  |P| 4, Cayley False, slack 2: 42
+  |P| 4, Cayley False, slack 3: 111
+  |P| 4, Cayley False, zero: 35
+  |P| 4, Cayley True, slack 0: 2
+  |P| 4, Cayley True, slack 3: 4
+  |P| 4, Cayley True, zero: 1
+  |P| 8, Cayley False, slack 0: 7
+  |P| 8, Cayley False, slack 1: 21
+  |P| 8, Cayley False, slack 2: 13
+  |P| 8, Cayley False, slack 3: 51
+  |P| 8, Cayley False, zero: 33
+  |P| 8, Cayley True, slack 0: 2
+  |P| 8, Cayley True, slack 1: 8
+  |P| 8, Cayley True, slack 3: 1
+  |P| 8, Cayley True, zero: 5
+  |P| 16, Cayley False, slack 0: 4
+  |P| 16, Cayley False, slack 1: 2
+  |P| 16, Cayley False, slack 2: 1
+  |P| 16, Cayley False, slack 3: 1
+  |P| 16, Cayley False, zero: 6
+  |P| 16, Cayley True, slack 0: 1
+  |P| 16, Cayley True, zero: 1
+  |P| 32, Cayley True, zero: 1
+failures: 0 []

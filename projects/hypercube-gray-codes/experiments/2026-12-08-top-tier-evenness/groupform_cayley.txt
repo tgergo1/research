@@ -1,0 +1,14 @@
+distinct connection sets (up to GL): 45
+  stabilizer 2-part 2: holds True: 132 pairs
+  stabilizer 2-part 2: holds zero: 20 pairs
+  stabilizer 2-part 4: holds True: 110 pairs
+  stabilizer 2-part 4: holds zero: 6 pairs
+  stabilizer 2-part 8: holds True: 165 pairs
+  stabilizer 2-part 8: holds zero: 49 pairs
+  stabilizer 2-part 16: holds True: 49 pairs
+  stabilizer 2-part 16: holds zero: 35 pairs
+  stabilizer 2-part 32: holds True: 24 pairs
+  stabilizer 2-part 32: holds zero: 8 pairs
+  stabilizer 2-part 64: holds True: 25 pairs
+  stabilizer 2-part 64: holds zero: 22 pairs
+failures: 0

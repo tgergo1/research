@@ -7,7 +7,9 @@ the minimum 2-adic valuation of Ham(u, v) over pairs u != v of fixed vertices, a
 (fixed u, moved v). Conjecture F says that the first is at least 2 (for K >= 10).
 Counts are taken modulo 2^64; valuation 99 means that all counts are 0.
 
-Usage: fixedpairs.py K F TRIALS SEED
+Usage: fixedpairs.py K F TRIALS SEED [show]
+With "show", the first sampled graph that has a count between two fixed vertices not divisible by 4
+is printed (edges, the pair, the count).
 """
 import os, random, sys
 from collections import Counter
@@ -81,7 +83,7 @@ def gen(K, f, target):
 
 if __name__ == "__main__":
     K, f, trials, seed = (int(x) for x in sys.argv[1:5])
-    random.seed(seed); st = Counter()
+    random.seed(seed); st = Counter(); shown = False
     for t in range(trials):
         rows, p = gen(K, f, K // 2)
         assert all(pc(rows[a] & rows[b]) % 2 == 0 for a in range(K) for b in range(K))
@@ -92,6 +94,12 @@ if __name__ == "__main__":
         fixed = min(v2(H[u][v]) for u in range(f) for v in range(f) if u != v)
         moved = min(v2(H[u][v]) for u in range(f) for v in range(f, K))
         st[(rank2(rows), fixed, moved)] += 1
+        if fixed < 2 and len(sys.argv) > 5 and not shown:
+            shown = True
+            u, v = next((u, v) for u in range(f) for v in range(f) if u != v and v2(H[u][v]) < 2)
+            print("example: K %d, tau fixes 0..%d and swaps %s; edges %s; Ham(%d, %d) = %d"
+                  % (K, f - 1, " ".join("(%d %d)" % (i, i + 1) for i in range(f, K, 2)),
+                     " ".join("%d-%d" % (a, b) for a in range(K) for b in range(a + 1, K) if M[a][b]), u, v, int(H[u][v])))
     byrank = {}
     for (rk, a, b), c in st.items():
         d = byrank.setdefault(rk, [0, 99, 99, 0]); d[0] += c; d[1] = min(d[1], a); d[2] = min(d[2], b)

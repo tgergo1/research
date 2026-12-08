@@ -18,7 +18,10 @@
   class of n = 8 was claimed without justification), reduces the parity of each class count to
   the odd part of the quotient graph, which settles further classes (all of n = 7; 6 of 11 for
   n = 8; 2 of 6, 3 of 11, 3 of 25 for n = 11, 12, 13), and states the missing statement
-  modulo 4 as a conjecture with numerical evidence. No proof for all n.
+  modulo 4 as a conjecture with numerical evidence. No proof for all n. A follow-up (last
+  section) found counterexamples to that conjecture in the form first stated (symmetries that
+  move only four vertices), states a corrected form and a form for 2-groups, both supported by
+  sampling only, and lists further approaches.
 - **AI involvement:** [`ai-contributions.md#ai-17`](../ai-contributions.md#ai-17)
 
 ## Setting
@@ -452,7 +455,8 @@ So for |W_0| odd the parity of O_D depends only on Γ_odd, A_odd, B_odd and the 
 - In the four open classes of n = 8 the pairs (U, V) with a stabilizer of order 2 have
   Ham_{Γ_odd}(U, V) ≡ 0 (mod 4) (minimum 2-adic valuation 2), which is what point 13(c) needs.
 
-**Conjecture F (numerical evidence only; not proved).** Let G be a simple graph on K ≥ 10
+**Conjecture F (numerical evidence only; not proved; refuted in this form later the same
+day, see the follow-up section: it fails when τ moves exactly four vertices).** Let G be a simple graph on K ≥ 10
 vertices whose Laplacian L satisfies L² ≡ 0 (mod 2), let τ ≠ 1 be an automorphism of G of
 order 2, and let u ≠ v be vertices fixed by τ. Then the number of Hamiltonian paths from u to
 v is divisible by 4. (Equivalently, the number of τ-orbits of these paths is even; τ acts
@@ -505,6 +509,131 @@ itself an unreviewed draft. The table rests on the normalizers and actions compu
 complete). Conjecture F is supported by sampling only. The target (evenness of O_max(n) for
 all n ≥ 5) remains open; the request to complete the proof was not met.
 
+## Follow-up (same day): literature, a counterexample to Conjecture F, and further approaches
+
+The researcher asked for a check of recent work and for new ideas. Nothing in this section is
+a proof of the target.
+
+**14. Literature (web search, 2026-12-08; abstract pages and one HTML full text read through
+an automated summary, not the papers themselves).**
+
+- A. Björklund, T. Husfeldt, The parity of directed Hamiltonian cycles, arXiv:1301.7250
+  (FOCS 2013). According to the summary of the ar5iv text, their Theorem 3 expresses the
+  number of Hamiltonian cycles of a digraph modulo K, for every K ≥ 2, through local
+  out-degrees d_v(X): (1/K) Σ (−1)^{|V∖Z|} Π_{z∈Z} d_z(V∖Z) Π_k Π_{y∈Y_k} d_y(Y_k) over the
+  partitions (Z, Y_1, …, Y_K) of V. The exact statement was not checked against the paper. The
+  identity behind it is easy to verify (verified here): expanding the products into choices of
+  one out-neighbour per vertex, all terms cancel except the cycle covers with Z = ∅, which
+  are counted K^(number of cycles) times; so the sum is (−1)^{|V|} Σ K^{c} over the cycle
+  covers. With K = 4 this is a formula for path counts modulo 4. Not yet exploited.
+- V. Arvind, S. Chakraborty, S. Datta, A. Khan, Fast exact algorithms via the Matrix Tree
+  Theorem, arXiv:2512.08600. According to the summary, their equation (5) is
+  #HamPaths(G, s, t) = 2^{−n} Σ_{x ∈ {±1}^n} x_s x_t det(L_x^{(s)}), where L_x is the Laplacian
+  with edge weights x_u x_v. (The same sieve as step (i) of Theorem T, in a symmetric form:
+  det(L_x^{(s)}) = det((L − 2Δ_X)^{(s)}), Δ_X the diagonal matrix of the numbers of neighbours
+  across the cut X = {x = 1}; remark made here, not checked further.)
+- A. Björklund, P. Kaski, I. Koutis, arXiv:1607.04002 (already listed): counts Hamiltonian
+  cycles modulo prime powers p^k with k growing with n, by an algorithm.
+- H. Li, arXiv:2609.11982, and T. Koana, S. Kumabe, arXiv:2609.39062 (2026): algorithms for the
+  parity of directed Hamiltonian cycles and for directed Hamiltonicity, building on the two
+  papers above. Abstracts only; no structural parity theorem is stated there.
+- J. Baligacs, S. Brenner, A. Lutz, L. Volk, Symmetry classes of Hamiltonian cycles,
+  arXiv:2506.21337: Hamiltonian cycles up to automorphisms, Cayley graphs of abelian groups
+  (abstract only). It does not count orbits by stabilizer and does not mention hypercube
+  counts.
+- No statement of Theorem T, of point 13 or of the conjectures below was found. The search
+  remains shallow (eight queries today in total); novelty is still unassessed.
+
+**15. Conjecture F is false as stated (computation; one counterexample checked by an
+independent direct count).** `fixedpairs.py` had sampled only involutions with 2 or 4 fixed
+vertices for K = 10. With 6 fixed vertices (τ moves 4 vertices) it finds counts ≡ 2 (mod 4):
+33 of 300 sampled graphs for K = 10 and 5 of 300 for K = 12 with 8 fixed vertices
+(`fixedpairs_more.txt`). Example: K = 10, τ = (6 7)(8 9), edges 0-4 0-5 0-6 0-7 1-3 1-4 1-5
+1-6 1-7 2-4 2-5 2-8 2-9 3-4 3-5 3-6 3-7 4-6 4-7 5-8 5-9 6-8 7-9; L² ≡ 0 (mod 2) and there are
+42 Hamiltonian paths from 1 to 4. In all samples the failures occur exactly when τ moves four
+vertices (also the failures for K = 8):
+
+| vertices moved by τ | sampled (K, fixed) | graphs | with a count ≢ 0 (mod 4) |
+|---|---|---|---|
+| 2 | (8,6), (10,8), (12,10) | 800 | 0 |
+| 4 | (8,4), (10,6), (12,8), (14,10) | 1050 | 50 |
+| 6 | (8,2), (10,4), (12,6), (14,8) | 1300 | 0 |
+| 8 or more | (10,2), (12,2), (12,4), (14,4), (14,6), (16,8) | 1160 | 0 |
+
+**Conjecture F\* (corrected form; sampling evidence only).** As Conjecture F, with the
+hypothesis K ≥ 10 replaced by: τ moves at least 6 vertices. (In the quotient graphs the
+twin transpositions move K/2 ≥ 8 vertices.) Why two moved pairs are exceptional is not
+understood; 4 is also the size of the exception C_4 of Theorem T, which may indicate that the
+parity of the number of orbits is governed by a statement of the type of Theorem T on the
+moved part (speculative).
+
+**16. The form for 2-groups (computation, K = 16).** Statement tested: if L² ≡ 0 (mod 2) and
+P is a 2-group of automorphisms fixing u ≠ v, then 2|P| divides Ham(u, v); equivalently, the
+number of P-orbits of Hamiltonian u–v paths is even. This is what point 13(c) needs when the
+pair stabilizers have order 4 or 8 (n = 13).
+
+- `groupform.py cayley`: every Cayley graph Cay(Z_2^4, S) satisfies A² ≡ |S| I (mod 2). For
+  all 43 classes of connection sets with |S| ≥ 3 and all v ≠ 0, Ham(0, v) is divisible by
+  twice the 2-part of the group of linear maps fixing S and v (2-parts 2 to 64; 645 pairs, no
+  failure). Cayley graphs have further symmetries (translations, and path reversal combined
+  with the translation by v), so this alone is weak evidence.
+- `groupform.py perturbed 1 600`: 600 graphs obtained from Cayley graphs by toggling cliques
+  on P-orbits of kernel vectors of L (574 of them no longer translation invariant), with
+  |P| = 2, 4, 8, 16: no failure; the bound is attained (slack 0) for every order.
+- In these tests every non-trivial element of P moves at least 8 vertices. By point 15 a
+  hypothesis on the moved vertices is needed; its right form for groups is not known.
+
+**17. A split into two statements (identity proved; vanishing observed).** For τ, u, v as in
+Conjecture F, group the sets Y of step (i) of Theorem T into τ-orbits. Then, modulo 4,
+
+  Ham(u, v) ≡ 2 · free + I_4,
+
+where free is the number of pairs {Y, τY}, Y ≠ τY, with t(Y) odd, and I_4 = Σ (−1)^{K−|Y|} t(Y)
+over the τ-invariant Y. Moreover I_4 = Σ_T 2^{q(T)} over the spanning trees T of G whose
+leaves among the fixed vertices are exactly u and v, where q(T) is the number of moved pairs
+{x, τx} both of whose vertices are leaves of T. (Proof: t(Y) counts the spanning trees in
+which every vertex outside Y is a leaf; for a tree T the invariant sets S = V∖Y of leaves of
+T containing u, v contribute Π (1 − 1) over the other fixed leaves times Π (1 + 1) over the
+leaf pairs. Checked on 168 pairs of 8-vertex graphs by listing spanning trees, scratch.)
+`split.py` (`split.txt`): in all sampled pairs with at least three moved pairs (K = 10, 12,
+14; 1460 pairs (0, v)) both terms vanish separately: free is even and I_4 ≡ 0 (mod 4). With two
+moved pairs either can fail (45 of 1440 pairs). So Conjecture F\* splits into two statements. The first is a sum
+of the polynomial of step (v) over free τ-orbits of an affine space, which the method of step
+(vi) handles when the dimension exceeds the degree by more than the rank of 1 + τ on the
+space (true for rank ρ < K/2 − 1 by a crude count; at ρ = K/2 the count misses by one, so
+a sharper degree bound or the use of the fixed vertices is needed). The second is a count of
+spanning trees with restricted leaves in a graph with an involution, for which the
+Laplacian splits into a symmetric and an antisymmetric part. Neither was proved.
+
+**18. Hidden symmetries of Γ_odd (computation, n = 7, 8).** By point 13(c) only the graph
+Γ_odd matters, and its automorphism group is larger than the image of W: orders 384 against
+32, 4608 against 96, 256 against 8 in some classes of n = 8 (`hidden_n8.txt`). The pointwise
+stabilizers of the relevant pairs (U, V) do not grow enough in general (2-part 2 in the open
+classes), but there are automorphisms exchanging U and V. Such a g acts on the Hamiltonian
+U–V paths by π ↦ reverse(gπ); the paths fixed by this are symmetric about their middle edge
+and correspond to paths on the quotient by g with half the vertices. With the twin involution
+this gives a group of order 4 acting on the paths, and Ham(U, V) ≡ 0 (mod 4) would follow
+from a congruence between two counts of such symmetric paths. This is the palindromic count
+of the second attempt, now for automorphisms of Γ_odd that need not come from B_n. Not
+pursued further; no general description of Aut(Γ_odd) is known.
+
+**19. Other directions, not tested.**
+
+- The identity of point 14 with K = 4, or the signed-tree formula, as a starting point for a
+  direct formula modulo 4 in place of the tree formula of step (i).
+- An induction on the order of P through a central involution, which would need an object
+  whose "Hamiltonian paths" are the τ-orbits of Hamiltonian paths and which again satisfies a
+  condition of the type L² ≡ 0 (the quotient by τ with sheet data on the edges).
+- Every Cayley graph on Z_2^k, hence every quotient of Q_n by a group of translations, has
+  A² ≡ |S| I (mod 2); Theorem T therefore applies to all of them for k ≥ 3. This gives a
+  large family of test cases with large symmetry groups, and a possible first case for a
+  proof of the 2-group form.
+
+**Status of the follow-up.** Point 15 is a refutation by computation (one counterexample
+recounted by a direct search). Conjecture F\* and the 2-group form are supported by sampling
+only, on graphs with at most 16 vertices. The identity of point 17 is proved; the vanishing
+of its two terms is observed, not proved. The target remains open.
+
 ## References
 
 - Experiment: [`experiments/2026-12-08-top-tier-evenness/`](../experiments/2026-12-08-top-tier-evenness/).
@@ -522,3 +651,8 @@ all n ≥ 5) remains open; the request to complete the proof was not met.
   "Parity results on connected f-factors" (listed under K. A. Berman, *Discrete Math.*, 1986)
   appears to treat parities of spanning trees with prescribed degrees; its bibliographic data
   and content could not be verified from here.
+- Read on 2026-12-08 through automated summaries of the arXiv pages only (see point 14):
+  arXiv:1301.7250 (Björklund, Husfeldt), arXiv:2512.08600 (Arvind, Chakraborty, Datta, Khan),
+  arXiv:2609.11982 (Li), arXiv:2609.39062 (Koana, Kumabe), arXiv:2506.21337 (Baligacs,
+  Brenner, Lutz, Volk). Authors and titles as shown on those pages; the statements attributed
+  to the first two were not checked against the full texts.

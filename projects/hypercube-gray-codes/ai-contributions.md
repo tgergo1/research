@@ -331,3 +331,19 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None yet; the record awaits the researcher's review in the pull request. |
 | Verification performed | `oddpart.py check`: for n = 6, …, 9 the totals T and T_odd vanish modulo 2|W_2| in all 20 classes, and the class counts are even wherever a criterion claims it (the counts are known from `quotient_counts_n*.txt`). `fixedpairs.py`: Conjecture F on 1400 sampled graphs (K = 10, 12, 14), with counterexamples for K = 8. No person has checked the proof of point 13. |
 | Known limitations | The target is not proved. Point 13 depends on point 8 and Theorem T (unreviewed). The criteria are evaluated class by class from computed normalizers; nothing is proved for general n. Conjecture F has no proof and its analogue for groups of order 4 or 8 was not tested. Some scratch observations (2-adic valuations of path counts in product graphs and in graphs of low rank) were not reproduced in the repository and are not recorded as results. |
+
+## AI-20: follow-up on top-tier evenness; literature check, refutation of Conjecture F as stated
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml` (open question text adjusted). Attempt record: points 14–19, Conjecture F marked as refuted in its first form, Conjecture F\* and the 2-group form. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread), with web search |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked to check recent progress in the area and to invent new ideas to continue. |
+| Nature of contribution | literature search; counterexample to the AI system's own Conjecture F (AI-19) and a corrected conjecture; a conjecture for 2-groups; an identity with proof (point 17); programs and computations; list of approaches; write-up |
+| Prompts or workflow | Web searches and automated summaries of arXiv pages; scratch tests of three ideas (2-group form on Cayley graphs and perturbations, splitting the tree formula into orbits, automorphisms of Γ_odd). The split test exposed failures for K = 10 with 6 fixed vertices, which the earlier sampling had not covered; this was followed up with further samples by number of moved vertices. `groupform.py`, `split.py`, `hidden.py` were written from the scratch scripts and re-run to produce the committed outputs. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | The 10-vertex counterexample was recounted by an independent depth-first search (42 paths; L² ≡ 0 and the automorphism checked). `split.py` asserts the tree formula against the direct count for every pair. The identity for I_4 was checked on 168 pairs of 8-vertex graphs by listing spanning trees (scratch script, not kept in the repository). The earlier outputs `fixedpairs.txt` and the scratch results were reproduced by the committed programs. No person has checked point 17. |
+| Known limitations | The papers were not read; statements attributed to arXiv:1301.7250 and arXiv:2512.08600 come from automated summaries. All conjectures rest on samples of graphs with at most 16 vertices, drawn from one generator (invariant self-orthogonal codes) or from Cayley graphs; the right hypothesis on the moved vertices for the 2-group form is unknown. The target is not proved. |
