@@ -1,0 +1,50 @@
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 |W| 3072 |W+| 3072 |W0| 1 comps 1 degs {8: 128, 12: 128} |A_odd| 128 |B_odd| 128 stab A {24: 2} stab B {48: 2} pair stabs {2: 8192, 4: 6144, 8: 2048}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 64, 9: 64, 12: 64, 13: 64} |A_odd| 64 |B_odd| 64 stab A {4: 2} stab B {8: 2} pair stabs {2: 2048, 4: 2048}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 32, 13: 96} |A_odd| 32 |B_odd| 32 stab A {8: 2} stab B {16: 2} pair stabs {4: 512, 8: 512}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 |W| 384 |W+| 384 |W0| 1 comps 1 degs {9: 64, 12: 128, 13: 64} |A_odd| 128 |B_odd| 128 stab A {6: 2} stab B {6: 2} pair stabs {2: 16384}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 |W| 64 |W+| 64 |W0| 1 comps 1 degs {9: 64, 12: 64, 13: 128} |A_odd| 64 |B_odd| 64 stab A {2: 2} stab B {2: 2} pair stabs {2: 4096}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (1, 1), (1, 1)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 64, 9: 64, 12: 64, 13: 64} |A_odd| 64 |B_odd| 64 stab A {4: 2} stab B {8: 2} pair stabs {1: 2048, 2: 2048}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (1, 1), (1, 1)] K 256 |W| 128 |W+| 128 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 32, 13: 96} |A_odd| 32 |B_odd| 32 stab A {4: 2} stab B {8: 2} pair stabs {2: 1024}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 64, 9: 64, 12: 128} |A_odd| 128 |B_odd| 64 stab A {4: 4} stab B {8: 2} pair stabs {1: 2048, 2: 4096, 4: 2048}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 128, 12: 64, 13: 64} |A_odd| 64 |B_odd| 128 stab A {4: 2} stab B {8: 4} pair stabs {1: 2048, 2: 4096, 4: 2048}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 |W| 128 |W+| 128 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 64, 13: 64} |A_odd| 64 |B_odd| 32 stab A {4: 4} stab B {8: 2} pair stabs {2: 1024, 4: 1024}
+    open
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 |W| 128 |W+| 128 |W0| 1 comps 1 degs {8: 64, 9: 64, 12: 32, 13: 96} |A_odd| 32 |B_odd| 64 stab A {4: 2} stab B {8: 4} pair stabs {2: 1024, 4: 1024}
+    open
+n 13 h [(8, 1), (1, 0), (1, 1), (1, 1), (2, 1)] K 256 |W| 64 |W+| 64 |W0| 1 comps 1 degs {12: 128, 13: 128} |A_odd| 64 |B_odd| 64 stab A {2: 2} stab B {2: 2} pair stabs {1: 4096}
+    even by point 13(c) (pair stabilizers of odd order) and Theorem T
+n 13 h [(8, 1), (1, 0), (2, 0), (2, 1)] K 256 |W| 64 |W+| 64 |W0| 1 comps 1 degs {9: 32, 12: 128, 13: 96} |A_odd| 128 |B_odd| 64 stab A {2: 4} stab B {2: 2} pair stabs {1: 4096, 2: 4096}
+    open
+n 13 h [(8, 1), (1, 0), (2, 0), (2, 1)] K 256 |W| 64 |W+| 64 |W0| 1 comps 1 degs {9: 32, 12: 128, 13: 96} |A_odd| 64 |B_odd| 128 stab A {2: 2} stab B {2: 4} pair stabs {1: 4096, 2: 4096}
+    open
+n 13 h [(8, 1), (1, 0), (4, 1)] K 256 |W| 16 |W+| 16 |W0| 1 comps 1 degs {9: 32, 12: 96, 13: 128} |A_odd| 64 |B_odd| 64 stab A {1: 4} stab B {1: 4} pair stabs {1: 4096}
+    even by point 11 (free action on semi-edges) and Theorem T
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 32, 13: 96} |A_odd| 32 |B_odd| 32 stab A {8: 2} stab B {16: 2} pair stabs {2: 1024}
+    open
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (2, 0)] K 256 |W| 128 |W+| 128 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 64, 13: 64} |A_odd| 64 |B_odd| 32 stab A {4: 4} stab B {8: 2} pair stabs {1: 1024, 2: 1024}
+    open
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (2, 0)] K 256 |W| 128 |W+| 128 |W0| 1 comps 1 degs {8: 64, 9: 64, 12: 32, 13: 96} |A_odd| 32 |B_odd| 64 stab A {4: 2} stab B {8: 4} pair stabs {1: 1024, 2: 1024}
+    open
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 128} |A_odd| 128 |B_odd| 32 stab A {8: 4, 4: 2} stab B {16: 2} pair stabs {2: 3072, 4: 512, 8: 512}
+    open
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 |W| 128 |W+| 128 |W0| 1 comps 1 degs {8: 64, 9: 64, 12: 64, 13: 64} |A_odd| 64 |B_odd| 64 stab A {4: 4} stab B {8: 4} pair stabs {1: 1024, 2: 2048, 4: 1024}
+    open
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 |W| 256 |W+| 256 |W0| 1 comps 1 degs {8: 128, 12: 32, 13: 96} |A_odd| 32 |B_odd| 128 stab A {8: 2} stab B {16: 4, 8: 2} pair stabs {2: 3072, 4: 512, 8: 512}
+    open
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 |W| 64 |W+| 64 |W0| 1 comps 1 degs {8: 32, 9: 96, 12: 32, 13: 96} |A_odd| 32 |B_odd| 32 stab A {4: 4} stab B {8: 4} pair stabs {2: 768, 4: 256}
+    open
+n 13 h [(8, 1), (1, 1), (2, 1), (2, 1)] K 256 |W| 64 |W+| 64 |W0| 1 comps 1 degs {12: 96, 13: 160} |A_odd| 64 |B_odd| 32 stab A {2: 2} stab B {4: 2} pair stabs {1: 2048}
+    even by point 13(c) (pair stabilizers of odd order) and Theorem T
+n 13 h [(8, 1), (1, 1), (4, 0)] K 256 |W| 32 |W+| 32 |W0| 1 comps 1 degs {8: 16, 9: 16, 12: 112, 13: 112} |A_odd| 96 |B_odd| 32 stab A {2: 4, 1: 2} stab B {4: 4} pair stabs {1: 2560, 2: 512}
+    open
+n 13 h [(8, 1), (1, 1), (4, 0)] K 256 |W| 32 |W+| 32 |W0| 1 comps 1 degs {8: 32, 12: 80, 13: 144} |A_odd| 48 |B_odd| 64 stab A {2: 4} stab B {4: 4, 2: 2} pair stabs {1: 2560, 2: 512}
+    open

@@ -1,0 +1,2 @@
+n 9 h [(8, 1), (1, 1)] K 16 |W| 8 |W+| 8 |W0| 1 comps 1 degs {4: 8, 8: 8} |A_odd| 8 |B_odd| 8 stab A {1: 2} stab B {2: 2} pair stabs {1: 64} | 2|W_2| 16 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 6}
+    even by point 11 (free action on semi-edges) and Theorem T

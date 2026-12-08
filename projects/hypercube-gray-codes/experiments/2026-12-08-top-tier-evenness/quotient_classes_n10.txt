@@ -1,0 +1,4 @@
+n 10 h type [(8, 1), (1, 0), (1, 1)] groups D 1 conjugacy classes 1
+   x1  K 32  E^2=0 True  rank E 16  |W| 16  mA 3  mB 4  #E_A 32  #E_B 16  stab on E_A {1: 2}  stab on E_B {2: 2}
+n 10 h type [(8, 1), (2, 1)] groups D 2 conjugacy classes 1
+   x1  K 32  E^2=0 True  rank E 16  |W| 8  mA 4  mB 4  #E_A 16  #E_B 16  stab on E_A {1: 2}  stab on E_B {1: 2}

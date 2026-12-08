@@ -1,0 +1,37 @@
+n 13 h type [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] groups D 25 conjugacy classes 3
+   x1  K 256  E^2=0 True  rank E 128  |W| 3072  mA 3  mB 4  #E_A 256  #E_B 128  stab on E_A {24: 2}  stab on E_B {48: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 4  mB 5  #E_A 128  #E_B 64  stab on E_A {4: 2}  stab on E_B {8: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 5  mB 6  #E_A 64  #E_B 32  stab on E_A {8: 2}  stab on E_B {16: 2}
+n 13 h type [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] groups D 14 conjugacy classes 2
+   x1  K 256  E^2=0 True  rank E 128  |W| 384  mA 4  mB 4  #E_A 128  #E_B 128  stab on E_A {6: 2}  stab on E_B {6: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 64  mA 5  mB 5  #E_A 64  #E_B 64  stab on E_A {2: 2}  stab on E_B {2: 2}
+n 13 h type [(8, 1), (1, 0), (1, 0), (1, 1), (1, 1), (1, 1)] groups D 18 conjugacy classes 2
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 4  mB 5  #E_A 128  #E_B 64  stab on E_A {4: 2}  stab on E_B {8: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 128  mA 5  mB 6  #E_A 64  #E_B 32  stab on E_A {4: 2}  stab on E_B {8: 2}
+n 13 h type [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] groups D 6 conjugacy classes 4
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 3  mB 5  #E_A 256  #E_B 64  stab on E_A {4: 4}  stab on E_B {8: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 4  mB 4  #E_A 128  #E_B 128  stab on E_A {4: 2}  stab on E_B {8: 4}
+   x1  K 256  E^2=0 True  rank E 128  |W| 128  mA 4  mB 6  #E_A 128  #E_B 32  stab on E_A {4: 4}  stab on E_B {8: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 128  mA 5  mB 5  #E_A 64  #E_B 64  stab on E_A {4: 2}  stab on E_B {8: 4}
+n 13 h type [(8, 1), (1, 0), (1, 1), (1, 1), (2, 1)] groups D 4 conjugacy classes 1
+   x1  K 256  E^2=0 True  rank E 128  |W| 64  mA 5  mB 5  #E_A 64  #E_B 64  stab on E_A {2: 2}  stab on E_B {2: 2}
+n 13 h type [(8, 1), (1, 0), (2, 0), (2, 1)] groups D 4 conjugacy classes 2
+   x1  K 256  E^2=0 True  rank E 128  |W| 64  mA 4  mB 5  #E_A 128  #E_B 64  stab on E_A {2: 4}  stab on E_B {2: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 64  mA 5  mB 4  #E_A 64  #E_B 128  stab on E_A {2: 2}  stab on E_B {2: 4}
+n 13 h type [(8, 1), (1, 0), (4, 1)] groups D 4 conjugacy classes 1
+   x1  K 256  E^2=0 True  rank E 128  |W| 16  mA 5  mB 5  #E_A 64  #E_B 64  stab on E_A {1: 4}  stab on E_B {1: 4}
+n 13 h type [(8, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)] groups D 60 conjugacy classes 1
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 5  mB 6  #E_A 64  #E_B 32  stab on E_A {8: 2}  stab on E_B {16: 2}
+n 13 h type [(8, 1), (1, 1), (1, 1), (1, 1), (2, 0)] groups D 12 conjugacy classes 2
+   x1  K 256  E^2=0 True  rank E 128  |W| 128  mA 4  mB 6  #E_A 128  #E_B 32  stab on E_A {4: 4}  stab on E_B {8: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 128  mA 5  mB 5  #E_A 64  #E_B 64  stab on E_A {4: 2}  stab on E_B {8: 4}
+n 13 h type [(8, 1), (1, 1), (2, 0), (2, 0)] groups D 8 conjugacy classes 4
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 3  mB 6  #E_A 256  #E_B 32  stab on E_A {8: 4, 4: 2}  stab on E_B {16: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 128  mA 4  mB 5  #E_A 128  #E_B 64  stab on E_A {4: 4}  stab on E_B {8: 4}
+   x1  K 256  E^2=0 True  rank E 128  |W| 256  mA 5  mB 4  #E_A 64  #E_B 128  stab on E_A {8: 2}  stab on E_B {16: 4, 8: 2}
+   x1  K 256  E^2=0 True  rank E 128  |W| 64  mA 5  mB 6  #E_A 64  #E_B 32  stab on E_A {4: 4}  stab on E_B {8: 4}
+n 13 h type [(8, 1), (1, 1), (2, 1), (2, 1)] groups D 4 conjugacy classes 1
+   x1  K 256  E^2=0 True  rank E 128  |W| 64  mA 5  mB 6  #E_A 64  #E_B 32  stab on E_A {2: 2}  stab on E_B {4: 2}
+n 13 h type [(8, 1), (1, 1), (4, 0)] groups D 4 conjugacy classes 2
+   x1  K 256  E^2=0 True  rank E 128  |W| 32  mA 4  mB 6  #E_A 128  #E_B 32  stab on E_A {2: 4, 1: 2}  stab on E_B {4: 4}
+   x1  K 256  E^2=0 True  rank E 128  |W| 32  mA 5  mB 5  #E_A 64  #E_B 64  stab on E_A {2: 4}  stab on E_B {4: 4, 2: 2}

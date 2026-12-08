@@ -789,3 +789,199 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   unchanged. Revision 9 (`65c0bb7`) was prepared for Zenodo but never deposited.
 - **AI involvement:** [`ai-contributions.md#ai-16`](ai-contributions.md#ai-16).
 
+## 2026-12-08 — Attempt: top-tier orbit evenness for all n
+
+- **Goal:** The researcher asked for the next checkable advance and chose an attempt to prove
+  that O_max(n) is even for every n ≥ 5 (open question in `metadata.yaml`).
+- **Work done:** a new counter `experiments/2026-12-08-top-tier-evenness/toptier.py` (no code
+  shared with the earlier ones) recomputes O_max(5), O_max(6), O_max(7) = 2, 20, 1326 class by
+  class, in agreement with R2 and `2026-12-06-dihedral-check`. Reformulation (proved for n not a
+  power of 2): the number of top-tier orbits in the class of a maximal dihedral pair (h, s) is
+  2 |G(h,s)| / |C(h,s)|, so O_max(n) is even if |C(h,s)| divides |G(h,s)| in every class. This
+  divisibility is equivalent to the evenness of each class contribution, which is stronger than
+  the evenness of their sum (it holds for n = 5, 6, 7). For n = 6, the only elements of B_n mapping the set of fundamental paths to itself are
+  those of C(h, s), and none maps it to its reverse, so no symmetry of Q_n gives a pairing. A
+  Thomason-type argument with Pósa rotations gives a parity identity (checked for n = 5, 6, 7)
+  that reduces the question to other parities, which could not be controlled.
+- **Outcome:** no proof; recorded in `attempts/2026-12-08-top-tier-evenness.md`. The open
+  question in `metadata.yaml` now states the class-by-class form. No result, status or Lean code
+  changed.
+- **Next steps:** the researcher's choice: a further attempt (for example an induction on the
+  palindromic paths of the identity), or another direction.
+- **AI involvement:** [`ai-contributions.md#ai-17`](ai-contributions.md#ai-17).
+
+## 2026-12-08 — Second attempt: top-tier orbit evenness
+
+- **Goal:** the researcher chose one more attempt on the terms left over by the parity identity
+  of the first attempt (palindromic paths), possibly by induction.
+- **Work done:** two modes added to `toptier.py` (`reversal`, `switch`). Every palindromic path
+  orbit comes with an involution φ such that ⟨D, φ⟩ is free of order 2|D| (n = 5, 6, 7). Closing
+  a path with the other type-A reflection at its start gives an involution on the orbits without
+  fixed orbits in every class for n ≤ 7 in which h has no (2−)-cycle (computation only). In the
+  (2−) classes (4−)(2−) and (4−)(2−)(1+), where λ_A = λ_B = 1 at every vertex, the class count is
+  congruent mod 2 to the number of palindromic orbits (proved under the hypotheses of the first
+  attempt's identity), which reduces the question there to a count on a quotient by a group of
+  twice the order. A block-swap operation on transition words was tested and fails.
+- **Correction:** the first version of the attempt record said that λ_A, λ_B are constant over
+  the vertices in every class for n = 7, and that the reversal-fixed counts reach 58. Both were
+  wrong (constant only in some n = 7 classes; maximum 50) and are corrected in the record and the
+  experiment README.
+- **Outcome:** no proof. Recorded in the last section of `attempts/2026-12-08-top-tier-evenness.md`.
+  No result, status or Lean code changed.
+- **Next steps:** the researcher's choice. Proving the switch pairing in general would settle the
+  classes without (2−)-cycles only; the (2−) classes need the parity of the palindromic count.
+- **AI involvement:** [`ai-contributions.md#ai-17`](ai-contributions.md#ai-17).
+
+## 2026-12-08 — Third attempt: top-tier orbit evenness
+
+- **Goal:** the researcher asked to continue the attempt with more effort.
+- **Work done:** the orbit count of a class was rewritten as a count of Hamiltonian paths in
+  the quotient multigraph Γ = Q_n/D between a fixed edge of each reflection type, divided by
+  |N(D)/D| (reproduces O_max(5..9)). The Laplacian E of the odd part of Γ satisfies E² = 0 over
+  F_2, for every free subgroup D. A parity statement was then conjectured, tested (exhaustive
+  for K ≤ 6, random beyond), proved first for rank E ≤ (K − 2)/2 from the Amitsur–Levitzki
+  identity (Lemma A), and then in general through a spanning-tree formula (Theorem T of the
+  attempt record: if L² ≡ 0 mod 2 and K ≥ 5, any two vertices are joined by an even number of
+  Hamiltonian paths). The proof has one computational case (K = 8, rank 4; 60480 matrices).
+  Normalizers and stabilizers were computed for all classes with n ≤ 13.
+- **Literature:** web searches on 2026-12-08 for parity theorems on Hamiltonian paths under
+  conditions on common neighbours or on the Laplacian mod 2 ("Parity results on connected
+  f-factors"; "even number of common neighbours" Hamiltonian paths; Laplacian squared zero
+  modulo 2, bicycle space, lollipop; symmetric involution over GF(2), A² modulo 2) found no
+  statement of Theorem T. Four queries only; zbMATH and MathSciNet were not consulted. The
+  novelty of Theorem T is unassessed.
+- **Outcome:** no proof of the target for all n. Theorem T gives the evenness of the class count
+  when a Sylow 2-subgroup of N(D)/D acts freely on the fixed edges of one type: all classes for
+  n = 9, 10 (so O_max(9), O_max(10) are even without enumeration, given the computed
+  stabilizers), one class each for n = 7, 8, 11, 12, 13. The other classes have twin
+  coordinates and need a congruence modulo 4 or higher, which was not obtained. Theorem T and
+  Lemma A are proof drafts by the AI system, not checked by the researcher; they are recorded in
+  the attempt record only, not as results in `metadata.yaml`. No status or Lean code changed.
+- **Next steps:** the researcher's review of the proof of Theorem T; if it holds, a decision on
+  recording it as a result (it is independent of hypercubes and a candidate for Lean); a
+  specialist literature check; the modulo 4 statement for the classes with twin coordinates.
+- **AI involvement:** [`ai-contributions.md#ai-18`](ai-contributions.md#ai-18).
+
+## 2026-12-08 — Fourth attempt: top-tier orbit evenness; correction to the third attempt
+
+- **Goal:** the researcher asked to continue and complete the proof.
+- **Correction (statement changed, reason: gap found):** point 11 of the attempt record
+  (evenness of a class count when a Sylow 2-subgroup of N(D)/D acts freely on the fixed edges
+  of one type) needs the additional hypothesis that no element of N(D) exchanges the two
+  classes of reflections of D. The hypothesis was added to the statement. It fails in exactly
+  one class for n ≤ 13: n = 8, h of type (4−)(4−). The claim of the previous entry for that
+  class ("one class each for n = 7, 8, …") is withdrawn for n = 8; the other claims stand.
+- **Work done:** the parity of a class count was reduced to the odd part of the quotient
+  graph (point 13 of the record): with W_0 the kernel of the action of N(D)/D on the vertices
+  of Γ, the count is even if every vertex path has weight divisible by 2|W_0|_2, and, for
+  |W_0| odd, if the numbers of Hamiltonian paths of Γ_odd between the vertices with an odd
+  number of fixed edges of each type are divisible by twice the order of the stabilizer of
+  the two end vertices. With Theorem T this settles the classes in which no element of even
+  order fixes two such vertices. New program `oddpart.py`, run for n = 6, …, 13.
+- **Outcome:** no proof of the target for all n; the request to complete the proof was not
+  met. Classes settled (by points 11, 13 and Theorem T, all unreviewed drafts, and computed
+  normalizers): all 6 for n = 7, 6 of 11 for n = 8, all for n = 9 and 10, 2 of 6 for n = 11,
+  3 of 11 for n = 12, 3 of 25 for n = 13. The remaining classes need a congruence modulo 4
+  or more for Hamiltonian path counts between two vertices fixed by an automorphism. This
+  was stated as Conjecture F (graphs with L² ≡ 0 mod 2 on at least 10 vertices, an
+  automorphism of order 2, two fixed vertices: the count is divisible by 4) and tested on
+  1400 sampled graphs without exception (`fixedpairs.py`); it is false for 8 vertices (Q_3).
+  Approaches to a proof that failed are listed in the record. No status or Lean code changed.
+- **Next steps:** as in the previous entry (the researcher's review of Theorem T, now also of
+  point 13); a proof or refutation of Conjecture F; a description of N(D) for general n.
+- **AI involvement:** [`ai-contributions.md#ai-19`](ai-contributions.md#ai-19).
+
+## 2026-12-08 — Follow-up on top-tier evenness: literature, refutation of Conjecture F as stated
+
+- **Goal:** the researcher asked to check recent progress in the area and to propose new
+  ideas to continue.
+- **Literature:** four further web queries (path counts modulo 4, symmetric Hamiltonian
+  cycles of hypercubes, parity theorems via Laplacians). Read through automated summaries of
+  arXiv pages only: arXiv:1301.7250 (a local-degree formula for Hamiltonian cycle counts
+  modulo K), arXiv:2512.08600 (a signed spanning-tree formula for Hamiltonian path counts),
+  arXiv:1607.04002, arXiv:2609.11982, arXiv:2609.39062 (algorithms), arXiv:2506.21337
+  (Hamiltonian cycles up to automorphisms). No statement of Theorem T or of the conjectures
+  was found; the novelty remains unassessed.
+- **Correction (conjecture changed, reason: counterexample):** Conjecture F of the previous
+  entry (L² ≡ 0 mod 2, an automorphism of order 2, two fixed vertices, K ≥ 10: the number of
+  Hamiltonian paths between them is divisible by 4) is false. The earlier sampling had not
+  covered involutions that move only four vertices; there, counts ≡ 2 (mod 4) occur for
+  K = 10 and K = 12 (one 10-vertex example with 42 paths is given in the record and was
+  recounted by a direct search). Corrected form (Conjecture F\*): the involution moves at
+  least 6 vertices. No failure in 2460 sampled graphs of that kind.
+- **Further results (computation unless stated):** the analogous statement for a 2-group P
+  (2|P| divides the count) holds on all Cayley graphs of Z_2^4 and on 600 perturbed
+  16-vertex graphs, |P| up to 16 (64 for Cayley graphs). An identity (proved) splits the
+  count modulo 4 into a term from free orbits of vertex sets and a term counting spanning
+  trees with restricted leaves; both vanish in all samples with at least 6 moved vertices.
+  Γ_odd has automorphisms that do not come from N(D) (n = 7, 8).
+- **Outcome:** no proof; the target remains open. Approaches for a continuation are listed in
+  the record (points 16–19). No status or Lean code changed.
+- **AI involvement:** [`ai-contributions.md#ai-20`](ai-contributions.md#ai-20).
+
+## 2026-12-08 — Proof of Theorem T revised: no computational case
+
+- **Goal:** the researcher supplied a written review of the attempt record (state of commit
+  454f1c5). It proposed two arguments that remove the enumerations from the proof of
+  Theorem T, and listed priorities for a continuation.
+- **Change to a proof (statement unchanged; reason: the review's arguments, checked):** in its
+  first form the proof of Theorem T settled the cases (K, rank) = (6, 3) and (8, 4) by
+  enumeration (420 and 60480 matrices). The revised proof uses (1) a common kernel vector q
+  (U q = 1) of the matrices G_k, which lowers the degree bound of step (v) from ⌊ρ/2⌋ to
+  ⌊(ρ−1)/2⌋ and covers (8, 4), and (2) for (6, 3), the fact that the graph consists of three
+  pairs of twins, one of which avoids the two end vertices. Both arguments are the review's.
+  The AI system checked them line by line, wrote them into the attempt record, and added a
+  remark (rank K/2 with odd rank: degree at most (ρ−3)/2, a second argument for (6, 3)).
+- **Computation:** `parity.py steps` asserts the new bounds (411 sampled matrices with
+  1 ∈ im L, K = 6, …, 18, no violation; both bounds are attained); `parity.py small` reports
+  three twin pairs in all 420 graphs for (6, 3). The enumerations are kept as independent
+  checks. `parity_steps.txt` and `parity_small.txt` were regenerated.
+- **Provenance:** the review did not name its author. Asked on 2026-12-08 who wrote it and
+  whether an AI system was used in preparing it, the researcher answered: "I wrote it."
+  The two arguments are therefore recorded as the researcher's
+  ([`ai-contributions.md#ai-21`](ai-contributions.md#ai-21)).
+- **Outcome:** Theorem T has a proof draft without machine enumeration. It is still not
+  confirmed by a person, and its novelty is not assessed. The target (evenness for all n) is
+  unchanged: 23 of 62 classes for 7 ≤ n ≤ 13 are settled; the rest need a statement modulo 4.
+  No status or Lean code changed.
+- **Next steps (from the review, in its order):** the researcher's check of the revised proof;
+  a systematic literature review for Theorem T (zbMATH, MathSciNet); the modulo 4 argument;
+  a wider search for counterexamples to Conjecture F\*; the divisibility statement for
+  2-groups; the structure of the normalizers for general n. The review also proposes to
+  present Theorem T in a separate paper; that decision is the researcher's.
+- **AI involvement:** [`ai-contributions.md#ai-21`](ai-contributions.md#ai-21).
+
+## 2026-12-08 — Two lines of work; exhaustive searches for Conjecture F\*; further literature
+
+- **Decision (researcher):** the work is continued as two parallel lines: (T) Theorem T
+  (check of the analytical proof, formalization, novelty); (F) Conjecture F\* (systematic
+  falsification, stronger divisibility statements, application to the hypercube question).
+- **Researcher's report:** an enumerator of their own (C++) for all graphs invariant under an
+  involution with L² ≡ 0, with Hamiltonian path counts between fixed vertices; exhaustive
+  searches for (K, moved vertices) = (8, 6), (9, 6), (10, 8), (10, 6) (169,934,848 graphs,
+  189,568 with L² ≡ 0, 849,536 pairs, 363,000 nonzero counts, no count ≢ 0 mod 4), with
+  controls for four moved vertices; a literature search (Berman 1986, Kocik 2012,
+  Björklund–Husfeldt 2013, Björklund–Kaski–Koutis 2017, Cameron 2021, Arvind et al. 2025)
+  that found no statement of Theorem T and is described by the researcher as preliminary.
+  The program text received was incomplete and is not in the repository.
+- **Reproduction and extension (AI system):** a second program with a different method
+  (`exhaust.c`: row-by-row solution of the linear conditions, full re-test of every graph,
+  subset dynamic program) reproduces all of these numbers exactly, and extends the search:
+  no count ≢ 0 (mod 4) for any involution moving at least 6 vertices on K ≤ 12 vertices
+  (largest case: K = 12, 6 moved vertices, 40,910,848 graphs with L² ≡ 0, 613,662,720 pairs).
+  Counts ≡ 2 (mod 4) occur exactly for (K, moved) = (6, 2), (7, 4), (8, 4), (10, 4) among
+  the cases computed (all cases with K ≤ 10, and (11, 4)).
+- **Literature checks:** Cameron 2021 (bibliographic data), Kocik 2012 and
+  Björklund–Husfeldt (automated summaries of the full texts), statements of Berman and of
+  Cameron–Edmonds as given in slides of K. Cameron (automated summary; Berman's volume and
+  pages not confirmed). Derived from them: Ham(u, v) is even whenever all vertices other
+  than u, v have odd degree, so Theorem T can be new only for graphs with vertices of even
+  degree (57 of the 64 quotient classes for 6 ≤ n ≤ 13). The signed determinant sum
+  attributed to Arvind et al. was proved directly (matrix-tree theorem).
+- **Outcome:** Conjecture F\* is confirmed by exhaustion up to 12 vertices; it remains a
+  conjecture. No proof; the target remains open. No status or Lean code changed.
+- **Next steps:** the researcher's review of Theorem T; a proof of F\* (candidates: the
+  signed determinant sum, the formula of Björklund–Husfeldt modulo 4); the form for
+  2-groups; whether to set up Theorem T as a separate project in the repository
+  (researcher's decision).
+- **AI involvement:** [`ai-contributions.md#ai-22`](ai-contributions.md#ai-22).

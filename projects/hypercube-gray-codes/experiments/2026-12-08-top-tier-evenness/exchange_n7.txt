@@ -1,0 +1,12 @@
+h (4-)(2+)(1-) s (1, (0, 3, 2, 1, 4, 5, 6)): |T| 13568 |N_s| 64 free True T/N_s 212 sum_B 120 sum_A 424 sum_rot 0 half-edge orbits 4 reversal-fixed A-pairs 40 identity holds
+h (4-)(2+)(1-) s (1, (0, 3, 2, 1, 5, 4, 6)): |T| 14336 |N_s| 64 free True T/N_s 224 sum_B 224 sum_A 248 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 32 identity holds
+h (4-)(2+)(1-) s (67, (1, 0, 3, 2, 4, 5, 6)): |T| 11776 |N_s| 64 free True T/N_s 184 sum_B 224 sum_A 184 sum_rot 0 half-edge orbits 4 reversal-fixed A-pairs 24 identity holds
+h (4-)(2+)(1-) s (67, (1, 0, 3, 2, 5, 4, 6)): |T| 3840 |N_s| 64 free True T/N_s 60 sum_B 120 sum_A 32 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 12 identity holds
+h (4-)(2-)(1+) s (1, (0, 3, 2, 1, 5, 4, 6)): |T| 14016 |N_s| 32 free True T/N_s 438 sum_B 438 sum_A 438 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 50 identity holds
+h (4-)(2-)(1+) s (19, (1, 0, 3, 2, 4, 5, 6)): |T| 14016 |N_s| 32 free True T/N_s 438 sum_B 438 sum_A 438 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 50 identity holds
+h (4-)(1-)(1+)(1+) s (1, (0, 3, 2, 1, 4, 5, 6)): |T| 7168 |N_s| 128 free True T/N_s 56 sum_B 56 sum_A 112 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 20 identity holds
+h (4-)(1-)(1+)(1+) s (1, (0, 3, 2, 1, 4, 6, 5)): |T| 23552 |N_s| 64 free True T/N_s 368 sum_B 208 sum_A 416 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 48 identity holds
+h (4-)(1-)(1+)(1+) s (19, (1, 0, 3, 2, 4, 5, 6)): |T| 3584 |N_s| 128 free True T/N_s 28 sum_B 56 sum_A 28 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 10 identity holds
+h (4-)(1-)(1+)(1+) s (19, (1, 0, 3, 2, 4, 6, 5)): |T| 11776 |N_s| 64 free True T/N_s 184 sum_B 208 sum_A 104 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 24 identity holds
+h (4-)(1-)(1-)(1-) s (1, (0, 3, 2, 1, 4, 6, 5)): |T| 32512 |N_s| 64 free True T/N_s 508 sum_B 280 sum_A 456 sum_rot 0 half-edge orbits 28 reversal-fixed A-pairs 48 identity holds
+h (4-)(1-)(1-)(1-) s (19, (1, 0, 3, 2, 4, 6, 5)): |T| 14080 |N_s| 64 free True T/N_s 220 sum_B 280 sum_A 80 sum_rot 0 half-edge orbits 20 reversal-fixed A-pairs 20 identity holds

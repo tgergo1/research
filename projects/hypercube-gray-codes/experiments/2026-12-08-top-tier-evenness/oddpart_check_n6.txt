@@ -1,0 +1,4 @@
+n 6 h [(4, 1), (1, 0), (1, 1)] K 4 |W| 8 |W+| 8 |W0| 2 comps 2 degs {1: 4} |A_odd| 0 |B_odd| 4 stab A {1: 1} stab B {2: 1} pair stabs {} | 2|W_2| 16 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 6 h [(4, 1), (2, 1)] K 4 |W| 4 |W+| 4 |W0| 1 comps 1 degs {2: 4} |A_odd| 4 |B_odd| 4 stab A {1: 1} stab B {1: 1} pair stabs {1: 16} | 2|W_2| 8 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 0}
+    open (K < 5, Theorem T does not apply)

@@ -1,0 +1,4 @@
+h (4-)(2-) s (1, (0, 3, 2, 1, 5, 4)): |T| 224 |N_s| 16 free True T/N_s 14 sum_B 14 sum_A 14 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 10 identity holds
+h (4-)(2-) s (19, (1, 0, 3, 2, 4, 5)): |T| 224 |N_s| 16 free True T/N_s 14 sum_B 14 sum_A 14 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 10 identity holds
+h (4-)(1-)(1+) s (1, (0, 3, 2, 1, 4, 5)): |T| 192 |N_s| 32 free True T/N_s 6 sum_B 6 sum_A 12 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 6 identity holds
+h (4-)(1-)(1+) s (19, (1, 0, 3, 2, 4, 5)): |T| 96 |N_s| 32 free True T/N_s 3 sum_B 6 sum_A 3 sum_rot 0 half-edge orbits 0 reversal-fixed A-pairs 3 identity holds

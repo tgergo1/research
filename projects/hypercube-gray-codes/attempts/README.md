@@ -10,3 +10,6 @@ approach failed; a documented obstruction is a result in its own right.
 - [`2026-12-06-q7-hamming-layer-explosion.md`](2026-12-06-q7-hamming-layer-explosion.md):
   direct Hamming-weight layered dynamic programming on Q_7 (demonstrated Level-3 canonical
   state-space storage barrier of ~1.53 × 10^19 structures).
+- [`2026-12-08-top-tier-evenness.md`](2026-12-08-top-tier-evenness.md): evenness of the number
+  of top-tier orbits for all n (inconclusive: class-by-class reformulation, no symmetry pairing
+  for n = 6, a path-exchange parity identity that does not close).

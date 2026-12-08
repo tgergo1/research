@@ -1,0 +1,4 @@
+n 10 h [(8, 1), (1, 0), (1, 1)] K 32 |W| 16 |W+| 16 |W0| 1 comps 1 degs {5: 16, 9: 16} |A_odd| 16 |B_odd| 16 stab A {1: 2} stab B {2: 2} pair stabs {1: 256}
+    even by point 11 (free action on semi-edges) and Theorem T
+n 10 h [(8, 1), (2, 1)] K 32 |W| 8 |W+| 8 |W0| 1 comps 1 degs {6: 8, 9: 16, 10: 8} |A_odd| 16 |B_odd| 16 stab A {1: 2} stab B {1: 2} pair stabs {1: 256}
+    even by point 11 (free action on semi-edges) and Theorem T

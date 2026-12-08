@@ -1,0 +1,47 @@
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 |W-bar| 96 |Aut(Gamma_odd)| 4608
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 128
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 |W-bar| 32 |Aut(Gamma_odd)| 384
+    pairs   32: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 3, v2 Ham_odd 2
+    pairs   32: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 4, v2 Ham_odd 5
+    pairs   64: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 0, v2 Ham_odd 99
+    pairs   32: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 3, v2 Ham_odd 2
+    pairs   32: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 4, v2 Ham_odd 5
+    pairs   32: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 0, v2 Ham_odd 99
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 8, swaps 24, swaps that can fix a path 0, v2 Ham_odd 99
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 384
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 3, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 6, swaps that can fix a path 4, v2 Ham_odd 5
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 0, v2 Ham_odd 99
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 8, swaps 24, swaps that can fix a path 0, v2 Ham_odd 99
+n 8 h [(4, 1), (1, 0), (1, 1), (1, 1), (1, 1)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 128
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 128
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 4608
+n 8 h [(4, 1), (1, 1), (1, 1), (2, 1)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 128
+    pairs   32: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 0, v2 Ham_odd 4
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 1, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 2, v2 Ham_odd 4
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 32
+    pairs   32: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 1, swaps 0, swaps that can fix a path 0, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 0, swaps that can fix a path 0, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 0, swaps that can fix a path 0, v2 Ham_odd 10
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 1, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 2, v2 Ham_odd 5
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 2, v2 Ham_odd 4
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 2, v2 Ham_odd 5
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 3, v2 Ham_odd 4
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 |W-bar| 16 |Aut(Gamma_odd)| 32
+    pairs   32: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 1, swaps 0, swaps that can fix a path 0, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 0, swaps that can fix a path 0, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 2, swaps 0, swaps that can fix a path 0, v2 Ham_odd 10
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 1, v2 Ham_odd 2
+    pairs   16: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 2, swaps 2, swaps that can fix a path 2, v2 Ham_odd 5
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 2, v2 Ham_odd 4
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 2, v2 Ham_odd 5
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 4, swaps 4, swaps that can fix a path 3, v2 Ham_odd 4
+n 8 h [(4, 1), (4, 1)] K 16 |W-bar| 8 |Aut(Gamma_odd)| 256
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 8, swaps 0, swaps that can fix a path 0, v2 Ham_odd 6
+    pairs   16: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 8, swaps 0, swaps that can fix a path 0, v2 Ham_odd 8
+    pairs    8: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 16, swaps 16, swaps that can fix a path 2, v2 Ham_odd 99
+    pairs    8: |Stab_W|_2 1, |Stab_Aut(U,V)|_2 32, swaps 32, swaps that can fix a path 0, v2 Ham_odd 99
+    pairs    8: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 8, swaps 8, swaps that can fix a path 0, v2 Ham_odd 8
+    pairs    4: |Stab_W|_2 2, |Stab_Aut(U,V)|_2 16, swaps 16, swaps that can fix a path 3, v2 Ham_odd 6

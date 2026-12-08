@@ -1,0 +1,22 @@
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 |W| 192 |W+| 192 |W0| 2 comps 2 degs {3: 16} |A_odd| 0 |B_odd| 16 stab A {6: 1} stab B {12: 1} pair stabs {} | 2|W_2| 128 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 |W| 32 |W+| 32 |W0| 2 comps 2 degs {3: 8, 4: 8} |A_odd| 0 |B_odd| 8 stab A {2: 1} stab B {4: 1} pair stabs {} | 2|W_2| 64 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 |W| 32 |W+| 32 |W0| 1 comps 1 degs {4: 16} |A_odd| 16 |B_odd| 16 stab A {2: 1} stab B {2: 1} pair stabs {1: 128, 2: 128} | 2|W_2| 64 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 2, 2: 2}
+    open
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 |W| 16 |W+| 16 |W0| 1 comps 1 degs {4: 16} |A_odd| 8 |B_odd| 8 stab A {2: 1} stab B {2: 1} pair stabs {2: 64} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {2: 2}
+    open
+n 8 h [(4, 1), (1, 0), (1, 1), (1, 1), (1, 1)] K 16 |W| 32 |W+| 32 |W0| 2 comps 2 degs {3: 8, 4: 8} |A_odd| 0 |B_odd| 8 stab A {2: 1} stab B {4: 1} pair stabs {} | 2|W_2| 64 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 |W| 32 |W+| 32 |W0| 2 comps 2 degs {3: 8, 4: 8} |A_odd| 0 |B_odd| 8 stab A {2: 2} stab B {4: 1} pair stabs {} | 2|W_2| 64 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 |W| 32 |W+| 32 |W0| 2 comps 2 degs {3: 16} |A_odd| 0 |B_odd| 16 stab A {2: 1} stab B {4: 2} pair stabs {} | 2|W_2| 64 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 8 h [(4, 1), (1, 1), (1, 1), (2, 1)] K 16 |W| 16 |W+| 16 |W0| 1 comps 1 degs {7: 16} |A_odd| 8 |B_odd| 8 stab A {2: 1} stab B {2: 1} pair stabs {1: 64} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 2}
+    even by point 13(c) (pair stabilizers of odd order) and Theorem T
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 |W| 16 |W+| 16 |W0| 1 comps 1 degs {4: 8, 7: 8} |A_odd| 16 |B_odd| 8 stab A {2: 2} stab B {2: 1} pair stabs {1: 64, 2: 64} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 2, 2: 2}
+    open
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 |W| 16 |W+| 16 |W0| 1 comps 1 degs {4: 8, 7: 8} |A_odd| 8 |B_odd| 16 stab A {2: 1} stab B {2: 2} pair stabs {1: 64, 2: 64} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 2, 2: 2}
+    open
+n 8 h [(4, 1), (4, 1)] K 16 |W| 8 |W+| 4 |W0| 1 comps 1 degs {4: 8, 7: 8} |A_odd| 8 |B_odd| 8 stab A {1: 2} stab B {1: 2} pair stabs {1: 48, 2: 16} | 2|W_2| 16 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 6, 2: 6}
+    not covered (an element of N(D) exchanges the reflection classes)

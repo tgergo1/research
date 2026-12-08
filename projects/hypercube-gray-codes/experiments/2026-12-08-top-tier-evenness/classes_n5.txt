@@ -1,0 +1,5 @@
+n = 5, maximal stabilizer order 16
+h (4-)(1-) s (1, (0, 3, 2, 1, 4)): |C(h)| 16 |C(h,s)| 4 |G| 4 |G|/|C(h,s)| 1 B_n-orbits 2
+h (4-)(1-) s (19, (1, 0, 3, 2, 4)): |C(h)| 16 |C(h,s)| 4 |G| 4 |G|/|C(h,s)| 1 B_n-orbits 2
+sum over classes of |G|/|C(h,s)| = 2 (= O_max, Burnside)
+distinct B_n-orbits over all classes: 2

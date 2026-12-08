@@ -283,3 +283,99 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | `cmp` of the uploaded PDF with the committed PDF at `63e4088`; Zenodo record page read on 2026-12-08; `scripts/verify --metadata-only` (errors: 0). |
 | Known limitations | The concept DOI (all versions) was not shown on the record page and is not recorded. |
 
+<a id="ai-17"></a>
+## AI-17: attempt on the evenness of the number of top-tier orbits
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None (open question in `metadata.yaml`; attempt record and experiment added) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked for a meaningful, checkable next advance, chose an attempt to prove that O_max(n) is even for all n ≥ 5, and asked for the outcome to be reported whether or not a proof was found. After the first attempt, the researcher chose one more attempt on the palindromic-path terms. |
+| Nature of contribution | literature search, mathematical reformulation, programs and computations, write-up of the attempt |
+| Prompts or workflow | Web search for prior results on parity or symmetry classes of hypercube Hamiltonian cycles (OEIS A091299, arXiv:2610.11941, arXiv:2110.07286, the Chebiryak–Kroening classification; nothing relevant found). Wrote `toptier.py` (enumeration of the classes of maximal dihedral pairs and of G(h, s), canonical forms, search for pairing symmetries, Pósa-rotation exchange graph), derived the class-by-class reformulation and the parity identity, and wrote the attempt record. Second attempt: added the `reversal` and `switch` modes, tested a block-swap operation in a scratch script (not kept), derived the reduction of point 7 of the record, and corrected two values in the first version. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | The program reproduces O_max(5..7) = 2, 20, 1326 both by the Burnside sum and by distinct canonical forms, every constructed cycle is checked to be a Hamiltonian cycle of Q_n, and the exchange-graph degree formula is asserted for every path. The reformulation and the identity were checked numerically in every class for n = 5, 6, 7. The new modes leave the earlier outputs unchanged (re-run and compared for n = 5, 6), every re-closed cycle of the `switch` mode is checked to be a Hamiltonian cycle, and the reversal-fixed counts of the `reversal` mode agree with the `exchange` mode. The proofs in the attempt record have not been checked by anyone else. |
+| Known limitations | No proof of the target. The freeness of the action of N_s in the identity is checked by computation only (n ≤ 7). The Thomason reference was checked against a bibliography entry, not the original paper. |
+
+## AI-18: third attempt on top-tier evenness; parity theorem for Hamiltonian paths
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml` (open question text extended). Attempt record: points 8–11, Lemma A, Theorem T (proof drafts). |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked to continue the attempt of AI-17 "with even more effort". |
+| Nature of contribution | mathematical statements and proofs (fixed-edge formula, E² = 0 for quotient Laplacians, Lemma A, Theorem T and its proof, the consequence for classes with free action), the conjecture that preceded Theorem T, programs and computations, literature search, write-up |
+| Prompts or workflow | Scratch computations on the quotients Q_n/D (n ≤ 13) led to the observation E² = 0 and to the conjecture; it was tested exhaustively for K ≤ 6 and on random instances, proved for low rank via the Amitsur–Levitzki identity, and then in general via the spanning-tree formula after several approaches failed (deletion identities, bordered Amitsur–Levitzki, a test showing that the principal-minor function is not affine on the kernel). `parity.py` and `quotient.py` were written from the scratch scripts and re-run to produce the committed outputs. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | Every step of the proof of Theorem T that has a finite check was tested: the tree formula against direct counts (200 random graphs), the reduced formula against direct counts (random L with L² = 0, K = 8, 10), the degree bound (K ≤ 18), and the two residual cases by exhaustion (420 and 60480 matrices). The fixed-edge formula reproduces O_max(5..9). The theorem itself was tested before the proof on all L with L² = 0 for K ≤ 6 and on random instances up to K = 14 (scratch scripts, not kept). No person has checked the proofs. |
+| Known limitations | The target (evenness for all n) is not proved. Theorem T has not been reviewed and depends on a computation for K = 8. The enumeration of groups D in `quotient.py` is not proved complete. The novelty of Theorem T is unassessed (four web queries). The Amitsur–Levitzki paper and the two related papers named in the record were not read; only the bibliographic data of the first was checked. |
+
+## AI-19: fourth attempt on top-tier evenness; correction, reduction to the odd part
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml` (open question text extended). Attempt record: point 11 (hypothesis added), points 12, 13, Conjecture F. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked to "continue and complete" the attempt of AI-18. |
+| Nature of contribution | detection and correction of a gap in point 11 of AI-18 (missing hypothesis); mathematical statement and proof draft (point 13); a conjecture (Conjecture F); programs and computations; write-up |
+| Prompts or workflow | Scratch computations of path counts modulo powers of 2 on random graphs and on the quotients; the reduction to the odd part was derived from the free action of the normalizer on vertex paths; while testing it, the stabilizer computation showed elements of N(D) that exchange the reflection classes, which exposed the gap in point 11. `oddpart.py` and `fixedpairs.py` were written from the scratch scripts and re-run to produce the committed outputs. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | `oddpart.py check`: for n = 6, …, 9 the totals T and T_odd vanish modulo 2|W_2| in all 20 classes, and the class counts are even wherever a criterion claims it (the counts are known from `quotient_counts_n*.txt`). `fixedpairs.py`: Conjecture F on 1400 sampled graphs (K = 10, 12, 14), with counterexamples for K = 8. No person has checked the proof of point 13. |
+| Known limitations | The target is not proved. Point 13 depends on point 8 and Theorem T (unreviewed). The criteria are evaluated class by class from computed normalizers; nothing is proved for general n. Conjecture F has no proof and its analogue for groups of order 4 or 8 was not tested. Some scratch observations (2-adic valuations of path counts in product graphs and in graphs of low rank) were not reproduced in the repository and are not recorded as results. |
+
+## AI-20: follow-up on top-tier evenness; literature check, refutation of Conjecture F as stated
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml` (open question text adjusted). Attempt record: points 14–19, Conjecture F marked as refuted in its first form, Conjecture F\* and the 2-group form. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread), with web search |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked to check recent progress in the area and to invent new ideas to continue. |
+| Nature of contribution | literature search; counterexample to the AI system's own Conjecture F (AI-19) and a corrected conjecture; a conjecture for 2-groups; an identity with proof (point 17); programs and computations; list of approaches; write-up |
+| Prompts or workflow | Web searches and automated summaries of arXiv pages; scratch tests of three ideas (2-group form on Cayley graphs and perturbations, splitting the tree formula into orbits, automorphisms of Γ_odd). The split test exposed failures for K = 10 with 6 fixed vertices, which the earlier sampling had not covered; this was followed up with further samples by number of moved vertices. `groupform.py`, `split.py`, `hidden.py` were written from the scratch scripts and re-run to produce the committed outputs. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | The 10-vertex counterexample was recounted by an independent depth-first search (42 paths; L² ≡ 0 and the automorphism checked). `split.py` asserts the tree formula against the direct count for every pair. The identity for I_4 was checked on 168 pairs of 8-vertex graphs by listing spanning trees (scratch script, not kept in the repository). The earlier outputs `fixedpairs.txt` and the scratch results were reproduced by the committed programs. No person has checked point 17. |
+| Known limitations | The papers were not read; statements attributed to arXiv:1301.7250 and arXiv:2512.08600 come from automated summaries. All conjectures rest on samples of graphs with at most 16 vertices, drawn from one generator (invariant self-orthogonal codes) or from Cayley graphs; the right hypothesis on the moved vertices for the 2-group form is unknown. The target is not proved. |
+
+## AI-21: check and recording of a computation-free proof of Theorem T
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record: proof of Theorem T (steps (v), (vi), remark), section "Revision of the proof of Theorem T". |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher supplied a review of the attempt record that proposed two arguments removing the computational cases (K, rank) = (6, 3) and (8, 4) from the proof of Theorem T. |
+| Nature of contribution | verification of the two proposed arguments; write-up; one additional remark with proof (rank K/2, odd rank: degree at most (ρ−3)/2); changes to `parity.py` and regenerated outputs |
+| Prompts or workflow | The system compared the review's arguments with the written proof, supplied the missing details (im L = im U, ker L = ker Uᵀ; zero diagonal after the congruence; the inequality for all even K ≥ 8; weight distribution of the self-dual code of length 6), tightened the assertion in `parity.py steps`, added a twin-pair count to `parity.py small`, and rewrote steps (v) and (vi). |
+| Human modifications | The two arguments (common kernel vector; twin pairs) are the researcher's, from the review the researcher supplied; they do not come from this system. The review did not name its author; asked on 2026-12-08 who wrote it and whether an AI system was used in preparing it, the researcher answered: "I wrote it." This system's part is the check, the write-up and the remark on odd rank K/2. |
+| Verification performed | Line-by-line check of both arguments. `parity.py steps`: improved degree bounds asserted on 411 sampled matrices with 1 ∈ im L (K = 6, 8, 10, 12, 14, 18), no violation; reduced formula against a direct count for K = 6, 8, 10. `parity.py small`: no odd count among 420 (K = 6) and 60480 (K = 8) matrices; three twin pairs in all 420. `scripts/verify --metadata-only`. No person has checked the revised proof. |
+| Known limitations | The proof of Theorem T remains an unreviewed draft; its novelty is not assessed. The target of the attempt is not proved. |
+
+## AI-22: reproduction and extension of the exhaustive searches for Conjecture F\*; literature checks
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record: points 20–22. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread), with web search |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher reported exhaustive searches for counterexamples to Conjecture F\* (own program) and a literature search, and named the searches for 11 and 12 vertices as the next computational target. |
+| Nature of contribution | independent reproduction of the researcher's computation by a second program with a different method; extension to further cases; checks of the cited literature; one derived remark (scope of Theorem T against the classical parity theorems) and a direct proof of a formula from the literature; write-up |
+| Prompts or workflow | The system wrote `exhaust.c` (row-by-row enumeration through linear systems, full re-test of each graph, subset dynamic program), compared its two modes on the cases (8, 6) and (9, 6), compared its counts with the researcher's, and ran all cases with K ≤ 10, the cases with at least 4 moved vertices for K = 11 and with at least 6 for K = 12. Web searches and automated summaries were used for the literature. |
+| Human modifications | The searches of point 20, the literature list and the division into two lines of work are the researcher's. The researcher's program is not in the repository (the text received was incomplete). |
+| Verification performed | Agreement of `exhaust.c` with the researcher's reported counts in the four cases (graphs with L² = 0, pairs, nonzero counts); agreement of the modes `rows` and `brute`; the partial runs for (10, 8) and (10, 6) in 4 and 3 parts sum to the single-run numbers; every enumerated graph is re-tested for symmetry, invariance and L² = 0. `scripts/verify --metadata-only`. |
+| Known limitations | The cases added here (K = 11, 12; 2 and 4 moved vertices for K ≤ 10; brute-force mode only for K ≤ 9) rest on one program. Literature: Berman (1986) and Cameron–Edmonds (1999) are quoted from slides through an automated summary, and the papers were not read; the bibliographic data of Berman's paper are incomplete. Conjecture F\* is not proved. |
