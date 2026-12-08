@@ -32,6 +32,9 @@ the results it contains and their statuses. Versions follow the scheme in
   Zenodo (version v1, 2026-12-04, doi:10.5281/zenodo.24824443); its results record
   `publication.state: PREPRINT`. No result is peer reviewed, and no archival release of this
   repository has been made.
+- The manuscript of `hypercube-gray-codes` (revision 10) was published by the researcher as a
+  preprint on Zenodo (version v1, 2026-12-08, doi:10.5281/zenodo.24967687); its results R1–R17
+  record `publication.state: PREPRINT`. No result is peer reviewed.
 - Infrastructure smoke test `Research.Common.InfrastructureCheck` (not a mathematical
   contribution).
 

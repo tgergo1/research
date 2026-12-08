@@ -3,6 +3,12 @@
 # are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
 # evidence does not support.
 #
+# Publication (2026-12-08). The manuscript containing all results R1 to R17 (revision 10, PDF
+# built at 63e408893436adc046b7364d049bb87386f8c3b1) was published by the researcher as a
+# preprint on Zenodo, version v1, doi:10.5281/zenodo.24967687 (research-log.md, entry of
+# 2026-12-08), so publication.state is PREPRINT for each. The status fields are unchanged: the
+# preprint does not change the stage of proof, computation or formalization of any result.
+#
 # Statement-correspondence sign-off (2026-12-07, at commit 1a1b2205e7b6c2f188dece4160006bd605e07669):
 # Gergely Várhelyi-Tóth reviewed the R1-R17 dossier and recorded statement_review entries (with
 # audited statement_fingerprint and definitions_fingerprint) across all formalized declarations:
@@ -237,7 +243,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-1
   - ai-contributions.md#ai-3
@@ -270,7 +278,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-1
   - ai-contributions.md#ai-7
@@ -332,7 +342,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-1
   - ai-contributions.md#ai-7
@@ -363,7 +375,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-2
   - ai-contributions.md#ai-3
@@ -419,7 +433,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-2
   - ai-contributions.md#ai-3
@@ -454,7 +470,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-3
   - ai-contributions.md#ai-7
@@ -549,7 +567,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R8
@@ -577,7 +597,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R9
@@ -736,7 +758,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R10
@@ -762,7 +786,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R11
@@ -871,7 +897,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R12
@@ -1077,7 +1105,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R13
@@ -1105,7 +1135,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R14
@@ -1174,7 +1206,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-7
 - id: R15
@@ -1324,7 +1358,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-8
 - id: R16
@@ -1350,7 +1386,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-8
 - id: R17
@@ -1442,7 +1480,9 @@ results:
     state: NOT_REVIEWED
     reviews: []
   publication:
-    state: UNPUBLISHED
+    state: PREPRINT
+    doi: "10.5281/zenodo.24967687"
+    citation: "G. Várhelyi-Tóth, Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts, preprint, version v1, Zenodo, 8 December 2026, doi:10.5281/zenodo.24967687"
   ai_contribution_refs:
   - ai-contributions.md#ai-8
 open_questions:
