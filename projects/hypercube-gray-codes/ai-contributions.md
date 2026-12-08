@@ -266,3 +266,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | `make publish` with TeX Live 2023 (pdfTeX 1.40.25, Ubuntu packages): 39 pages, no undefined references, no overfull boxes; `grep` confirms one verification-status paragraph. The orbit counts were not recomputed. |
 | Known limitations | No independent recomputation of any orbit count; zbMATH and MathSciNet were not queried directly. |
 
+<a id="ai-16"></a>
+## AI-16: Zenodo upload set and recording of the preprint
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1–R17 (`publication` field only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | Prepare the Zenodo upload set for revision 10 and record the published preprint. |
+| Nature of contribution | archival preparation, documentation |
+| Prompts or workflow | Built `research-63e4088.zip` with `git archive` of `main` at `63e4088`, copied the committed PDF, and wrote the Zenodo field values (plain-text description, keywords, related identifier). The researcher filled in the form and published the record. After the researcher gave the DOI, checked the public record page and recorded the DOI in `metadata.yaml`, `research-log.md`, `README.md`, `papers/hypercube-gray-codes/README.md`, `CHANGELOG.md` and `CITATION.cff`. |
+| Human modifications | The researcher chose the final form values and published the record. |
+| Verification performed | `cmp` of the uploaded PDF with the committed PDF at `63e4088`; Zenodo record page read on 2026-12-08; `scripts/verify --metadata-only` (errors: 0). |
+| Known limitations | The concept DOI (all versions) was not shown on the record page and is not recorded. |
+

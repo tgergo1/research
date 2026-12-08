@@ -49,3 +49,16 @@ references:
     version: "v1"
     doi: "10.5281/zenodo.24824443"
     url: "https://doi.org/10.5281/zenodo.24824443"
+  - type: generic
+    status: preprint
+    title: "Symmetric Hamiltonian cycles of the hypercube and divisibility of cyclic Gray-code counts"
+    authors:
+      - family-names: "Várhelyi-Tóth"
+        given-names: "Gergely"
+        orcid: "https://orcid.org/0009-0008-5899-6484"
+    publisher:
+      name: "Zenodo"
+    year: 2026
+    version: "v1"
+    doi: "10.5281/zenodo.24967687"
+    url: "https://doi.org/10.5281/zenodo.24967687"

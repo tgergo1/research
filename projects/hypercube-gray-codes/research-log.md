@@ -776,3 +776,16 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **PDF.** Rebuilt with `make publish` (TeX Live 2023): 39 pages.
 - **AI involvement:** [`ai-contributions.md#ai-15`](ai-contributions.md#ai-15).
 
+## 2026-12-08 — Preprint on Zenodo
+
+- **Publication.** The researcher published revision 10 of the manuscript as a preprint on
+  Zenodo: version v1, 2026-12-08, doi:10.5281/zenodo.24967687, licence CC BY 4.0. It contains
+  `hypercube-gray-codes.pdf` (byte-identical to `papers/pdf/hypercube-gray-codes.pdf` at
+  `63e4088`, the merge of PR #19) and `research-63e4088.zip` (`git archive` of the repository
+  at that commit), with "Is supplemented by" the repository tree at that commit. The record
+  was checked on its public page (https://zenodo.org/records/24967687) on 2026-12-08: title,
+  creator with ORCID, resource type Preprint, version v1, licence and the two files match.
+- **Metadata.** `publication.state` is `PREPRINT` with this DOI for R1–R17. Statuses are
+  unchanged. Revision 9 (`65c0bb7`) was prepared for Zenodo but never deposited.
+- **AI involvement:** [`ai-contributions.md#ai-16`](ai-contributions.md#ai-16).
+

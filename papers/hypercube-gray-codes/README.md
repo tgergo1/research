@@ -11,8 +11,12 @@ the present source is [`../pdf/hypercube-gray-codes.pdf`](../pdf/hypercube-gray-
 another engine (such as `tectonic`): the Papers workflow checks that the committed PDF is
 byte-identical to the `make publish` build.
 
-The version deposited on Zenodo is revision 9 of 2026-12-06 (repository commit `65c0bb7`),
-which covers R1–R6 only.
+The researcher published revision 10, the PDF built from this source at commit `63e4088`, as
+a preprint on Zenodo on 2026-12-08 (version v1,
+[doi:10.5281/zenodo.24967687](https://doi.org/10.5281/zenodo.24967687)), together with a source
+archive of the repository at that commit. It covers R1–R17. Revision 9 was prepared for
+Zenodo but never deposited. A later change to the source makes the PDF in this directory
+differ from version v1 on Zenodo.
 
 ## Correspondence with the project
 
@@ -96,5 +100,6 @@ The numbers are those of the 39-page PDF built from the present source.
    correspondence (2026-12-07).
 2. Obtain a specialist's assessment of novelty of the n ≥ 7 results and independent reproduction
    of the n ≥ 7 and P_2(6) counts.
-3. Archive a release of the repository and cite its DOI (`PUBLISHING.md`).
+3. Done: preprint v1 on Zenodo, doi:10.5281/zenodo.24967687 (2026-12-08), with a source archive
+   of the repository at `63e4088`. No archival release of the repository itself.
 4. Choose a venue and follow its policy on AI use.
