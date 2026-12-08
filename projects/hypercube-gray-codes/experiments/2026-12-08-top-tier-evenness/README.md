@@ -30,6 +30,13 @@ top-tier cycle has stabilizer D = ⟨h, s⟩ ≅ D_8 of order 16, with h a rotat
    that do so. The program computes the orbits of N_s = {g : gs = sg, ghg⁻¹ ∈ ⟨h⟩} on T, checks
    that the action is free, and evaluates the terms of the identity in the attempt record, together
    with the number of pairs (P, A-reflection) fixed up to N_s by the reversal involution.
+4. `reversal n` (added later the same day): for each such fixed pair, the element φ = h^k g that
+   maps the path to its reverse, the order of ⟨h, s, φ⟩, whether it acts freely, and whether
+   φ² = 1.
+5. `switch n` (added later the same day): the numbers λ_A, λ_B over all vertices; for each path
+   of Paths(h, s) the number a(c_0) of type-A reflections moving c_0 to a neighbour; and, when
+   a(c_0) = 2, the map on B_n-orbits obtained by closing the path with the other type-A
+   reflection instead of s (well defined on orbits, involution, fixed orbits).
 
 ## Environment
 
@@ -44,6 +51,8 @@ From this directory:
 for n in 5 6 7; do python3 toptier.py classes $n > classes_n$n.txt; done   # ~70 s
 for n in 5 6;   do python3 toptier.py pairing $n > pairing_n$n.txt; done   # ~15 s
 for n in 5 6 7; do python3 toptier.py exchange $n > exchange_n$n.txt; done # ~40 s
+for n in 5 6 7; do python3 toptier.py reversal $n > reversal_n$n.txt; done # ~45 s
+for n in 5 6 7; do python3 toptier.py switch $n > switch_n$n.txt; done     # ~150 s
 ```
 
 ## Randomness
@@ -66,8 +75,16 @@ None.
 - `exchange_n5.txt`, `exchange_n6.txt`, `exchange_n7.txt`: N_s acts freely on T in every class;
   Σ λ_B over the N_s-orbits equals the number of B_n-orbits of the class (2; 14, 6; 120, 224, 438,
   56, 208, 280); the parity identity holds in every class; the reversal involution on pairs
-  (P, A-reflection) has fixed orbits in every class (between 1 and 58), and half-edge orbits occur
+  (P, A-reflection) has fixed orbits in every class (between 1 and 50; the first version of this README said 58), and half-edge orbits occur
   for n = 5 and n = 7.
+
+- `reversal_n5.txt`, `reversal_n6.txt`, `reversal_n7.txt`: the fixed-pair counts agree with
+  `exchange_n*.txt`; in every case φ² = 1 and ⟨h, s, φ⟩ has order 32 and acts freely.
+- `switch_n5.txt`, `switch_n6.txt`, `switch_n7.txt`: for s = (1, …) (fixed flipped coordinate 0,
+  in the 4-cycle of h), a(c_0) = 2 for every path in all classes except those where h has a
+  (2−)-cycle, and there the switch is a well-defined involution on orbits without fixed orbits
+  (2; 6; 120, 224, 56, 208, 280 orbits). In the classes (4−)(2−) and (4−)(2−)(1+), λ_A = λ_B = 1 at
+  every vertex and a(c_0) = 1 for every path. For the other start, a(c_0) = 1 for every path.
 
 ## Interpretation
 

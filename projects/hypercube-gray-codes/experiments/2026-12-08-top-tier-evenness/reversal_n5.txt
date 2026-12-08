@@ -1,0 +1,2 @@
+h (4-)(1-) s (1, (0, 3, 2, 1, 4)) (-1 coords [0]): reversal-fixed A-pairs 2; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 2}
+h (4-)(1-) s (19, (1, 0, 3, 2, 4)) (-1 coords [4]): reversal-fixed A-pairs 1; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 1}

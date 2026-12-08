@@ -1,0 +1,4 @@
+h (4-)(2-) s (1, (0, 3, 2, 1, 5, 4)) (-1 coords [0]): vertices by lambda_A {1: 64} by lambda_B {1: 64}; paths by a(c_0) {1: 56}; orbits with a = 2: 0; well defined True; involution True; fixed orbits 0
+h (4-)(2-) s (19, (1, 0, 3, 2, 4, 5)) (-1 coords [4]): vertices by lambda_A {1: 64} by lambda_B {1: 64}; paths by a(c_0) {1: 56}; orbits with a = 2: 0; well defined True; involution True; fixed orbits 0
+h (4-)(1-)(1+) s (1, (0, 3, 2, 1, 4, 5)) (-1 coords [0]): vertices by lambda_A {2: 64} by lambda_B {1: 64}; paths by a(c_0) {2: 48}; orbits with a = 2: 6; well defined True; involution True; fixed orbits 0
+h (4-)(1-)(1+) s (19, (1, 0, 3, 2, 4, 5)) (-1 coords [4]): vertices by lambda_A {1: 64} by lambda_B {2: 64}; paths by a(c_0) {1: 48}; orbits with a = 2: 0; well defined True; involution True; fixed orbits 0

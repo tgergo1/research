@@ -1,0 +1,12 @@
+h (4-)(2+)(1-) s (1, (0, 3, 2, 1, 4, 5, 6)) (-1 coords [0]): reversal-fixed A-pairs 40; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 40}
+h (4-)(2+)(1-) s (1, (0, 3, 2, 1, 5, 4, 6)) (-1 coords [0]): reversal-fixed A-pairs 32; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 32}
+h (4-)(2+)(1-) s (67, (1, 0, 3, 2, 4, 5, 6)) (-1 coords [6]): reversal-fixed A-pairs 24; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 24}
+h (4-)(2+)(1-) s (67, (1, 0, 3, 2, 5, 4, 6)) (-1 coords [6]): reversal-fixed A-pairs 12; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 12}
+h (4-)(2-)(1+) s (1, (0, 3, 2, 1, 5, 4, 6)) (-1 coords [0]): reversal-fixed A-pairs 50; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 50}
+h (4-)(2-)(1+) s (19, (1, 0, 3, 2, 4, 5, 6)) (-1 coords [4]): reversal-fixed A-pairs 50; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 50}
+h (4-)(1-)(1+)(1+) s (1, (0, 3, 2, 1, 4, 5, 6)) (-1 coords [0]): reversal-fixed A-pairs 20; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 20}
+h (4-)(1-)(1+)(1+) s (1, (0, 3, 2, 1, 4, 6, 5)) (-1 coords [0]): reversal-fixed A-pairs 48; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 48}
+h (4-)(1-)(1+)(1+) s (19, (1, 0, 3, 2, 4, 5, 6)) (-1 coords [4]): reversal-fixed A-pairs 10; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 10}
+h (4-)(1-)(1+)(1+) s (19, (1, 0, 3, 2, 4, 6, 5)) (-1 coords [4]): reversal-fixed A-pairs 24; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 24}
+h (4-)(1-)(1-)(1-) s (1, (0, 3, 2, 1, 4, 6, 5)) (-1 coords [0]): reversal-fixed A-pairs 48; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 48}
+h (4-)(1-)(1-)(1-) s (19, (1, 0, 3, 2, 4, 6, 5)) (-1 coords [4]): reversal-fixed A-pairs 20; (|<h,s,phi>|, free, phi^2 = 1): {(32, True, True): 20}

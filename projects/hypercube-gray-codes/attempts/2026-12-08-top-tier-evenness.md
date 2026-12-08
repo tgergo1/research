@@ -8,7 +8,8 @@
   Computations R2, R8, R13).
 - **Outcome:** inconclusive. No proof. A reformulation (proved below for n not a power of 2),
   an independent recount for n = 5, 6, 7, a negative result on symmetry pairings for n = 6, and
-  a parity identity from a path-exchange argument that does not close.
+  a parity identity from a path-exchange argument that does not close. A second attempt the
+  same day (last section) found a pairing that works in some classes but not in all of them.
 - **AI involvement:** [`ai-contributions.md#ai-17`](../ai-contributions.md#ai-17)
 
 ## Setting
@@ -91,7 +92,7 @@ controlled:
 - Σ λ_A counts pairs (P, r′) with a type-A reflection r′ at the end; their closures are
   2-factors with a smaller dihedral symmetry. The involution (P, r′ = h^(2k) s) ↦
   (h^(−k) reversed P, h^(−2k) s) acts on these pairs and commutes with N_s, but it has fixed
-  N_s-orbits in every class computed (between 1 and 58), so Σ λ_A is not even for a formal
+  N_s-orbits in every class computed (between 1 and 50), so Σ λ_A is not even for a formal
   reason. Fixed orbits are "palindromic" paths, mapped to their reverse by an element of N(D).
 - F is non-zero for n = 5 and n = 7.
 - For even n, the parity of |T/N_s| enters, and no argument for it was found.
@@ -106,11 +107,77 @@ failure of point 4 is a step that could not be completed, not a demonstrated obs
   (equivalent to the evenness of every class contribution, not only of their sum). For n = 6,
   proving it needs an argument that does not come from an automorphism of Q_n.
 - A possible continuation: the palindromic paths of point 4 are determined by their first half
-  and an end condition, which suggests an induction on K that halves the path length. Not tried.
-- For r = 3 (n = 5, 6, 7) the numbers λ_A, λ_B are constant over the vertices in every active
-  class (computed), so every path of T can be closed; for r ≥ 4 the average of λ_B is below 1
-  (the reflections of type B have at least 2^(r−2) transpositions), so this simplification does
-  not extend.
+  and an end condition, which suggests an induction on K that halves the path length. Tried in
+  part in the second attempt below; no induction step was found.
+- For n = 5, 6 the numbers λ_A, λ_B are constant over the vertices in every active class
+  (computed), so every path of T can be closed. For n = 7 this holds only in the classes
+  of (4−)(2−)(1+) and of the pair with h of type (4−)(1−)(1+)(1+) and
+  s = (1, (0, 3, 2, 1, 4, 5, 6)); in the other classes some vertices have λ = 0 (values in
+  `switch_n7.txt`; corrected in the second attempt, the first version of this record said the
+  values were constant for n = 7 too). For r ≥ 4 the average of λ_B is below 1 (the
+  reflections of type B have at least 2^(r−2) transpositions), so this simplification does not
+  extend.
+
+## Second attempt (same day): switching the start reflection
+
+The researcher asked for one more attempt on the leftover terms of point 4. Computations are
+modes `reversal` and `switch` of `toptier.py` (outputs `reversal_n*.txt`, `switch_n*.txt`).
+
+**5. Reversing elements (computation, n = 5, 6, 7).** For every N_s-orbit of T and type-A
+reflection h^k s (k even) at the end w with h^(−k/2)(reversed P) = gP for some g ∈ N_s, the
+element φ = h^(k/2) g maps P to its reverse. In every such case (2; 10, 6; 40, 32, 50, 20, 48,
+48 cases for the classes with s as in point 6 below, and 1; 10, 3; 24, 12, 50, 10, 24, 20 for
+the other start), φ is an involution and ⟨h, s, φ⟩ has order 32 = 2|D| and acts freely on the
+vertices. So a palindromic path is determined by its first half, a path in the quotient by a
+free group of twice the order, which is what an induction would use. No statement about the
+parity of these counts at the next level was found.
+
+**6. A pairing by switching the start reflection (computation, n = 5, 6, 7).** For P ∈
+Paths(h, s) let a(c_0) be the number of type-A reflections d with d(c_0) adjacent to c_0. If
+a(c_0) = 2, close P with the other one, s2, instead of s (the pair (h s s2, s2) generates the
+same D and h s s2 · s2 = hs, so the end condition is unchanged). The result is again a
+Hamiltonian cycle with stabilizer D. In the quotient Q_n/D this changes only the semi-edge at
+which the semi-path starts. The program records the induced map on B_n-orbits of cycles.
+
+- If s is chosen so that its fixed flipped coordinate lies in the 4-cycle of h (s = (1, …) in
+  the outputs), then a(c_0) = 2 for every path in the classes (4−)(1−) (n = 5), (4−)(1−)(1+)
+  (n = 6), (4−)(2+)(1−), (4−)(1−)(1+)(1+), (4−)(1−)(1−)(1−) (n = 7). In each of these the map is
+  well defined on orbits, is an involution and has no fixed orbit. It therefore pairs the
+  orbits of the class (per class: 2; 6; 120, 224, 56, 208, 280 orbits).
+- For the other start reflection, a(c_0) = 1 for every path, so the switch is not available.
+- In the classes where h has a cycle of type (2−), namely (4−)(2−) (n = 6, 14 orbits) and
+  (4−)(2−)(1+) (n = 7, 438 orbits), a(c_0) = 1 for both choices of start, and the
+  corresponding count at the other end is 1 as well. The switch gives nothing there.
+
+For n ≤ 7 this gives the evenness of every class without a (2−)-cycle by an explicit
+involution, but its properties were verified only by computation. Two points were not proved in general: that a(c_0) is
+even (or is 2) in these classes, and that the switch has no fixed orbit (a fixed orbit would
+need an element of N(D) relating the two closures). For r ≥ 4 the number of type-A
+reflections and the possible values of a(c_0) change, and nothing was computed.
+
+**Block swap (failed).** Exchanging the first and second half of the transition word of a
+cycle between two s-fixed edges (word operation in a scratch script, not kept) usually does
+not give a Hamiltonian cycle. Where it does, it induces an involution on orbits, but one with
+fixed orbits in every class for n = 7 (between 3 and 22) and for one of the two starts for
+n = 5, 6. It is not the missing involution.
+
+**7. Reduction in the (2−) classes to palindromic paths (proved, given point 4's hypothesis
+and the computed values a = b = 1).** In the classes (4−)(2−) and (4−)(2−)(1+) every vertex w
+has exactly one type-A reflection h^(2j) s and exactly one type-B reflection with d(w) adjacent
+to w (computed). Then O_D = Σ λ_B = |T/N_s| by point 4. Define ι(P) = h^(−j)(reversed P) for
+P ∈ T with end w and type-A reflection h^(2j) s at w. Since s h^(−j) = h^j s, the start
+h^(−j)(w) of ι(P) is adjacent to its image under s, so ι(P) ∈ T. Also ι(ι(P)) = P, and
+ι(gP) = g ι(P) for g ∈ N_s (if g h g⁻¹ = h^m then g h^(2j) s g⁻¹ = h^(2jm) s). ι(P) ≠ P because
+h^(−j) cannot map c_0 to c_(K−1), which lies in another D-orbit. So ι is an involution on
+T/N_s, and
+
+  O_D ≡ number of N_s-orbits fixed by ι (mod 2).
+
+These are the palindromic orbits of point 5 (10 for n = 6, 50 for n = 7, both even, equal to
+the values in `exchange_n6.txt` and `exchange_n7.txt`). Each comes with an involution φ such
+that ⟨D, φ⟩ is free of order 2|D|, so the question in these classes becomes the parity of a
+count of half-length paths in the quotient by ⟨D, φ⟩. No argument for that parity was found,
+and this is where the attempt stops.
 
 ## References
 

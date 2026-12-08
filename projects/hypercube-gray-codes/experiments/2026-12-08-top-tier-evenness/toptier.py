@@ -8,6 +8,8 @@ Usage:
   toptier.py classes n    per class of (h, s): |C(h,s)|, |G(h,s)|, |G|/|C(h,s)|, B_n-orbits
   toptier.py pairing n    elements g of B_n with g(Paths) = Paths or g(rev Paths) = Paths
   toptier.py exchange n   terms of the Posa-rotation parity identity
+  toptier.py reversal n   the elements phi that reverse a path up to N_s, and <h, s, phi>
+  toptier.py switch n     re-closing a path with another A-reflection at its start
 
 Conventions. An element of B_n is (t, p) and maps x to t xor P(x), where P sends bit i of
 x to bit p[i]. r = ceil(log2 n), R = 2^r. A maximal free dihedral pair (h, s) has
@@ -349,4 +351,98 @@ def run_exchange():
               f"identity {'holds' if lhs == rhs else 'FAILS'}")
 
 
-{"classes": run_classes, "pairing": run_pairing, "exchange": run_exchange}[mode]()
+def gen_group(gens):
+    G, frontier = {ID}, [ID]
+    while frontier:
+        nxt = []
+        for x in frontier:
+            for g in gens:
+                y = mul(g, x)
+                if y not in G:
+                    G.add(y)
+                    nxt.append(y)
+        frontier = nxt
+    return G
+
+
+def minus_one_coords(g):
+    t, p = g
+    return [i for i in range(n) if p[i] == i and (t >> i) & 1]
+
+
+def run_reversal():
+    """For each N_s-orbit of T and A-reflection h^k s at the end with h^-k(rev P) = g P for some
+    g in N_s, phi = h^k g reverses P; report the order of <h, s, phi>, whether it acts freely,
+    and whether phi is an involution."""
+    allB = [(t, p) for p in PERMS for t in range(N)]
+    for key, h, s, ch, chs in classes():
+        pr = Pair(h, s)
+        T = pr.transversals()
+        if not any(adj(q[-1], pr.hsm[q[-1]]) for q in T):
+            continue
+        hp = set(pr.rots)
+        D = pr.rots + pr.refl
+        Ns = [g for g in allB if mul(g, s) == mul(s, g) and mul(mul(g, h), inv(g)) in hp]
+        Nm = {g: vmap(g) for g in Ns}
+        rep, repg = {}, {}
+        for q in T:
+            if q in rep:
+                continue
+            for g, m in Nm.items():
+                x = tuple(m[v] for v in q)
+                rep[x], repg[x] = q, g
+        stats = Counter()
+        for q in sorted(set(rep.values())):
+            w = q[-1]
+            for k2 in range(0, R, 2):
+                if not adj(w, pr.Rm[k2][w]):
+                    continue
+                k = k2 // 2
+                Q = tuple(pr.Om[(-k) % R][v] for v in q[::-1])
+                if rep[Q] != q:
+                    continue
+                phi = mul(power(h, k % R), repg[Q])
+                pm = vmap(phi)
+                assert tuple(pm[v] for v in q) == q[::-1]
+                Dh = gen_group(D + [phi])
+                fr = all(free(d) for d in Dh if d != ID)
+                stats[(len(Dh), fr, mul(phi, phi) == ID)] += 1
+        print(f"h {type_label(key)} s {s} (-1 coords {minus_one_coords(s)}): reversal-fixed A-pairs "
+              f"{sum(stats.values())}; (|<h,s,phi>|, free, phi^2 = 1): {dict(stats)}")
+
+
+def run_switch():
+    """For each path P of Paths(h, s): a(c_0) = number of A-reflections h^(2j) s moving c_0 to a
+    neighbour. If a(c_0) = 2, close P with the other one, s2, instead of s (rotation h s s2),
+    and record the map on B_n-orbits of cycles."""
+    for key, h, s, ch, chs in classes():
+        pr = Pair(h, s)
+        PL = pr.paths()
+        if not PL:
+            continue
+        hs = mul(h, s)
+        lam_a = Counter(sum(adj(c, pr.Rm[k][c]) for k in range(0, R, 2)) for c in range(N))
+        lam_b = Counter(sum(adj(c, pr.Rm[k][c]) for k in range(1, R, 2)) for c in range(N))
+        dist, img = Counter(), {}
+        for q in PL:
+            c0 = q[0]
+            others = [k for k in range(2, R, 2) if adj(c0, pr.Rm[k][c0])]
+            dist[1 + len(others)] += 1
+            if len(others) != 1:
+                continue
+            s2 = pr.refl[others[0]]
+            p2 = Pair(mul(hs, s2), s2)
+            assert mul(p2.h, s2) == hs and p2.K == pr.K
+            img.setdefault(canon(pr.close(q)), set()).add(canon(p2.close(q)))
+        welldef = all(len(v) == 1 for v in img.values())
+        f = {c: next(iter(v)) for c, v in img.items()}
+        invol = welldef and all(f.get(f[c]) == c for c in f)
+        fixed = sum(1 for c in f if f[c] == c)
+        print(f"h {type_label(key)} s {s} (-1 coords {minus_one_coords(s)}): vertices by lambda_A "
+              f"{dict(sorted(lam_a.items()))} by lambda_B {dict(sorted(lam_b.items()))}; paths by a(c_0) "
+              f"{dict(sorted(dist.items()))}; orbits with a = 2: {len(f)}; well defined {welldef}; "
+              f"involution {invol}; fixed orbits {fixed}")
+
+
+{"classes": run_classes, "pairing": run_pairing, "exchange": run_exchange,
+ "reversal": run_reversal, "switch": run_switch}[mode]()

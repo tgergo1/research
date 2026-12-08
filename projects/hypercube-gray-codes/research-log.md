@@ -810,3 +810,25 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   palindromic paths of the identity), or another direction.
 - **AI involvement:** [`ai-contributions.md#ai-17`](ai-contributions.md#ai-17).
 
+## 2026-12-08 — Second attempt: top-tier orbit evenness
+
+- **Goal:** the researcher chose one more attempt on the terms left over by the parity identity
+  of the first attempt (palindromic paths), possibly by induction.
+- **Work done:** two modes added to `toptier.py` (`reversal`, `switch`). Every palindromic path
+  orbit comes with an involution φ such that ⟨D, φ⟩ is free of order 2|D| (n = 5, 6, 7). Closing
+  a path with the other type-A reflection at its start gives an involution on the orbits without
+  fixed orbits in every class for n ≤ 7 in which h has no (2−)-cycle (computation only). In the
+  (2−) classes (4−)(2−) and (4−)(2−)(1+), where λ_A = λ_B = 1 at every vertex, the class count is
+  congruent mod 2 to the number of palindromic orbits (proved under the hypotheses of the first
+  attempt's identity), which reduces the question there to a count on a quotient by a group of
+  twice the order. A block-swap operation on transition words was tested and fails.
+- **Correction:** the first version of the attempt record said that λ_A, λ_B are constant over
+  the vertices in every class for n = 7, and that the reversal-fixed counts reach 58. Both were
+  wrong (constant only in some n = 7 classes; maximum 50) and are corrected in the record and the
+  experiment README.
+- **Outcome:** no proof. Recorded in the last section of `attempts/2026-12-08-top-tier-evenness.md`.
+  No result, status or Lean code changed.
+- **Next steps:** the researcher's choice. Proving the switch pairing in general would settle the
+  classes without (2−)-cycles only; the (2−) classes need the parity of the palindromic count.
+- **AI involvement:** [`ai-contributions.md#ai-17`](ai-contributions.md#ai-17).
+
