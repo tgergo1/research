@@ -102,8 +102,9 @@ failure of point 4 is a step that could not be completed, not a demonstrated obs
 
 ## What was learned
 
-- The question is equivalent, class by class, to |C(h, s)| | |G(h, s)|, and it needs a
-  non-automorphism argument.
+- A sufficient condition, stronger than the question, is |C(h, s)| | |G(h, s)| in every class
+  (equivalent to the evenness of every class contribution, not only of their sum). For n = 6,
+  proving it needs an argument that does not come from an automorphism of Q_n.
 - A possible continuation: the palindromic paths of point 4 are determined by their first half
   and an end condition, which suggests an induction on K that halves the path length. Not tried.
 - For r = 3 (n = 5, 6, 7) the numbers λ_A, λ_B are constant over the vertices in every active

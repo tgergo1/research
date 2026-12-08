@@ -797,8 +797,9 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   shared with the earlier ones) recomputes O_max(5), O_max(6), O_max(7) = 2, 20, 1326 class by
   class, in agreement with R2 and `2026-12-06-dihedral-check`. Reformulation (proved for n not a
   power of 2): the number of top-tier orbits in the class of a maximal dihedral pair (h, s) is
-  2 |G(h,s)| / |C(h,s)|, so evenness holds if and only if |C(h,s)| divides |G(h,s)| in every
-  class. For n = 6, the only elements of B_n mapping the set of fundamental paths to itself are
+  2 |G(h,s)| / |C(h,s)|, so O_max(n) is even if |C(h,s)| divides |G(h,s)| in every class. This
+  divisibility is equivalent to the evenness of each class contribution, which is stronger than
+  the evenness of their sum (it holds for n = 5, 6, 7). For n = 6, the only elements of B_n mapping the set of fundamental paths to itself are
   those of C(h, s), and none maps it to its reverse, so no symmetry of Q_n gives a pairing. A
   Thomason-type argument with Pósa rotations gives a parity identity (checked for n = 5, 6, 7)
   that reduces the question to other parities, which could not be controlled.
