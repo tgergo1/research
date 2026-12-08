@@ -363,3 +363,19 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | The two arguments (common kernel vector; twin pairs) are the researcher's, from the review the researcher supplied; they do not come from this system. The review did not name its author; asked on 2026-12-08 who wrote it and whether an AI system was used in preparing it, the researcher answered: "I wrote it." This system's part is the check, the write-up and the remark on odd rank K/2. |
 | Verification performed | Line-by-line check of both arguments. `parity.py steps`: improved degree bounds asserted on 411 sampled matrices with 1 ∈ im L (K = 6, 8, 10, 12, 14, 18), no violation; reduced formula against a direct count for K = 6, 8, 10. `parity.py small`: no odd count among 420 (K = 6) and 60480 (K = 8) matrices; three twin pairs in all 420. `scripts/verify --metadata-only`. No person has checked the revised proof. |
 | Known limitations | The proof of Theorem T remains an unreviewed draft; its novelty is not assessed. The target of the attempt is not proved. |
+
+## AI-22: reproduction and extension of the exhaustive searches for Conjecture F\*; literature checks
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record: points 20–22. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread), with web search |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher reported exhaustive searches for counterexamples to Conjecture F\* (own program) and a literature search, and named the searches for 11 and 12 vertices as the next computational target. |
+| Nature of contribution | independent reproduction of the researcher's computation by a second program with a different method; extension to further cases; checks of the cited literature; one derived remark (scope of Theorem T against the classical parity theorems) and a direct proof of a formula from the literature; write-up |
+| Prompts or workflow | The system wrote `exhaust.c` (row-by-row enumeration through linear systems, full re-test of each graph, subset dynamic program), compared its two modes on the cases (8, 6) and (9, 6), compared its counts with the researcher's, and ran all cases with K ≤ 10, the cases with at least 4 moved vertices for K = 11 and with at least 6 for K = 12. Web searches and automated summaries were used for the literature. |
+| Human modifications | The searches of point 20, the literature list and the division into two lines of work are the researcher's. The researcher's program is not in the repository (the text received was incomplete). |
+| Verification performed | Agreement of `exhaust.c` with the researcher's reported counts in the four cases (graphs with L² = 0, pairs, nonzero counts); agreement of the modes `rows` and `brute`; the partial runs for (10, 8) and (10, 6) in 4 and 3 parts sum to the single-run numbers; every enumerated graph is re-tested for symmetry, invariance and L² = 0. `scripts/verify --metadata-only`. |
+| Known limitations | The cases added here (K = 11, 12; 2 and 4 moved vertices for K ≤ 10; brute-force mode only for K ≤ 9) rest on one program. Literature: Berman (1986) and Cameron–Edmonds (1999) are quoted from slides through an automated summary, and the papers were not read; the bibliographic data of Berman's paper are incomplete. Conjecture F\* is not proved. |

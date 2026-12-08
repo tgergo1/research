@@ -1,0 +1,54 @@
+graphs examined 65536 (2^16 edge orbits)
+mode brute K 8 fixed 2 moved 6 part 0/1: graphs with L^2 = 0: 1408; pairs of fixed vertices: 1408; nonzero counts: 400; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 3:192 4:124 5:66 6:18
+graphs examined 2097152 (2^21 edge orbits)
+mode brute K 9 fixed 3 moved 6 part 0/1: graphs with L^2 = 0: 4864; pairs of fixed vertices: 14592; nonzero counts: 2160; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:1152 3:648 4:216 5:144
+mode rows K 5 fixed 3 moved 2 part 0/1: graphs with L^2 = 0: 20; pairs of fixed vertices: 60; nonzero counts: 0; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts:
+COUNT NOT DIVISIBLE BY 4: K 6 f 4 u 0 v 2 Ham 2 edges 0-1 0-2 0-3 1-2 1-3 2-4 2-5 3-4 3-5 4-5
+COUNT NOT DIVISIBLE BY 4: K 6 f 4 u 0 v 3 Ham 2 edges 0-1 0-2 0-3 1-2 1-3 2-4 2-5 3-4 3-5 4-5
+COUNT NOT DIVISIBLE BY 4: K 6 f 4 u 1 v 2 Ham 2 edges 0-1 0-2 0-3 1-2 1-3 2-4 2-5 3-4 3-5 4-5
+mode rows K 6 fixed 4 moved 2 part 0/1: graphs with L^2 = 0: 176; pairs of fixed vertices: 1056; nonzero counts: 288; counts not divisible by 4: 168
+2-adic valuation of the nonzero counts: 1:168 2:84 3:36
+mode rows K 6 fixed 2 moved 4 part 0/1: graphs with L^2 = 0: 80; pairs of fixed vertices: 80; nonzero counts: 20; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:12 3:8
+mode rows K 7 fixed 5 moved 2 part 0/1: graphs with L^2 = 0: 752; pairs of fixed vertices: 7520; nonzero counts: 0; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts:
+COUNT NOT DIVISIBLE BY 4: K 7 f 3 u 0 v 2 Ham 2 edges 0-1 0-3 0-4 1-5 1-6 2-3 2-4 2-5 2-6 3-5 4-6 5-6
+COUNT NOT DIVISIBLE BY 4: K 7 f 3 u 1 v 2 Ham 6 edges 0-1 0-3 0-4 1-5 1-6 2-3 2-4 2-5 2-6 3-5 4-6 5-6
+COUNT NOT DIVISIBLE BY 4: K 7 f 3 u 0 v 2 Ham 6 edges 0-1 0-3 0-4 1-5 1-6 2-3 2-4 2-5 2-6 3-4 3-5 4-6
+mode rows K 7 fixed 3 moved 4 part 0/1: graphs with L^2 = 0: 240; pairs of fixed vertices: 720; nonzero counts: 72; counts not divisible by 4: 48
+2-adic valuation of the nonzero counts: 1:48 2:24
+mode rows K 8 fixed 6 moved 2 part 0/1: graphs with L^2 = 0: 13568; pairs of fixed vertices: 203520; nonzero counts: 71160; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:38640 3:23760 4:4920 5:2310 6:1170 7:360
+COUNT NOT DIVISIBLE BY 4: K 8 f 4 u 0 v 2 Ham 6 edges 0-1 0-2 0-3 1-2 1-4 1-5 2-3 2-4 2-5 2-6 2-7 3-6 3-7 4-6 5-7 6-7
+COUNT NOT DIVISIBLE BY 4: K 8 f 4 u 0 v 3 Ham 10 edges 0-1 0-2 0-3 1-2 1-4 1-5 2-3 2-4 2-5 2-6 2-7 3-6 3-7 4-6 5-7 6-7
+COUNT NOT DIVISIBLE BY 4: K 8 f 4 u 1 v 3 Ham 2 edges 0-1 0-2 0-3 1-2 1-4 1-5 2-3 2-4 2-5 2-6 2-7 3-6 3-7 4-6 5-7 6-7
+mode rows K 8 fixed 4 moved 4 part 0/1: graphs with L^2 = 0: 3584; pairs of fixed vertices: 21504; nonzero counts: 7560; counts not divisible by 4: 672
+2-adic valuation of the nonzero counts: 1:672 2:2976 3:2640 4:684 5:372 6:144 7:72
+mode rows K 8 fixed 2 moved 6 part 0/1: graphs with L^2 = 0: 1408; pairs of fixed vertices: 1408; nonzero counts: 400; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 3:192 4:124 5:66 6:18
+mode rows K 9 fixed 7 moved 2 part 0/1: graphs with L^2 = 0: 104960; pairs of fixed vertices: 2204160; nonzero counts: 372960; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:221760 3:88200 4:42840 5:20160
+mode rows K 9 fixed 5 moved 4 part 0/1: graphs with L^2 = 0: 18432; pairs of fixed vertices: 184320; nonzero counts: 18240; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:8320 3:5040 4:4400 5:480
+mode rows K 9 fixed 3 moved 6 part 0/1: graphs with L^2 = 0: 4864; pairs of fixed vertices: 14592; nonzero counts: 2160; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:1152 3:648 4:216 5:144
+mode rows K 10 fixed 8 moved 2 part 0/1: graphs with L^2 = 0: 3838976; pairs of fixed vertices: 107491328; nonzero counts: 53561648; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:7257600 3:19920320 4:14867328 5:6744752 6:2854376 7:1179752 8:463680 9:157920 10:115920
+COUNT NOT DIVISIBLE BY 4: K 10 f 6 u 1 v 3 Ham 6 edges 0-1 0-2 1-3 1-4 1-5 2-3 2-4 2-5 3-4 3-6 3-7 4-8 4-9 5-6 5-7 5-8 5-9 6-8 7-9 8-9
+COUNT NOT DIVISIBLE BY 4: K 10 f 6 u 1 v 4 Ham 10 edges 0-1 0-2 1-3 1-4 1-5 2-3 2-4 2-5 3-4 3-6 3-7 4-8 4-9 5-6 5-7 5-8 5-9 6-8 7-9 8-9
+COUNT NOT DIVISIBLE BY 4: K 10 f 6 u 2 v 3 Ham 6 edges 0-1 0-2 1-3 1-4 1-5 2-3 2-4 2-5 3-4 3-6 3-7 4-8 4-9 5-6 5-7 5-8 5-9 6-8 7-9 8-9
+mode rows K 10 fixed 6 moved 4 part 0/1: graphs with L^2 = 0: 558080; pairs of fixed vertices: 8371200; nonzero counts: 3829800; counts not divisible by 4: 184320
+2-adic valuation of the nonzero counts: 1:184320 2:224640 3:1291680 4:1135680 5:572280 6:246000 7:110190 8:40860 9:15150 10:9000
+mode rows K 10 fixed 4 moved 6 part 0/1: graphs with L^2 = 0: 130048; pairs of fixed vertices: 780288; nonzero counts: 339048; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:27648 3:95328 4:110688 5:60840 6:26508 7:11220 8:4176 9:1848 10:792
+mode rows K 10 fixed 2 moved 8 part 0/1: graphs with L^2 = 0: 53248; pairs of fixed vertices: 53248; nonzero counts: 21392; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 3:2304 4:7232 5:6720 6:2924 7:1226 8:588 9:326 10:72
+mode rows K 11 fixed 5 moved 6 part 0/1: graphs with L^2 = 0: 750592; pairs of fixed vertices: 7505920; nonzero counts: 945360; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 3:348480 4:316800 5:164880 6:67440 7:24720 8:12240 9:7920 10:1440 12:1440
+mode rows K 11 fixed 3 moved 8 part 0/1: graphs with L^2 = 0: 224256; pairs of fixed vertices: 672768; nonzero counts: 171792; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:16896 3:33792 4:62400 5:32592 6:11568 7:5904 8:3312 9:5040 12:288
+mode rows K 11 fixed 7 moved 4 part 0/1: graphs with L^2 = 0: 5145600; pairs of fixed vertices: 108057600; nonzero counts: 26008416; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:3064320 3:9690240 4:6859776 5:3585120 6:1637160 7:580440 8:334320 9:229320 10:17640 12:10080

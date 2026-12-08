@@ -1,0 +1,24 @@
+mode rows K 12 fixed 2 moved 10 part 0/4: graphs with L^2 = 0: 892928; pairs of fixed vertices: 892928; nonzero counts: 404912; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 4:36480 5:139136 6:121504 7:59060 8:25712 9:13380 10:5869 11:2394 12:793 13:314 14:216 15:54
+mode rows K 12 fixed 2 moved 10 part 1/4: graphs with L^2 = 0: 892928; pairs of fixed vertices: 892928; nonzero counts: 404912; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 4:36480 5:139136 6:121504 7:59060 8:25712 9:13380 10:5869 11:2394 12:793 13:314 14:216 15:54
+mode rows K 12 fixed 2 moved 10 part 2/4: graphs with L^2 = 0: 892928; pairs of fixed vertices: 892928; nonzero counts: 499144; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 4:44160 5:155424 6:153760 7:77440 8:34050 9:19040 10:8596 11:3546 12:1192 13:1486 14:234 15:216
+mode rows K 12 fixed 2 moved 10 part 3/4: graphs with L^2 = 0: 892928; pairs of fixed vertices: 892928; nonzero counts: 499144; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 4:44160 5:155424 6:153760 7:77440 8:34050 9:19040 10:8596 11:3546 12:1192 13:1486 14:234 15:216
+mode rows K 12 fixed 4 moved 8 part 0/4: graphs with L^2 = 0: 3219456; pairs of fixed vertices: 19316736; nonzero counts: 9738352; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:177152 3:884992 4:2697856 5:2920544 6:1650984 7:780468 8:348324 9:167600 10:64042 11:26812 12:13266 13:4188 14:1008 15:1116
+mode rows K 12 fixed 4 moved 8 part 1/4: graphs with L^2 = 0: 1703936; pairs of fixed vertices: 10223616; nonzero counts: 5969192; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:239616 3:731904 4:1511872 5:1629376 6:992872 7:470544 8:217254 9:104892 10:39957 11:18704 12:6853 13:4028 14:1122 15:198
+mode rows K 12 fixed 4 moved 8 part 2/4: graphs with L^2 = 0: 1703936; pairs of fixed vertices: 10223616; nonzero counts: 5969192; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:239616 3:731904 4:1511872 5:1629376 6:992872 7:470544 8:217254 9:104892 10:39957 11:18704 12:6853 13:4028 14:1122 15:198
+mode rows K 12 fixed 4 moved 8 part 3/4: graphs with L^2 = 0: 3219456; pairs of fixed vertices: 19316736; nonzero counts: 12057952; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:400384 3:1440512 4:3001728 5:3325760 6:2073976 7:975660 8:447372 9:230500 10:92432 11:44332 12:12592 13:8828 14:3300 15:576
+mode rows K 12 fixed 6 moved 6 part 0/4: graphs with L^2 = 0: 12132352; pairs of fixed vertices: 181985280; nonzero counts: 86123220; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:4340736 3:6186624 4:28111680 5:24652096 6:12407400 7:5865164 8:2575568 9:1216972 10:457644 11:198270 12:75222 13:27060 14:5886 15:2898
+mode rows K 12 fixed 6 moved 6 part 1/4: graphs with L^2 = 0: 8323072; pairs of fixed vertices: 124846080; nonzero counts: 72944676; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:3916800 3:5771520 4:22702656 5:20326448 6:10903056 7:5093784 8:2349106 9:1118412 10:441573 11:197826 12:75111 13:35532 14:9792 15:3060
+mode rows K 12 fixed 6 moved 6 part 2/4: graphs with L^2 = 0: 8323072; pairs of fixed vertices: 124846080; nonzero counts: 72944676; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:3916800 3:5771520 4:22702656 5:20326448 6:10903056 7:5093784 8:2349106 9:1118412 10:441573 11:197826 12:75111 13:35532 14:9792 15:3060
+mode rows K 12 fixed 6 moved 6 part 3/4: graphs with L^2 = 0: 12132352; pairs of fixed vertices: 181985280; nonzero counts: 118742148; counts not divisible by 4: 0
+2-adic valuation of the nonzero counts: 2:6073344 3:8668416 4:35686848 5:33167488 6:18757368 7:8827948 8:4083860 9:2019344 10:834240 11:380958 12:131946 13:76836 14:27990 15:5562

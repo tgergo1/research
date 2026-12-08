@@ -85,10 +85,20 @@ Follow-up to the fourth attempt (three further programs; `fixedpairs.py` gained 
 12. `hidden.py n` (n ≤ 9) computes Aut(Γ_odd) by backtracking and compares it with the image
     of W: orders, stabilizers of the pairs (U, V), automorphisms exchanging U and V.
 
+13. `exhaust.c` (C, no dependencies) enumerates all simple graphs on K vertices that are
+    invariant under an involution with F fixed vertices and whose Laplacian satisfies L² = 0
+    over F_2, and counts the Hamiltonian paths between every two fixed vertices (dynamic
+    program over vertex subsets). Mode `rows` completes L row by row, solving at each row the
+    linear system that L² = 0 imposes on the new entries; every graph reached is tested again
+    in full. Mode `brute` runs through all invariant graphs and is used as a check. Optional
+    arguments `PARTS PART` split the enumeration by the first row. It reproduces exhaustive
+    searches reported by the researcher (attempt record, point 20) and extends them.
+
 ## Environment
 
 - Hardware: cloud container (Linux, x86-64); run on 2026-12-08.
 - Python 3 (standard library only); `quotient.py` also needs NumPy.
+- `exhaust.c`: a C compiler with the GCC bit builtins (run here with gcc 13.3.0, `-O2`).
 
 ## Reproduction commands
 
@@ -121,6 +131,11 @@ python3 groupform.py perturbed 1 600 > groupform_perturbed.txt                  
  python3 split.py 12 2 60 6; python3 split.py 12 4 60 4; python3 split.py 12 6 60 7; python3 split.py 14 4 30 8; \
  python3 split.py 14 6 30 9; python3 split.py 12 8 100 10; python3 split.py 14 8 40 11) > split.txt
 for n in 7 8; do python3 hidden.py $n > hidden_n$n.txt; done                                        # ~4 s
+gcc -O2 -o exhaust exhaust.c
+(for a in "8 2" "9 3"; do ./exhaust brute $a; done; \
+ for K in 5 6 7 8 9 10; do for f in $(seq $((K-2)) -2 2); do ./exhaust rows $K $f; done; done; \
+ ./exhaust rows 11 5; ./exhaust rows 11 3; ./exhaust rows 11 7) > exhaust.txt                       # ~20 min
+for f in 2 4 6; do for p in 0 1 2 3; do ./exhaust rows 12 $f 4 $p; done; done > exhaust_k12.txt     # ~75 min on 4 cores, the four parts of a case in parallel
 ```
 
 ## Randomness
@@ -201,6 +216,14 @@ use it with the seed given on the command line. The other programs use none.
 - `split.txt`: the tree formula agrees with the direct count for every pair. With at least 6
   moved vertices both terms vanish in all 1460 pairs; with 4 moved vertices they fail in 45
   of 1440 pairs.
+- `exhaust.txt`, `exhaust_k12.txt` (K = 12 in four parts per case; the totals are the sums
+  over the parts: 3571712, 9846784 and 40910848 graphs with L² = 0 for 10, 8 and 6 moved
+  vertices): the table of point 21 of the attempt record. No count between fixed
+  vertices is ≢ 0 (mod 4) when the involution moves at least 6 vertices, for all K ≤ 12;
+  counts ≡ 2 (mod 4) occur for (K, moved vertices) = (6, 2), (7, 4), (8, 4), (10, 4). The two
+  modes agree for (8, 6) and (9, 6). The numbers of graphs with L² = 0 (1408, 4864, 53248,
+  130048) and of nonzero counts (363000 in total) for (8, 6), (9, 6), (10, 8), (10, 6) agree
+  with those reported by the researcher from a separate program.
 - `hidden_n7.txt`, `hidden_n8.txt`: |Aut(Γ_odd)| exceeds the order of the image of W in every
   class (for example 384 against 32, 4608 against 96, 256 against 8 for n = 8).
 
@@ -216,4 +239,6 @@ agreement of Σ O_D with the known values for n = 5, …, 9 only. The outputs of
 extend this to the criteria of point 13 and show the classes that remain open;
 `fixedpairs.txt` is sampling evidence for Conjecture F, not a proof. The follow-up outputs refute the
 first form of Conjecture F and support, by sampling only, the corrected form and the form for
-2-groups stated in the record.
+2-groups stated in the record. The outputs of `exhaust.c` confirm the corrected form by exhaustion
+for all graphs on at most 12 vertices; this is evidence, not a proof, and it rests on the
+correctness of the program (for four of the cases, on two independent programs).

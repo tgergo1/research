@@ -18,11 +18,13 @@
   class of n = 8 was claimed without justification), reduces the parity of each class count to
   the odd part of the quotient graph, which settles further classes (all of n = 7; 6 of 11 for
   n = 8; 2 of 6, 3 of 11, 3 of 25 for n = 11, 12, 13), and states the missing statement
-  modulo 4 as a conjecture with numerical evidence. No proof for all n. A revision of the
-  proof of Theorem T (last section) removes its two computational cases. A follow-up (last
-  section) found counterexamples to that conjecture in the form first stated (symmetries that
-  move only four vertices), states a corrected form and a form for 2-groups, both supported by
-  sampling only, and lists further approaches.
+  modulo 4 as a conjecture with numerical evidence. No proof for all n. A follow-up
+  found counterexamples to that conjecture in the form first stated (symmetries that move
+  only four vertices), states a corrected form and a form for 2-groups, both supported by
+  sampling only, and lists further approaches. A revision of the proof of Theorem T, with two
+  arguments of the researcher, removes its two computational cases. Exhaustive searches (the
+  researcher's, reproduced and extended) confirm the corrected conjecture for all graphs on
+  at most 12 vertices (last sections).
 - **AI involvement:** [`ai-contributions.md#ai-17`](../ai-contributions.md#ai-17)
 
 ## Setting
@@ -713,6 +715,133 @@ not by itself give such a statement: the sum of a polynomial over an affine spac
 carries no information on the count modulo 4, and no lift of P to Z/4 with a comparable
 degree bound is known (compare "What was tried" in the fourth attempt).
 
+## Exhaustive searches for Conjecture F\*, and further literature (same day)
+
+After the revision above the researcher decided (2026-12-08) to treat the work as two
+parallel lines: (T) Theorem T: check of the analytical proof, formalization, assessment of
+novelty; (F) Conjecture F\*: systematic falsification, stronger divisibility statements, and
+the application to the hypercube question. The researcher also reported exhaustive searches
+and a literature search of their own; both are recorded here together with the checks made
+by the AI system of this session.
+
+**20. Exhaustive search (researcher's computation, reproduced).** The researcher wrote an
+enumerator (C++: all graphs invariant under a fixed involution, one representative per cycle
+type; test of L² ≡ 0; Hamiltonian paths between all pairs of fixed vertices by depth-first
+search) and reported: no count ≢ 0 (mod 4) for (K, moved vertices) = (8, 6), (9, 6), (10, 8),
+(10, 6): 169,934,848 graphs examined, 189,568 with L² ≡ 0 (1,408; 4,864; 53,248; 130,048),
+849,536 pairs of fixed vertices, 363,000 nonzero counts; and, as a control, counterexamples
+for involutions moving exactly four vertices (counts 2 for K = 8 and 14 for K = 10). The
+program text received with the report was incomplete, so that program is not in the
+repository.
+
+The AI system wrote a second program with a different method (`exhaust.c`): the rows of L
+are completed one vertex orbit at a time; the conditions r_i · r_j = 0 against the completed
+rows are linear in the unknown entries of the new row, and r_a · r_τ(a) = 0 reduces to "a has
+an even number of fixed neighbours", so only solutions of linear systems are visited. Every
+graph reached is tested again in full (symmetric, τ-invariant, L² = 0), and paths are counted
+by a dynamic program over vertex subsets instead of a search. For (8, 6) and (9, 6) the
+program was also run in a mode that goes through all invariant graphs (65,536 and 2,097,152).
+All of the researcher's numbers are reproduced exactly, including the 363,000 nonzero counts
+(400 + 2,160 + 21,392 + 339,048).
+
+**21. Extension to all cases with K ≤ 12 and at least 6 moved vertices, and the complete
+picture for K ≤ 10, with (11, 4) (computation, `exhaust.txt`, `exhaust_k12.txt`).** "Pairs" are pairs of
+fixed vertices over all graphs; v_2 is the least 2-adic valuation of a nonzero count.
+
+| K | moved | graphs with L² ≡ 0 | pairs | nonzero counts | counts ≢ 0 (mod 4) | least v_2 |
+|---|---|---|---|---|---|---|
+| 5 | 2 | 20 | 60 | 0 | 0 | – |
+| 6 | 2 | 176 | 1,056 | 288 | 168 | 1 |
+| 6 | 4 | 80 | 80 | 20 | 0 | 2 |
+| 7 | 2 | 752 | 7,520 | 0 | 0 | – |
+| 7 | 4 | 240 | 720 | 72 | 48 | 1 |
+| 8 | 2 | 13,568 | 203,520 | 71,160 | 0 | 2 |
+| 8 | 4 | 3,584 | 21,504 | 7,560 | 672 | 1 |
+| 8 | 6 | 1,408 | 1,408 | 400 | 0 | 3 |
+| 9 | 2 | 104,960 | 2,204,160 | 372,960 | 0 | 2 |
+| 9 | 4 | 18,432 | 184,320 | 18,240 | 0 | 2 |
+| 9 | 6 | 4,864 | 14,592 | 2,160 | 0 | 2 |
+| 10 | 2 | 3,838,976 | 107,491,328 | 53,561,648 | 0 | 2 |
+| 10 | 4 | 558,080 | 8,371,200 | 3,829,800 | 184,320 | 1 |
+| 10 | 6 | 130,048 | 780,288 | 339,048 | 0 | 2 |
+| 10 | 8 | 53,248 | 53,248 | 21,392 | 0 | 3 |
+| 11 | 4 | 5,145,600 | 108,057,600 | 26,008,416 | 0 | 2 |
+| 11 | 6 | 750,592 | 7,505,920 | 945,360 | 0 | 3 |
+| 11 | 8 | 224,256 | 672,768 | 171,792 | 0 | 2 |
+| 12 | 6 | 40,910,848 | 613,662,720 | 350,754,720 | 0 | 2 |
+| 12 | 8 | 9,846,784 | 59,080,704 | 33,734,688 | 0 | 2 |
+| 12 | 10 | 3,571,712 | 3,571,712 | 1,808,112 | 0 | 4 |
+
+Consequences (all by computation, subject to the correctness of the two programs):
+
+- Conjecture F\* holds for every graph on at most 12 vertices. (An involution with fewer than
+  two fixed vertices gives no pair; all other cycle types with at least 6 moved vertices are
+  in the table.)
+- The failures are confined to (K, moved) = (6, 2), (7, 4), (8, 4), (10, 4) among the cases
+  computed. In particular a transposition of twins fails for K = 6 but not for K = 8, 9, 10,
+  and four moved vertices fail for K = 7, 8, 10 but not for K = 6, 9, 11. Cases not computed:
+  (11, 2), (12, 2), (12, 4) (the sampling of point 15 found failures with 4 moved vertices
+  for K = 12). For four moved vertices the failures seen for K ≥ 8 are thus all at even K.
+- For K = 5 and K = 7 with a transposition of twins all counts between fixed vertices
+  vanish.
+- The least valuation is not monotone in K or in the number of moved vertices (3 for
+  (8, 6), (10, 8), (11, 6); 4 for (12, 10); 2 in the other cases without failures), so the data do not suggest a
+  simple stronger bound of the form 2^k | Ham(u, v) in terms of the number of moved vertices
+  alone.
+
+**22. Literature (researcher's search, with the checks made here).** The researcher listed
+the following; the last column states what was checked in this session and how.
+
+| Work | Relevance | Checked here |
+|---|---|---|
+| Thomason 1978 | exchange-graph parity argument | already in the references (not read) |
+| Berman 1986, Parity results on connected f-factors | parity of the number of spanning trees with prescribed degrees | statement taken from slides of K. Cameron (below), through an automated summary; volume and pages not confirmed |
+| Kocik 2012, Harmonic evolutions on graphs, arXiv:1201.1355 | Laplacian over Z_2 as an operator on vertex states | automated summary of the full text: the operator is split into a nilpotent part and an invertible part; no condition L² = 0 and no Hamiltonian paths appear |
+| Björklund–Husfeldt 2013, arXiv:1301.7250 | count of Hamiltonian cycles modulo K as a signed sum over partitions into K + 1 classes (their Theorem 3) | automated summary of the full text; the formula was not transcribed (the identity re-derived in point 14 is of this type) |
+| Björklund–Kaski–Koutis 2017, arXiv:1607.04002 | Hamiltonian cycles modulo prime powers via generalized Laplacians | abstract only (earlier) |
+| Cameron 2021, A parity theorem about trees with specified degrees, *Discrete Appl. Math.* 305, 48–55, doi:10.1016/j.dam.2021.08.017 | generalization of Berman's theorem by exchange graphs | bibliographic data from a bibliography database (researchr.org); paper not read |
+| Arvind–Chakraborty–Datta–Khan 2025, arXiv:2512.08600 | signed determinant sum for Hamiltonian paths | identity proved below |
+
+*Statements as given in Cameron's slides "Parity theorems about cycles and trees" (NORCOM
+2019; read through an automated summary, quoted, not checked against the papers).* Berman
+(1986): if G has a spanning tree T such that every vertex has odd degree in G − E(T), then
+the number of spanning trees of G with the same degree as T at every vertex is even.
+Cameron–Edmonds (1999): it suffices that the vertices that are not leaves of T have odd
+degree in G − E(T).
+
+*Consequence for the scope of Theorem T (derived here).* A Hamiltonian u–v path is a
+spanning tree with degree 1 at u, v and 2 elsewhere, and the spanning trees with these
+degrees are exactly the Hamiltonian u–v paths. So by the Cameron–Edmonds form, in any graph
+in which every vertex other than u and v has odd degree, Ham(u, v) is even, with no
+condition on L. (This is the classical statement behind Thomason's argument.) Theorem T
+gives something new, if at all, only for graphs with vertices of even degree; its hypothesis
+replaces the degree condition by the algebraic condition L² ≡ 0. The quotient graphs Γ_odd of
+this project have vertices of even degree in 57 of the 64 classes for 6 ≤ n ≤ 13 (degree
+lists in the outputs of `oddpart.py`), so the classical theorems do not apply to them; in the
+other 7 classes (one each for n = 6, 7, 10, 12, three for n = 8) every degree is odd and the
+evenness of all H(U, V), U ≠ V, already follows from the classical statement. The researcher found no statement of Theorem T; the search
+is described by the researcher as preliminary, and the novelty remains unassessed.
+
+*The signed determinant sum (proved; the idea is that of arXiv:2512.08600 as reported by the
+researcher).* For x ∈ {−1, 1}^V let L_x be the Laplacian of G with edge weights x_i x_j, and
+L_x^{(u)} the matrix with row and column u removed. Then
+
+  Ham(u, v) = 2^{−K} Σ_x x_u x_v det L_x^{(u)}.
+
+Proof: by the matrix-tree theorem det L_x^{(u)} = Σ_T Π_i x_i^{deg_T(i)} over the spanning
+trees T. The sum over x of x_u x_v Π_i x_i^{deg_T(i)} is 2^K if deg_T(u), deg_T(v) are odd and
+all other degrees are even, and 0 otherwise. In a tree the degrees are positive with sum
+2K − 2, so that case is deg_T(u) = deg_T(v) = 1 and all other degrees 2: a Hamiltonian u–v
+path. ∎ Unlike the formula of step (i) of Theorem T this is an identity over the integers
+with all terms of one kind, which makes it a candidate starting point for statements modulo
+4 (not pursued yet: the factor 2^{−K} means that the sum has to be controlled modulo 2^{K+2}).
+
+**Status of this section.** Points 20 and 21 are computations (two independent programs for
+the cases of point 20; one program, with a full re-test of every graph, for the rest).
+Conjecture F\* remains a conjecture. The literature of point 22 is the researcher's search;
+only the items marked as checked were looked at here, mostly through automated summaries.
+The target remains open.
+
 ## References
 
 - Experiment: [`experiments/2026-12-08-top-tier-evenness/`](../experiments/2026-12-08-top-tier-evenness/).
@@ -735,3 +864,8 @@ degree bound is known (compare "What was tried" in the fourth attempt).
   arXiv:2609.11982 (Li), arXiv:2609.39062 (Koana, Kumabe), arXiv:2506.21337 (Baligacs,
   Brenner, Lutz, Volk). Authors and titles as shown on those pages; the statements attributed
   to the first two were not checked against the full texts.
+- From the researcher's literature search of 2026-12-08 (point 22, with the level of checking
+  stated there): J. Kocik, Harmonic evolutions on graphs, arXiv:1201.1355; K. Cameron, A parity
+  theorem about trees with specified degrees, *Discrete Appl. Math.* 305 (2021), 48–55,
+  doi:10.1016/j.dam.2021.08.017; K. Cameron, Parity theorems about cycles and trees, slides,
+  NORCOM 2019 (source of the statements of Berman and of Cameron–Edmonds quoted in point 22).

@@ -950,3 +950,38 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   2-groups; the structure of the normalizers for general n. The review also proposes to
   present Theorem T in a separate paper; that decision is the researcher's.
 - **AI involvement:** [`ai-contributions.md#ai-21`](ai-contributions.md#ai-21).
+
+## 2026-12-08 — Two lines of work; exhaustive searches for Conjecture F\*; further literature
+
+- **Decision (researcher):** the work is continued as two parallel lines: (T) Theorem T
+  (check of the analytical proof, formalization, novelty); (F) Conjecture F\* (systematic
+  falsification, stronger divisibility statements, application to the hypercube question).
+- **Researcher's report:** an enumerator of their own (C++) for all graphs invariant under an
+  involution with L² ≡ 0, with Hamiltonian path counts between fixed vertices; exhaustive
+  searches for (K, moved vertices) = (8, 6), (9, 6), (10, 8), (10, 6) (169,934,848 graphs,
+  189,568 with L² ≡ 0, 849,536 pairs, 363,000 nonzero counts, no count ≢ 0 mod 4), with
+  controls for four moved vertices; a literature search (Berman 1986, Kocik 2012,
+  Björklund–Husfeldt 2013, Björklund–Kaski–Koutis 2017, Cameron 2021, Arvind et al. 2025)
+  that found no statement of Theorem T and is described by the researcher as preliminary.
+  The program text received was incomplete and is not in the repository.
+- **Reproduction and extension (AI system):** a second program with a different method
+  (`exhaust.c`: row-by-row solution of the linear conditions, full re-test of every graph,
+  subset dynamic program) reproduces all of these numbers exactly, and extends the search:
+  no count ≢ 0 (mod 4) for any involution moving at least 6 vertices on K ≤ 12 vertices
+  (largest case: K = 12, 6 moved vertices, 40,910,848 graphs with L² ≡ 0, 613,662,720 pairs).
+  Counts ≡ 2 (mod 4) occur exactly for (K, moved) = (6, 2), (7, 4), (8, 4), (10, 4) among
+  the cases computed (all cases with K ≤ 10, and (11, 4)).
+- **Literature checks:** Cameron 2021 (bibliographic data), Kocik 2012 and
+  Björklund–Husfeldt (automated summaries of the full texts), statements of Berman and of
+  Cameron–Edmonds as given in slides of K. Cameron (automated summary; Berman's volume and
+  pages not confirmed). Derived from them: Ham(u, v) is even whenever all vertices other
+  than u, v have odd degree, so Theorem T can be new only for graphs with vertices of even
+  degree (57 of the 64 quotient classes for 6 ≤ n ≤ 13). The signed determinant sum
+  attributed to Arvind et al. was proved directly (matrix-tree theorem).
+- **Outcome:** Conjecture F\* is confirmed by exhaustion up to 12 vertices; it remains a
+  conjecture. No proof; the target remains open. No status or Lean code changed.
+- **Next steps:** the researcher's review of Theorem T; a proof of F\* (candidates: the
+  signed determinant sum, the formula of Björklund–Husfeldt modulo 4); the form for
+  2-groups; whether to set up Theorem T as a separate project in the repository
+  (researcher's decision).
+- **AI involvement:** [`ai-contributions.md#ai-22`](ai-contributions.md#ai-22).
