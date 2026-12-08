@@ -56,6 +56,21 @@ Third attempt (two further programs, independent of `toptier.py`):
    the numbers of semi-edges and the stabilizer orders; mode `counts n` (n ≤ 9) adds the
    Hamiltonian path counts of Γ and O_D from the fixed-edge formula.
 
+Fourth attempt (two further programs):
+
+8. `oddpart.py` (uses `quotient.py`) computes, for every conjugacy class of groups D, the
+   subgroup W⁺ of W = N(D)/D that preserves the two classes of reflections, the kernel W_0 of
+   the action of W on the vertices of Γ, the components and degrees of Γ_odd (edges of odd
+   multiplicity), the vertices with an odd number of semi-edges of each type, and the 2-parts
+   of the pointwise stabilizers of pairs of such vertices; it prints which criterion of the
+   record (point 11, 13(b), 13(c)) gives the evenness of O_D. Mode `check n` (n ≤ 9) adds the
+   totals T and T_odd of point 13 modulo 2|W_2| and the minimum 2-adic valuations of the path
+   counts of Γ_odd (path counts modulo 2^64, by a subset dynamic program in NumPy).
+9. `fixedpairs.py K F TRIALS SEED` samples graphs with L² = 0 (mod 2) invariant under an
+   involution with F fixed vertices (L = U S Uᵀ from an invariant self-orthogonal code and an
+   invariant symmetric S) and reports the minimum 2-adic valuation of the Hamiltonian path
+   counts between two fixed vertices (Conjecture F of the record).
+
 ## Environment
 
 - Hardware: cloud container (Linux, x86-64); run on 2026-12-08.
@@ -77,12 +92,18 @@ for n in 5 6 7; do python3 toptier.py switch $n > switch_n$n.txt; done     # ~15
 python3 parity.py al > parity_al.txt                                                               # ~1 min
 for n in 5 6 7 8 9; do python3 quotient.py counts $n > quotient_counts_n$n.txt; done               # ~1 min
 for n in 10 11 12 13; do python3 quotient.py classes $n > quotient_classes_n$n.txt; done           # ~10 min, mostly n = 13
+for n in 6 7 8 9; do python3 oddpart.py check $n > oddpart_check_n$n.txt; done
+for n in 10 11 12 13; do python3 oddpart.py classes $n > oddpart_classes_n$n.txt; done             # ~2 min
+(python3 fixedpairs.py 8 2 300 5; python3 fixedpairs.py 8 4 300 6; python3 fixedpairs.py 10 2 300 7; \
+ python3 fixedpairs.py 10 4 300 1; python3 fixedpairs.py 12 2 200 8; python3 fixedpairs.py 12 4 200 2; \
+ python3 fixedpairs.py 12 6 200 3; python3 fixedpairs.py 14 4 100 9; python3 fixedpairs.py 14 6 100 4) > fixedpairs.txt
 ```
 
 ## Randomness
 
 `parity.py` uses Python's `random` with the fixed seeds given on the command line (`steps`) or
-in the program (`tree`: 1, `al`: 11). The other programs use none.
+in the program (`tree`: 1, `al`: 11); `fixedpairs.py` uses it with the seed given on the
+command line. The other programs use none.
 
 ## Results
 
@@ -126,6 +147,19 @@ in the program (`tree`: 1, `al`: 11). The other programs use none.
   the semi-edges have odd order (on type A or on type B) in every class for n = 9, 10 and in one
   class each for n = 7, 8, 11, 12, 13; in all other classes both have even order.
 
+- `oddpart_check_n6.txt` … `oddpart_check_n9.txt`, `oddpart_classes_n10.txt` …
+  `oddpart_classes_n13.txt`: W⁺ = W in every class except n = 8, (4−)(4−) (|W| = 8,
+  |W⁺| = 4), so the last statement of the previous item does not give the evenness for that
+  class (correction, point 12 of the record). W_0 has order 2 in 5 classes each for n = 7, 8
+  and one class for n = 6, and is trivial otherwise. Verdicts (classes settled by point 11 /
+  13(b) / 13(c), not covered, open): n = 6: 0/1/0, 0, 1; n = 7: 1/5/0, 0, 0; n = 8: 0/5/1, 1,
+  4; n = 9: 1/0/0; n = 10: 2/0/0; n = 11: 1/0/1, 0, 4; n = 12: 1/0/2, 0, 8; n = 13: 1/0/2, 0,
+  22. For n = 6, …, 9, T ≡ T_odd ≡ 0 (mod 2|W_2|) in all 20 classes; in the open classes of
+  n = 8 the path counts of Γ_odd between two vertices with a stabilizer of order 2 are
+  divisible by 4.
+- `fixedpairs.txt`: for K = 10, 12, 14 (1400 graphs) every count between two fixed vertices is
+  divisible by 4; for K = 8 with 4 fixed vertices, 12 of 300 graphs have a count ≡ 2 (mod 4).
+
 ## Interpretation
 
 The counts reproduce known values and add per-class data. The outputs of `parity.py` support
@@ -133,4 +167,6 @@ the proof draft of Theorem T in the attempt record; the case K = 8, rank 4 of th
 on `parity_small.txt`. The outputs of `quotient.py` show in which classes Theorem T gives the
 evenness of the class count (free action on the semi-edges) and in which it does not. The
 enumeration of the groups D in `quotient.py` is not proved complete; it is supported by the
-agreement of Σ O_D with the known values for n = 5, …, 9 only.
+agreement of Σ O_D with the known values for n = 5, …, 9 only. The outputs of `oddpart.py`
+extend this to the criteria of point 13 and show the classes that remain open;
+`fixedpairs.txt` is sampling evidence for Conjecture F, not a proof.

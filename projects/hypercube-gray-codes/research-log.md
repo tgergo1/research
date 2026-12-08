@@ -861,3 +861,32 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   recording it as a result (it is independent of hypercubes and a candidate for Lean); a
   specialist literature check; the modulo 4 statement for the classes with twin coordinates.
 - **AI involvement:** [`ai-contributions.md#ai-18`](ai-contributions.md#ai-18).
+
+## 2026-12-08 — Fourth attempt: top-tier orbit evenness; correction to the third attempt
+
+- **Goal:** the researcher asked to continue and complete the proof.
+- **Correction (statement changed, reason: gap found):** point 11 of the attempt record
+  (evenness of a class count when a Sylow 2-subgroup of N(D)/D acts freely on the fixed edges
+  of one type) needs the additional hypothesis that no element of N(D) exchanges the two
+  classes of reflections of D. The hypothesis was added to the statement. It fails in exactly
+  one class for n ≤ 13: n = 8, h of type (4−)(4−). The claim of the previous entry for that
+  class ("one class each for n = 7, 8, …") is withdrawn for n = 8; the other claims stand.
+- **Work done:** the parity of a class count was reduced to the odd part of the quotient
+  graph (point 13 of the record): with W_0 the kernel of the action of N(D)/D on the vertices
+  of Γ, the count is even if every vertex path has weight divisible by 2|W_0|_2, and, for
+  |W_0| odd, if the numbers of Hamiltonian paths of Γ_odd between the vertices with an odd
+  number of fixed edges of each type are divisible by twice the order of the stabilizer of
+  the two end vertices. With Theorem T this settles the classes in which no element of even
+  order fixes two such vertices. New program `oddpart.py`, run for n = 6, …, 13.
+- **Outcome:** no proof of the target for all n; the request to complete the proof was not
+  met. Classes settled (by points 11, 13 and Theorem T, all unreviewed drafts, and computed
+  normalizers): all 6 for n = 7, 6 of 11 for n = 8, all for n = 9 and 10, 2 of 6 for n = 11,
+  3 of 11 for n = 12, 3 of 25 for n = 13. The remaining classes need a congruence modulo 4
+  or more for Hamiltonian path counts between two vertices fixed by an automorphism. This
+  was stated as Conjecture F (graphs with L² ≡ 0 mod 2 on at least 10 vertices, an
+  automorphism of order 2, two fixed vertices: the count is divisible by 4) and tested on
+  1400 sampled graphs without exception (`fixedpairs.py`); it is false for 8 vertices (Q_3).
+  Approaches to a proof that failed are listed in the record. No status or Lean code changed.
+- **Next steps:** as in the previous entry (the researcher's review of Theorem T, now also of
+  point 13); a proof or refutation of Conjecture F; a description of N(D) for general n.
+- **AI involvement:** [`ai-contributions.md#ai-19`](ai-contributions.md#ai-19).

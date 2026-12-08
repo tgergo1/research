@@ -14,7 +14,11 @@
   Hamiltonian paths (Theorem T below, not yet checked by the researcher), which gives the
   evenness in every class where the normalizer acts freely on the fixed edges (all classes for
   n = 9 and n = 10, some classes for other n), and leaves the classes with "twin" coordinates
-  open: these need a statement modulo 4.
+  open: these need a statement modulo 4. A fourth attempt (last section) corrects point 11 (one
+  class of n = 8 was claimed without justification), reduces the parity of each class count to
+  the odd part of the quotient graph, which settles further classes (all of n = 7; 6 of 11 for
+  n = 8; 2 of 6, 3 of 11, 3 of 25 for n = 11, 12, 13), and states the missing statement
+  modulo 4 as a conjecture with numerical evidence. No proof for all n.
 - **AI involvement:** [`ai-contributions.md#ai-17`](../ai-contributions.md#ai-17)
 
 ## Setting
@@ -315,8 +319,11 @@ quotients Γ computed, only those of n = 9 and the class (4−)(4−) of n = 8 h
 (rank 6, K = 16); all the others have rank exactly K/2 (6 ≤ n ≤ 13), which is why Theorem T
 was needed.
 
-**11. Consequence for the orbit count (proved, given Theorem T).** For n ≥ 7 we have K ≥ 8, so
-by point 10 and Theorem T every H(U, V), U ≠ V, is even. Let W_2 be a Sylow 2-subgroup of W.
+**11. Consequence for the orbit count (proved, given Theorem T; hypothesis added on
+2026-12-08 in the fourth attempt, see point 12).** For n ≥ 7 we have K ≥ 8, so
+by point 10 and Theorem T every H(U, V), U ≠ V, is even. Assume that no element of N(D)
+exchanges the two classes of reflections of D, so that W maps semi-edges of type A to
+semi-edges of type A. Let W_2 be a Sylow 2-subgroup of W.
 If W_2 acts freely on the semi-edges of type A, then |W_2|-orbits of cycles correspond to
 semi-paths starting at one representative semi-edge per W_2-orbit, so
 [W : W_2] · O_D = Σ_e Σ_V H(U_e, V) λ_B(V) over these representatives, which is even; hence
@@ -327,7 +334,7 @@ O_D is even. The same holds with A and B exchanged.
 | n | classes with odd stabilizers on type-A or type-B semi-edges | classes with a stabilizer of even order on both |
 |---|---|---|
 | 7 | (4−)(2−)(1+) | the other 5 |
-| 8 | (4−)(4−) | the other 10 |
+| 8 | none to which point 11 applies: (4−)(4−) has odd stabilizers, but an element of N(D) exchanges the reflection classes (point 12) | the other 10 |
 | 9 | (8−)(1−), the only class | none |
 | 10 | (8−)(1−)(1+) and (8−)(2−), the only classes | none |
 | 11 | (8−)(2−)(1+) | the other 5 |
@@ -338,6 +345,7 @@ So Theorem T and point 11 give the evenness of O_max(9) and O_max(10) from the s
 the quotients (K = 16 and 32) and the computed freeness, without enumerating cycles. These
 values were already known to be even from Computations R8 and R13. For general n the argument
 does not apply: classes with stabilizers of even order exist for n = 7, 8, 11, 12, 13.
+(The first version of this table listed (4−)(4−) for n = 8 as settled; see point 12.)
 
 **Where it stops.** In the remaining classes the stabilizer of a semi-edge e in W_2 is
 non-trivial (on type A its order is 2 for n ≤ 12 and reaches 8 for n = 13), and the argument needs
@@ -365,6 +373,137 @@ in this session, checked numerically as described, not reviewed by a person; The
 computation for (K, ρ) = (8, 4). Novelty of Theorem T: not assessed; a brief web search (see
 the research log) found no such statement. Point 11 and the table: proved given Theorem T and
 the computed stabilizers. The target (evenness for all n ≥ 5) remains open.
+
+## Fourth attempt (same day): reduction to the odd part of Γ, and a correction
+
+Notation. W⁺ ⊆ W is the subgroup of the classes of those g ∈ N(D) with g s g⁻¹ ∈ ⟨h²⟩ s (they
+preserve the two classes of reflections of D, hence the types of the semi-edges). W_0 is the
+kernel of the action of W on the vertices of Γ. Γ_odd is the simple graph on the vertices of Γ
+with U ~ V when M(U, V) is odd; A_odd and B_odd are the sets of vertices with λ_A odd and with
+λ_B odd. A *vertex path* is a sequence π = (π_1, …, π_K) of all vertices of Γ with
+M(π_i, π_{i+1}) > 0; its weight w(π) = λ_A(π_1) · Π M(π_i, π_{i+1}) · λ_B(π_K) is the number
+of semi-paths from a type-A to a type-B semi-edge over π. By point 8,
+T := Σ_π w(π) = Σ λ_A(U) H(U, V) λ_B(V) = |W| · O_D.
+
+**12. Correction to point 11.** The third attempt used point 11 without the hypothesis that W
+preserves the types of the semi-edges. An element of N(D) that exchanges the classes of s and
+hs maps a semi-path from e to f to a semi-path from g(f) to g(e); W_2 then does not act on
+the type-A semi-edges, the count gives [W : W_2] · O_D = ½ Σ_e N(e) over representatives e of
+the orbits of W_2 ∩ W⁺ on the type-A semi-edges (N(e) = number of semi-paths starting with
+e), and the evenness of the N(e) gives no information on the parity of O_D.
+`oddpart.py` computes W⁺: W⁺ = W in every class for n = 6, …, 13 except the class (4−)(4−) of
+n = 8, where |W| = 8 and |W⁺| = 4. The claim of the third attempt for that class is
+withdrawn; its count 7387712 is even by computation only. The claims for n = 9, 10 and for
+the classes (4−)(2−)(1+), (8−)(2−)(1+), (8−)(4−), (8−)(4−)(1+) are not affected.
+
+**13. Reduction to the odd part (proof draft by the AI system, not reviewed; consistent with
+the counts for n = 6, …, 9).** Assume W⁺ = W. Let W_2 be a Sylow 2-subgroup of W,
+W_{0,2} = W_0 ∩ W_2 and k_0 = v_2(|W_0|).
+
+(a) W_2 acts on the vertex paths through W_2/W_{0,2}, and this action is free: an element that
+fixes a sequence of all vertices fixes every vertex. (Here W⁺ = W is used: the direction of a
+path is preserved.) The weight is constant on orbits. W_{0,2} maps the semi-paths over π to
+semi-paths over π and acts freely on them, because W acts freely on the D-invariant cycles
+(point 8). Hence |W_{0,2}| divides w(π), and
+
+  [W : W_2] · O_D = T / |W_2| = Σ w(π) / |W_{0,2}|  over the orbits of vertex paths.
+
+So O_D ≡ (number of orbits of vertex paths π with v_2(w(π)) = k_0) (mod 2).
+
+(b) If Γ_odd has c connected components, a vertex path uses at least c − 1 edges of even
+multiplicity, so v_2(w(π)) ≥ (c − 1) + [A_odd = ∅] + [B_odd = ∅] for every π. If this number
+exceeds k_0, then O_D is even. Theorem T is not needed here.
+
+(c) If |W_0| is odd, the vertex paths of odd weight are exactly the Hamiltonian paths of
+Γ_odd from a vertex of A_odd to a vertex of B_odd. With
+T_odd = Σ_{U ∈ A_odd, V ∈ B_odd} Ham_{Γ_odd}(U, V) this gives
+
+  O_D ≡ T_odd / |W_2| = Σ Ham_{Γ_odd}(U, V) / |S_{UV}|  (mod 2),
+
+the last sum over representatives (U, V) of the W_2-orbits on A_odd × B_odd, where S_{UV} is
+the pointwise stabilizer of {U, V} in W_2 (it acts freely on the Hamiltonian paths from U to
+V). By point 10, E is the Laplacian of Γ_odd over F_2. Hence, for K ≥ 5: if no element of
+even order of the image of W in Sym(V(Γ)) fixes a vertex of A_odd and a vertex of B_odd, then
+all S_{UV} are trivial and O_D is even by Theorem T. In general O_D is even if
+Ham_{Γ_odd}(U, V) ≡ 0 (mod 2|S_{UV}|) for all pairs.
+
+So for |W_0| odd the parity of O_D depends only on Γ_odd, A_odd, B_odd and the action of W.
+
+`oddpart.py` evaluates these criteria (one verdict per class; outputs `oddpart_check_n6.txt`
+… `oddpart_check_n9.txt`, `oddpart_classes_n10.txt` … `oddpart_classes_n13.txt`):
+
+| n | classes | point 11 and Theorem T | point 13(b) | point 13(c) and Theorem T | not covered (W⁺ ≠ W) | open |
+|---|---|---|---|---|---|---|
+| 6 | 2 | 0 | 1 | 0 | 0 | 1 (K = 4, Theorem T does not apply) |
+| 7 | 6 | 1 | 5 | 0 | 0 | 0 |
+| 8 | 11 | 0 | 5 | 1: (4−)(1−)(1−)(2−) | 1: (4−)(4−) | 4: (4−)(1+)(1+)(2−) twice, (4−)(2+)(2−) twice |
+| 9 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 10 | 2 | 2 | 0 | 0 | 0 | 0 |
+| 11 | 6 | 1 | 0 | 1: (8−)(1−)(1−)(1−) | 0 | 4 |
+| 12 | 11 | 1 | 0 | 2: (8−)(1+)(1−)(1−)(1−), (8−)(1−)(1−)(2−) | 0 | 8 |
+| 13 | 25 | 1 | 0 | 2: (8−)(1+)(1−)(1−)(2−), (8−)(1−)(2−)(2−) | 0 | 22 |
+
+- The classes of point 13(b) all have |W_0| = 2, A_odd = ∅ and Γ_odd with two components;
+  they occur for n ≤ 8 only (for n = 9, …, 13, W_0 is trivial in every class). With point 11
+  for the class (4−)(2−)(1+) this gives the evenness of O_max(7) = 1326 from the structure of
+  the quotients, as for n = 9 and n = 10. (All three values were known to be even.)
+- `oddpart.py check` (n = 6, …, 9; path counts modulo 2^64): T ≡ 0 and T_odd ≡ 0 modulo
+  2|W_2| in all 20 classes, as point 13 requires where it applies.
+- In the four open classes of n = 8 the pairs (U, V) with a stabilizer of order 2 have
+  Ham_{Γ_odd}(U, V) ≡ 0 (mod 4) (minimum 2-adic valuation 2), which is what point 13(c) needs.
+
+**Conjecture F (numerical evidence only; not proved).** Let G be a simple graph on K ≥ 10
+vertices whose Laplacian L satisfies L² ≡ 0 (mod 2), let τ ≠ 1 be an automorphism of G of
+order 2, and let u ≠ v be vertices fixed by τ. Then the number of Hamiltonian paths from u to
+v is divisible by 4. (Equivalently, the number of τ-orbits of these paths is even; τ acts
+freely on them, since a path with fixed ends that is mapped to itself is fixed pointwise.)
+
+- Evidence (`fixedpairs.py`, `fixedpairs.txt`): no exception among 1400 sampled τ-invariant
+  graphs with L² = 0 for K = 10, 12, 14 (2, 4 or 6 fixed vertices; all ranks up to K/2, many
+  of the samples have low rank). For K = 8 the statement is false: 12 of 300 sampled graphs
+  with 4 fixed vertices have a count ≡ 2 (mod 4), and in Q_3 there are 6 Hamiltonian paths
+  between two antipodal vertices, which are fixed by a transposition of coordinates. So a
+  proof has to use K ≥ 10 and cannot be a formal consequence of L² = 0 and the symmetry.
+- If Conjecture F holds, point 13(c) gives the evenness of O_D in every class with W⁺ = W,
+  |W_0| odd and pair stabilizers of 2-part at most 2: the four open classes of n = 8 and of
+  n = 11, the eight of n = 12, and 11 of the 22 of n = 13. The other 11 open classes of n = 13
+  have pair stabilizers of 2-part 4 or 8 and would need the analogous statement for a 2-group
+  S of automorphisms fixing u and v (divisibility by 2|S|); this was not tested, because the
+  random generator did not produce graphs of high rank with a symmetry group of order 4.
+- Even with Conjecture F and its analogue, the target for all n would need a proof, for
+  general n, of the structural facts that are here computed class by class (W⁺ = W or a
+  treatment of the classes with W⁺ ≠ W, the order of W_0, the classes with |W_0| even).
+
+**What was tried for the statement modulo 4, and why it did not work.**
+
+- *Counting on the affine space of step (iv).* The parity argument of Theorem T sums a
+  polynomial of degree ≤ ⌊ρ/2⌋ over an affine space of dimension ≥ K − ρ − 2. Summing over
+  the free τ-orbits instead (or a divisibility of the number of points by 4, in the manner of
+  Ax's theorem) needs roughly K − ρ − 2 > 2⌊ρ/2⌋, that is, rank ρ below about K/2 − 1. In
+  the quotient graphs the rank is K/2 for n ≥ 10. No argument was found at rank K/2.
+- *Integer weights with L_w² ≡ 0 (mod 4).* By point 13 the counts modulo 2|S| depend only on
+  Γ_odd, so the multiplicities could be replaced by other integer weights of the same parity.
+  The diagonal of L_w² is d_w(u)² + Σ_v w(u,v)² ≡ [d odd] + d (mod 4) for a vertex of degree d
+  in Γ_odd, so L_w² ≡ 0 (mod 4) forces every degree to be ≡ 0 or 3 (mod 4). The degrees of
+  Γ_odd include 6 or 10 in all six classes of n = 11 (`oddpart_classes_n11.txt`).
+- *Swapping parts of a path.* When D acts trivially on two twin coordinates, the parts of a
+  Hamiltonian path outside the fixed levels can be swapped in groups whose vertex sets are
+  closed under τ; this gives a second involution only for paths with at least two such
+  groups, and the paths with one group remain (the idea noted in the third attempt).
+- *The fixed subgraph.* L preserves the space of τ-invariant vectors and its subspace spanned
+  by the vectors e_x + e_{τx}; on the quotient it induces the Laplacian of the subgraph G[F]
+  induced on the fixed vertices (a fixed vertex has an even number of moved neighbours). So
+  the Laplacian of G[F] also squares to zero mod 2 (proved by this remark). No use of this
+  was found.
+- *The tree formula modulo 4.* Grouping the pairs (tree, set of marked leaves) of step (i)
+  into τ-orbits only gives back identities that hold trivially by the symmetry.
+
+**Status of the fourth attempt.** Point 12 is a correction. Point 13 is a proof draft by the
+AI system, not reviewed by a person; it relies on point 8 and, in (c), on Theorem T, which is
+itself an unreviewed draft. The table rests on the normalizers and actions computed by
+`oddpart.py` (and on the enumeration of the groups D in `quotient.py`, which is not proved
+complete). Conjecture F is supported by sampling only. The target (evenness of O_max(n) for
+all n ≥ 5) remains open; the request to complete the proof was not met.
 
 ## References
 

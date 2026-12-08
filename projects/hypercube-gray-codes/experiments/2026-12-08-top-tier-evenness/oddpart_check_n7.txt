@@ -1,0 +1,12 @@
+n 7 h [(4, 1), (1, 0), (1, 0), (1, 1)] K 8 |W| 32 |W+| 32 |W0| 2 comps 2 degs {2: 8} |A_odd| 0 |B_odd| 8 stab A {2: 1} stab B {4: 1} pair stabs {} | 2|W_2| 64 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 7 h [(4, 1), (1, 0), (1, 0), (1, 1)] K 8 |W| 16 |W+| 16 |W0| 2 comps 2 degs {2: 4, 3: 4} |A_odd| 0 |B_odd| 4 stab A {2: 1} stab B {4: 1} pair stabs {} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 7 h [(4, 1), (1, 0), (2, 1)] K 8 |W| 8 |W+| 8 |W0| 1 comps 1 degs {3: 8} |A_odd| 8 |B_odd| 8 stab A {1: 1} stab B {1: 1} pair stabs {1: 64} | 2|W_2| 16 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {1: 1}
+    even by point 11 (free action on semi-edges) and Theorem T
+n 7 h [(4, 1), (1, 1), (1, 1), (1, 1)] K 8 |W| 16 |W+| 16 |W0| 2 comps 2 degs {2: 4, 3: 4} |A_odd| 0 |B_odd| 4 stab A {2: 1} stab B {4: 1} pair stabs {} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 7 h [(4, 1), (1, 1), (2, 0)] K 8 |W| 16 |W+| 16 |W0| 2 comps 2 degs {2: 4, 3: 4} |A_odd| 0 |B_odd| 4 stab A {2: 2} stab B {4: 1} pair stabs {} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)
+n 7 h [(4, 1), (1, 1), (2, 0)] K 8 |W| 16 |W+| 16 |W0| 2 comps 2 degs {2: 8} |A_odd| 0 |B_odd| 8 stab A {2: 1} stab B {4: 2} pair stabs {} | 2|W_2| 32 T mod 0 T_odd mod 0 min v2 Ham_odd by pair stab {}
+    even by point 13(b) (every vertex path has weight divisible by 2|W0|_2)

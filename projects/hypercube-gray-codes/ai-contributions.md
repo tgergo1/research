@@ -315,3 +315,19 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None yet; the record awaits the researcher's review in the pull request. |
 | Verification performed | Every step of the proof of Theorem T that has a finite check was tested: the tree formula against direct counts (200 random graphs), the reduced formula against direct counts (random L with L² = 0, K = 8, 10), the degree bound (K ≤ 18), and the two residual cases by exhaustion (420 and 60480 matrices). The fixed-edge formula reproduces O_max(5..9). The theorem itself was tested before the proof on all L with L² = 0 for K ≤ 6 and on random instances up to K = 14 (scratch scripts, not kept). No person has checked the proofs. |
 | Known limitations | The target (evenness for all n) is not proved. Theorem T has not been reviewed and depends on a computation for K = 8. The enumeration of groups D in `quotient.py` is not proved complete. The novelty of Theorem T is unassessed (four web queries). The Amitsur–Levitzki paper and the two related papers named in the record were not read; only the bibliographic data of the first was checked. |
+
+## AI-19: fourth attempt on top-tier evenness; correction, reduction to the odd part
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml` (open question text extended). Attempt record: point 11 (hypothesis added), points 12, 13, Conjecture F. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked to "continue and complete" the attempt of AI-18. |
+| Nature of contribution | detection and correction of a gap in point 11 of AI-18 (missing hypothesis); mathematical statement and proof draft (point 13); a conjecture (Conjecture F); programs and computations; write-up |
+| Prompts or workflow | Scratch computations of path counts modulo powers of 2 on random graphs and on the quotients; the reduction to the odd part was derived from the free action of the normalizer on vertex paths; while testing it, the stabilizer computation showed elements of N(D) that exchange the reflection classes, which exposed the gap in point 11. `oddpart.py` and `fixedpairs.py` were written from the scratch scripts and re-run to produce the committed outputs. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | `oddpart.py check`: for n = 6, …, 9 the totals T and T_odd vanish modulo 2|W_2| in all 20 classes, and the class counts are even wherever a criterion claims it (the counts are known from `quotient_counts_n*.txt`). `fixedpairs.py`: Conjecture F on 1400 sampled graphs (K = 10, 12, 14), with counterexamples for K = 8. No person has checked the proof of point 13. |
+| Known limitations | The target is not proved. Point 13 depends on point 8 and Theorem T (unreviewed). The criteria are evaluated class by class from computed normalizers; nothing is proved for general n. Conjecture F has no proof and its analogue for groups of order 4 or 8 was not tested. Some scratch observations (2-adic valuations of path counts in product graphs and in graphs of low rank) were not reproduced in the repository and are not recorded as results. |

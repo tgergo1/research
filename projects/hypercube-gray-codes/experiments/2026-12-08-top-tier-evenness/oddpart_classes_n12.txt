@@ -1,0 +1,22 @@
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 |W| 384 |W+| 384 |W0| 1 comps 1 degs {7: 64, 11: 64} |A_odd| 64 |B_odd| 64 stab A {6: 2} stab B {12: 2} pair stabs {2: 4096}
+    open
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 |W| 64 |W+| 64 |W0| 1 comps 1 degs {7: 32, 8: 32, 11: 32, 12: 32} |A_odd| 32 |B_odd| 32 stab A {2: 2} stab B {4: 2} pair stabs {2: 1024}
+    open
+n 12 h [(8, 1), (1, 0), (1, 0), (2, 1)] K 128 |W| 64 |W+| 64 |W0| 1 comps 1 degs {8: 32, 11: 64, 12: 32} |A_odd| 64 |B_odd| 64 stab A {2: 2} stab B {2: 2} pair stabs {1: 2048, 2: 2048}
+    open
+n 12 h [(8, 1), (1, 0), (1, 0), (2, 1)] K 128 |W| 32 |W+| 32 |W0| 1 comps 1 degs {8: 32, 11: 32, 12: 64} |A_odd| 32 |B_odd| 32 stab A {2: 2} stab B {2: 2} pair stabs {2: 1024}
+    open
+n 12 h [(8, 1), (1, 0), (1, 1), (1, 1), (1, 1)] K 128 |W| 64 |W+| 64 |W0| 1 comps 1 degs {7: 32, 8: 32, 11: 32, 12: 32} |A_odd| 32 |B_odd| 32 stab A {2: 2} stab B {4: 2} pair stabs {1: 1024}
+    even by point 13(c) (pair stabilizers of odd order) and Theorem T
+n 12 h [(8, 1), (1, 0), (1, 1), (2, 0)] K 128 |W| 64 |W+| 64 |W0| 1 comps 1 degs {7: 32, 8: 32, 11: 64} |A_odd| 64 |B_odd| 32 stab A {2: 4} stab B {4: 2} pair stabs {1: 1024, 2: 1024}
+    open
+n 12 h [(8, 1), (1, 0), (1, 1), (2, 0)] K 128 |W| 64 |W+| 64 |W0| 1 comps 1 degs {7: 64, 11: 32, 12: 32} |A_odd| 32 |B_odd| 64 stab A {2: 2} stab B {4: 4} pair stabs {1: 1024, 2: 1024}
+    open
+n 12 h [(8, 1), (1, 1), (1, 1), (2, 1)] K 128 |W| 32 |W+| 32 |W0| 1 comps 1 degs {11: 64, 12: 64} |A_odd| 32 |B_odd| 32 stab A {2: 2} stab B {2: 2} pair stabs {1: 1024}
+    even by point 13(c) (pair stabilizers of odd order) and Theorem T
+n 12 h [(8, 1), (2, 0), (2, 1)] K 128 |W| 32 |W+| 32 |W0| 1 comps 1 degs {8: 16, 11: 64, 12: 48} |A_odd| 64 |B_odd| 32 stab A {2: 4} stab B {2: 2} pair stabs {1: 1024, 2: 1024}
+    open
+n 12 h [(8, 1), (2, 0), (2, 1)] K 128 |W| 32 |W+| 32 |W0| 1 comps 1 degs {8: 16, 11: 64, 12: 48} |A_odd| 32 |B_odd| 64 stab A {2: 2} stab B {2: 4} pair stabs {1: 1024, 2: 1024}
+    open
+n 12 h [(8, 1), (4, 1)] K 128 |W| 8 |W+| 8 |W0| 1 comps 1 degs {8: 16, 11: 48, 12: 64} |A_odd| 32 |B_odd| 32 stab A {1: 4} stab B {1: 4} pair stabs {1: 1024}
+    even by point 11 (free action on semi-edges) and Theorem T
