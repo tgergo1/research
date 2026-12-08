@@ -1,0 +1,11 @@
+n 7 h type [(4, 1), (1, 0), (1, 0), (1, 1)] groups D 3 conjugacy classes 2
+   x1  K 8  E^2=0 True  rank E 4  |W| 32  mA 1  mB 2  #E_A 16  #E_B 8  stab on E_A {2: 1}  stab on E_B {4: 1}  min v2 H(u,v) 2  semi-paths A->B 1792  O_D 56
+   x1  K 8  E^2=0 True  rank E 4  |W| 16  mA 2  mB 3  #E_A 8  #E_B 4  stab on E_A {2: 1}  stab on E_B {4: 1}  min v2 H(u,v) 2  semi-paths A->B 3328  O_D 208
+n 7 h type [(4, 1), (1, 0), (2, 1)] groups D 2 conjugacy classes 1
+   x1  K 8  E^2=0 True  rank E 4  |W| 8  mA 2  mB 2  #E_A 8  #E_B 8  stab on E_A {1: 1}  stab on E_B {1: 1}  min v2 H(u,v) 1  semi-paths A->B 3504  O_D 438
+n 7 h type [(4, 1), (1, 1), (1, 1), (1, 1)] groups D 6 conjugacy classes 1
+   x1  K 8  E^2=0 True  rank E 4  |W| 16  mA 2  mB 3  #E_A 8  #E_B 4  stab on E_A {2: 1}  stab on E_B {4: 1}  min v2 H(u,v) 2  semi-paths A->B 4480  O_D 280
+n 7 h type [(4, 1), (1, 1), (2, 0)] groups D 2 conjugacy classes 2
+   x1  K 8  E^2=0 True  rank E 4  |W| 16  mA 1  mB 3  #E_A 16  #E_B 4  stab on E_A {2: 2}  stab on E_B {4: 1}  min v2 H(u,v) 2  semi-paths A->B 1920  O_D 120
+   x1  K 8  E^2=0 True  rank E 4  |W| 16  mA 2  mB 2  #E_A 8  #E_B 8  stab on E_A {2: 1}  stab on E_B {4: 2}  min v2 H(u,v) 2  semi-paths A->B 3584  O_D 224
+sum of O_D over the conjugacy classes of groups D: 1326

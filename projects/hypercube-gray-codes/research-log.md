@@ -832,3 +832,32 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   classes without (2−)-cycles only; the (2−) classes need the parity of the palindromic count.
 - **AI involvement:** [`ai-contributions.md#ai-17`](ai-contributions.md#ai-17).
 
+## 2026-12-08 — Third attempt: top-tier orbit evenness
+
+- **Goal:** the researcher asked to continue the attempt with more effort.
+- **Work done:** the orbit count of a class was rewritten as a count of Hamiltonian paths in
+  the quotient multigraph Γ = Q_n/D between a fixed edge of each reflection type, divided by
+  |N(D)/D| (reproduces O_max(5..9)). The Laplacian E of the odd part of Γ satisfies E² = 0 over
+  F_2, for every free subgroup D. A parity statement was then conjectured, tested (exhaustive
+  for K ≤ 6, random beyond), proved first for rank E ≤ (K − 2)/2 from the Amitsur–Levitzki
+  identity (Lemma A), and then in general through a spanning-tree formula (Theorem T of the
+  attempt record: if L² ≡ 0 mod 2 and K ≥ 5, any two vertices are joined by an even number of
+  Hamiltonian paths). The proof has one computational case (K = 8, rank 4; 60480 matrices).
+  Normalizers and stabilizers were computed for all classes with n ≤ 13.
+- **Literature:** web searches on 2026-12-08 for parity theorems on Hamiltonian paths under
+  conditions on common neighbours or on the Laplacian mod 2 ("Parity results on connected
+  f-factors"; "even number of common neighbours" Hamiltonian paths; Laplacian squared zero
+  modulo 2, bicycle space, lollipop; symmetric involution over GF(2), A² modulo 2) found no
+  statement of Theorem T. Four queries only; zbMATH and MathSciNet were not consulted. The
+  novelty of Theorem T is unassessed.
+- **Outcome:** no proof of the target for all n. Theorem T gives the evenness of the class count
+  when a Sylow 2-subgroup of N(D)/D acts freely on the fixed edges of one type: all classes for
+  n = 9, 10 (so O_max(9), O_max(10) are even without enumeration, given the computed
+  stabilizers), one class each for n = 7, 8, 11, 12, 13. The other classes have twin
+  coordinates and need a congruence modulo 4 or higher, which was not obtained. Theorem T and
+  Lemma A are proof drafts by the AI system, not checked by the researcher; they are recorded in
+  the attempt record only, not as results in `metadata.yaml`. No status or Lean code changed.
+- **Next steps:** the researcher's review of the proof of Theorem T; if it holds, a decision on
+  recording it as a result (it is independent of hypercubes and a candidate for Lean); a
+  specialist literature check; the modulo 4 statement for the classes with twin coordinates.
+- **AI involvement:** [`ai-contributions.md#ai-18`](ai-contributions.md#ai-18).

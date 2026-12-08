@@ -1,0 +1,8 @@
+rho 2 K 4 K-2>=2rho: False K-1>=2rho: False (some Ham(u,v) odd, some weighted sum odd): {(True, True): 19, (False, False): 271, (True, False): 10}
+rho 2 K 5 K-2>=2rho: False K-1>=2rho: True (some Ham(u,v) odd, some weighted sum odd): {(False, False): 293, (True, False): 7}
+rho 2 K 6 K-2>=2rho: True K-1>=2rho: True (some Ham(u,v) odd, some weighted sum odd): {(False, False): 300}
+rho 3 K 6 K-2>=2rho: False K-1>=2rho: False (some Ham(u,v) odd, some weighted sum odd): {(False, False): 280, (True, False): 4, (True, True): 16}
+rho 3 K 7 K-2>=2rho: False K-1>=2rho: True (some Ham(u,v) odd, some weighted sum odd): {(False, False): 289, (True, False): 11}
+rho 3 K 8 K-2>=2rho: True K-1>=2rho: True (some Ham(u,v) odd, some weighted sum odd): {(False, False): 200}
+rho 4 K 9 K-2>=2rho: False K-1>=2rho: True (some Ham(u,v) odd, some weighted sum odd): {(False, False): 56, (True, False): 4}
+rho 4 K 10 K-2>=2rho: True K-1>=2rho: True (some Ham(u,v) odd, some weighted sum odd): {(False, False): 40}

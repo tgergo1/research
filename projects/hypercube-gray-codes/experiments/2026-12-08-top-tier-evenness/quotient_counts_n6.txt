@@ -1,0 +1,5 @@
+n 6 h type [(4, 1), (1, 0), (1, 1)] groups D 1 conjugacy classes 1
+   x1  K 4  E^2=0 True  rank E 2  |W| 8  mA 1  mB 2  #E_A 8  #E_B 4  stab on E_A {1: 1}  stab on E_B {2: 1}  min v2 H(u,v) 1  semi-paths A->B 48  O_D 6
+n 6 h type [(4, 1), (2, 1)] groups D 2 conjugacy classes 1
+   x1  K 4  E^2=0 True  rank E 2  |W| 4  mA 2  mB 2  #E_A 4  #E_B 4  stab on E_A {1: 1}  stab on E_B {1: 1}  min v2 H(u,v) 0  semi-paths A->B 56  O_D 14
+sum of O_D over the conjugacy classes of groups D: 20

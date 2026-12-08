@@ -6,10 +6,15 @@
   2^(⌈log₂ n⌉ + 1) (Theorem R1(4)) is even. This would give 2^(n − ⌈log₂ n⌉) n! | a(n) for all
   n ≥ 5. Known values: 2, 20, 1326, 22122320, 36777920, 186477274069155456 (n = 5, …, 10;
   Computations R2, R8, R13).
-- **Outcome:** inconclusive. No proof. A reformulation (proved below for n not a power of 2),
-  an independent recount for n = 5, 6, 7, a negative result on symmetry pairings for n = 6, and
-  a parity identity from a path-exchange argument that does not close. A second attempt the
-  same day (last section) found a pairing that works in some classes but not in all of them.
+- **Outcome:** inconclusive for the target. No proof for all n. A reformulation (proved below
+  for n not a power of 2), an independent recount for n = 5, 6, 7, a negative result on symmetry
+  pairings for n = 6, and a parity identity from a path-exchange argument that does not close.
+  A second attempt the same day found a pairing that works in some classes but not in all of
+  them. A third attempt (last section) produced a proof draft of a parity theorem for
+  Hamiltonian paths (Theorem T below, not yet checked by the researcher), which gives the
+  evenness in every class where the normalizer acts freely on the fixed edges (all classes for
+  n = 9 and n = 10, some classes for other n), and leaves the classes with "twin" coordinates
+  open: these need a statement modulo 4.
 - **AI involvement:** [`ai-contributions.md#ai-17`](../ai-contributions.md#ai-17)
 
 ## Setting
@@ -179,6 +184,188 @@ that ⟨D, φ⟩ is free of order 2|D|, so the question in these classes becomes
 count of half-length paths in the quotient by ⟨D, φ⟩. No argument for that parity was found,
 and this is where the attempt stops.
 
+## Third attempt (same day): a parity theorem for the quotient graphs
+
+The researcher asked to continue with more effort. Programs: `parity.py` and `quotient.py` in
+the experiment directory. Everything in this section is the work of the AI system and has not
+been checked by the researcher. "Proved" below means that a complete argument is written
+here; it does not mean a reviewed proof.
+
+Notation. D = ⟨h, s⟩ is a maximal free dihedral group as in the Setting, K = 2^n/|D| =
+2^(n−r−1), W = N(D)/D, and Γ = Q_n/D is the quotient multigraph: its vertices are the D-orbits
+of vertices, and the edges at an orbit U are the n edges of Q_n at a fixed x ∈ U. An edge
+{x, x ⊕ e_i} with d(x) = x ⊕ e_i for a reflection d ∈ D is a *semi-edge* of type A or B
+according to the class of d; an edge with d(x) = x ⊕ e_i for a rotation d is a loop. M(U, V) is
+the number of edges between U ≠ V, and λ_A(U), λ_B(U) are the numbers of semi-edges at U.
+
+**8. Fixed-edge formula (proved in outline; totals confirmed for n = 5, …, 9).** A Hamiltonian cycle C with stabilizer D projects to a path
+of Γ through all K vertices that starts with a semi-edge of one type and ends with a semi-edge
+of the other type (the two classes of reflections of the dihedral action on C), and every such
+"semi-path" lifts to exactly one D-invariant Hamiltonian cycle. Every D-invariant Hamiltonian
+cycle has stabilizer exactly D, because D has the largest possible order. W acts freely on
+these cycles. Hence, with H(U, V) the number of Hamiltonian paths of Γ from U to V counted with
+edge multiplicities,
+
+  O_D = (1/|W|) Σ_{U,V} λ_A(U) H(U, V) λ_B(V),
+
+where O_D is the number of B_n-orbits of cycles whose stabilizer is conjugate to D, and
+O_max(n) = Σ O_D over the B_n-conjugacy classes of such D. `quotient.py counts` evaluates this
+and returns 2, 20, 1326, 22122320, 36777920 for n = 5, …, 9, in agreement with the known
+values. (For n = 8 the class with h of type (4−)(4−) has to be included; it contributes
+7387712.)
+
+**9. Semi-edges (proved; counts confirmed by `quotient.py`).** A reflection g = (t, p) ∈ D
+fixes an edge if and only if t has exactly one 1 on the fixed coordinates of p; the vertices of
+the edges it fixes form an affine subspace of codimension m(g), the number of transpositions of
+p. So Γ has 2^(n−m_A−2) semi-edges of type A and 2^(n−m_B−2) of type B, where m_A = m(s) and
+m_B = m(hs).
+
+**10. The quotient Laplacian squares to zero mod 2 (proved).** Let Ã be the K × K matrix with
+Ã(U, V) = number of neighbours in V of a fixed vertex of U (so the diagonal counts loops and
+semi-edges). Ã is the matrix of the adjacency operator A of Q_n on the D-invariant functions,
+in the basis of orbit indicators; it is symmetric because all orbits have the same size. From
+A² = nI + 2A_2 (A_2 the distance-2 adjacency) it follows that Ã² ≡ nI (mod 2). Let Γ_odd be the
+simple graph on the same vertices in which U ≠ V are adjacent when M(U, V) is odd. Every row
+of Ã sums to n, so E := Ã + nI (mod 2) is the Laplacian of Γ_odd over F_2, and
+E² = Ã² + n²I ≡ 0. This uses only that D acts freely; it holds for every subgroup of B_n acting
+freely on the vertices. Also H(U, V) ≡ (number of Hamiltonian U–V paths of Γ_odd) (mod 2).
+
+**Theorem T (proof draft below; not reviewed).** Let G be a simple graph on K ≥ 5 vertices
+with Laplacian L = D − A, and suppose L² ≡ 0 (mod 2). Then for any two distinct vertices u, v
+the number of Hamiltonian paths of G from u to v is even.
+
+The hypothesis says: two non-adjacent vertices have an even number of common neighbours, and
+for adjacent vertices x, y the number of common neighbours is ≡ deg x + deg y (mod 2). The
+4-cycle (K = 4) and the single edge (K = 2) satisfy the hypothesis and have odd counts.
+
+*Proof.* All matrices are over F_2. Write Ham(u, v) for the number of Hamiltonian u–v paths.
+
+(i) *Tree formula, any graph, K ≥ 3.* For Y ⊆ V let t(Y) be the number of spanning trees of G
+in which every vertex outside Y is a leaf. A spanning tree T with set I(T) of non-leaves is
+counted in t(Y) for exactly the Y ⊇ I(T). Summing over Y ⊆ V∖{u, v} gives
+Σ_T [I(T) ⊆ V∖{u,v}] 2^(K−2−|I(T)|), which is congruent mod 2 to the number of spanning trees
+whose leaves are exactly u and v, that is, to Ham(u, v). For ∅ ≠ Y ≠ V, removing the leaves
+outside Y gives a spanning tree of G[Y], and each outside vertex w is attached to one of its
+d_Y(w) neighbours in Y, so t(Y) = τ(G[Y]) Π_{w∉Y} d_Y(w), with τ the number of spanning trees.
+t(∅) = 0. Hence
+
+  Ham(u, v) ≡ Σ_{∅≠Y⊆V∖{u,v}} τ(G[Y]) Π_{w∉Y} d_Y(w)  (mod 2).
+
+By the matrix-tree theorem τ(G[Y]) is odd exactly when the Laplacian of G[Y] has corank 1 over
+F_2. (`parity.py tree`: the formula agrees with a direct count on 200 random graphs.)
+
+(ii) *Which Y contribute.* Let J = I + L, so J is symmetric, J² = I and J·1 = 1. Let
+∅ ≠ Y ≠ V, Z = V∖Y, and suppose t(Y) is odd. Then (L 1_Y)_w = d_Y(w) = 1 for w ∈ Z. Put
+a = (L 1_Y)|_Y, so a_w ≡ d_Z(w) and the Laplacian of G[Y] is L[Y] + diag(a). The Y-rows of
+L(L 1_Y) = 0 read L[Y] a + L[Y,Z] 1_Z = 0, and L[Y,Z] 1_Z = a, so (L[Y] + diag(a)) a = a + a = 0.
+Since τ(G[Y]) is odd, a ∈ {0, 1_Y}. The Z-rows read L[Z,Y] a = L[Z] 1_Z = 1_Z ≠ 0, so a = 1_Y.
+Hence L 1_Y = 1 (the all-ones vector), and the Laplacian of G[Y] is L[Y] + I = J[Y].
+Conversely, if L 1_Y = 1 and J[Y] has corank 1, then t(Y) is odd. So
+
+  Ham(u, v) ≡ #{ Y ⊆ V∖{u,v} : L 1_Y = 1, corank J[Y] = 1 }  (mod 2).
+
+(iii) *Passing to the complement.* If J[Y] x = 0 then J(x, 0) = (0, z) with z = J[Z,Y] x, and
+J² = I gives J[Z] z = 0 and x = J[Y,Z] z. So x ↦ z is an isomorphism ker J[Y] → ker J[Z], and
+corank J[Y] = corank J[Z]. Also L 1_Z = L 1 + L 1_Y = 1. So the count in (ii) equals the number
+of Z ∋ u, v with L 1_Z = 1 and corank J[Z] = 1. For such Z, the kernel of N = J[Z] contains
+1_Z, and corank N = 1 if and only if det J[Z∖{u}] = 1: if ker N = ⟨1_Z⟩ and J[Z∖u] y = 0, then
+N(y, 0) = c e_u, and e_u ∉ im N = (ker N)^⊥, so c = 0 and y = 0; the converse is clear.
+
+(iv) *Parametrization.* If 1 ∉ im L, the count is 0. (This is the case whenever K is odd:
+1 = L z_0 gives K ≡ 1ᵀ L z_0 = 0.) Otherwise fix z_0 with L z_0 = 1 and let C = ker L, of
+dimension K − ρ, ρ = rank L ≤ K/2. The sets Z in (iii) are z_0 + k, k ∈ C, with the two affine
+conditions Z_u = Z_v = 1; they form an affine subspace 𝒜 of C that is empty or of dimension
+d ≥ K − ρ − 2. So Ham(u, v) ≡ Σ_{k∈𝒜} P(k) with P(k) = det J[z_0 + e_u + k].
+
+(v) *P is a polynomial of degree ≤ ⌊ρ/2⌋ on C.* For X ⊆ V let D_X = diag(1_X). The matrix
+I + L D_X has the columns of J in the positions of X and unit columns elsewhere, so
+det J[X] = det(I + L D_X). Write L = U S Uᵀ with U of size K × ρ and full column rank and S
+symmetric invertible of size ρ. Then det(I + U S Uᵀ D_X) = det(I + S Uᵀ D_X U) = det(S⁻¹ + G_X),
+where G_X = Σ_{a∈X} u_a u_aᵀ and u_a is row a of U. G_X is additive in X, so
+P(k) = det(T + G_k) with T = S⁻¹ + G_{z_0+e_u} symmetric. For k ∈ C we have Uᵀk = 0, hence
+(G_k)_ii = Σ_{a∈k} u_{a,i} = 0: G_k is symmetric with zero diagonal, and its entries
+g_ij(k) are linear in k. The determinant of a symmetric matrix M over F_2 is the sum over
+involutions σ of Π_{σ(i)=i} M_ii Π_{2-cycles (i j)} M_ij (the other permutations cancel with
+their inverses; M_ij² = M_ij), so
+
+  P(k) = Σ_{matchings μ of {1..ρ}} Π_{i unmatched} T_ii Π_{ij∈μ} (T_ij + g_ij(k)),
+
+a polynomial of degree at most ⌊ρ/2⌋ in k.
+
+(vi) *Conclusion.* A polynomial function of degree < d on an affine F_2-space of dimension d
+sums to 0. So Ham(u, v) is even whenever ⌊ρ/2⌋ < K − ρ − 2. With ρ ≤ K/2 this holds for all
+K ≥ 9, for K = 7, for K = 8 with ρ ≤ 3 and for K = 6 with ρ ≤ 2; K = 5 is odd and covered by
+(iv). The two remaining cases, (K, ρ) = (6, 3) and (8, 4), are finite: L = U S Uᵀ where the
+columns of U span a self-dual code. `parity.py small` enumerates all of them (15 codes × 28
+matrices S = 420 for K = 6, 135 × 448 = 60480 for K = 8) and finds no odd count. ∎
+
+The case (8, 4) therefore rests on a computation. `parity.py steps` checks the formula of
+(iv) against a direct count for random L with K = 8, 10, and the degree bound of (v) for
+K up to 18; in these samples the degree was at most ⌊ρ/2⌋ − 1 when ρ = K/2, which would remove
+the need for the computation at K = 8, but this was not proved.
+
+**Lemma A (proved, given the Amitsur–Levitzki theorem; found first, now superseded for the
+present purpose).** Let E be a symmetric K × K matrix over F_2 of rank ρ and G the graph of its
+off-diagonal part. If K − 2 ≥ 2ρ, then Ham(u, v) is even for all u ≠ v. Proof: with
+E = U S Uᵀ and M_a = u_a u_aᵀ S, the count Ham(u, v) is u_uᵀ S (Σ_π M_{π(1)} ⋯ M_{π(m)}) u_v
+over the orderings π of the m = K − 2 inner vertices, which over F_2 is the standard polynomial
+s_m evaluated at ρ × ρ matrices, and s_m vanishes on ρ × ρ matrices for m ≥ 2ρ. No condition
+E² = 0 is needed. `parity.py al` shows the threshold is sharp in small cases. Among the
+quotients Γ computed, only those of n = 9 and the class (4−)(4−) of n = 8 have rank below K/2
+(rank 6, K = 16); all the others have rank exactly K/2 (6 ≤ n ≤ 13), which is why Theorem T
+was needed.
+
+**11. Consequence for the orbit count (proved, given Theorem T).** For n ≥ 7 we have K ≥ 8, so
+by point 10 and Theorem T every H(U, V), U ≠ V, is even. Let W_2 be a Sylow 2-subgroup of W.
+If W_2 acts freely on the semi-edges of type A, then |W_2|-orbits of cycles correspond to
+semi-paths starting at one representative semi-edge per W_2-orbit, so
+[W : W_2] · O_D = Σ_e Σ_V H(U_e, V) λ_B(V) over these representatives, which is even; hence
+O_D is even. The same holds with A and B exchanged.
+
+`quotient.py classes` computes N(D) and the stabilizers (one line per conjugacy class of D):
+
+| n | classes with odd stabilizers on type-A or type-B semi-edges | classes with a stabilizer of even order on both |
+|---|---|---|
+| 7 | (4−)(2−)(1+) | the other 5 |
+| 8 | (4−)(4−) | the other 10 |
+| 9 | (8−)(1−), the only class | none |
+| 10 | (8−)(1−)(1+) and (8−)(2−), the only classes | none |
+| 11 | (8−)(2−)(1+) | the other 5 |
+| 12 | (8−)(4−) | the other 10 |
+| 13 | (8−)(4−)(1+) | the other 24 |
+
+So Theorem T and point 11 give the evenness of O_max(9) and O_max(10) from the structure of
+the quotients (K = 16 and 32) and the computed freeness, without enumerating cycles. These
+values were already known to be even from Computations R8 and R13. For general n the argument
+does not apply: classes with stabilizers of even order exist for n = 7, 8, 11, 12, 13.
+
+**Where it stops.** In the remaining classes the stabilizer of a semi-edge e in W_2 is
+non-trivial (on type A its order is 2 for n ≤ 12 and reaches 8 for n = 13), and the argument needs
+Σ_V H(U_e, V) λ_B(V) ≡ 0 modulo 2|Stab(e)|, that is, information modulo 4 or more. The
+stabilizing elements seen are transpositions of two coordinates on which D acts in the same
+way ("twin" coordinates, for example two fixed coordinates of h with the same sign). Theorem T
+gives only parity.
+
+- Observation (computed, `quotient_counts_n7.txt`, `quotient_counts_n8.txt`): in every class
+  with a stabilizer of even order for n = 7 and n = 8, every H(U, V) is divisible by 4. In the
+  classes with free action the minimum 2-adic valuation is 1 for (4−)(2−)(1+), and 4 for
+  (4−)(4−) and for n = 9.
+- With two twin coordinates on which D acts trivially, Γ is a Cartesian product Γ′ □ C_4, and
+  the transposition fixes two opposite levels of the C_4. A Hamiltonian path can be cut into
+  its parts on the two other levels, and swapping the levels on a connected group of these
+  parts gives another Hamiltonian path. This would give a factor 4 for paths with at least
+  two such groups; the paths with a single group remain. This idea was not checked by
+  computation and is speculative.
+- The tree formula of step (i) is an identity over the integers with signs
+  (Ham(u, v) = Σ_Y (−1)^(K−2−|Y|) t(Y)), so a statement modulo 4 would need t(Y) modulo 4, for
+  which no method was found.
+
+**Status of the pieces.** Points 8–10, Lemma A and Theorem T: proofs written by the AI system
+in this session, checked numerically as described, not reviewed by a person; Theorem T uses a
+computation for (K, ρ) = (8, 4). Novelty of Theorem T: not assessed; a brief web search (see
+the research log) found no such statement. Point 11 and the table: proved given Theorem T and
+the computed stabilizers. The target (evenness for all n ≥ 5) remains open.
+
 ## References
 
 - Experiment: [`experiments/2026-12-08-top-tier-evenness/`](../experiments/2026-12-08-top-tier-evenness/).
@@ -186,3 +373,13 @@ and this is where the attempt stops.
 - A. G. Thomason, Hamiltonian cycles and uniquely edge colourable graphs, *Ann. Discrete Math.*
   3 (1978), 259–268 (the exchange-graph parity argument adapted in point 4; reference checked
   against the bibliography of arXiv:1812.05650, not against the original).
+- A. S. Amitsur, J. Levitzki, Minimal identities for algebras, *Proc. Amer. Math. Soc.* 1
+  (1950), 449–463, doi:10.1090/S0002-9939-1950-0036751-9 (used in Lemma A; bibliographic data
+  checked on the AMS page, the theorem is quoted in its standard form and the paper was not
+  read).
+- Related technique, not used: A. Björklund, P. Kaski, I. Koutis, Directed Hamiltonicity and
+  out-branchings via generalized Laplacians, arXiv:1607.04002 (abstract page read only:
+  Hamiltonian cycles counted through determinants of Laplacian-like matrices). A paper titled
+  "Parity results on connected f-factors" (listed under K. A. Berman, *Discrete Math.*, 1986)
+  appears to treat parities of spanning trees with prescribed degrees; its bibliographic data
+  and content could not be verified from here.

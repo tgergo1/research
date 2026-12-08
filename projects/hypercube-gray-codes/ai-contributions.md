@@ -300,3 +300,18 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | The program reproduces O_max(5..7) = 2, 20, 1326 both by the Burnside sum and by distinct canonical forms, every constructed cycle is checked to be a Hamiltonian cycle of Q_n, and the exchange-graph degree formula is asserted for every path. The reformulation and the identity were checked numerically in every class for n = 5, 6, 7. The new modes leave the earlier outputs unchanged (re-run and compared for n = 5, 6), every re-closed cycle of the `switch` mode is checked to be a Hamiltonian cycle, and the reversal-fixed counts of the `reversal` mode agree with the `exchange` mode. The proofs in the attempt record have not been checked by anyone else. |
 | Known limitations | No proof of the target. The freeness of the action of N_s in the identity is checked by computation only (n ≤ 7). The Thomason reference was checked against a bibliography entry, not the original paper. |
 
+## AI-18: third attempt on top-tier evenness; parity theorem for Hamiltonian paths
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml` (open question text extended). Attempt record: points 8–11, Lemma A, Theorem T (proof drafts). |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher asked to continue the attempt of AI-17 "with even more effort". |
+| Nature of contribution | mathematical statements and proofs (fixed-edge formula, E² = 0 for quotient Laplacians, Lemma A, Theorem T and its proof, the consequence for classes with free action), the conjecture that preceded Theorem T, programs and computations, literature search, write-up |
+| Prompts or workflow | Scratch computations on the quotients Q_n/D (n ≤ 13) led to the observation E² = 0 and to the conjecture; it was tested exhaustively for K ≤ 6 and on random instances, proved for low rank via the Amitsur–Levitzki identity, and then in general via the spanning-tree formula after several approaches failed (deletion identities, bordered Amitsur–Levitzki, a test showing that the principal-minor function is not affine on the kernel). `parity.py` and `quotient.py` were written from the scratch scripts and re-run to produce the committed outputs. |
+| Human modifications | None yet; the record awaits the researcher's review in the pull request. |
+| Verification performed | Every step of the proof of Theorem T that has a finite check was tested: the tree formula against direct counts (200 random graphs), the reduced formula against direct counts (random L with L² = 0, K = 8, 10), the degree bound (K ≤ 18), and the two residual cases by exhaustion (420 and 60480 matrices). The fixed-edge formula reproduces O_max(5..9). The theorem itself was tested before the proof on all L with L² = 0 for K ≤ 6 and on random instances up to K = 14 (scratch scripts, not kept). No person has checked the proofs. |
+| Known limitations | The target (evenness for all n) is not proved. Theorem T has not been reviewed and depends on a computation for K = 8. The enumeration of groups D in `quotient.py` is not proved complete. The novelty of Theorem T is unassessed (four web queries). The Amitsur–Levitzki paper and the two related papers named in the record were not read; only the bibliographic data of the first was checked. |
