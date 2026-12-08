@@ -15,8 +15,8 @@ The researcher published revision 10, the PDF built from this source at commit `
 a preprint on Zenodo on 2026-12-08 (version v1,
 [doi:10.5281/zenodo.24967687](https://doi.org/10.5281/zenodo.24967687)), together with a source
 archive of the repository at that commit. It covers R1–R17. Revision 9 was prepared for
-Zenodo but never deposited. A later change to the source makes the PDF in this directory
-differ from version v1 on Zenodo.
+Zenodo but not deposited. At `63e4088` the PDF in this directory is identical to version v1;
+any later change to the source will make it differ.
 
 ## Correspondence with the project
 
