@@ -1,4 +1,4 @@
 tree formula agrees with the direct count on 200 random graphs (K = 4..8)
-K 4 self-dual codes 3 invertible symmetric S 4 matrices 12 with an odd Hamiltonian path count 9
-K 6 self-dual codes 15 invertible symmetric S 28 matrices 420 with an odd Hamiltonian path count 0
-K 8 self-dual codes 135 invertible symmetric S 448 matrices 60480 with an odd Hamiltonian path count 0
+K 4 self-dual codes 3 invertible symmetric S 4 matrices 12 with an odd Hamiltonian path count 9 ; graphs whose vertices fall into 2 disjoint twin pairs: 12
+K 6 self-dual codes 15 invertible symmetric S 28 matrices 420 with an odd Hamiltonian path count 0 ; graphs whose vertices fall into 3 disjoint twin pairs: 420
+K 8 self-dual codes 135 invertible symmetric S 448 matrices 60480 with an odd Hamiltonian path count 0 ; graphs whose vertices fall into 4 disjoint twin pairs: 47040

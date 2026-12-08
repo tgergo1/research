@@ -18,7 +18,8 @@
   class of n = 8 was claimed without justification), reduces the parity of each class count to
   the odd part of the quotient graph, which settles further classes (all of n = 7; 6 of 11 for
   n = 8; 2 of 6, 3 of 11, 3 of 25 for n = 11, 12, 13), and states the missing statement
-  modulo 4 as a conjecture with numerical evidence. No proof for all n. A follow-up (last
+  modulo 4 as a conjecture with numerical evidence. No proof for all n. A revision of the
+  proof of Theorem T (last section) removes its two computational cases. A follow-up (last
   section) found counterexamples to that conjecture in the form first stated (symmetries that
   move only four vertices), states a corrected form and a form for 2-groups, both supported by
   sampling only, and lists further approaches.
@@ -237,7 +238,7 @@ of Ã sums to n, so E := Ã + nI (mod 2) is the Laplacian of Γ_odd over F_2, an
 E² = Ã² + n²I ≡ 0. This uses only that D acts freely; it holds for every subgroup of B_n acting
 freely on the vertices. Also H(U, V) ≡ (number of Hamiltonian U–V paths of Γ_odd) (mod 2).
 
-**Theorem T (proof draft below; not reviewed).** Let G be a simple graph on K ≥ 5 vertices
+**Theorem T (proof draft below, revised on 2026-12-08, see the last section; not reviewed).** Let G be a simple graph on K ≥ 5 vertices
 with Laplacian L = D − A, and suppose L² ≡ 0 (mod 2). Then for any two distinct vertices u, v
 the number of Hamiltonian paths of G from u to v is even.
 
@@ -299,17 +300,54 @@ their inverses; M_ij² = M_ij), so
 
 a polynomial of degree at most ⌊ρ/2⌋ in k.
 
-(vi) *Conclusion.* A polynomial function of degree < d on an affine F_2-space of dimension d
-sums to 0. So Ham(u, v) is even whenever ⌊ρ/2⌋ < K − ρ − 2. With ρ ≤ K/2 this holds for all
-K ≥ 9, for K = 7, for K = 8 with ρ ≤ 3 and for K = 6 with ρ ≤ 2; K = 5 is odd and covered by
-(iv). The two remaining cases, (K, ρ) = (6, 3) and (8, 4), are finite: L = U S Uᵀ where the
-columns of U span a self-dual code. `parity.py small` enumerates all of them (15 codes × 28
-matrices S = 420 for K = 6, 135 × 448 = 60480 for K = 8) and finds no odd count. ∎
+*The bound improves to ⌊(ρ−1)/2⌋* (argument proposed in the review of 2026-12-08, see the
+last section). Since S is invertible and Uᵀ is onto, im L = im U and ker L = ker Uᵀ. In the
+case at hand 1 ∈ im L, so there is q ≠ 0 with U q = 1. For k ∈ C,
 
-The case (8, 4) therefore rests on a computation. `parity.py steps` checks the formula of
-(iv) against a direct count for random L with K = 8, 10, and the degree bound of (v) for
-K up to 18; in these samples the degree was at most ⌊ρ/2⌋ − 1 when ρ = K/2, which would remove
-the need for the computation at K = 8, but this was not proved.
+  G_k q = Uᵀ diag(k) U q = Uᵀ diag(k) 1 = Uᵀ k = 0,
+
+so q is a common kernel vector of all G_k, k ∈ C. Let B be an invertible ρ × ρ matrix with
+last column q. Then G′_k = Bᵀ G_k B is again symmetric with zero diagonal (its diagonal
+entries are bᵀ G_k b = 0 for the columns b of B) and with entries linear in k, its last row
+and column vanish, and P(k) = det(T + G_k) = det(BᵀTB + G′_k) because det B = 1. In the
+matching expansion of the right-hand side every pair containing the index ρ has a constant
+weight, so the degree of each term is at most the number of pairs among the first ρ − 1
+indices: deg P ≤ ⌊(ρ−1)/2⌋.
+
+(vi) *Conclusion.* A polynomial function of degree < d on an affine F_2-space of dimension d
+sums to 0. So Ham(u, v) is even whenever ⌊(ρ−1)/2⌋ < K − ρ − 2. By (iv) only even K with
+1 ∈ im L remain, and ρ ≤ K/2. For K ≥ 8 we have ⌊(ρ−1)/2⌋ ≤ (K−2)/4 < K/2 − 2 ≤ K − ρ − 2.
+For K = 6 the inequality holds for ρ ≤ 2 and fails only for ρ = 3.
+
+*The case (K, ρ) = (6, 3)* (argument proposed in the same review). Here im L ⊆ ker L have the
+same dimension 3, and ker L = (im L)^⊥ because L is symmetric, so C = im L is a self-dual
+code of length 6. All its words have even weight and 1 ∈ C; the six other words are three of
+weight 2 and their complements. Two different words of weight 2 are orthogonal, so their
+supports are disjoint: C is spanned by the indicators of three disjoint pairs {a, a′}, and
+every word of C is constant on each pair. The columns of L lie in C, hence, L being
+symmetric, the rows a and a′ of L are equal: a and a′ have the same neighbours among the
+other four vertices, and the transposition (a a′) is an automorphism of G. Given u ≠ v, one
+of the three pairs contains neither. Its transposition fixes u and v and maps Hamiltonian
+u–v paths to Hamiltonian u–v paths; it fixes none of them, since a and a′ occupy different
+positions on a path. So Ham(u, v) is even. ∎
+
+The proof contains no computational case. Until this revision the cases (6, 3) and (8, 4)
+were settled by enumeration; that enumeration is kept as an independent check (`parity.py
+small`: L = U S Uᵀ with the columns of U spanning a self-dual code, 15 codes × 28 matrices
+S = 420 for K = 6, 135 × 448 = 60480 for K = 8, no odd count; all 420 graphs for K = 6 consist
+of three twin pairs, and 47040 of the 60480 for K = 8 of four). `parity.py steps` checks the
+formula of (iv) against a direct count for random L with K = 6, 8, 10, and the degree bound
+of (v) for K up to 18.
+
+*Remark (rank K/2, ρ odd; AI system, same status as the proof).* If ρ = K/2, then
+C = ker L = im U, so every k ∈ C has the form U q_k, and G_k q_k = Uᵀ diag(k) k = Uᵀ k = 0.
+Also Uᵀ U = 0 (im U ⊆ ker Uᵀ), so G_k = 0 for k ∈ {0, 1}, and for the other k the vectors q
+and q_k are independent. Hence the block G″_k of G′_k on the first ρ − 1 indices is singular
+for every k ∈ C. If ρ ≥ 3 is odd, the part of the matching expansion of degree (ρ−1)/2 is
+(BᵀTB)_ρρ · Pf(G″_k), which therefore vanishes as a function on C, and P agrees on 𝒜 with a
+polynomial of degree at most (ρ−3)/2. For (K, ρ) = (6, 3) this gives degree 0 < 1 ≤ d, a
+second proof of that case, by the method of (v) alone. The bound (ρ−3)/2 is asserted in
+`parity.py steps` for the sampled matrices with ρ = K/2 odd (K = 6, 10, 14, 18).
 
 **Lemma A (proved, given the Amitsur–Levitzki theorem; found first, now superseded for the
 present purpose).** Let E be a symmetric K × K matrix over F_2 of rank ρ and G the graph of its
@@ -372,8 +410,9 @@ gives only parity.
   which no method was found.
 
 **Status of the pieces.** Points 8–10, Lemma A and Theorem T: proofs written by the AI system
-in this session, checked numerically as described, not reviewed by a person; Theorem T uses a
-computation for (K, ρ) = (8, 4). Novelty of Theorem T: not assessed; a brief web search (see
+in this session, checked numerically as described, not reviewed by a person; in its first form
+the proof of Theorem T used a computation for (K, ρ) = (6, 3) and (8, 4), which the revision of
+2026-12-08 (last section) removes. Novelty of Theorem T: not assessed; a brief web search (see
 the research log) found no such statement. Point 11 and the table: proved given Theorem T and
 the computed stabilizers. The target (evenness for all n ≥ 5) remains open.
 
@@ -633,6 +672,46 @@ pursued further; no general description of Aut(Γ_odd) is known.
 recounted by a direct search). Conjecture F\* and the 2-group form are supported by sampling
 only, on graphs with at most 16 vertices. The identity of point 17 is proved; the vanishing
 of its two terms is observed, not proved. The target remains open.
+
+## Revision of the proof of Theorem T (same day): no computational case
+
+On 2026-12-08 the researcher supplied a written review of this record (of the state of
+commit 454f1c5). The review does not name its author; who wrote it, and whether an AI system
+was used in preparing it, is to be stated by the researcher (see `ai-contributions.md`,
+AI-21). It proposed two arguments that remove the enumerations from the proof of Theorem T:
+
+1. *Common kernel vector.* When 1 ∈ im L there is q with U q = 1, and G_k q = 0 for all
+   k ∈ C, so the degree bound of step (v) improves from ⌊ρ/2⌋ to ⌊(ρ−1)/2⌋. This covers
+   (K, ρ) = (8, 4).
+2. *Twin pairs.* For (K, ρ) = (6, 3) the code C is the sum of three repetition codes of
+   length 2, the graph has three pairs of twins, and a transposition of twins away from u, v
+   acts freely on the Hamiltonian u–v paths.
+
+Both arguments were checked by the AI system of this session, line by line and by
+computation, and were found correct; they are now part of the proof above (step (v), second
+half, and step (vi)). The statement of Theorem T is unchanged. Details added in the check:
+im L = im U and ker L = ker Uᵀ; the congruence by B keeps the zero diagonal; the inequality
+⌊(ρ−1)/2⌋ < K − ρ − 2 for all even K ≥ 8; the weight distribution of a self-dual code of
+length 6. The remark after the proof (rank K/2 with ρ odd, degree at most (ρ−3)/2) was found
+during the check and gives a second argument for (6, 3).
+
+Computational checks: `parity.py steps` now asserts the improved bounds on every sampled
+matrix with 1 ∈ im L (K = 6, 8, 10, 12, 14, 18; 411 matrices, no violation). The bound
+⌊(ρ−1)/2⌋ is attained for ρ = 1, …, 6 and ρ = 8 (for ρ = 7 there is one sample outside the
+case of the remark), and the bound (ρ−3)/2 of the remark for ρ = 3, 5, 7, 9, so neither can
+be lowered in general. `parity.py small` reports that all 420 graphs with (K, ρ) = (6, 3)
+consist of three twin pairs.
+
+What this changes and what it does not. Theorem T now has a proof without machine
+enumeration, which matters for a later formalization and for presenting it separately from
+this project. It remains a draft that no person has confirmed, and its novelty is not
+assessed (the review proposes a systematic literature review; the searches so far are the
+eight web queries recorded above). For the target the situation is unchanged: 23 of the 62
+classes for 7 ≤ n ≤ 13 are settled (table of point 13), and the open classes need the
+statement modulo 4 (Conjecture F\*) or its form for 2-groups. The common kernel vector does
+not by itself give such a statement: the sum of a polynomial over an affine space modulo 2
+carries no information on the count modulo 4, and no lift of P to Z/4 with a comparable
+degree bound is known (compare "What was tried" in the fourth attempt).
 
 ## References
 

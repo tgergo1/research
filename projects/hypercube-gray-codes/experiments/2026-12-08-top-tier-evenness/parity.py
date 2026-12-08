@@ -200,8 +200,10 @@ def run_steps(K, trials, seed):
             for c in range(1 << d):
                 if (c >> i) & 1: anf[c] ^= anf[c ^ (1 << i)]
         deg = max([pc(c) for c in range(1 << d) if anf[c]], default=-1)
-        assert deg <= rho // 2, (rows, deg, rho)
-        st[(rho, "degree of P", deg, "bound", rho // 2)] += 1
+        # bound of step (v): (rho-1)//2, and (rho-3)//2 when rho = K/2 is odd (remark after the proof)
+        bound = (rho - 3) // 2 if (2 * rho == K and rho % 2 == 1) else (rho - 1) // 2
+        assert deg <= bound, (rows, deg, rho)
+        st[(rho, "degree of P", deg, "bound", bound)] += 1
         if direct:
             for v in range(K):
                 if v == u: continue
@@ -216,7 +218,7 @@ def run_steps(K, trials, seed):
 def run_small(K):
     r = K // 2
     codes = selfdual_codes(K); Ss = list(sym_invertible(r))
-    bad = tot = 0
+    bad = tot = twins = 0
     for basis in codes:
         for S in Ss:
             rows = [0] * K
@@ -233,8 +235,12 @@ def run_small(K):
             H = ham_mat([rows[i] & ~(1 << i) for i in range(K)], K)
             tot += 1
             if any(H[u] & ~(1 << u) for u in range(K)): bad += 1
+            # twin pairs: two vertices with equal rows of L (same neighbours outside the pair)
+            tw = [(a, b) for a in range(K) for b in range(a + 1, K) if rows[a] == rows[b]]
+            if len(set(x for t in tw for x in t)) == K and len(tw) == K // 2: twins += 1
     print("K", K, "self-dual codes", len(codes), "invertible symmetric S", len(Ss),
-          "matrices", tot, "with an odd Hamiltonian path count", bad)
+          "matrices", tot, "with an odd Hamiltonian path count", bad,
+          "; graphs whose vertices fall into", K // 2, "disjoint twin pairs:", twins)
 
 def beta(S, x, y, rho):
     t = 0

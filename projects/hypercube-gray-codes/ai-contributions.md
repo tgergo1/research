@@ -347,3 +347,19 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None yet; the record awaits the researcher's review in the pull request. |
 | Verification performed | The 10-vertex counterexample was recounted by an independent depth-first search (42 paths; L² ≡ 0 and the automorphism checked). `split.py` asserts the tree formula against the direct count for every pair. The identity for I_4 was checked on 168 pairs of 8-vertex graphs by listing spanning trees (scratch script, not kept in the repository). The earlier outputs `fixedpairs.txt` and the scratch results were reproduced by the committed programs. No person has checked point 17. |
 | Known limitations | The papers were not read; statements attributed to arXiv:1301.7250 and arXiv:2512.08600 come from automated summaries. All conjectures rest on samples of graphs with at most 16 vertices, drawn from one generator (invariant self-orthogonal codes) or from Cayley graphs; the right hypothesis on the moved vertices for the 2-group form is unknown. The target is not proved. |
+
+## AI-21: check and recording of a computation-free proof of Theorem T
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record: proof of Theorem T (steps (v), (vi), remark), section "Revision of the proof of Theorem T". |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher supplied a review of the attempt record that proposed two arguments removing the computational cases (K, rank) = (6, 3) and (8, 4) from the proof of Theorem T. |
+| Nature of contribution | verification of the two proposed arguments; write-up; one additional remark with proof (rank K/2, odd rank: degree at most (ρ−3)/2); changes to `parity.py` and regenerated outputs |
+| Prompts or workflow | The system compared the review's arguments with the written proof, supplied the missing details (im L = im U, ker L = ker Uᵀ; zero diagonal after the congruence; the inequality for all even K ≥ 8; weight distribution of the self-dual code of length 6), tightened the assertion in `parity.py steps`, added a twin-pair count to `parity.py small`, and rewrote steps (v) and (vi). |
+| Human modifications | The two arguments (common kernel vector; twin pairs) come from the review supplied by the researcher, not from this system. The review does not name its author and does not say whether an AI system was used in preparing it (the links in it carry the query parameter `utm_source=chatgpt.com`). The researcher is asked to state its provenance; if an AI system was used, it needs its own entry here. |
+| Verification performed | Line-by-line check of both arguments. `parity.py steps`: improved degree bounds asserted on 411 sampled matrices with 1 ∈ im L (K = 6, 8, 10, 12, 14, 18), no violation; reduced formula against a direct count for K = 6, 8, 10. `parity.py small`: no odd count among 420 (K = 6) and 60480 (K = 8) matrices; three twin pairs in all 420. `scripts/verify --metadata-only`. No person has checked the revised proof. |
+| Known limitations | The proof of Theorem T remains an unreviewed draft; its novelty is not assessed. The target of the attempt is not proved. |

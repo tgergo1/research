@@ -102,7 +102,9 @@ for n in 5 6 7; do python3 toptier.py reversal $n > reversal_n$n.txt; done # ~45
 for n in 5 6 7; do python3 toptier.py switch $n > switch_n$n.txt; done     # ~150 s
 (python3 parity.py tree; for K in 4 6 8; do python3 parity.py small $K; done) > parity_small.txt  # ~1 min
 (python3 parity.py steps 8 300 1; python3 parity.py steps 10 200 2; \
- python3 parity.py steps 14 150 3; python3 parity.py steps 18 60 4) > parity_steps.txt             # ~1 min
+ python3 parity.py steps 14 150 3; python3 parity.py steps 18 60 4; \
+ python3 parity.py steps 6 300 5; python3 parity.py steps 10 400 6; \
+ python3 parity.py steps 12 300 7) > parity_steps.txt
 python3 parity.py al > parity_al.txt                                                               # ~1 min
 for n in 5 6 7 8 9; do python3 quotient.py counts $n > quotient_counts_n$n.txt; done               # ~1 min
 for n in 10 11 12 13; do python3 quotient.py classes $n > quotient_classes_n$n.txt; done           # ~10 min, mostly n = 13
@@ -156,10 +158,14 @@ use it with the seed given on the command line. The other programs use none.
 
 - `parity_small.txt`: the tree formula agrees with a direct count on 200 random graphs. Among
   the matrices L with L² = 0 of rank K/2: 9 of 12 have an odd Hamiltonian path count for K = 4
-  (the 4-cycles), 0 of 420 for K = 6 and 0 of 60480 for K = 8.
-- `parity_steps.txt`: for every sampled L (K = 8, 10, 14, 18) the degree of the polynomial P of
-  step (v) is at most ⌊rank/2⌋, and for K = 8, 10 the reduced formula of step (iv) gives the
-  directly counted parity for all pairs (u, v) with the sampled u.
+  (the 4-cycles), 0 of 420 for K = 6 and 0 of 60480 for K = 8. All 420 graphs for K = 6 consist
+  of three disjoint pairs of twins (vertices with equal rows of L); for K = 8, 47040 of the
+  60480 consist of four such pairs.
+- `parity_steps.txt`: for every sampled L with 1 ∈ im L (K = 6, 8, 10, 12, 14, 18) the degree
+  of the polynomial P of step (v) is at most ⌊(rank−1)/2⌋, and at most (rank−3)/2 when the rank
+  is K/2 and odd (the program asserts both); for K = 6, 8, 10 the reduced formula of step (iv)
+  gives the directly counted parity for all pairs (u, v) with the sampled u. A degree of −1
+  means P = 0.
 - `parity_al.txt`: no odd count when K − 2 ≥ 2·rank; odd counts occur just below the threshold.
 - `quotient_counts_n5.txt` … `quotient_counts_n9.txt`: the fixed-edge formula gives
   Σ O_D = 2, 20, 1326, 22122320, 36777920, the known values of O_max(5..9). E² = 0 in every
@@ -201,8 +207,9 @@ use it with the seed given on the command line. The other programs use none.
 ## Interpretation
 
 The counts reproduce known values and add per-class data. The outputs of `parity.py` support
-the proof draft of Theorem T in the attempt record; the case K = 8, rank 4 of that theorem rests
-on `parity_small.txt`. The outputs of `quotient.py` show in which classes Theorem T gives the
+the proof draft of Theorem T in the attempt record. Since the revision of 2026-12-08 that proof
+has no computational case; `parity_small.txt` is an independent check of the cases K = 6,
+rank 3 and K = 8, rank 4, which the first form of the proof settled by this enumeration. The outputs of `quotient.py` show in which classes Theorem T gives the
 evenness of the class count (free action on the semi-edges) and in which it does not. The
 enumeration of the groups D in `quotient.py` is not proved complete; it is supported by the
 agreement of Σ O_D with the known values for n = 5, …, 9 only. The outputs of `oddpart.py`

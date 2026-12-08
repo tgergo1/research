@@ -918,3 +918,34 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **Outcome:** no proof; the target remains open. Approaches for a continuation are listed in
   the record (points 16–19). No status or Lean code changed.
 - **AI involvement:** [`ai-contributions.md#ai-20`](ai-contributions.md#ai-20).
+
+## 2026-12-08 — Proof of Theorem T revised: no computational case
+
+- **Goal:** the researcher supplied a written review of the attempt record (state of commit
+  454f1c5). It proposed two arguments that remove the enumerations from the proof of
+  Theorem T, and listed priorities for a continuation.
+- **Change to a proof (statement unchanged; reason: the review's arguments, checked):** in its
+  first form the proof of Theorem T settled the cases (K, rank) = (6, 3) and (8, 4) by
+  enumeration (420 and 60480 matrices). The revised proof uses (1) a common kernel vector q
+  (U q = 1) of the matrices G_k, which lowers the degree bound of step (v) from ⌊ρ/2⌋ to
+  ⌊(ρ−1)/2⌋ and covers (8, 4), and (2) for (6, 3), the fact that the graph consists of three
+  pairs of twins, one of which avoids the two end vertices. Both arguments are the review's.
+  The AI system checked them line by line, wrote them into the attempt record, and added a
+  remark (rank K/2 with odd rank: degree at most (ρ−3)/2, a second argument for (6, 3)).
+- **Computation:** `parity.py steps` asserts the new bounds (411 sampled matrices with
+  1 ∈ im L, K = 6, …, 18, no violation; both bounds are attained); `parity.py small` reports
+  three twin pairs in all 420 graphs for (6, 3). The enumerations are kept as independent
+  checks. `parity_steps.txt` and `parity_small.txt` were regenerated.
+- **Provenance:** the review does not name its author or say whether an AI system was used
+  in preparing it; this is to be stated by the researcher and recorded in
+  [`ai-contributions.md#ai-21`](ai-contributions.md#ai-21).
+- **Outcome:** Theorem T has a proof draft without machine enumeration. It is still not
+  confirmed by a person, and its novelty is not assessed. The target (evenness for all n) is
+  unchanged: 23 of 62 classes for 7 ≤ n ≤ 13 are settled; the rest need a statement modulo 4.
+  No status or Lean code changed.
+- **Next steps (from the review, in its order):** the researcher's check of the revised proof;
+  a systematic literature review for Theorem T (zbMATH, MathSciNet); the modulo 4 argument;
+  a wider search for counterexamples to Conjecture F\*; the divisibility statement for
+  2-groups; the structure of the normalizers for general n. The review also proposes to
+  present Theorem T in a separate paper; that decision is the researcher's.
+- **AI involvement:** [`ai-contributions.md#ai-21`](ai-contributions.md#ai-21).
