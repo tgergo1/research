@@ -1,0 +1,82 @@
+# Authoritative metadata for this project. Validated by scripts/verify against
+# schemas/project-metadata.schema.json. Status values and the evidence they require
+# are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
+# evidence does not support.
+schema_version: 1
+id: square-zero-laplacian-parity
+title: "Parity of Hamiltonian paths in graphs whose Laplacian squares to zero over F_2"
+lean_namespace: Research.Projects.SquareZeroLaplacianParity
+created: 2026-12-08
+researchers:
+  - name: "Gergely Várhelyi-Tóth"
+    orcid: 0009-0008-5899-6484
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    role: "principal investigator"
+field: "graph theory"
+msc2020:                        # Mathematics Subject Classification 2020 codes
+  primary: ["05C45"]
+  secondary: ["05C50", "05C30"]
+keywords:
+  - "Hamiltonian path"
+  - "parity"
+  - "graph Laplacian over F_2"
+  - "self-orthogonal code"
+  - "matrix-tree theorem"
+research_question: "If the Laplacian L of a simple graph on at least five vertices satisfies L^2 = 0 (mod 2), is the number of Hamiltonian paths between any two distinct vertices even; can the proof be formalized; and is the statement new?"
+origin: original-question       # original-question | established-open-problem |
+                                # formalization-of-known-result | other
+status: ACTIVE                  # PROPOSED | ACTIVE | PAUSED | CONCLUDED | ABANDONED
+ai_involvement: material        # none | minor | material (details in ai-contributions.md)
+results:
+  - id: R1
+    title: "If L^2 = 0 (mod 2) for the Laplacian L of a simple graph on K >= 5 vertices, any two distinct vertices are joined by an even number of Hamiltonian paths"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r1
+    proof_ref: proof.md#proof-of-r1
+    assumptions: []
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-2
+      - ai-contributions.md#ai-3
+  - id: R2
+    title: "If a simple graph on K vertices is the off-diagonal part of a symmetric matrix over F_2 of rank rho with K - 2 >= 2 rho, any two distinct vertices are joined by an even number of Hamiltonian paths"
+    kind: proposition
+    status: EXPLORATORY
+    statement_ref: results.md#r2
+    proof_ref: proof.md#proof-of-r2
+    assumptions:
+      - "The Amitsur-Levitzki theorem, quoted in its standard form (Amitsur and Levitzki 1950); the paper was not read"
+    formalization:
+      state: NOT_STARTED
+      declarations: []
+      additional_axioms: []
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-3
+open_questions:
+  - "Is R1 known? Classical theorems (Thomason; Berman; Cameron-Edmonds) give the conclusion when all vertices other than the two ends have odd degree; no statement under the hypothesis L^2 = 0 (mod 2) was found in a preliminary search."
+  - "Is there a combinatorial (exchange-graph) proof of R1?"
+  - "A refinement modulo 4 for graphs with an involution fixing both ends (Conjecture F* of the hypercube-gray-codes attempt record of 2026-12-08, verified exhaustively up to 12 vertices) is open and is not part of this project."
+known_limitations:
+  - "The proofs of R1 and R2 were written by an AI system and have not been checked in full by the researcher; R1 and R2 are proof drafts."
+  - "No systematic literature search has been made (zbMATH Open and MathSciNet were not consulted)."
+  - "Nothing is formalized."
