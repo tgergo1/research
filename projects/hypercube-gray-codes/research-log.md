@@ -985,3 +985,14 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   2-groups; whether to set up Theorem T as a separate project in the repository
   (researcher's decision).
 - **AI involvement:** [`ai-contributions.md#ai-22`](ai-contributions.md#ai-22).
+
+## 2026-12-08 — Theorem T continued in a project of its own
+
+- **Decision (researcher):** after the merge of the attempt record (pull request 22),
+  Theorem T is set up as a separate project,
+  [`../square-zero-laplacian-parity/`](../square-zero-laplacian-parity/), with Theorem T as
+  its result R1 and Lemma A as R2 (proof drafts, status `EXPLORATORY`). The attempt record
+  here is unchanged and remains the record of how the statements arose.
+- **Scope here:** the target (evenness of the number of top-tier orbits for all n) and
+  Conjecture F\* stay in this project.
+- **AI involvement:** the new project's `ai-contributions.md` (AI-3).

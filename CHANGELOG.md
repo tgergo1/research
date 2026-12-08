@@ -53,6 +53,11 @@ the results it contains and their statuses. Versions follow the scheme in
   review of 2026-12-03 (the first was set aside because it did not record a reading of the
   definitions). R5 and R6 are `EXPLORATORY`; they are proved in Lean only in an external repository, on
   top of an unreviewed development.
+- Research project `square-zero-laplacian-parity` (parity of Hamiltonian paths in graphs
+  whose Laplacian squares to zero over F_2), created on 2026-12-08 from the attempt record of
+  `hypercube-gray-codes`: project record with two proof drafts (**R1**, **R2**, both
+  `EXPLORATORY`: written proofs not yet checked by the researcher; novelty unassessed) and
+  empty Lean modules. Nothing is formalized.
 - Research project `hypercube-gray-codes` (symmetric Hamiltonian cycles of the hypercube and
   the number of 7-bit Gray codes): Lean development in `Research.Projects.HypercubeGrayCodes`,
   project record, experiments, and manuscript draft. Following the researcher's

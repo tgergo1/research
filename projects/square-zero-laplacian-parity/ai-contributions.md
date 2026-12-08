@@ -1,0 +1,62 @@
+# AI contributions
+
+Record of material contributions by AI systems to this project, as required by
+[`AI_POLICY.md`](../../AI_POLICY.md). Use the entry format in
+[`templates/ai-contribution.md`](../../templates/ai-contribution.md), one entry per
+contribution, with anchors `ai-1`, `ai-2`, ... referenced from `metadata.yaml`.
+
+The results of this project were obtained in the project `hypercube-gray-codes` before this
+project was created. The entries below summarize the contributions that concern R1 and R2
+and refer to the original records in
+[`../hypercube-gray-codes/ai-contributions.md`](../hypercube-gray-codes/ai-contributions.md).
+
+<a id="ai-1"></a>
+## AI-1: statement and first proof of R1; statement and proof of R2
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | In the project `hypercube-gray-codes` the researcher asked to continue an attempt on the parity of the number of top-tier orbits of Hamiltonian cycles of the hypercube. |
+| Nature of contribution | conjecture, proof idea, proof, computation, literature lead, exposition |
+| Prompts or workflow | Computations on quotients of the hypercube led to the observation that the Laplacian of the odd part of a quotient squares to zero over F_2 and to the conjecture that became R1. It was tested exhaustively for K ≤ 6 and on random instances, proved first for low rank through the Amitsur–Levitzki identity (R2), and then in general through a spanning-tree formula, with two cases, (K, rank) = (6, 3) and (8, 4), settled by enumeration. Original record: AI-18 of `hypercube-gray-codes`. |
+| Human modifications | None at that stage. |
+| Verification performed | Each step with a finite check was tested by `parity.py` (tree formula, reduced formula, degree bound, the two cases by exhaustion). No person had checked the proofs. |
+| Known limitations | Proof drafts. Novelty unassessed. The Amitsur–Levitzki paper was not read; the theorem is quoted in its standard form. |
+
+<a id="ai-2"></a>
+## AI-2: check and write-up of the researcher's arguments; remark on odd rank K/2
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher supplied two arguments that remove the computational cases from the proof of R1 (a common kernel vector improving the degree bound; twin pairs for rank 3 on 6 vertices). |
+| Nature of contribution | verification of the researcher's arguments, exposition, one additional remark with proof (rank K/2 with odd rank), computation |
+| Prompts or workflow | The system compared the arguments with the written proof, supplied details, rewrote steps (v) and (vi), and tightened the assertions in `parity.py`. Original record: AI-21 of `hypercube-gray-codes`. |
+| Human modifications | The two arguments are the researcher's. |
+| Verification performed | Line-by-line check; improved degree bounds asserted on 411 sampled matrices; three twin pairs in all 420 graphs of the case (6, 3). No person has checked the revised proof as a whole. |
+| Known limitations | The proof of R1 remains an unreviewed draft. |
+
+<a id="ai-3"></a>
+## AI-3: creation of this project; scope of R1 against the classical theorems
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2 (records only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread), with web search |
+| Date(s) of use | 2026-12-08 |
+| Purpose | The researcher decided to set up "Theorem T" as a project of its own after the hypercube attempt record was merged. |
+| Nature of contribution | exposition (problem statement, results, self-contained proofs, background), literature lead (the observation that the classical parity theorems cover graphs whose inner vertices have odd degree; original record: AI-22 of `hypercube-gray-codes`) |
+| Prompts or workflow | The project was created with `scripts/new-project`; the proofs were copied from the attempt record and made self-contained; the proof of R2 was written out in full (the attempt record had it in condensed form). |
+| Human modifications | None yet. |
+| Verification performed | `scripts/verify --metadata-only`; bibliographic data of the three entries in `references.bib` checked against the AMS page and the arXiv pages. |
+| Known limitations | Statements of Berman, Cameron–Edmonds and Thomason are quoted from slides through an automated summary. No Lean code was written. |
