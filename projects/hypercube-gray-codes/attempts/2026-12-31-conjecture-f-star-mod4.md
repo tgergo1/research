@@ -132,13 +132,18 @@ count, C_Q = C_Q^⊥). So the admissible sets are the information sets of C_Q. I
 rank Q < m/2 there is no admissible set (a principal minor of size larger than the rank
 vanishes, and |P| + |R∖P| = m).
 
-**Lemma 3a.** n_Q ≡ 0 (mod 2^s). Hence n_Q ≡ 0 (mod 4) whenever m ≥ 3, and n_Q = 2 when m = 2
-and Q ≠ 0.
+**Lemma 3a.** n_Q ≡ 0 (mod 4) whenever m ≥ 3, and n_Q = 2 when m = 2 and Q ≠ 0.
 
-*Proof.* Let B̃ be the 0/1 integer lift of B. For an s-set P, det(B̃_P)² is ≡ 1 (mod 8) if
+(Corrected on 2026-12-31: the first version stated n_Q ≡ 0 (mod 2^s), which is false. For
+s = 4 the code with rows 11111111, 11110000, 11001100, 10101010 has 56 information sets, as
+`betacheck.txt` also records; the error was pointed out by an automated review of pull
+request 26. The proof below gives the congruence modulo 4 only, which is all that is used.)
+
+*Proof.* Let B̃ be the 0/1 integer lift of B. For an s-set P, det(B̃_P)² is ≡ 1 (mod 4) if
 [P] = 1 and ≡ 0 (mod 4) otherwise. By Cauchy–Binet, Σ_P det(B̃_P)² = det(B̃B̃ᵀ), and all
-entries of B̃B̃ᵀ are even because BBᵀ = 0. So n_Q ≡ det(B̃B̃ᵀ) ≡ 0 (mod 2^s). If m ≥ 3, either
-there is no admissible set (n_Q = 0) or m = 2s with s ≥ 2, and n_Q ≡ 0 (mod 4). For m = 2 and
+entries of B̃B̃ᵀ are even because BBᵀ = 0, so det(B̃B̃ᵀ) ≡ 0 (mod 2^s). Hence
+n_Q ≡ det(B̃B̃ᵀ) (mod 4), and n_Q ≡ 0 (mod 4) when s ≥ 2. If m ≥ 3, either there is no
+admissible set (n_Q = 0) or m = 2s with s ≥ 2. For m = 2 and
 Q ≠ 0, C_Q = {00, 11} and n_Q = 2. ∎
 
 **Lemma 3b.** Let β = Σ_{P admissible} ι_P(Q[P]⁻¹), where ι_P places an s × s matrix in the
@@ -266,7 +271,9 @@ size ρ + 1, contains u and v, the columns b_y (y ∈ Y) of a basis matrix B of 
 and their unique relation Z contains u and v and has odd size. Group the I by Z. For a fixed
 Z, the number N_Z of such Y is the number of bases of the reduced matrix B̄ with q = ρ + 1 − |Z|
 rows (as in the counting lemma), and B̄B̄ᵀ = 0. By Cauchy–Binet over ℤ, exactly as in Lemma 3a,
-N_Z ≡ det(B̃B̃ᵀ) ≡ 0 (mod 2^q). So only |Z| = ρ (q = 1) can contribute modulo 4. Then the
+N_Z ≡ det(B̃B̃ᵀ) (mod 4) and det(B̃B̃ᵀ) ≡ 0 (mod 2^q). So N_Z ≡ 0 (mod 4) for q ≥ 2, and only
+|Z| = ρ (q = 1) can contribute modulo 4. (Corrected on 2026-12-31 together with Lemma 3a: the
+first version stated N_Z ≡ 0 (mod 2^q).) Then the
 span U of the b_z (z ∈ Z) is a hyperplane, and Y = Z ∪ {y} qualifies exactly when b_y ∉ U,
 that is, when y lies in the support of the unique nonzero codeword c vanishing on Z. Since K
 is odd and |Z| is odd, Z ∈ 1 + C (as C^⊥ = C ∪ (1 + C)), so c = 1 + Z and N_Z = K − ρ = ρ + 1.

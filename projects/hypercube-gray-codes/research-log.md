@@ -1033,3 +1033,9 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   with 4 moved vertices, but it is not proved. In the hypercube quotient graphs (n ≤ 11) the
   relevant involutions move exactly K/2 vertices, so 8 moved vertices occur only for n = 8.
   Section 10 of the record; no status changed.
+- **Correction, same day:** Lemma 3a of the record first stated n_Q ≡ 0 (mod 2^s) for the
+  number of information sets of a self-dual code of length 2s; this is false (56 information
+  sets for a code of length 8, found by an automated review of pull request 26 and already
+  visible in `betacheck.txt`). The proof gives n_Q ≡ 0 (mod 4) for s ≥ 2, which is all that
+  the later steps use; the same overstatement in the proof of Proposition 8 was corrected.
+  No conclusion of the record changes.
