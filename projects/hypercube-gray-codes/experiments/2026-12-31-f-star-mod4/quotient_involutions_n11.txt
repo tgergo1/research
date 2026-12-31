@@ -1,0 +1,6 @@
+n 11 h [(8, 1), (1, 0), (1, 0), (1, 1)] K 64 rho 32 L2=0 True twins 1 |A_odd| 32 |B_odd| 32 involutions (moved, fixed, rank C|F): {(32, 32, 22): 2}
+n 11 h [(8, 1), (1, 0), (1, 0), (1, 1)] K 64 rho 32 L2=0 True twins 1 |A_odd| 16 |B_odd| 16 involutions (moved, fixed, rank C|F): {(32, 32, 22): 1}
+n 11 h [(8, 1), (1, 0), (2, 1)] K 64 rho 32 L2=0 True twins 1 |A_odd| 32 |B_odd| 32 involutions (moved, fixed, rank C|F): {}
+n 11 h [(8, 1), (1, 1), (1, 1), (1, 1)] K 64 rho 32 L2=0 True twins 1 |A_odd| 16 |B_odd| 16 involutions (moved, fixed, rank C|F): {}
+n 11 h [(8, 1), (1, 1), (2, 0)] K 64 rho 32 L2=0 True twins 1 |A_odd| 32 |B_odd| 16 involutions (moved, fixed, rank C|F): {(32, 32, 22): 1}
+n 11 h [(8, 1), (1, 1), (2, 0)] K 64 rho 32 L2=0 True twins 1 |A_odd| 16 |B_odd| 32 involutions (moved, fixed, rank C|F): {(32, 32, 22): 1}

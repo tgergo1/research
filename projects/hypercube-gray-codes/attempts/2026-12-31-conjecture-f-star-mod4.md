@@ -3,9 +3,12 @@
 **Outcome: partial result. Conjecture F\* is not proved in general.** A modulo 4 version of
 the minor-product identity reduces F\* (when τ moves 6, or at least 10, vertices) to the
 statement that the identity has a multiple of 4 nonzero terms modulo 2. This settles F\*
-when the rank of L is small, and for odd K outside one residue class modulo 8. The case
-K = 2·rank L, which is the case of the hypercube quotient graphs, remains open, as does the
-case of exactly 8 moved vertices.
+when the rank of L is small, and for odd K outside one residue class modulo 8. A second
+reduction (section 10, added later the same day) uses an integer factorisation of L adapted
+to τ; it extends the low-rank case to involutions moving 4 or 8 vertices and turns the case
+K = 2·rank L into a statement about the code of L alone, which holds in all samples but is not
+proved. The case K = 2·rank L, which is the case of the hypercube quotient graphs, therefore
+remains open; so does the case of exactly 8 moved vertices at higher rank.
 
 **Status of everything below.** All proofs in this record were written by an AI system
 (`ai-contributions.md`, AI-23). No person has checked them. Every step was tested by the
@@ -324,19 +327,145 @@ allows). n_Q was 4, 8, and 16 or 56 respectively.
 
 1. **K = 2ρ** (C self-dual): show |X| ≡ 0 (mod 4) using τ, for m = 3 or m ≥ 5. The terms with
    |I| = ρ − 1 are settled unless ρ ≡ 2 (mod 4) (remark in section 6); the terms with |I| = ρ
-   are the main obstacle.
+   are the main obstacle. Section 10 gives an equivalent target that does not involve |X|:
+   statement (10.2) for τ-adapted integer lifts, which also covers m = 4.
 2. **K ≡ 3 (mod 8), ρ = (K − 1)/2:** show that the number z of minimal codewords of weight
    ρ + 1 vanishing at u, v is even (observed for all pairs, without τ; section 6). An
    equivalent form: extend C by a coordinate ∞ to the self-dual code D = (C × 0) + ⟨1⟩ of
    length 2s, s = ρ + 1 ≡ 2 (mod 4); then z counts the minimal words of D of weight s that
    vanish at u, v and ∞.
-3. **m = 4:** show Σ_{I_F} δ Σ_P c′(P) ≡ 0 (mod 2), or treat m = 4 otherwise.
+3. **m = 4:** show Σ_{I_F} δ Σ_P c′(P) ≡ 0 (mod 2), or treat m = 4 otherwise. (Settled for
+   K − 1 > 2ρ by Corollary 10; open for K = 2ρ + 1 and K = 2ρ.)
 
 The quotient graphs Γ_odd of the hypercube question (attempt of 2026-12-08, point 13) have
 even K and, in all classes computed except n = 9 and one class of n = 8, rank exactly K/2.
 So the open classes fall under item 1 and **no open class of the hypercube question is
-settled here.** The twin transpositions used there move K/2 vertices, so m = K/4 (m = 4 for
-K = 16).
+settled here.** The involutions fixing a relevant pair move K/2 vertices, so m = K/4 (m = 4
+for K = 16); this was checked for n ≤ 11 in section 10.
+
+## 10. A factorised integer lift (second part, 2026-12-31)
+
+This section was added later the same day, when the work on item 1 of section 9 continued.
+
+**Lemma 9 (proved).** In the setting of F\* with m ≥ 2, let C be the row space of L and
+ρ = dim C. There is a ρ × K basis matrix B of C whose rows are permuted by τ: τ(b_i) = b_{π(i)}
+for a permutation π of the row indices with π² = 1, where (τc)(x) = c(τx). Let S be the
+symmetric matrix with L = BᵀSB over F₂ (Step 2 of PR 24), let B̃ be an integer matrix with
+B̃ ≡ B (mod 2) whose rows are permuted by τ in the same way, let S̃ be S with entries 0, 1, and
+put N = B̃ᵀS̃B̃. Then
+
+  (−1)^K Ham(u, v) ≡ P := Σ_{I⊆W} det N[I] · det N[I′u; I′v]  (mod 4).
+
+*Proof.* C is τ-invariant, so it is a module over F₂[⟨τ⟩] ≅ F₂[s]/(s²). Every finitely
+generated module over this ring is a direct sum of copies of F₂[s]/(s) (a τ-fixed vector) and
+F₂[s]/(s²) (a pair c, τc of independent vectors), which gives B. For B̃, lift each τ-fixed row
+to a τ-invariant integer vector and each pair c, τc to c̃, τc̃. With Π the permutation matrix
+of π and T that of τ, B̃T = ΠB̃ and BT = ΠB. Since L is τ-invariant and B has full row rank,
+ΠᵀSΠ = S, hence ΠᵀS̃Π = S̃, and N is symmetric, τ-invariant (TᵀNT = N exactly) and N ≡ L
+(mod 2). Apply Lemma 1 to the merged matrix of N. The proof of Corollary 1′ uses only that N is
+symmetric, τ-invariant and ≡ L (mod 2) in its treatment of the permutations with c(σ) ≥ 2,
+so these give 0 (mod 4) for m ≥ 2. The (K − 1)-cycles give (−1)^K H_N, where
+H_N = Σ Π_{j} N_{y_j y_{j+1}} over the orderings u = y_0, y_1, …, y_{K−2}, y_{K−1} = v of V. Write
+N_xy ≡ A_xy + 2E_xy (mod 4) for x ≠ y, with E_xy ∈ {0, 1}; E is symmetric and τ-invariant. A
+product with two even factors is ≡ 0 (mod 4). If all factors are odd, all pairs are edges and
+the product is ≡ Π(1 + 2E_e) ≡ 1 + 2Σ_e E_e. If exactly one factor is even, it is 2E_e at a
+non-edge. Hence H_N ≡ Ham(u, v) + 2Z (mod 4), where Z is the number of pairs (ordering, j) with
+E_{y_j y_{j+1}} = 1 and all other consecutive pairs adjacent in G. τ acts on these pairs by
+(y, j) ↦ (τy, j); an ordering of all of V fixed by τ would need τ = 1, so the action is free and
+Z is even. ∎
+
+So, for m ≥ 2 (τ moves at least 4 vertices), Ham(u, v) modulo 4 is a polynomial in a τ-adapted
+integer lift of a factorisation of L. This is weaker than Theorem 6 in one respect (it says
+nothing about |X|) and stronger in another (it holds for m = 2 and m = 4). Its use is that N
+has rank ρ over ℚ, so every minor of N of size greater than ρ is exactly 0, and the remaining
+minors factor by Cauchy–Binet.
+
+*Check.* `lift_k2r.py` asserts P ≡ Ham(u, v) (mod 4) for the τ-adapted lift in every case of
+the table below, including m = 2 with Ham(u, v) ≡ 2. For a random lift that is not τ-adapted
+the congruence fails in some cases (for example P ≡ 2 and Ham ≡ 0 in 46 of 150 pairs at
+(K, f) = (14, 6)), so the τ-adapted lift is needed.
+
+**Corollary 10 (proved, given Lemma 9).** If τ moves at least 4 vertices and K − 1 > 2ρ, then
+4 | Ham(u, v) for all fixed u ≠ v.
+
+*Proof.* In every term of P one minor has size greater than ρ, so P = 0. ∎
+
+This extends Corollary 7 to m = 2 and m = 4. For m = 2 it is sharp in rank: all counts
+≡ 2 (mod 4) of the complete lists (7, 3) and (8, 4) have ρ = (K − 1)/2 or ρ = K/2, and none
+has smaller rank (`lowrank.py`, outputs `lowrank_*.txt`; also every 20th graph of (10, 2) and
+every 300th of (11, 3), m = 4, no exception). Corollary 10 does not touch the hypercube
+quotient graphs, which have ρ = K/2 in all computed classes but two.
+
+**The case K = 2ρ in this form.** Write the columns of B̃ as β_x ∈ ℤ^ρ, [Y] for the determinant
+of the columns β_y, y ∈ Y (|Y| = ρ, in increasing order), and ω(Y) ∈ ℤ^ρ for the vector of
+signed maximal minors of the columns of Y when |Y| = ρ − 1 (ω_a(Y) = (−1)^a times the minor
+without row a). Only |I| = ρ − 1 and |I| = ρ contribute to P, and Cauchy–Binet gives
+
+  P = det S̃ · Σ_{a,b} (adj S̃)_{ab} Φ_{ab},
+  Φ = Σ_{|I|=ρ} [I]² ω(I′u) ω(I′v)ᵀ + Σ_{|I|=ρ−1} [I′u][I′v] ω(I) ω(I)ᵀ   (10.1)
+
+(I ⊆ W, I′ = W ∖ I, with u and v in the last position). Φ depends only on B̃. For ρ ≥ 3 the
+mod 2 argument of PR 24 (Step 7) gives P ≡ 0 (mod 2) for every invertible symmetric S; as
+P ≡ Σ_a (adj S̃)_aa Φ_aa + Σ_{a<b} (adj S̃)_ab (Φ_ab + Φ_ba) (mod 2) and the invertible
+symmetric matrices span all symmetric matrices over F₂ when ρ ≥ 2, Φ_aa and Φ_ab + Φ_ba are
+even; let ψ_aa = Φ_aa/2 and
+ψ_ab = (Φ_ab + Φ_ba)/2 (a < b), modulo 2. Then P ≡ 2 Σ_{a≤b} (S⁻¹)_{ab} ψ_ab (mod 4), and
+by Lemma 9 F\* for K = 2ρ and m ≥ 2 is equivalent to: this pairing vanishes for every
+τ-invariant S. For a τ-adapted lift ψ is invariant under π, so the pairing vanishes for all
+τ-invariant S whenever
+
+  (10.2)  ψ_ab = 0 for every index pair {a, b} (a ≤ b) with {π(a), π(b)} = {a, b},
+
+that is, for a = b fixed by π, for a ≠ b both fixed by π, and for b = π(a). (10.2) is a
+statement about the code C, the involution and the lift alone; the graph enters only through S.
+
+*Observed* (`lift_k2r.py`, table below): (10.2) holds for every τ-adapted lift tested with
+m ≥ 3, including m = 4 (8 moved vertices) and codes without words of weight 2 (which is the
+situation of the hypercube quotient graphs; there no two columns of L are equal). It fails for
+m = 2, exactly where F\* fails. ψ itself is often nonzero (for example in 76 of 120 pairs at
+(12, 4) and 78 of 150 at (14, 6)), so (10.2) is not an identity that holds for every lift, and
+the τ-invariance of S is needed. Choosing the lift so that B̃B̃ᵀ ≡ 0 (mod 4) off the diagonal
+(possible for every self-dual code) does not make ψ vanish either (scratch computation with the
+codes e₈ and d₁₂, not kept), so (10.2) does not follow from Cauchy–Binet with an extra factor 2
+alone. No proof of (10.2) was found.
+
+| (K, f) | m | codes | words of weight 2 | pairs | (10.2) | Ham ≢ 0 (mod 4) |
+|---|---|---|---|---|---|---|
+| (8, 2) | 3 | 40 | all | 40 | 40 | 0 |
+| (8, 4) | 2 | 40 | some | 240 | 192 | 24 |
+| (10, 2) | 4 | 40 | all | 40 | 40 | 0 |
+| (10, 4) | 3 | 40 | all | 240 | 240 | 0 |
+| (12, 2) | 5 | 20 | all | 20 | 20 | 0 |
+| (12, 4) | 4 | 20 | none | 120 | 120 | 0 |
+| (12, 6) | 3 | 20 | all | 300 | 300 | 0 |
+| (14, 4) | 5 | 10 | all | 60 | 60 | 0 |
+| (14, 6) | 4 | 10 | none | 150 | 150 | 0 |
+| (14, 8) | 3 | 10 | all | 280 | 280 | 0 |
+| (16, 4) | 6 | 10 | none | 60 | 60 | 0 |
+| (16, 8) | 4 | 10 | none | 60 | 60 | 0 |
+| (18, 6) | 6 | 3 | none | 9 | 9 | 0 |
+
+Columns: random τ-invariant self-dual codes with a basis permuted by τ (one random τ-invariant S
+per code); whether the codes contain words of weight 2; pairs u < v of fixed vertices (capped
+at 6 per code for K = 16 and 3 for K = 18); pairs where (10.2) holds for the τ-adapted lift;
+pairs with Ham(u, v) ≢ 0 (mod 4) for the graph L = BᵀSB. The generator found no codes
+without words of weight 2 for (16, 2), (16, 6) and (16, 10). All assertions of the program
+passed. Samples are small; graphs with K = 14 to 18 lie beyond the exhaustive search of
+2026-12-08 (K ≤ 12), so the zeros in the last column are also new, weak evidence for F\*.
+
+**Involutions of the hypercube quotient graphs** (`quotient_involutions.py`, outputs
+`quotient_involutions_n*.txt`). For n = 7 to 11, every involution in the image of
+W = N(D)/D that fixes a pair (U, V) with U ∈ A_odd, V ∈ B_odd, U ≠ V moves exactly K/2
+vertices: 8 of 16 for n = 8 (five classes) and 32 of 64 for n = 11 (four classes); for
+n = 7, 9, 10 there is no such involution. So m = K/4: m = 4 occurs only for n = 8, and for
+n = 11 m = 16, inside the range of Theorem 6. In all these graphs no two columns of L are
+equal except for n = 7, n = 9 and the class (4−)(4−) of n = 8 (so the code C has no word of
+weight 2), and C restricted to the fixed vertices has rank 6 of 8 (n = 8, except 3 for (4−)(4−)) and
+22 of 32 (n = 11), so the fixed set is not an information set. The class (4−)(4−) of n = 8 has
+K = 16, ρ = 6 and m = 4, so Corollary 10 gives 4 | Ham(U, V) for its pairs with a stabilizer
+of order 2; that class is not covered for another reason (an element of N(D) exchanges the
+reflection classes, attempt record of 2026-12-08, point 11), so this does not settle it.
+n = 12 and 13 were not run.
 
 **Formalization.** Nothing was formalized in Lean. The reduction uses integer determinants,
 Cauchy–Binet over ℤ, block factorisations and a group action on subsets; it is a candidate

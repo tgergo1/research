@@ -1022,3 +1022,14 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **Record:** [`attempts/2026-12-31-conjecture-f-star-mod4.md`](attempts/2026-12-31-conjecture-f-star-mod4.md).
   No status or metadata changed.
 - **AI involvement:** [`ai-contributions.md#ai-23`](ai-contributions.md#ai-23).
+- **Second part, same day (continuation of open item 1, K = 2 rank L):** a τ-adapted integer
+  factorisation N = B̃ᵀS̃B̃ of L gives (−1)^K Ham(u, v) ≡ Σ_I det N[I] det N[I′u; I′v]
+  (mod 4) whenever τ moves at least 4 vertices (Lemma 9; the correction from the entries
+  ≡ 2 (mod 4) is a count on which τ acts freely). Consequence: 4 | Ham(u, v) whenever
+  K − 1 > 2 rank L and τ moves at least 4 vertices (Corollary 10), which adds the cases of 4
+  and 8 moved vertices at low rank. For K = 2 rank L, F\* becomes a statement about the code
+  of L, the involution and the lift (statement (10.2)); it holds in every sample with at
+  least 6 moved vertices, including codes without words of weight 2 up to K = 18, and fails
+  with 4 moved vertices, but it is not proved. In the hypercube quotient graphs (n ≤ 11) the
+  relevant involutions move exactly K/2 vertices, so 8 moved vertices occur only for n = 8.
+  Section 10 of the record; no status changed.

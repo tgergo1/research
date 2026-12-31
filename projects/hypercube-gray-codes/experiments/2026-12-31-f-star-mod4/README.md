@@ -28,7 +28,19 @@ These checks are not part of the proofs, and they do not prove Conjecture F\*.
 - `betacheck.py s SEED`: n_Q and the matrix β of Lemma 3b for random self-dual codes of length
   2s.
 
-Python 3 standard library; `betacheck.py` also uses numpy, and the random mode of
+- `lift_k2r.py K f CODES SEED [d4] [MAXPAIRS]` (section 10 of the record): random τ-invariant
+  self-dual codes of length K = 2r with a basis permuted by τ (with `d4`: no words of weight
+  2), a random τ-invariant S, a τ-adapted and a random integer lift; for each pair of fixed
+  vertices asserts that Φ has even diagonal and even symmetric part, P ≡ 2⟨S⁻¹, ψ⟩ (mod 4),
+  and, for the τ-adapted lift, that ψ is π-invariant and P ≡ Ham(u, v) (mod 4) (Lemma 9);
+  records whether (10.2) holds and Ham(u, v) mod 4.
+- `lowrank.py PATH K f [STEP]`: rank of L and Ham(u, v) mod 4 for a graph list; asserts
+  Corollary 10 when m ≥ 2.
+- `quotient_involutions.py N`: for the quotient graphs Γ_odd of the hypercube question (class
+  enumeration of `../2026-12-08-top-tier-evenness/quotient.py`), the rank of L and the number
+  of vertices moved by the involutions of W that fix a pair (U, V) with U ∈ A_odd, V ∈ B_odd.
+
+Python 3 standard library; `betacheck.py` and `quotient_involutions.py` also use numpy, and the random mode of
 `fstar_mod4.py` imports the generator of `../2026-12-08-top-tier-evenness/fixedpairs.py`.
 
 ## Runs and outputs
@@ -48,6 +60,9 @@ Python 3 standard library; `betacheck.py` also uses numpy, and the random mode o
 | `oddk.py g_7_3.txt 7`, `oddk.py g_9_3.txt 9`, `oddk.py g_11_3.txt 11 100`, `oddk.py g_11_5.txt 11 400 5` | `oddk_*.txt` | see files |
 | `zcount.py 5 1 300`, `zcount.py 9 2 40`, `zcount.py 3 3 200` | `zcount.txt` | see file |
 | `betacheck.py s 1` for s = 2, 3, 4 | `betacheck.txt` | – |
+| `lift_k2r.py K f CODES SEED [d4] [MAXPAIRS]` for the 13 cases of the table in section 10 of the record (K, f, CODES, SEED and d4 in the first line of each output; MAXPAIRS 6 for K = 16, 3 for K = 18, none otherwise) | `lift_*.txt` | 1,619 per lift |
+| `lowrank.py g_7_3.txt 7 3`, `g_8_4.txt 8 4`, `g_10_2.txt 10 2 20`, `g_11_3.txt 11 3 300` | `lowrank_*.txt` | see files |
+| `quotient_involutions.py N` for N = 7, …, 11 | `quotient_involutions_n*.txt` | – |
 
 `FULL=1 fstar_mod4.py file g_8_2.txt 8 2 7` (every 7th graph, all integer determinants) was
 also run and passed; its output is not kept. Every run ended with "all assertions passed". No

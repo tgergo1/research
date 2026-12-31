@@ -386,12 +386,12 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 |---|---|
 | Result(s) affected | None in `metadata.yaml`. Attempt record `attempts/2026-12-31-conjecture-f-star-mod4.md`. |
 | System and provider | Claude, Anthropic |
-| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session). For the second part (section 10 of the record) the session reported both claude-opus-5-5 and a switch to claude-opus-5-6; which one produced that part is not known. |
 | Interface | Claude Code (cloud session, project thread) |
 | Date(s) of use | 2026-12-22 (first exploration, interrupted), 2026-12-31 |
 | Purpose | The researcher asked to try to prove Conjecture F\* in general and, on 2026-12-31, chose to start from a modulo 4 version of the minor-product identity found by the literature search for Theorem T. |
-| Nature of contribution | proof ideas and proofs (Lemma 1 and its corollary, Lemmas 2–5, Theorem 6, Corollary 7, Proposition 8); computation; exposition |
+| Nature of contribution | proof ideas and proofs (Lemma 1 and its corollary, Lemmas 2–5, Theorem 6, Corollary 7, Proposition 8; in a second part the same day Lemma 9, Corollary 10 and the reformulation (10.2) of the case K = 2 rank L); computation; exposition |
 | Prompts or workflow | The system derived the integer form of the identity, tested candidate decompositions numerically, proved the pieces that held, reused the counting lemma and the Plücker/Cauchy–Binet steps of the derivation in pull request 24 (restated with proofs), and wrote programs that assert each step on exhaustive lists and random samples. |
 | Human modifications | None. The choice of route is the researcher's. |
-| Verification performed | `fstar_mod4.py`, `oddk.py`, `betacheck.py`, `zcount.py`: all assertions passed on the inputs listed in the experiment README (65,283 pairs (u, v)). No person has checked the proofs. `scripts/verify --metadata-only`. |
-| Known limitations | Conjecture F\* is not proved: the case K = 2 rank L, the case K ≡ 3 (mod 8) and the case of 8 moved vertices remain open. The proofs are unreviewed drafts and depend on two steps of the unreviewed derivation in pull request 24, restated here. Novelty is not assessed. Nothing is formalized. |
+| Verification performed | `fstar_mod4.py`, `oddk.py`, `betacheck.py`, `zcount.py`: all assertions passed on the inputs listed in the experiment README (65,283 pairs (u, v)); second part: `lift_k2r.py`, `lowrank.py`, `quotient_involutions.py`, all assertions passed (README). No person has checked the proofs. `scripts/verify --metadata-only`. |
+| Known limitations | Conjecture F\* is not proved: the case K = 2 rank L, the case K ≡ 3 (mod 8) and the case of 8 moved vertices (except at low rank, Corollary 10) remain open; statement (10.2) is only observed. The proofs are unreviewed drafts and depend on two steps of the unreviewed derivation in pull request 24, restated here. Novelty is not assessed. Nothing is formalized. |

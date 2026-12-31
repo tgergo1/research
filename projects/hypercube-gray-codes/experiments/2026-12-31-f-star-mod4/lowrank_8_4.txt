@@ -1,0 +1,8 @@
+list g_8_4.txt K 8 f 4 step 1
+('rho', 0, 'K-1>2rho', True, 'Ham%4', 0) 6
+('rho', 1, 'K-1>2rho', True, 'Ham%4', 0) 186
+('rho', 2, 'K-1>2rho', True, 'Ham%4', 0) 2376
+('rho', 3, 'K-1>2rho', True, 'Ham%4', 0) 8568
+('rho', 4, 'K-1>2rho', False, 'Ham%4', 0) 9696
+('rho', 4, 'K-1>2rho', False, 'Ham%4', 2) 672
+Corollary 10 holds on this list
