@@ -33,7 +33,7 @@ formalized, and is it new? The full, original problem statement is kept verbatim
 
 ## Summary of current state
 
-As of 2026-12-08:
+As of 2026-12-31:
 
 - **Proof drafts, not checked by the researcher:** Theorem R1 (the statement above) and
   Proposition R2 (the same conclusion for graphs given by a symmetric matrix over F_2 of rank
@@ -42,9 +42,10 @@ As of 2026-12-08:
   has a finite check was tested numerically
   ([`../hypercube-gray-codes/experiments/2026-12-08-top-tier-evenness/`](../hypercube-gray-codes/experiments/2026-12-08-top-tier-evenness/)).
 - **Formally verified:** nothing. No Lean code has been written.
-- **Novelty:** unassessed. Classical parity theorems already give the conclusion of R1 when
-  all vertices other than the two ends have odd degree, so R1 can be new only for graphs with
-  vertices of even degree ([`background.md`](background.md)).
+- **Novelty:** R2 is known. For R1, classical parity theorems give the conclusion when all
+  vertices other than the two ends have odd degree; for graphs with other vertices of even degree no
+  earlier statement was found, but zbMATH Open and MathSciNet have not been searched
+  ([`background.md`](background.md)).
 - **Origin:** the results arose in the project
   [`hypercube-gray-codes`](../hypercube-gray-codes/), where R1 is used for
   quotients of the hypercube. A conjectured refinement modulo 4 is recorded there, not here.

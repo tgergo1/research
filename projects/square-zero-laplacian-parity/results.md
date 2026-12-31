@@ -26,8 +26,9 @@ from u to v is even.
 **Attribution.** Original to the project `hypercube-gray-codes` ("Theorem T" of its attempt
 record of 2026-12-08). Statement and proof by an AI system; the improved degree bound and the
 argument for the case of rank 3 on 6 vertices are the researcher's
-([`ai-contributions.md`](ai-contributions.md)). Whether the statement is known has not been
-assessed ([`background.md`](background.md)).
+([`ai-contributions.md`](ai-contributions.md)). The case in which all vertices other than u and v
+have odd degree is classical; for other graphs no earlier statement was found, in a search that did not
+include zbMATH Open or MathSciNet ([`background.md`](background.md)).
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
@@ -62,9 +63,11 @@ distinct vertices u, v the number of Hamiltonian paths of G from u to v is even.
 **Assumptions.** None beyond the hypotheses. The proof quotes the Amitsur–Levitzki theorem.
 (Proof draft; not checked by the researcher.)
 
-**Attribution.** Original to the project `hypercube-gray-codes` ("Lemma A" of the same
-attempt record); statement and proof by an AI system. Novelty not assessed; the argument is
-a direct application of the Amitsur–Levitzki theorem and may well be known.
+**Attribution.** Known. Found in the project `hypercube-gray-codes` ("Lemma A" of the same
+attempt record; statement and proof by an AI system) and later located in the literature: the
+corresponding statement for Hamiltonian cycles is in the encyclopedia article "Hamiltonian cycle
+polynomial", and it follows from a determinant identity in arXiv:1710.01783
+([`background.md`](background.md)).
 
 **Proof.** See [proof.md](proof.md#proof-of-r2).
 

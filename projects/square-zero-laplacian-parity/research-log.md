@@ -34,3 +34,22 @@ by adding a new entry that references the earlier one, not by rewriting history.
   `PROOF_CANDIDATE`); a systematic literature search (zbMATH Open, MathSciNet) on parity
   theorems for Hamiltonian paths and spanning trees with prescribed degrees; a plan for the
   formalization (matrix-tree theorem over F_2, Hamiltonian path counts, the degree argument).
+
+## 2026-12-31 — Literature search for R1 and R2
+
+- **Goal:** find prior statements of R1 (Theorem T) and R2 (Lemma A), as decided by the researcher
+  on 2026-12-31.
+- **Work done:** web and arXiv searches and comparison with the closest sources, recorded in
+  [`background.md`](background.md); a numerical check of the determinant identity used in the
+  comparison ([`experiments/2026-12-31-determinant-identity/`](experiments/2026-12-31-determinant-identity/)).
+- **Results:** R2 is known; its novelty is recorded as `KNOWN`. No statement of R1 for graphs with
+  even-degree vertices other than the ends was found; since the odd-degree case is classical,
+  R1 is recorded as `PARTIALLY_KNOWN`. The closest prior work is the theorem on
+  orthogonal and involutory matrices in arXiv:1710.01783, which does not give R1 directly.
+  Volume and pages of Berman 1986 are confirmed from the bibliography of Cameron–Edmonds.
+- **Problems and failed approaches:** no source was read directly in the original, only through an
+  automated page reader. zbMATH Open was not reachable from the session; MathSciNet was not consulted.
+- **Statement changes:** none. The description of R2 as possibly original is withdrawn.
+- **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** search zbMATH Open and, if access is available, MathSciNet; read
+  arXiv:1710.01783 and Cameron–Edmonds in the original; ask a specialist whether R1 is known.

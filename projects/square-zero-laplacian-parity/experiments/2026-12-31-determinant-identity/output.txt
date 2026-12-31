@@ -1,0 +1,8 @@
+(1) 200 random matrices, K = 3..7: 0 mismatches, 39 odd counts
+(2) K = 6, rank 1: dimensions (count of samples) {3: 12}
+(2) K = 6, rank 2: dimensions (count of samples) {4: 11, 5: 1}
+(2) K = 6, rank 3: dimensions (count of samples) {4: 12}
+(2) K = 8, rank 1: dimensions (count of samples) {5: 12}
+(2) K = 8, rank 2: dimensions (count of samples) {8: 11, 9: 1}
+(2) K = 8, rank 3: dimensions (count of samples) {9: 11, 10: 1}
+(2) K = 8, rank 4: dimensions (count of samples) {9: 12}

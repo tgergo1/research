@@ -40,7 +40,16 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: UNASSESSED
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: "2026-12-31"
+        sources:
+          - "Web and arXiv searches of 2026-12-08 and 2026-12-31 listed in background.md"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999) 815-827; Cameron, Discrete Appl. Math. 305 (2021) 48-55 (automated summaries of the full texts)"
+          - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783 (automated summary)"
+        notes: "The case in which all vertices other than the two ends have odd degree is classical. No statement of R1 for graphs with other vertices of even degree was found. zbMATH Open and MathSciNet were not searched, and no source was read directly in the original, so this is not a systematic review and no claim of novelty is made."
+      prior_work:
+        - "Thomason, Ann. Discrete Math. 3 (1978) 259-268; Berman, Discrete Math. 59 (1986) 1-8; Cameron and Edmonds, Ann. Inst. Fourier 49 (1999) 815-827, Theorem 6: the case in which all vertices other than u and v have odd degree, without a condition on L (the first two as cited in the third)"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -50,6 +59,7 @@ results:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
       - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-4
   - id: R2
     title: "If a simple graph on K vertices is the off-diagonal part of a symmetric matrix over F_2 of rank rho with K - 2 >= 2 rho, any two distinct vertices are joined by an even number of Hamiltonian paths"
     kind: proposition
@@ -63,7 +73,16 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: UNASSESSED
+      assessment: KNOWN
+      literature_search:
+        date: "2026-12-31"
+        sources:
+          - "Wikipedia, Hamiltonian cycle polynomial (read 2026-12-31); HandWiki copy last edited 2024-02-06"
+          - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783 (automated summary)"
+        notes: "The encyclopedia articles state the result for Hamiltonian cycles of arbitrary matrices without proof or citation; the form for paths with fixed ends is the same statement for a submatrix. See background.md."
+      prior_work:
+        - "Wikipedia and HandWiki, Hamiltonian cycle polynomial: in characteristic 2 the polynomial of an n x n matrix vanishes if n > 2 rank"
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2, from which the statement follows by comparing the sizes of the minors with the rank"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -72,11 +91,12 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-4
 open_questions:
-  - "Is R1 known? Classical theorems (Thomason; Berman; Cameron-Edmonds) give the conclusion when all vertices other than the two ends have odd degree; no statement under the hypothesis L^2 = 0 (mod 2) was found in a preliminary search."
+  - "Is R1 known for graphs with even-degree vertices other than the two ends? None of the searches up to 2026-12-31 found it; zbMATH Open and MathSciNet have not been searched. Can R1 be derived from the theorem on orthogonal and involutory matrices in arXiv:1710.01783 (background.md)?"
   - "Is there a combinatorial (exchange-graph) proof of R1?"
   - "A refinement modulo 4 for graphs with an involution fixing both ends (Conjecture F* of the hypercube-gray-codes attempt record of 2026-12-08, verified exhaustively up to 12 vertices) is open and is not part of this project."
 known_limitations:
   - "The proofs of R1 and R2 were written by an AI system and have not been checked in full by the researcher; R1 and R2 are proof drafts."
-  - "No systematic literature search has been made (zbMATH Open and MathSciNet were not consulted)."
+  - "The literature search is not systematic: zbMATH Open and MathSciNet were not searched, and the sources of 2026-12-31 were read through automated summaries."
   - "Nothing is formalized."

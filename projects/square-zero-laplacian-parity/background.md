@@ -3,7 +3,9 @@
 ## Known results
 
 All statements in this section are quoted, with the level of checking stated. None of the
-papers was read in full for this project.
+papers was read in full for this project. The entries dated 2026-12-31 were read through an
+automated page reader that returns summaries and short quotations, not by a person and not from
+the PDF; formulas should be checked against the originals before they are cited in a manuscript.
 
 - **Classical parity theorems.** As given in slides of K. Cameron, "Parity theorems about
   cycles and trees" (NORCOM 2019; read through an automated summary, not checked against the
@@ -23,6 +25,54 @@ papers was read in full for this project.
 - **Amitsur–Levitzki theorem** [@AmitsurLevitzki1950], quoted in its standard form: the
   standard polynomial s_2n vanishes on n × n matrices over a commutative ring. Used in R2.
 - **Matrix-tree theorem**, standard; used in R1.
+- **Cameron and Edmonds, *Ann. Inst. Fourier* 49 (1999) 815–827, doi:10.5802/aif.1694**
+  (2026-12-31, full text through the page reader). Theorem 6, attributed to Berman: if G has at
+  least three vertices and h(v) + k(v) = deg v, where for each v either h(v) = 1 or k(v) is odd,
+  then the number of partitions of the edges into a spanning tree with degrees h and a subgraph
+  with degrees k is even. The ends of a Hamiltonian path have h = 1 and are therefore exempt, which
+  confirms the consequence stated above; the paper itself notes that the case h = 2 at all but
+  two vertices is Thomason's theorem. Theorem 0′: in any graph the number of Hamiltonian paths from
+  a fixed vertex to the vertices of even degree is even in total. That is a condition on a sum
+  over ends, not on Ham(u, v) for a fixed pair. The bibliography gives Berman as *Discrete Math.*
+  59 (1986) 1–8, and Bondy and Halberstam, *J. Graph Theory* 10 (1986) 107–115.
+- **Cameron 2021** (2026-12-31, publisher's page through the page reader). Theorem 1.8 allows a set
+  B of even-degree vertices, but the trees counted may omit vertices of B. Applied to paths it
+  counts u–v paths that contain all vertices outside B, not only Hamiltonian paths, so it does
+  not give R1.
+- **Low rank (R2 is known).** The article "Hamiltonian cycle polynomial" of Wikipedia (read
+  2026-12-31) states, without proof or citation, that in characteristic 2 the Hamiltonian cycle
+  polynomial of an n × n matrix is zero if n > 2k, where k is its rank. The same sentence is in
+  the HandWiki copy last edited on 6 February 2024. The article also expresses the Hamiltonian
+  cycles through a fixed edge by the polynomial of a submatrix. For M symmetric, Ham(u, v) mod 2
+  is the polynomial of the (K − 1) × (K − 1) matrix M[V∖v, V∖u] in which row u and column v
+  belong to one merged vertex; its rank is at most ρ, and K − 1 > 2ρ is the hypothesis
+  K − 2 ≥ 2ρ of R2. No earlier source for the statement was found.
+- **Knezevic, Cohen and Domanskaya, arXiv:1710.01783** [@KnezevicEtAl2017] (2026-12-31, through
+  the page reader; formulas partly garbled). For matrices over a field of characteristic 2:
+  Theorem II.3.2.2, ham(A) = Σ_{I ⊆ {2,…,n}} det A[I] · det A[I^c]; Theorem II.3.2.3,
+  ham(U) = det(U + I + C)² for U Uᵀ = I, with C the matrix unit at (1, 1), and ham(A) = 0 for
+  A² = I, n > 1. The first theorem, applied to M[V∖v, V∖u], reads
+
+    Ham(u, v) ≡ Σ_{I ⊆ V∖{u,v}} det M[I] · det M[Z∖v, Z∖u],  Z = V∖I  (mod 2),
+
+  and implies R2 at once: the two minors have sizes with sum K − 1 ≥ 2ρ + 1, so one of them is
+  larger than the rank. This derivation does not use the Amitsur–Levitzki theorem. The
+  identity was checked numerically
+  ([`experiments/2026-12-31-determinant-identity/`](experiments/2026-12-31-determinant-identity/));
+  no proof of it is written out in this project.
+
+### R1 and the theorem on involutory and orthogonal matrices
+
+This is the closest prior work to R1 that was found. Under the hypothesis of R1 the matrix
+J = I + L is symmetric with J² = I, so it is both involutory and orthogonal, and its
+off-diagonal part is the adjacency matrix. Theorem II.3.2.3 then says that the number of directed
+Hamiltonian cycles is even, which is trivial for an undirected graph with n > 2. For paths with
+fixed ends the relevant matrix is B = J[V∖v, V∖u], and B Bᵀ = I + b bᵀ with b the column u of J
+restricted to V∖v. So B is in general not orthogonal but "1-semi-unitary" in the terminology of
+the paper, a class for which the paper claims that the computation is complete for ⊕P. The
+theorem therefore does not give R1 directly. Its first-order consequences, together with Theorem 0′ of
+Cameron and Edmonds, do not force Ham(u, v) ≡ 0 either (computation in the same directory).
+A less direct derivation of R1 from these results is not excluded.
 
 ## Related work
 
@@ -41,8 +91,9 @@ papers was read in full for this project.
 
 ## Literature search record
 
-Absence of evidence in these searches is not evidence of novelty. zbMATH Open and
-MathSciNet have not been consulted. The novelty of R1 and R2 is unassessed.
+Absence of evidence in these searches is not evidence of novelty. As of 2026-12-31 zbMATH Open
+has not been searched (its records of Berman 1986 and Bondy–Halberstam 1986 were seen only through
+the MaRDI portal), and MathSciNet has not been consulted.
 
 | Date | Source | Query | Outcome |
 |---|---|---|---|
@@ -50,6 +101,22 @@ MathSciNet have not been consulted. The novelty of R1 and R2 is unassessed.
 | 2026-12-08 | web search (AI system) | path counts modulo 4; parity theorems via Laplacians; symmetric Hamiltonian cycles of hypercubes | arXiv:1301.7250, 2512.08600, 1607.04002 and algorithmic papers; no statement of R1 (4 queries; same log, follow-up) |
 | 2026-12-08 | search by the researcher | not recorded in detail | Berman 1986, Kocik 2012, Cameron 2021 and the papers above; no statement of R1; described by the researcher as preliminary |
 | 2026-12-08 | web search (AI system) | titles of Cameron 2021, Kocik 2012, Berman 1986 | sources located; Berman's volume and pages not confirmed |
+| 2026-12-31 | web search (AI system), 26 queries, one restricted to arXiv and one to the indexed pages of zbMATH (which returned author profiles only) | Laplacian squaring to zero over GF(2); Amitsur–Levitzki and Hamiltonian paths; rank over GF(2); involutory, orthogonal, unitary matrices and the Hamiltonian cycle polynomial in characteristic 2; even numbers of common neighbours; Cayley graphs of Z_2^n; spanning trees with prescribed degrees or leaves; self-dual codes from Laplacians; generalizations of the theorems of Smith and Thomason | R2 found (Wikipedia, HandWiki; follows from arXiv:1710.01783); no statement of R1 |
+| 2026-12-31 | page reader (AI system) | see the levels of reading below | no statement of R1 |
+
+Level of reading on 2026-12-31. No source was read directly in the original.
+
+- *Text processed by the page reader, summaries seen:* Cameron–Edmonds 1999; Cameron 2021;
+  Cameron's slides of 2019; arXiv:1710.01783, 1005.2281, 1301.7250, 2512.08600, 2510.02473,
+  2412.10572, 2010.04679, 2606.26653 (first part), 2609.11982, 2609.39062, 2610.11941, 1812.08659,
+  2608.11990, 2602.08179, 2602.13750; the articles of Wikipedia and HandWiki. None of the summaries contains
+  R1.
+- *Abstract or bibliographic record only:* Cameron–Thomassen, *J. Combin. Theory Ser. B* 143 (2020)
+  219–225; Kogan, FOCS 1996 (characteristic 3 only); Berman 1986; Bondy–Halberstam 1986.
+- *Second-hand, through Cameron–Edmonds and Cameron:* the theorems of Berman, Bondy–Halberstam,
+  Toida and Thomason.
+- *Not reached:* zbMATH Open, MathSciNet, dblp, and arXiv:2612.40843 (cycles in Hamiltonian graphs of
+  minimum degree at least three), which the page reader could not load.
 
 ## Attribution notes
 
@@ -57,4 +124,6 @@ MathSciNet have not been consulted. The novelty of R1 and R2 is unassessed.
   with its proof, are by an AI system (AI-1). The two arguments that remove the computational
   cases from the proof of R1 are the researcher's (2026-12-08); the AI system checked and
   wrote them up and added the remark on odd rank K/2 (AI-2).
+- R2 is not new (2026-12-31); see "Low rank" above. Its proof in `proof.md` was found
+  independently of the sources quoted there.
 - The list of literature above combines searches by the AI system and by the researcher.

@@ -60,3 +60,20 @@ and refer to the original records in
 | Human modifications | None yet. |
 | Verification performed | `scripts/verify --metadata-only`; bibliographic data of the three entries in `references.bib` checked against the AMS page and the arXiv pages. |
 | Known limitations | Statements of Berman, Cameron–Edmonds and Thomason are quoted from slides through an automated summary. No Lean code was written. |
+
+<a id="ai-4"></a>
+## AI-4: literature search of 2026-12-31
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2 (novelty records) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-6 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread), with web search and an automated page reader |
+| Date(s) of use | 2026-12-31 |
+| Purpose | The researcher chose to finish Theorem T; this part is the search for prior results. |
+| Nature of contribution | literature lead (R2 is known; the theorem on orthogonal and involutory matrices as closest prior work to R1), short derivation of R2 from a published determinant identity, computation, exposition |
+| Prompts or workflow | Searches by statement, by method and by citation from Cameron–Edmonds and arXiv:1710.01783; comparison of the hypotheses with those of R1 and R2; script `experiments/2026-12-31-determinant-identity/check.py`. |
+| Human modifications | None yet. |
+| Verification performed | Determinant identity compared with direct counts on 200 random matrices; `scripts/verify --metadata-only`. |
+| Known limitations | Sources seen only through automated summaries. zbMATH Open and MathSciNet not searched. |
