@@ -1,0 +1,21 @@
+graphs analysed 3584 from /tmp/fstar/g_8_4.txt step 1
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 0, 'I_F sums nonzero mod 4', 0) 19584
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 0, 'I_F sums nonzero mod 4', 1) 720
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 0, 'I_F sums nonzero mod 4', 2) 336
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 2, 'I_F sums nonzero mod 4', 0) 48
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 2, 'I_F sums nonzero mod 4', 2) 96
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 2, 'I_F sums nonzero mod 4', 3) 48
+('m', 2, 'Ham mod 4', 2, 'X mod 4', 0, 'I_F sums nonzero mod 4', 0) 48
+('m', 2, 'Ham mod 4', 2, 'X mod 4', 0, 'I_F sums nonzero mod 4', 2) 96
+('m', 2, 'Ham mod 4', 2, 'X mod 4', 0, 'I_F sums nonzero mod 4', 3) 48
+('m', 2, 'Ham mod 4', 2, 'X mod 4', 2, 'I_F sums nonzero mod 4', 1) 144
+('m', 2, 'Ham mod 4', 2, 'X mod 4', 2, 'I_F sums nonzero mod 4', 2) 336
+('m', 2, 'rank', 0, 'rankQ', 0, 'nQ mod 4', 0) 1
+('m', 2, 'rank', 1, 'rankQ', 0, 'nQ mod 4', 0) 31
+('m', 2, 'rank', 2, 'rankQ', 0, 'nQ mod 4', 0) 364
+('m', 2, 'rank', 2, 'rankQ', 1, 'nQ mod 4', 2) 32
+('m', 2, 'rank', 3, 'rankQ', 0, 'nQ mod 4', 0) 1204
+('m', 2, 'rank', 3, 'rankQ', 1, 'nQ mod 4', 2) 224
+('m', 2, 'rank', 4, 'rankQ', 0, 'nQ mod 4', 0) 1344
+('m', 2, 'rank', 4, 'rankQ', 1, 'nQ mod 4', 2) 384
+all assertions passed

@@ -1,0 +1,14 @@
+random graphs 60 K 14 f 2 seed 2
+('m', 6, 'Ham mod 4', 0, 'X mod 4', 0, 'I_F sums nonzero mod 4', 0) 60
+('m', 6, 'rank', 4, 'rankQ', 0, 'nQ mod 4', 0) 3
+('m', 6, 'rank', 4, 'rankQ', 1, 'nQ mod 4', 0) 1
+('m', 6, 'rank', 4, 'rankQ', 2, 'nQ mod 4', 0) 1
+('m', 6, 'rank', 5, 'rankQ', 0, 'nQ mod 4', 0) 9
+('m', 6, 'rank', 5, 'rankQ', 1, 'nQ mod 4', 0) 3
+('m', 6, 'rank', 6, 'rankQ', 0, 'nQ mod 4', 0) 10
+('m', 6, 'rank', 6, 'rankQ', 1, 'nQ mod 4', 0) 11
+('m', 6, 'rank', 6, 'rankQ', 2, 'nQ mod 4', 0) 6
+('m', 6, 'rank', 7, 'rankQ', 0, 'nQ mod 4', 0) 5
+('m', 6, 'rank', 7, 'rankQ', 1, 'nQ mod 4', 0) 8
+('m', 6, 'rank', 7, 'rankQ', 2, 'nQ mod 4', 0) 3
+all assertions passed

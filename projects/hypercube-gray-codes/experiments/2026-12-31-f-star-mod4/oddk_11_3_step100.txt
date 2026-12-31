@@ -1,0 +1,5 @@
+graphs of rank (K-1)/2 analysed 1035 from /tmp/fstar/g_11_3.txt step 100
+rank below (K-1)/2 1208
+('other pair', 'r mod 4', 1, 'z mod 2', 0, 'X mod 4', 0) 53820
+('u, v fixed', 'r mod 4', 1, 'z mod 2', 0, 'X mod 4', 0) 3105
+all assertions passed

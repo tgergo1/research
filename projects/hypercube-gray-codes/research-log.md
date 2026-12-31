@@ -996,3 +996,29 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **Scope here:** the target (evenness of the number of top-tier orbits for all n) and
   Conjecture F\* stay in this project.
 - **AI involvement:** the new project's `ai-contributions.md` (AI-3).
+
+## 2026-12-31 — Conjecture F\*: a modulo 4 form of the minor-product identity
+
+- **Request (researcher):** after the literature search for Theorem T found the
+  minor-product identity of arXiv:1710.01783 (Theorem II.3.2.2; path form and derivation of
+  Theorem T in pull request 24, not merged), the researcher chose to attempt a proof of
+  Conjecture F\* starting from a modulo 4 version of that identity.
+- **Result (proof drafts by an AI system, unreviewed):** an integer form of the identity and
+  the involution give, for τ moving 2m vertices, Σ_I det N[I] det N[I′u; I′v] ≡
+  (−1)^K Ham(u, v) (mod 4) when m ≥ 2. Splitting the sum into τ-orbits and factorising the
+  τ-invariant terms through a self-dual "pair code" reduces F\*, for m = 3 or m ≥ 5, to the
+  statement that the identity has a multiple of 4 nonzero terms modulo 2:
+  (−1)^K Ham(u, v) ≡ |X| (mod 4). Consequences: F\* holds (for these m) when
+  K − 1 > 2 rank L, and for odd K unless K ≡ 3 (mod 8). The hypothesis of at least 6 moved
+  vertices enters through the number of information sets of a self-dual code of length at
+  least 4, which is divisible by 4; for 4 moved vertices this number is 2, which accounts for
+  the known counterexamples.
+- **Open:** K = 2 rank L (the case of the hypercube quotient graphs; no class of the
+  hypercube question is settled); K ≡ 3 (mod 8) (reduced to a parity statement on minimal
+  codewords, observed without τ); exactly 8 moved vertices (one term left).
+- **Checks:** all steps asserted by `experiments/2026-12-31-f-star-mod4/` on all graphs of
+  five exhaustive lists, samples of three more, and random graphs up to K = 14
+  (65,283 pairs, all assertions passed). Not formalized in Lean. Novelty not assessed.
+- **Record:** [`attempts/2026-12-31-conjecture-f-star-mod4.md`](attempts/2026-12-31-conjecture-f-star-mod4.md).
+  No status or metadata changed.
+- **AI involvement:** [`ai-contributions.md#ai-23`](ai-contributions.md#ai-23).

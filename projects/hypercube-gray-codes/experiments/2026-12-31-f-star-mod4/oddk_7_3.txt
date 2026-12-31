@@ -1,0 +1,5 @@
+graphs of rank (K-1)/2 analysed 132 from /tmp/fstar/g_7_3.txt step 1
+rank below (K-1)/2 108
+('r mod 4', 3, 'z mod 2', 0, 'X mod 4', 0) 2268
+('r mod 4', 3, 'z mod 2', 1, 'X mod 4', 0) 504
+all assertions passed

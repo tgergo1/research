@@ -379,3 +379,19 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | The searches of point 20, the literature list and the division into two lines of work are the researcher's. The researcher's program is not in the repository (the text received was incomplete). |
 | Verification performed | Agreement of `exhaust.c` with the researcher's reported counts in the four cases (graphs with L² = 0, pairs, nonzero counts); agreement of the modes `rows` and `brute`; the partial runs for (10, 8) and (10, 6) in 4 and 3 parts sum to the single-run numbers; every enumerated graph is re-tested for symmetry, invariance and L² = 0. `scripts/verify --metadata-only`. |
 | Known limitations | The cases added here (K = 11, 12; 2 and 4 moved vertices for K ≤ 10; brute-force mode only for K ≤ 9) rest on one program. Literature: Berman (1986) and Cameron–Edmonds (1999) are quoted from slides through an automated summary, and the papers were not read; the bibliographic data of Berman's paper are incomplete. Conjecture F\* is not proved. |
+
+## AI-23: modulo 4 form of the minor-product identity for Conjecture F\*; partial reduction
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record `attempts/2026-12-31-conjecture-f-star-mod4.md`. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-22 (first exploration, interrupted), 2026-12-31 |
+| Purpose | The researcher asked to try to prove Conjecture F\* in general and, on 2026-12-31, chose to start from a modulo 4 version of the minor-product identity found by the literature search for Theorem T. |
+| Nature of contribution | proof ideas and proofs (Lemma 1 and its corollary, Lemmas 2–5, Theorem 6, Corollary 7, Proposition 8); computation; exposition |
+| Prompts or workflow | The system derived the integer form of the identity, tested candidate decompositions numerically, proved the pieces that held, reused the counting lemma and the Plücker/Cauchy–Binet steps of the derivation in pull request 24 (restated with proofs), and wrote programs that assert each step on exhaustive lists and random samples. |
+| Human modifications | None. The choice of route is the researcher's. |
+| Verification performed | `fstar_mod4.py`, `oddk.py`, `betacheck.py`, `zcount.py`: all assertions passed on the inputs listed in the experiment README (65,283 pairs (u, v)). No person has checked the proofs. `scripts/verify --metadata-only`. |
+| Known limitations | Conjecture F\* is not proved: the case K = 2 rank L, the case K ≡ 3 (mod 8) and the case of 8 moved vertices remain open. The proofs are unreviewed drafts and depend on two steps of the unreviewed derivation in pull request 24, restated here. Novelty is not assessed. Nothing is formalized. |

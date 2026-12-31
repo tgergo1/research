@@ -1,0 +1,13 @@
+graphs analysed 3252 from /tmp/fstar/g_10_4.txt step 40
+('m', 3, 'Ham mod 4', 0, 'X mod 4', 0, 'I_F sums nonzero mod 4', 0) 19512
+('m', 3, 'rank', 0, 'rankQ', 0, 'nQ mod 4', 0) 1
+('m', 3, 'rank', 1, 'rankQ', 0, 'nQ mod 4', 0) 1
+('m', 3, 'rank', 2, 'rankQ', 0, 'nQ mod 4', 0) 96
+('m', 3, 'rank', 2, 'rankQ', 1, 'nQ mod 4', 0) 7
+('m', 3, 'rank', 3, 'rankQ', 0, 'nQ mod 4', 0) 264
+('m', 3, 'rank', 3, 'rankQ', 1, 'nQ mod 4', 0) 64
+('m', 3, 'rank', 4, 'rankQ', 0, 'nQ mod 4', 0) 1175
+('m', 3, 'rank', 4, 'rankQ', 1, 'nQ mod 4', 0) 413
+('m', 3, 'rank', 5, 'rankQ', 0, 'nQ mod 4', 0) 860
+('m', 3, 'rank', 5, 'rankQ', 1, 'nQ mod 4', 0) 371
+all assertions passed
