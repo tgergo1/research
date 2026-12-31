@@ -77,3 +77,20 @@ and refer to the original records in
 | Human modifications | None yet. An automated review (Codex) of the pull request pointed out the misprint for n = 2 in Theorem II.3.2.3. |
 | Verification performed | Determinant identity compared with direct counts on 200 random matrices; `scripts/verify --metadata-only`. |
 | Known limitations | Most sources were seen only through automated summaries (levels of reading in `background.md`). MathSciNet not consulted. The arguments in `background.md` have not been checked by the researcher. |
+
+<a id="ai-6"></a>
+## AI-6: deep literature search and alternative proof of R1
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 (novelty record, alternative proof) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-6 for the coordinating session (as reported to the system in its session); the subordinate sessions were started without a different model being chosen |
+| Interface | Claude Code (cloud session, project thread) with four parallel research sessions and one writing session |
+| Date(s) of use | 2026-12-31 |
+| Purpose | The researcher asked for a deep search on whether R1 is known. |
+| Nature of contribution | literature lead (Kliem; Theorems 2 and 3 of Cameron–Edmonds for Cayley graphs), proof (alternative proof of R1 from arXiv:1710.01783, Theorem II.3.2.2), counterexample (analogue over GF(4)), exposition |
+| Prompts or workflow | Separate sessions searched the parity theorems, algebra in characteristic 2 and other terminology; one was asked to show that R1 is a corollary of known results without first reading this project. |
+| Human modifications | None yet. |
+| Verification performed | The alternative proof was read line by line in two further AI passes. Its intermediate identities were tested on random matrices of maximal rank for 5 ≤ K ≤ 10. The GF(4) example is recomputed by `experiments/2026-12-31-determinant-identity/check.py`. |
+| Known limitations | No person has checked the alternative proof. Several sources were seen only as automated summaries; Bondy–Halberstam 1986 was not obtained. |

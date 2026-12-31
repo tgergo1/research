@@ -48,9 +48,12 @@ results:
           - "zbMATH Open, 44 queries of 2026-12-31 through its programming interface, summarized in background.md"
           - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999) 815-827; Cameron, Discrete Appl. Math. 305 (2021) 48-55 (the first read from the PDF, the second through an automated summary)"
           - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Sections II.3.2 and II.3.3"
-        notes: "The case in which all vertices other than the two ends have odd degree is classical. No statement of R1 for graphs with other vertices of even degree was found. MathSciNet was not consulted, zbMATH Open withholds the reviews of several relevant records, and no specialist was asked, so no claim of novelty is made."
+        notes: "The case in which all vertices other than the two ends have odd degree is classical. No statement of R1 for graphs with other vertices of even degree was found. MathSciNet was not consulted, zbMATH Open withholds the reviews of several relevant records, and no specialist was asked, so no claim of novelty is made. R1 can be derived from arXiv:1710.01783, Theorem II.3.2.2, by about one page of standard linear algebra (proof.md, alternative proof of R1). Bondy and Halberstam, J. Graph Theory 10 (1986) 107-115, was not obtained."
       prior_work:
         - "Thomason, Ann. Discrete Math. 3 (1978) 259-268; Berman, Discrete Math. 59 (1986) 1-8; Cameron and Edmonds, Ann. Inst. Fourier 49 (1999) 815-827, Theorem 6: the case in which all vertices other than u and v have odd degree, without a condition on L (the first two as cited in the third)"
+        - "Kliem, arXiv:2110.07286, Theorem 1.1: implies R1 for hypercubes"
+        - "Cameron and Edmonds, Theorems 2 and 3 (attributed there to Bondy and Halberstam): imply R1 for Cayley graphs of Z_2^k, k >= 3, by a short involution argument"
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2: gives R1 at once if the rank of L is less than floor(K/2), and with further linear algebra in general; the paper does not state R1 in the sections read"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -61,6 +64,7 @@ results:
       - ai-contributions.md#ai-2
       - ai-contributions.md#ai-3
       - ai-contributions.md#ai-4
+      - ai-contributions.md#ai-6
   - id: R2
     title: "If a simple graph on K vertices is the off-diagonal part of a symmetric matrix over F_2 of rank rho with K - 2 >= 2 rho, any two distinct vertices are joined by an even number of Hamiltonian paths"
     kind: proposition
@@ -94,7 +98,7 @@ results:
       - ai-contributions.md#ai-3
       - ai-contributions.md#ai-4
 open_questions:
-  - "Is R1 known for graphs with even-degree vertices other than the two ends? None of the searches up to 2026-12-31 found it; MathSciNet has not been consulted. Can R1 be derived from the theorem on orthogonal and involutory matrices in arXiv:1710.01783 (background.md)?"
+  - "Is R1 known for graphs with even-degree vertices other than the two ends? None of the searches up to 2026-12-31 found it; MathSciNet has not been consulted. Is the derivation of R1 from arXiv:1710.01783, Theorem II.3.2.2 (proof.md) written down anywhere?"
   - "Is there a combinatorial (exchange-graph) proof of R1?"
   - "A refinement modulo 4 for graphs with an involution fixing both ends (Conjecture F* of the hypercube-gray-codes attempt record of 2026-12-08, verified exhaustively up to 12 vertices) is open and is not part of this project."
 known_limitations:

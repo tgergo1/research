@@ -40,6 +40,18 @@ below states the level of reading for each source.
   B of even-degree vertices, but the trees counted may omit vertices of B. Applied to paths it
   counts u–v paths that contain all vertices outside B, not only Hamiltonian paths, so it does
   not give R1.
+- **Hypercubes: Kliem, arXiv:2110.07286, Theorem 1.1** [@Kliem2022] (2026-12-31, relevant passages
+  read from the PDF). For the k-bit Gray codes (Hamiltonian paths of Q_k) with a fixed start, the only
+  transition counts represented an odd number of times are the permutations of (2^(k−1), …, 2, 1).
+  Consequence derived here: the end of a path from 0 is its vector of transition counts modulo 2, so
+  Ham(0, e_i) ≡ (k−1)! and Ham(0, w) ≡ 0 for all other w; both are even for k ≥ 3. So R1 is known for
+  hypercubes. It also follows there from the symmetries fixing both ends.
+- **Cayley graphs of Z_2^k, k ≥ 3** (derived here from Theorems 2 and 3 of Cameron–Edmonds, which they
+  attribute to Bondy and Halberstam). Reversing a path and translating it by t = u + v is an
+  involution on the Hamiltonian u–v paths. It has no fixed path unless t is a generator; in that case the
+  fixed paths correspond modulo 2 to the Hamiltonian paths with a given start in a Cayley graph of
+  Z_2^(k−1), which is regular on at least 4 vertices, and their number is even by those theorems. So
+  the Cayley graphs named as examples of R1 in `results.md` are not evidence of novelty.
 - **Low rank (R2 is known).** The article "Hamiltonian cycle polynomial" of Wikipedia (read
   2026-12-31) states, without proof or citation, that in characteristic 2 the Hamiltonian cycle
   polynomial of an n × n matrix is zero if n > 2k, where k is its rank. The same sentence is in
@@ -62,12 +74,24 @@ below states the level of reading for each source.
   larger than the rank. This derivation does not use the Amitsur–Levitzki theorem. The
   identity was checked numerically
   ([`experiments/2026-12-31-determinant-identity/`](experiments/2026-12-31-determinant-identity/));
-  no proof of it is written out in this project.
+  a proof is given in [`proof.md`](proof.md#alternative-proof-of-r1), Step 0.
+
+### R1 follows from a published identity
+
+The identity above (Theorem II.3.2.2 of arXiv:1710.01783) is the closest prior work to R1 that was
+found. No source read states R1, but R1 follows from this identity by about one page of standard linear
+algebra: see [`proof.md`](proof.md#alternative-proof-of-r1). The paper does not draw this conclusion in
+the sections read. The derivation uses x² = x for minors, so it is specific to F_2. This is necessary: the
+analogous statement for symmetric matrices N with N² = 0 fails over GF(4). A 5 × 5 counterexample is in
+[`experiments/2026-12-31-determinant-identity/`](experiments/2026-12-31-determinant-identity/).
+
+What is not covered by an immediate consequence of published results is the case of rank ⌊K/2⌋ with a
+vertex of even degree other than u and v.
 
 ### R1 and the theorem on involutory and orthogonal matrices
 
-This is the closest prior work to R1 that was found. Under the hypothesis of R1 the matrix
-J = I + L is symmetric with J² = I, so it is both involutory and orthogonal, and its
+Theorem II.3.2.3 of the same paper is close in its hypothesis but concerns cycles. Under the
+hypothesis of R1 the matrix J = I + L is symmetric with J² = I, so it is both involutory and orthogonal, and its
 off-diagonal part is the adjacency matrix. Theorem II.3.2.3 then says that the number of directed
 Hamiltonian cycles is even, which is trivial for an undirected graph with n > 2. For paths with
 fixed ends the relevant matrix is B = J[V∖v, V∖u], and B Bᵀ = I + b bᵀ with b the column u of J
@@ -77,19 +101,22 @@ theorem therefore does not give R1 directly. The paper also derives, for orthogo
 identity U H(U)ᵀ = H(U) Uᵀ for the matrix H(U) of the values with fixed ends; for U = J it says
 that J commutes with P = (Ham(u, v) mod 2). This and the other first-order consequences of
 Theorem II.3.2.3, together with Theorem 0′ of Cameron and Edmonds, do not force P = 0 (computation
-in the same directory). A less direct derivation of R1 from these results is not excluded.
+in the same directory).
 
 The paper has one criterion for fixed ends, in Section II.3.3. Let A be the adjacency matrix of
 G − u − v, and b, c the indicator vectors of the neighbours of u and v in V∖{u, v}. Theorem II.3.3.2
 states that Ham(u, v) is even if c lies in the space spanned by the vectors
 h b + A1 + 1 + (A + D_d) δ + d, where h ∈ {0, 1}, D_d = diag(d), A + D_d is nonsingular and δ is the
-diagonal of (A + D_d)⁻¹. Over F_2 this is no more general than Theorem II.3.3.1, which is the
-classical condition. For B symmetric and nonsingular, y ↦ yᵀB y is linear over F_2 with
+diagonal of (A + D_d)⁻¹. Over F_2 this adds nothing to Theorem II.3.3.1 and the
+trivial cases c = 0 and c = b. For B symmetric and nonsingular, y ↦ yᵀB y is linear over F_2 with
 coefficient vector diag(B), and with x = B y it equals xᵀB⁻¹x = diag(B⁻¹)ᵀ B y; hence
 B·diag(B⁻¹) = diag(B). For B = A + D_d this gives (A + D_d) δ = d, so the vectors above are
 h b + e with e = A1 + 1, and the criterion is c ∈ {0, b, e, b + e} (derived here). The case
 c = b + e says that every vertex other than u and v has odd degree; c = b says that u and v have the
-same neighbours outside {u, v}. The hypothesis of R1 does not imply any of the four cases.
+same neighbours outside {u, v}; c = e says that a vertex w other than u, v has even degree exactly
+when it is adjacent to u. Exchanging u and v adds the cases b = 0 and b = e. The hypothesis of R1 does not
+imply any of the six: for example, the graph with K = 7, L² ≡ 0 and edges 01 02 03 14 15 24 26
+35 36 45 46 56 violates all of them for every pair u, v (computed).
 
 ## Related work
 
@@ -139,6 +166,22 @@ Level of reading on 2026-12-31.
 - *Not reached:* MathSciNet; the website of zbMATH (only its programming interface was used).
 
 None of these sources, as far as they were read, contains R1.
+
+### Deep search of 2026-12-31
+
+At the researcher's request a second search was made on the same day by an AI system in four strands:
+the lineage of the parity theorems, algebra in characteristic 2, other terminology (codes, hypercubes,
+critical groups, tree counts), and an attempt to derive R1 from published theorems. Outcome:
+
+- no statement of R1 was found;
+- the derivation, the results for hypercubes and Cayley graphs and the failure over GF(4) described above;
+- Berman 1986, Theorem 3.1 (automated summary) has no degree condition, but it concerns decompositions
+  of the whole edge set and does not give R1 directly.
+
+Not obtained: Bondy and Halberstam 1986, whose two theorems are special cases of a general proposition
+(Cameron–Edmonds, Section 3) that was not seen; H. Shank, Some parity results on binary vector spaces,
+*Ars Combin.* 8 (1979) 107–108, Zbl 0434.05026; MathSciNet. The first should be read before any claim of
+novelty is made.
 
 ## Attribution notes
 

@@ -57,3 +57,19 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Next steps:** a MathSciNet search if access is available; ask a specialist (for example in parity
   theorems for Hamiltonian cycles) whether R1 is known; decide whether the shorter proof of R2 should
   replace the present one.
+
+## 2026-12-31 — Deep search: R1 follows from a published identity
+
+- **Goal:** the researcher asked for a deeper search on whether R1 is known.
+- **Work done:** four search strands and a synthesis, summarized in [`background.md`](background.md);
+  an attempt to derive R1 from published theorems.
+- **Results:** no statement of R1 was found. R1 follows from Theorem II.3.2.2 of arXiv:1710.01783 by a
+  proof of about one page ([`proof.md`](proof.md#alternative-proof-of-r1); AI-written, not checked by a
+  person). R1 was already implied by published results for hypercubes and for Cayley graphs of Z_2^k,
+  k ≥ 3. The analogue over GF(4) is false (explicit counterexample, computed). The novelty of R1 stays
+  `PARTIALLY_KNOWN`; the record no longer suggests that R1 is far from known tools.
+- **Problems and failed approaches:** Bondy–Halberstam 1986 and Shank 1979 were not obtained; MathSciNet
+  is not accessible without a subscription.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+- **Next steps:** the researcher's check of the alternative proof; reading of Bondy–Halberstam 1986.

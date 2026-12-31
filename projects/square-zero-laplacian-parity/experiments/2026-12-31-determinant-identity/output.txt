@@ -7,3 +7,11 @@
 (2) K = 8, rank 3: dimensions (count of samples) {9: 11, 10: 1}
 (2) K = 8, rank 4: dimensions (count of samples) {9: 12}
 (3) 200 random nonsingular symmetric matrices, size 2..8: 0 mismatches
+(4) K = 5, rank 2, 15 samples: nonzero values {'partial': 0, 'P_i': 0, 'P_ij': 0}
+(4) K = 6, rank 3, 15 samples: nonzero values {'partial': 0, 'P_i': 0, 'P_ij': 0}
+(4) K = 7, rank 3, 15 samples: nonzero values {'partial': 0, 'P_i': 0, 'P_ij': 0}
+(4) K = 8, rank 4, 15 samples: nonzero values {'partial': 0, 'P_i': 0, 'P_ij': 0}
+(4) K = 9, rank 4, 5 samples: nonzero values {'partial': 0, 'P_i': 0, 'P_ij': 0}
+(4) K = 10, rank 5, 5 samples: nonzero values {'partial': 0, 'P_i': 0, 'P_ij': 0}
+(5) GF(4) example: symmetric True | N^2 = 0 True | row sums 0 True | path sum between vertices 1 and 2: 1
+(6) K = 7 example: L^2 = 0 True | pairs satisfying a condition: 0 of 21 | odd path counts: 0

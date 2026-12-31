@@ -28,9 +28,11 @@ record of 2026-12-08). Statement and proof by an AI system; the improved degree 
 argument for the case of rank 3 on 6 vertices are the researcher's
 ([`ai-contributions.md`](ai-contributions.md)). The case in which all vertices other than u and v
 have odd degree is classical; for other graphs no earlier statement was found, in a search that did not
-include MathSciNet ([`background.md`](background.md)).
+include MathSciNet, but the statement can be derived from a published identity by about one page of
+linear algebra ([`background.md`](background.md)).
 
-**Proof.** See [proof.md](proof.md#proof-of-r1).
+**Proof.** See [proof.md](proof.md#proof-of-r1); a second, shorter proof from a published identity is in
+[proof.md](proof.md#alternative-proof-of-r1).
 
 **Formal verification.** Not formalized.
 
@@ -51,7 +53,10 @@ include MathSciNet ([`background.md`](background.md)).
   x ≠ y the walks x, x + s, y of length 2 come in pairs (s, t), (t, s) with s + t = x + y.
   The odd parts of the quotients of the hypercube by freely acting subgroups of its
   automorphism group also satisfy the hypothesis (point 10 of the attempt record cited in
-  `problem.md`).
+  `problem.md`). For hypercubes and for Cayley graphs of Z_2^k, k ≥ 3, the conclusion already follows
+  from published results ([`background.md`](background.md)).
+- The statement is specific to F_2: its analogue for symmetric matrices of square zero over GF(4) is
+  false ([`background.md`](background.md)).
 
 <a id="r2"></a>
 ## Proposition R2: low rank over F_2
