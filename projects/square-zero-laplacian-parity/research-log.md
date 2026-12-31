@@ -34,3 +34,27 @@ by adding a new entry that references the earlier one, not by rewriting history.
   `PROOF_CANDIDATE`); a systematic literature search (zbMATH Open, MathSciNet) on parity
   theorems for Hamiltonian paths and spanning trees with prescribed degrees; a plan for the
   formalization (matrix-tree theorem over F_2, Hamiltonian path counts, the degree argument).
+
+## 2026-12-31 — R1 proved in Lean
+
+- **Goal:** formalize R1 (Theorem T), as decided by the researcher on 2026-12-31.
+- **Work done:** Lean development `Research/Projects/SquareZeroLaplacianParity.lean` with the
+  submodules `TreeCount`, `Walks`, `Reduction`, `Degree`, `Core`, `Main` and `Examples`; section "The formal proof of
+  R1" in [`proof.md`](proof.md); draft of the statement correspondence in
+  [`verification.md`](verification.md).
+- **Results:** `even_card_hamiltonian_paths` proves the full statement of R1. No gap was found
+  in the written proof. Steps (i) to (iii) of the written proof were replaced by a shorter
+  variant, so the Lean proof does not check them as written. `card_hamiltonian_cycle_four` proves
+  that the bound K ≥ 5 is sharp. The formalization is recorded as `IN_PROGRESS` and the
+  status of R1 stays `EXPLORATORY` until the researcher's reviews are recorded.
+- **Problems and failed approaches:** none of scientific interest. The pinned Mathlib has neither
+  the matrix-tree theorem nor the Amitsur–Levitzki theorem (text search); R1 needs only a special
+  case of the first, proved in `TreeCount`, and not the second. The kernel replay of
+  `scripts/verify` first failed (exit status 139), because `leanchecker` was given a module that
+  has submodules; it crashes in the same way on the root module of `hamiltonian-cycles-mod4`. The
+  declarations were moved from the root module to `Main` and `Examples`; no proof and no script
+  was changed for this.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
+- **Next steps:** the researcher's review of the formal statement; the researcher's check of the
+  written proof. R2 is not formalized.

@@ -31,9 +31,12 @@ assessed ([`background.md`](background.md)).
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** Not formalized.
+**Formal verification.** Proved in Lean as
+`Research.Projects.SquareZeroLaplacianParity.even_card_hamiltonian_paths`; the review of the
+statement by the researcher is pending, so the result is not recorded as formally verified.
 
-**Correspondence of the formal statement.** Not applicable yet.
+**Correspondence of the formal statement.** Draft for the researcher's review in
+[`verification.md`](verification.md).
 
 **Dependencies.** The matrix-tree theorem over F_2. No other result.
 

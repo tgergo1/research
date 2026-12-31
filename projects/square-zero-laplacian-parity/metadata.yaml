@@ -36,9 +36,20 @@ results:
     proof_ref: proof.md#proof-of-r1
     assumptions: []
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.SquareZeroLaplacianParity.even_card_hamiltonian_paths
+          role: main
+        - name: Research.Projects.SquareZeroLaplacianParity.finite_hamiltonian_paths
+          role: auxiliary
+        - name: Research.Projects.SquareZeroLaplacianParity.lapMatrix_top_six
+          role: auxiliary
+        - name: Research.Projects.SquareZeroLaplacianParity.lapMatrix_cycle_four
+          role: auxiliary
+        - name: Research.Projects.SquareZeroLaplacianParity.card_hamiltonian_cycle_four
+          role: auxiliary
       additional_axioms: []
+      notes: "The Lean proof of the full statement is complete (no sorry, no additional axiom). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the correspondence between the formal and the informal statement is not recorded; a draft for that review is in verification.md. The status stays EXPLORATORY because the researcher's check of the written proof is not recorded either."
     novelty:
       assessment: UNASSESSED
     review:
@@ -50,6 +61,7 @@ results:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
       - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-5
   - id: R2
     title: "If a simple graph on K vertices is the off-diagonal part of a symmetric matrix over F_2 of rank rho with K - 2 >= 2 rho, any two distinct vertices are joined by an even number of Hamiltonian paths"
     kind: proposition
@@ -79,4 +91,4 @@ open_questions:
 known_limitations:
   - "The proofs of R1 and R2 were written by an AI system and have not been checked in full by the researcher; R1 and R2 are proof drafts."
   - "No systematic literature search has been made (zbMATH Open and MathSciNet were not consulted)."
-  - "Nothing is formalized."
+  - "R1 is proved in Lean, but the correspondence of the formal statement has not been reviewed by the researcher. R2 is not formalized."

@@ -41,7 +41,10 @@ As of 2026-12-08:
   [`proof.md`](proof.md); the proof of R1 has no computational case. Each step of R1 that
   has a finite check was tested numerically
   ([`../hypercube-gray-codes/experiments/2026-12-08-top-tier-evenness/`](../hypercube-gray-codes/experiments/2026-12-08-top-tier-evenness/)).
-- **Formally verified:** nothing. No Lean code has been written.
+- **Lean:** R1 is proved in Lean in full, with no additional axioms (2026-12-31;
+  `Research/Projects/SquareZeroLaplacianParity.lean` and its submodules). It is not yet recorded
+  as formally verified: that requires the researcher's review of the formal statement
+  ([`verification.md`](verification.md) has a draft). R2 is not formalized.
 - **Novelty:** unassessed. Classical parity theorems already give the conclusion of R1 when
   all vertices other than the two ends have odd degree, so R1 can be new only for graphs with
   vertices of even degree ([`background.md`](background.md)).
