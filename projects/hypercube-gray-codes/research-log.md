@@ -1064,3 +1064,6 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   an AI system; all steps were asserted on random samples by six new programs in
   `experiments/2026-12-31-f-star-mod4/`. Sections 11 to 14 of the record; no status or
   metadata changed. AI involvement: [`ai-contributions.md#ai-24`](ai-contributions.md#ai-24).
+  Added the same day: for K = 2 rank L the sum splits into four parts (two sums, each over
+  τ-invariant and over other index sets), and all four vanished separately in every sample
+  with at least 6 moved vertices (observation (13.4), 1,113 pairs, K = 8 to 18); not proved.

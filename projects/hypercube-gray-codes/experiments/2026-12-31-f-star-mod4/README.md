@@ -63,6 +63,8 @@ C compiler for `theta_direct.c`):
   each type of k coordinates (observation (12.7)).
 - `even_graph_theta.py RHO SEED GRAPHS QUADS`: equations (13.1), (13.2) and Lemma 13.3 on random
   graphs with L² ≡ 0 and K = 2·RHO = 2·rank L.
+- `even_tau_split.py K F CODES SEED [d4]`: for random τ-invariant self-dual codes and forms
+  (generator of `lift_k2r.py`), the four parts of Θ_L(a, τa) of observation (13.4).
 
 ## Runs and outputs
 
@@ -95,6 +97,7 @@ Runs for the third part (each output file is the concatenated output of the comm
 | `theta_direct.py 4 1 20 50 0`, `5 2 20 50 0`, `6 3 30 100 0`, `7 4 20 60 0`, `8 5 30 100 0`, `8 6 30 100 4`, `9 7 20 50 0`, `10 8 30 60 0`, `10 9 20 60 4`, `12 10 12 25 0`, `12 11 8 25 4` | `theta_direct.txt` | Θ = 1 in 158 of 1,000 samples for S = 4 and in none of the 15,700 samples for S = 5 to 12 |
 | `extremal_types.py 4 1 2 40 4`, `6 2 3 40 6`, `8 3 4 40 7`, `10 4 2 40 7` | `extremal_types.txt` | all types even for k ≤ S/2 when S = 6, 8, 10 |
 | `even_graph_theta.py 3 1 40 20`, `4 2 40 30`, `5 3 30 30`, `6 4 12 20`, `7 5 4 10` | `even_graph_theta.txt` | 3,180 cases, all hold; Θ = 1 occurs for every RHO (no involution imposed) |
+| `even_tau_split.py 8 4 40 1`, `8 2 40 2`, `10 4 30 3`, `10 2 30 4`, `12 6 15 5`, `12 4 12 6`, `12 2 12 7`, `12 8 12 19 d4`, `14 10 10 18 d4`, `16 12 8 20 d4`, `12 4 12 11 d4`, `14 6 10 14 d4`, `16 4 8 16 d4`, `16 8 8 17 d4`, `18 6 4 21 d4` | `even_tau_split.txt` | all four parts vanish for the 1,113 pairs with m ≥ 3; single parts are nonzero for m = 2 at K = 8 and K = 12 |
 
 These runs took roughly 15 minutes together (not timed precisely). The samples are random and small compared with the
 number of codes; observation (12.6) is not proved by them. For S = 12 the 20 codes are random

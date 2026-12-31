@@ -811,9 +811,19 @@ those of a, u, v are bases of F₂³, and c_{Jbu}, c_{Jav} are the words c_φ of
 vanishing on the classes of b, u and of a, v. No way was found to use the involution in
 this form.
 
+**Observation (13.4) (computation only).** In the setting of F\* with K = 2ρ, split each of
+the two sums of (13.2) into the terms whose index set is τ-invariant and the remaining terms
+(these come in pairs J, τJ). For m ≥ 3 all four parts vanished separately, for all 1,113
+pairs (u, v) of the samples: random τ-invariant self-dual codes with random τ-invariant
+forms, K = 8 to 18, m = 3 to 6, with and without words of weight 2 (`even_tau_split.txt`).
+For m = 2 single parts are nonzero (K = 8 and K = 12), in agreement with the known failures
+for four moved vertices; for m = 2 and K = 14, 16 all parts vanished in the samples, which
+have 18 codes only. So a proof of F\* for K = 2ρ may be sought separately for the τ-invariant
+index sets, where the pair code of section 3 should enter, and for the others.
+
 *Checked (not part of the proofs):* `even_graph_theta.py` verifies (13.1), (13.2) and
 Lemma 13.3 on random graphs with K = 6, 8, 10, 12, 14 (3,180 choices of u, v, a, b; output
-`even_graph_theta.txt`).
+`even_graph_theta.txt`). `even_tau_split.py` computes the four parts of (13.4).
 
 ## 14. State after the third part
 
@@ -832,6 +842,7 @@ an automorphism τ of order 2 fixing u ≠ v.
 
 1. K = 2 · rank L (all hypercube quotient classes): ⟨σ, Ψ(a, τa)⟩ = 0 for τ-invariant σ and
    m ≥ 3 (section 13), or equivalently statement (10.2) of section 10 or item 1 of section 9.
+   By observation (13.4) the four parts of this sum appear to vanish separately.
 2. Odd K = 2 · rank L + 1 with K ≡ 3 (mod 4): statement (12.6) for even s = (K + 1)/2 ≥ 6, a
    statement about self-dual codes without any involution. By Lemma 12.4 it says that
    #𝒜 + #ℬ is even. It would settle K ≡ 3 (mod 8) for all m ≥ 2 and K ≡ 7 (mod 8) for
