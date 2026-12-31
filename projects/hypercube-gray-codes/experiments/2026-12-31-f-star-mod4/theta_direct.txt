@@ -1,0 +1,11 @@
+s = 4 (K = 7): 20 codes, (A2, A4, A6) profiles {(0, 14, 0): 4, (4, 6, 4): 16}; 1000 samples, Theta = 1 in 158
+s = 5 (K = 9): 20 codes, (A2, A4, A6) profiles {(1, 14, 14): 11, (5, 10, 10): 9}; 1000 samples, Theta = 1 in 0
+s = 6 (K = 11): 30 codes, (A2, A4, A6) profiles {(0, 15, 32): 4, (2, 15, 28): 22, (6, 15, 20): 4}; 3000 samples, Theta = 1 in 0
+s = 7 (K = 13): 20 codes, (A2, A4, A6) profiles {(0, 14, 49): 5, (1, 15, 47): 10, (3, 17, 43): 4, (7, 21, 35): 1}; 1200 samples, Theta = 1 in 0
+s = 8 (K = 15): 30 codes, (A2, A4, A6) profiles {(0, 12, 64): 11, (1, 14, 63): 11, (2, 16, 62): 6, (4, 20, 60): 2}; 3000 samples, Theta = 1 in 0
+s = 8 (K = 15): 30 codes, (A2, A4, A6) profiles {(0, 12, 64): 30}; 3000 samples, Theta = 1 in 0
+s = 9 (K = 17): 20 codes, (A2, A4, A6) profiles {(0, 9, 75): 10, (0, 17, 51): 3, (1, 12, 76): 3, (2, 15, 77): 3, (3, 18, 78): 1}; 1000 samples, Theta = 1 in 0
+s = 10 (K = 19): 30 codes, (A2, A4, A6) profiles {(0, 5, 80): 6, (0, 9, 72): 12, (0, 13, 64): 4, (1, 9, 84): 6, (1, 17, 68): 2}; 1800 samples, Theta = 1 in 0
+s = 10 (K = 19): 20 codes, (A2, A4, A6) profiles {(0, 5, 80): 6, (0, 9, 72): 9, (0, 13, 64): 4, (0, 17, 56): 1}; 1200 samples, Theta = 1 in 0
+s = 12 (K = 23): 12 codes, (A2, A4, A6) profiles {(0, 0, 64): 1, (0, 2, 64): 2, (0, 4, 64): 7, (0, 6, 64): 1, (0, 12, 64): 1}; 300 samples, Theta = 1 in 0
+s = 12 (K = 23): 8 codes, (A2, A4, A6) profiles {(0, 0, 64): 1, (0, 2, 64): 3, (0, 4, 64): 3, (0, 14, 64): 1}; 200 samples, Theta = 1 in 0

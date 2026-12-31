@@ -380,6 +380,7 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Verification performed | Agreement of `exhaust.c` with the researcher's reported counts in the four cases (graphs with L² = 0, pairs, nonzero counts); agreement of the modes `rows` and `brute`; the partial runs for (10, 8) and (10, 6) in 4 and 3 parts sum to the single-run numbers; every enumerated graph is re-tested for symmetry, invariance and L² = 0. `scripts/verify --metadata-only`. |
 | Known limitations | The cases added here (K = 11, 12; 2 and 4 moved vertices for K ≤ 10; brute-force mode only for K ≤ 9) rest on one program. Literature: Berman (1986) and Cameron–Edmonds (1999) are quoted from slides through an automated summary, and the papers were not read; the bibliographic data of Berman's paper are incomplete. Conjecture F\* is not proved. |
 
+<a id="ai-23"></a>
 ## AI-23: modulo 4 form of the minor-product identity for Conjecture F\*; partial reduction
 
 | Field | Value |
@@ -395,3 +396,20 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | None. The choice of route is the researcher's. |
 | Verification performed | `fstar_mod4.py`, `oddk.py`, `betacheck.py`, `zcount.py`: all assertions passed on the inputs listed in the experiment README (65,283 pairs (u, v)); second part: `lift_k2r.py`, `lowrank.py`, `quotient_involutions.py`, all assertions passed (README). No person has checked the proofs. `scripts/verify --metadata-only`. |
 | Known limitations | Conjecture F\* is not proved: the case K = 2 rank L, the case K ≡ 3 (mod 8) and the case of 8 moved vertices (except at low rank, Corollary 10) remain open; statement (10.2) is only observed. The proofs are unreviewed drafts and depend on two steps of the unreviewed derivation in pull request 24, restated here. Novelty is not assessed. Nothing is formalized. |
+
+<a id="ai-24"></a>
+## AI-24: re-check of the modulo 4 reduction; order-of-vertices identity; Conjecture F\* for K ≡ 1 (mod 4)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record `attempts/2026-12-31-conjecture-f-star-mod4.md`, sections 11 to 14 and two added notes in section 6. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-31 |
+| Purpose | The researcher asked to continue all open cases of the attempt on Conjecture F\* and, before that, to rethink all of it. |
+| Nature of contribution | re-check of the proofs of sections 1 to 10 (one unmentioned case found and noted); proof ideas and proofs (Lemma H′, Lemma H, Theorem H, Corollary 11, equation (12.1), Lemma 12.2, Theorem 12.3, Lemma 12.4, Remark 12.5, equations (13.1), (13.2), Lemma 13.3); observations (12.6), (12.7); computation; exposition |
+| Prompts or workflow | The system re-derived each proof of the record, then looked for a route that avoids integer lifts: counting Hamiltonian paths by the order of a moved vertex and its image, and a parity identity for that count with two minors. It translated the resulting sum into statements about self-dual codes, tested each step numerically before and after proving it, and wrote programs that assert each step on random samples. Several routes to the remaining statement (12.6) were tried and abandoned (section 14 of the record). A full transcript is not retained in the repository. |
+| Human modifications | None. |
+| Verification performed | `theta_order.py`, `odd_graph_theta.py`, `selfdual_theta.py`, `theta_direct.py`, `extremal_types.py`, `even_graph_theta.py`: all assertions passed on the inputs listed in the experiment README. No person has checked the proofs. `scripts/verify --metadata-only`. |
+| Known limitations | Conjecture F\* is not proved: K = 2 rank L (all hypercube quotient classes) and odd K ≡ 3 (mod 4) with K = 2 rank L + 1 remain open; (12.6) and (12.7) are observations on random samples only. Two programs written during the work had errors that were found by failing assertions or by implausible output and corrected before the recorded runs (an enumeration that counted subcodes more than once; a sampling error in `extremal_types.py`). The exploratory programs behind the routes listed as tried were not kept. The proofs are unreviewed drafts. Novelty is not assessed. Nothing is formalized. |

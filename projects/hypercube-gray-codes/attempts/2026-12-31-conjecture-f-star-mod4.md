@@ -10,9 +10,19 @@ K = 2·rank L into a statement about the code of L alone, which holds in all sam
 proved. The case K = 2·rank L, which is the case of the hypercube quotient graphs, therefore
 remains open; so does the case of exactly 8 moved vertices at higher rank.
 
+A third part (sections 11 to 14, added later the same day after a re-check of sections 1 to
+10) gives a shorter route that does not use sections 1 to 10: for any graph with an
+involution moving at least 4 vertices, Ham(u, v) ≡ 2Θ (mod 4), where Θ ∈ F₂ is a sum of
+products of two minors of the Laplacian modulo 2 (Theorem H). With it, F\* is proved for
+K ≡ 1 (mod 4), also for involutions moving exactly 4 or 8 vertices (Theorem 12.3). For
+K ≡ 3 (mod 4) it is reduced to a statement about self-dual codes that involves no involution
+(observation (12.6)), which held in all samples but is not proved. For K = 2·rank L the route
+gives a formula linear in the graph (section 13) and no proof. Section 14 lists what is
+proved and what is open after the third part.
+
 **Status of everything below.** All proofs in this record were written by an AI system
-(`ai-contributions.md`, AI-23). No person has checked them. Every step was tested by the
-programs in
+(`ai-contributions.md`, AI-23, and AI-24 for sections 11 to 14). No person has checked them.
+Every step was tested by the programs in
 [`../experiments/2026-12-31-f-star-mod4/`](../experiments/2026-12-31-f-star-mod4/) on all
 graphs of several exhaustive lists and on random samples (section 8). Those tests are not
 part of the proofs. Labels: *proved* (proof given here, unreviewed), *quoted* (from a
@@ -273,7 +283,10 @@ Z, the number N_Z of such Y is the number of bases of the reduced matrix B̄ wit
 rows (as in the counting lemma), and B̄B̄ᵀ = 0. By Cauchy–Binet over ℤ, exactly as in Lemma 3a,
 N_Z ≡ det(B̃B̃ᵀ) (mod 4) and det(B̃B̃ᵀ) ≡ 0 (mod 2^q). So N_Z ≡ 0 (mod 4) for q ≥ 2, and only
 |Z| = ρ (q = 1) can contribute modulo 4. (Corrected on 2026-12-31 together with Lemma 3a: the
-first version stated N_Z ≡ 0 (mod 2^q).) Then the
+first version stated N_Z ≡ 0 (mod 2^q).) (Added on 2026-12-31 after a line-by-line re-check:
+the case q = 0, Z = Y, was not mentioned. It cannot occur: Z has odd size, so 1 + Z is a
+nonzero word of C vanishing on Y, while the columns b_y (y ∈ Y) have rank ρ = dim C, so no
+nonzero word of C vanishes on Y.) Then the
 span U of the b_z (z ∈ Z) is a hyperplane, and Y = Z ∪ {y} qualifies exactly when b_y ∉ U,
 that is, when y lies in the support of the unique nonzero codeword c vanishing on Z. Since K
 is odd and |Z| is odd, Z ∈ 1 + C (as C^⊥ = C ∪ (1 + C)), so c = 1 + Z and N_Z = K − ρ = ρ + 1.
@@ -296,7 +309,9 @@ the groups have size ≡ 0 (mod 4) except for |Z| = ρ, where the size is ρ. So
 contribute ≡ 0 (mod 4) unless ρ ≡ 2 (mod 4). The terms with |I| = ρ (step (7b)) are not
 controlled: their number modulo 4 depends on the bilinear form σ restricted to codewords, and
 no argument was found. *Observed:* both parts are ≡ 0 (mod 4) in all sampled cases with
-m ≥ 3.
+m ≥ 3. (Added on 2026-12-31 after the re-check: here too the case Z = Y, |Z| = ρ + 1, cannot
+occur for ρ ≥ 2, because 1 ∈ C for even K and 1 + Z would be a nonzero word of C vanishing
+on Y.)
 
 ## 7. Why four moved vertices fail
 
@@ -349,6 +364,10 @@ even K and, in all classes computed except n = 9 and one class of n = 8, rank ex
 So the open classes fall under item 1 and **no open class of the hypercube question is
 settled here.** The involutions fixing a relevant pair move K/2 vertices, so m = K/4 (m = 4
 for K = 16); this was checked for n ≤ 11 in section 10.
+
+(Added with the third part, 2026-12-31: section 14 replaces this list. Item 2 and the odd
+case of item 3 are now covered for K ≡ 1 (mod 4) by Theorem 12.3, and for K ≡ 3 (mod 4) they
+are reduced to observation (12.6).)
 
 ## 10. A factorised integer lift (second part, 2026-12-31)
 
@@ -483,3 +502,370 @@ result is worth recording as a result.
 form of a published argument (arXiv:1710.01783, Theorem II.3.2.2, as quoted in PR 24); the
 counting of information sets of a self-dual code modulo 2^s by Cauchy–Binet is elementary and
 probably known.
+
+## 11. Counting paths by the order of a and τa (third part, 2026-12-31)
+
+This section and sections 12 to 14 were added later the same day, after the researcher asked
+(2026-12-31) to rethink the work and then to continue all open cases. The re-check of sections
+1 to 10 found no error; it found one case not mentioned in the proof of Proposition 8 and in
+the remark after it (notes added there). The rethinking produced a shorter route, which does
+not use sections 1 to 10 and needs neither integer lifts nor the splitting by τ-orbits.
+
+In this section G is any simple graph on V with adjacency matrix A (no hypothesis on the
+Laplacian), u, v, a, b are distinct vertices, W₀ = V ∖ {u, v, a, b}, and for I ⊆ W₀,
+I′ = W₀ ∖ I. N(a<b) is the number of Hamiltonian u–v paths, directed from u to v, in which a
+comes before b. For a symmetric matrix M over F₂ with M_xy = A_xy for x ≠ y (any diagonal) put
+
+  Θ_M(a, b) = Σ_{I ⊆ W₀} det M[I ∪ a ; I ∪ b] · det M[I′ ∪ {b, u} ; I′ ∪ {a, v}] ∈ F₂.
+
+**Lemma H′ (proved).** N(a<b) ≡ Θ_M(a, b) + A_ab · Ham_{G−a−b}(u, v) (mod 2). In particular
+Θ_M(a, b) does not depend on the diagonal of M.
+
+*Proof.* Expand both determinants as sums over bijections. A bijection σ₁ : I ∪ {a} → I ∪ {b}
+with Π M_{x,σ₁(x)} = 1 is a set of arcs x → σ₁(x), each an edge of G or a loop at a vertex
+with M_xx = 1, forming a directed path from a to b and directed cycles (loops and cycles
+x → y → x included) that together cover I ∪ {a, b}. A bijection
+σ₂ : I′ ∪ {b, u} → I′ ∪ {a, v} of weight 1 is in the same way a pair of directed paths that
+start at b and u and end at a and v in some order, and cycles covering the rest of I′. So
+Θ_M(a, b) is the parity of the number of triples (I, σ₁, σ₂). If a triple has a cycle, move
+the cycle containing the least vertex that lies on a cycle to the other side (its vertices
+leave I and join I′, or conversely). This is an involution without fixed points on the
+triples with a cycle. In the remaining triples every vertex of I is on the path a ⇝ b and
+every vertex of I′ on the two paths of σ₂, and there are two types.
+(i) σ₂ consists of paths u ⇝ a and b ⇝ v. The three paths form a Hamiltonian path
+u ⇝ a ⇝ b ⇝ v, and every Hamiltonian u–v path with a before b arises from exactly one triple
+(I is the set of vertices strictly between a and b). There are N(a<b) such triples.
+(ii) σ₂ consists of paths b ⇝ a and u ⇝ v. Then a ⇝ b ⇝ a is a directed cycle Z, disjoint from
+the path u ⇝ v, and together they cover V. Reversing Z (I becomes the set of inner vertices
+of the former path b ⇝ a; M is symmetric) is an involution on these triples; its fixed points
+are the triples in which both paths between a and b have no inner vertex, that is, Z is
+a → b → a. These exist only if A_ab = 1, and then they correspond to the Hamiltonian u–v
+paths of G − a − b. ∎
+
+**Lemma H (proved).** Let τ be an automorphism of G of order 2, u ≠ v vertices fixed by τ and
+a a vertex moved by τ. Then Ham(u, v) = 2 · N(a<τa).
+
+*Proof.* τ maps Hamiltonian u–v paths to Hamiltonian u–v paths, keeps their direction, and
+exchanges the paths with a before τa and those with τa before a. ∎
+
+**Theorem H (proved).** Let τ be an automorphism of G of order 2 with m ≥ 2 moved pairs,
+u ≠ v fixed vertices, a a moved vertex, and M as above. Then
+
+  Ham(u, v) ≡ 2 · Θ_M(a, τa)  (mod 4).
+
+For m = 1, Ham(u, v) ≡ 2 Θ_M(a, τa) + 2 A_{a,τa} Ham_{G−a−τa}(u, v) (mod 4).
+
+*Proof.* By Lemmas H and H′, Ham(u, v) = 2N(a<τa) ≡ 2Θ_M(a, τa) + 2A_{a,τa} Ham_{G−a−τa}(u, v)
+(mod 4). If m ≥ 2, τ restricts to an automorphism of G − a − τa that fixes u and v and moves
+a vertex, so Ham_{G−a−τa}(u, v) is even by Lemma H. ∎
+
+**Corollary 11 (proved).**
+(a) Conjecture F\* is equivalent to: Θ_L(a, τa) = 0 over F₂ whenever L² ≡ 0 (mod 2) and
+m ≥ 3 (for one, or equivalently every, moved vertex a).
+(b) Let G have an automorphism of order 2 with at least two moved pairs that fixes u ≠ v. If
+some symmetric matrix M over F₂ with off-diagonal part A has 2 · rank M < K − 1, then
+4 | Ham(u, v).
+
+*Proof.* (a) is Theorem H with M = L. (b) In a nonzero term of Θ_M both minors are nonzero,
+so |I| + 1 ≤ rank M and |I′| + 2 ≤ rank M; adding, K − 1 ≤ 2 rank M. ∎
+
+Part (b) with M = L is a second proof of Corollary 10, and it shows that Corollary 10 does
+not need the hypothesis L² ≡ 0. Theorem H holds for four moved vertices as well; the
+hypothesis "at least 6 moved vertices" of F\* can therefore enter only in the proof that
+Θ_L(a, τa) vanishes (for four moved vertices Θ_L(a, τa) = 1 occurs, for example at K = 7).
+
+*Checked (not part of the proofs):* `theta_order.py` verifies Lemma H′ for 18,400 random
+choices (random graphs on 5 to 9 vertices, random diagonals, random u, v, a, b) and Lemma H
+and Theorem H for 8,320 choices on random graphs with an involution (1 to 4 moved pairs, 2 to
+4 fixed vertices); output `theta_order.txt`.
+
+## 12. Odd K (third part, continued)
+
+Let L² ≡ 0 (mod 2), let C be the row space of L over F₂ and ρ = dim C. The rows of L are
+orthogonal to each other, so C ⊆ C^⊥, every word of C has even weight, and 2ρ ≤ K. Let B be a
+ρ × K basis matrix of C. Then L = BᵀSB with S symmetric and invertible: write L = XB, choose E
+with BE = 1 and put S = EᵀLE; then BᵀSB = (EB)ᵀL = (EB)ᵀBᵀXᵀ = Bᵀ(BE)ᵀXᵀ = L, and
+rank S ≥ rank L = ρ. Hence for sets R, T of ρ vertices det L[R; T] = [R]_C [T]_C, where
+[R]_C = 1 if the columns R of B are independent (R is an information set of C) and 0 otherwise.
+
+Let K be odd. If 2ρ < K − 1, then Θ_L = 0 by Corollary 11 (b). So let K = 2ρ + 1 and
+s = ρ + 1.
+
+**The extended code.** 1 ∈ C^⊥ and 1 ∉ C, so C^⊥ = C ⊕ ⟨1⟩. Add a coordinate w and put
+D⁺ = (C × 0) ∪ ((1 + C) × 1), a code of length 2s and dimension s on Ω = V ∪ {w} (the
+coordinate w is the coordinate ∞ of section 9, item 2). D⁺ is self-dual: for c, c′ ∈ C the
+words (c, 0), (c′, 0) and (c, 0), (1 + c′, 1) are orthogonal because c has even weight, and
+(1 + c) · (1 + c′) + 1 = K + 1 ≡ 0.
+
+In the rest of this section D⁺ is any self-dual binary code of length 2s on a set Ω. A set
+J ⊆ Ω is called *independent* if no nonzero word of D⁺ has its support inside J; this means
+that the columns J of a generator matrix are linearly independent, because D⁺ is its own
+dual. For |J| = s write [J] = 1 if J is independent (an information set), [J] = 0 otherwise.
+Three standard facts are used. (F1) [J] = [Ω ∖ J], since Ω ∖ J is an information set exactly
+when no nonzero word vanishes on it. (F2) For independent J the subcode
+R(J) = {c ∈ D⁺ : c vanishes on J} has dimension s − |J|, and J ∪ T is independent exactly
+when no nonzero word of R(J) vanishes on T (for |J ∪ T| = s). (F3) 1 ∈ D⁺ and all weights and
+all intersections of two words are even. For the code D⁺ of a graph, a set R of ρ vertices
+is an information set of C exactly when [R ∪ w] = 1, because the words of D⁺ supported in
+R ∪ {w} correspond to the words of C^⊥ supported in R.
+
+**(12.1) (proved).** For K = 2ρ + 1 and distinct vertices u, v, a, b,
+
+  Θ_L(a, b) = Σ_{I ⊆ W₀, |I| = s−2} [I a w] [I b w] [I a v] [I b u],
+
+with the brackets of D⁺.
+
+*Proof.* A nonzero term of Θ_L has |I| + 1 ≤ ρ and |I′| + 2 ≤ ρ, and |I| + |I′| = 2ρ − 3, so
+|I| = ρ − 1 = s − 2 and both minors have size ρ. Then det L[I ∪ a; I ∪ b] = [I a w][I b w] and
+det L[I′ ∪ {b, u}; I′ ∪ {a, v}] = [I′ b u w][I′ a v w] = [I a v][I b u] by (F1). ∎
+
+For a self-dual code D⁺ of length 2s and five distinct coordinates a, b, u, v, w, let
+S = {a, b, u, v, w}, W₀ = Ω ∖ S, and let Θ = Θ(D⁺; a, b, u, v, w) ∈ F₂ be the right-hand side
+of (12.1).
+
+**Definition.** An *extremal subcode* is a 2-dimensional subcode R ⊆ D⁺ whose zero set
+P₀ = Ω ∖ supp R is independent and has s − 2 elements. Its *blocks* X₁, X₂, X₃ are the classes
+of supp R on which the words of R agree; the nonzero words of R are the X_i ∪ X_j. R has
+*type P5* (for the given five coordinates) if S ⊆ supp R and each of the pairs {v, a}, {a, w},
+{w, b}, {b, u} meets two blocks.
+
+**Lemma 12.2 (proved).** Let s ≥ 3.
+(a) Θ ≡ the number of extremal subcodes of type P5 (mod 2).
+(b) Every block of an extremal subcode is nonempty and has even size, and if an extremal
+subcode exists then s is even.
+
+*Proof.* (a) Let I ⊆ W₀ with |I| = s − 2. If I is dependent its term is 0. Otherwise R(I) has
+dimension 2 and, by (F2), for x, y ∉ I, [I x y] = 1 exactly when no nonzero word of R(I)
+vanishes at x and y, that is, when x and y lie in supp R(I) and in different classes. So the
+term of I is 1 exactly when R(I) satisfies the two conditions of type P5, and it depends only
+on R(I). Fix a 2-dimensional subcode R satisfying them, with zero set Z ⊆ W₀. The sets I with
+R(I) = R are the independent (s − 2)-subsets of Z; let n(Z) be their number. The restriction
+D⁺|_Z of D⁺ to Z has dimension at most s − 2. If it is smaller, n(Z) = 0. If it is s − 2, let
+G_Z be a generator matrix of D⁺|_Z; by Cauchy–Binet n(Z) ≡ Σ_I det(G_{Z,I})² = det(G_Z G_Zᵀ)
+(mod 2), which is 1 exactly when no nonzero word of D⁺|_Z is orthogonal to D⁺|_Z. A vector on
+Z is orthogonal to D⁺|_Z exactly when its extension by zero lies in D⁺, and these extensions
+restrict to words of D⁺|_Z. So n(Z) is odd exactly when no nonzero word of D⁺ is supported
+in Z, that is, when Z is independent; then |Z| = s − 2 and R is extremal.
+(b) By (F3), P₀ ∪ X_i = 1 + (X_j ∪ X_k) ∈ D⁺. If X_i were empty, P₀ ≠ ∅ would be the support
+of a word, contradicting independence. The words P₀ ∪ X_i and X_i ∪ X_j meet in X_i, so
+|X_i| is even. The weight of P₀ ∪ X_i is s − 2 + |X_i|, so s is even. ∎
+
+**Theorem 12.3 (proved).** If s is odd, s ≥ 3, then Θ(D⁺; a, b, u, v, w) = 0 for every
+self-dual code D⁺ of length 2s and all five coordinates. Consequently, if L² ≡ 0 (mod 2) and
+K ≡ 1 (mod 4), then Θ_L(a, b) = 0 for all distinct u, v, a, b, and
+
+  4 | Ham(u, v)
+
+whenever G has an automorphism of order 2 with at least two moved pairs that fixes u ≠ v.
+
+*Proof.* The first statement is Lemma 12.2. For the graph, 2ρ ≤ K − 1. If 2ρ < K − 1 use
+Corollary 11 (b). If 2ρ = K − 1 then s = (K + 1)/2 is odd and Θ_L(a, b) = 0 by (12.1). The
+divisibility follows from Theorem H. ∎
+
+So F\* holds for K ≡ 1 (mod 4), also for involutions moving exactly 4 or 8 vertices. This
+agrees with the exhaustive search of 2026-12-08, which found no count ≡ 2 (mod 4) for
+(K, moved vertices) = (9, 4), and it does not use sections 1 to 10. (For odd K, sections 5
+and 6 gave the cases K ≢ 3 (mod 8) for m = 3 or m ≥ 5.)
+
+**The case s even.** Here extremal subcodes exist and Θ = 1 occurs for s = 4 (the code e₈;
+this is the failure of four moved vertices at K = 7). The sum can be rewritten in terms of
+minimal codewords.
+
+**Lemma 12.4 (proved).** Let s be even, s ≥ 4. Then Θ ≡ #𝒜 + #ℬ (mod 2), where 𝒜 is the set
+of minimal codewords d of weight s with d ∩ S = {a, w} and [d − a − w + b + u] = 1, and ℬ is
+the set of minimal codewords d of weight s with d ∩ S = {b, w} and [d − b − w + a + v] = 1.
+
+*Proof.* (P1) For |J| = s, [J] ≡ #{d ∈ D⁺ : supp d ⊆ J} (mod 2), because these words form a
+subspace, which is trivial exactly when J is independent. Apply (P1) to [I a w] and [I b w]:
+
+  Θ ≡ Σ_{(d,d′)} Σ_I [I a v][I b u],
+
+over the pairs of codewords with d ∩ S ⊆ {a, w}, d′ ∩ S ⊆ {b, w}, and the sets I ⊆ W₀ with
+|I| = s − 2 and I ⊇ Y := (d ∪ d′) ∩ W₀.
+(CB) For Y ⊆ W₀ the inner sum equals [Y a v][Y b u] if |Y| = s − 2, [Y a v w][Y b u w] if
+|Y| = s − 3, and 0 otherwise. Indeed, if Y ∪ {a, v} or Y ∪ {b, u} is dependent both sides
+vanish. Otherwise R′ = R(Y ∪ {a, v}) and R″ = R(Y ∪ {b, u}) have dimension t = s − 2 − |Y|;
+take bases (c_i) and (c′_j). By (F2), for T ⊆ W₀ ∖ Y with |T| = t,
+[Y T a v] = det(c_i(x))_{i, x∈T} and [Y T b u] = det(c′_j(x))_{j, x∈T}, so by Cauchy–Binet the
+inner sum is the determinant of the t × t matrix (Σ_{x ∈ W₀∖Y} c_i(x) c′_j(x)). Since
+c_i ⊥ c′_j, c_i vanishes on Y, a, v and c′_j on Y, b, u, the entry is c_i(w) c′_j(w). This
+matrix has rank at most 1; its determinant is 1 for t = 0, vanishes for t ≥ 2, and for t = 1
+it is c₁(w) c′₁(w) = [Y a v w][Y b u w].
+Now evaluate the terms, s even, s ≥ 4. The pair d = d′ = 0 has Y = ∅ and contributes nothing,
+since s − 2 and s − 3 are positive. If |Y| = s − 3, then Y ∪ {a, v, w} ⊇ d and
+Y ∪ {b, u, w} ⊇ d′, so the term vanishes when d ≠ 0 or d′ ≠ 0. Let |Y| = s − 2.
+Y ∪ {a, v} ⊇ d unless w ∈ d, and Y ∪ {b, u} ⊇ d′ unless w ∈ d′; so a nonzero term has
+(d = 0 or w ∈ d) and (d′ = 0 or w ∈ d′).
+Case d ≠ 0 = d′: Y = d ∖ {a, w} and |d| is even, so a ∈ d, |d| = s and d ∩ S = {a, w}. If d
+is not minimal, a nonzero word e ⊊ d exists, and e or d + e avoids w and lies in Y ∪ {a}, so
+[Y a v] = 0. If d is minimal, [Y a v] = [d − w + v] = 1: a nonzero word e inside
+(d ∖ w) ∪ {v} would contain v by minimality and meet the word 1 + d in the single point v.
+So the term is [Y b u] = [d − a − w + b + u], and this case contributes #𝒜.
+Case d = 0 ≠ d′: in the same way, #ℬ.
+Case d, d′ ≠ 0: w ∈ d ∩ d′. If d = d′ then d ∩ S = {w} and |d| = s − 1 is odd, which is
+impossible. If d ≠ d′, the word d + d′ is supported in Y ∪ {a, b}; the term vanishes if
+b ∉ d′ (then d + d′ ⊆ Y ∪ {a}) or a ∉ d. Otherwise d ∪ d′ = Y ∪ {a, b, w} has s + 1
+elements, but |d ∪ d′| = |d| + |d′| − |d ∩ d′| is even. So this case contributes nothing. ∎
+
+**Remark 12.5 (proved).** (a) The minimal codewords d of weight s that contain two given
+points p, q correspond to the extremal subcodes that have {p, q} as a block: P₀ = d ∖ {p, q},
+the two other blocks partition Ω ∖ d, and for x, y ∉ d, [d − p − q + x + y] = 1 exactly when
+x and y lie in different blocks. (Given d, P₀ is independent, R(P₀) contains 1 + d, and p, q
+lie in supp R(P₀) because P₀ ∪ p and P₀ ∪ q are independent. Conversely, if {p, q} is a block
+then d = P₀ ∪ {p, q} is a word; a nonzero word e ⊊ d would, after replacing e by d + e, meet
+{p, q} in p only, and then meet the word {p, q} ∪ X₂ in one point.)
+(b) If a permutation τ of Ω of order 2 preserves D⁺, exchanges a and b and fixes u, v, w, as
+for the code of a graph in the setting of F\*, then for even s ≥ 4
+
+  Θ ≡ #{minimal codewords d of weight s : d ∩ S = {b, w}, [d − b − w + u + v] = 1}  (mod 2).
+
+(τ maps 𝒜 onto the set of minimal d of weight s with d ∩ S = {b, w} and
+[d − b − w + a + u] = 1; by (a) the points a, u, v lie in the two blocks other than {b, w},
+so [d − b − w + a + u] + [d − b − w + a + v] ≡ [d − b − w + u + v].)
+
+**Observation (12.6) (computation only; not proved).** Θ(D⁺; a, b, u, v, w) = 0 for every
+self-dual code of length 2s with s ≥ 5 and all five coordinates, in every sample: random
+self-dual codes with random five coordinates, 1,000 samples for s = 5; 3,000 for s = 6; 1,200
+for s = 7; 6,000 for s = 8; 1,000 for s = 9; 3,000 for s = 10; 500 for s = 12
+(`theta_direct.txt`; for s = 8, 10, 12 one of the two runs uses only codes without words of
+weight 2). For odd s this is Theorem 12.3. For even s ≥ 6 it is open; in the samples with
+s = 6, 8, 10 of `selfdual_theta.txt` the numbers #𝒜 and #ℬ were even separately. For s = 4,
+Θ = 1 in 158 of 1,000 samples.
+
+If (12.6) holds for even s ≥ 6, then 4 | Ham(u, v) for every graph with L² ≡ 0 (mod 2), odd
+K ≥ 9 and an involution with at least two moved pairs fixing u ≠ v; this is F\* for odd K,
+and more, since four moved vertices would be allowed. No involution enters (12.6). The
+smallest case, s = 6 (K = 11), is covered for F\* itself by the exhaustive search of
+2026-12-08; the first cases of F\* that depend on (12.6) are K = 15 with exactly 8 moved
+vertices and K = 19.
+
+**Observation (12.7) (computation only).** For codes without words of weight 2 and k ≤ s/2
+points, every type of the k points occurred in an even number of extremal subcodes (the type
+records, for each point, whether it lies in P₀ and otherwise which points share its block):
+s = 6, 8, 10 with 3, 4, 2 codes and 40 random k-tuples for each k (`extremal_types.txt`). Types
+that use at least two blocks were even also for k = s/2 + 1 when s = 6 and 8, but not for one
+of the two codes with s = 10. For s = 4 the types of a single point are odd. Type P5 concerns
+5 points and uses at least two blocks, so a proof of this evenness for k ≤ s/2, and for k = 5
+and types with at least two blocks when s = 8, would give (12.6) for s ≥ 8. No proof was
+found; the routes tried are listed in section 14.
+
+*Checked (not part of the proofs):* `odd_graph_theta.py` compares both sides of (12.1) on
+random graphs with L² ≡ 0 and K = 5, 7, 9, 11 (4,200 choices of u, v, a, b; output
+`odd_graph_theta.txt`). `selfdual_theta.py` verifies Lemma 12.2 (a) and (b), the expansion
+after (CB) and Lemma 12.4 on random self-dual codes with s = 3 to 8 and 10 (4,820 samples;
+output `selfdual_theta.txt`).
+
+## 13. K = 2 · rank L: the form of Θ_L (third part, continued)
+
+Let L² ≡ 0 (mod 2) and K = 2ρ, ρ = rank L. Then C = C^⊥ is self-dual, the facts (F1) to (F3)
+of section 12 hold for C (with s = ρ and Ω = V), and L = BᵀSB as in section 12. Let σ be the
+symmetric bilinear form on C with matrix S⁻¹ in the basis of the rows of B,
+σ(λB, μB) = λS⁻¹μᵀ. It does not depend on B: σ(Lx, c) = x · c for x ∈ F₂^V and c ∈ C. For a
+set R of ρ − 1 vertices let c_R be the nonzero word of C vanishing on R if R is independent,
+and c_R = 0 otherwise.
+
+**(13.1) (proved).** For sets R, T of ρ − 1 vertices, det L[R; T] = σ(c_R, c_T). Hence, for
+distinct u, v, a, b,
+
+  Θ_L(a, b) = Σ_{J ⊆ W₀, |J| = ρ−3} [J b u v][J a u v] σ(c_{Jbu}, c_{Jav})
+       + Σ_{I ⊆ W₀, |I| = ρ−2} [I a v][I b u] σ(c_{Ia}, c_{Ib}).
+
+*Proof.* L[R; T] = B_RᵀSB_T with B_R the ρ × (ρ − 1) matrix of the columns R. If B_R or B_T
+has rank less than ρ − 1 both sides vanish. Otherwise let λ_R ≠ 0 with λ_R B_R = 0, so
+c_R = λ_R B. By Cauchy–Binet, det L[R; T] is the sum over i of the product of the minors of
+B_R and of SB_T obtained by deleting row i. The vector of these minors of B_R is λ_R, and
+that of SB_T is the nonzero vector μ with μSB_T = 0, that is, μ = λ_T S⁻¹. So
+det L[R; T] = λ_R S⁻¹ λ_Tᵀ. In Θ_L the two minors have sizes |I| + 1 and |I′| + 2, with sum
+2ρ − 1, and both are at most ρ. If |I| = ρ − 1, put J = I′; the first minor is
+[I a][I b] = [J b u v][J a u v] by (F1) and the second is σ(c_{Jbu}, c_{Jav}). If |I| = ρ − 2,
+the first minor is σ(c_{Ia}, c_{Ib}) and the second is [I′ b u][I′ a v] = [I a v][I b u]. ∎
+
+So Θ_L(a, b) is linear in σ: Θ_L(a, b) = ⟨σ, Ψ⟩ for an element Ψ of C ⊗ C that depends only
+on the code C and on u, v, a, b. Every nondegenerate symmetric form σ on C occurs (every
+invertible symmetric S gives a Laplacian BᵀSB modulo 2 with row space C), and in the setting
+of F\* exactly the τ-invariant ones. Without an automorphism Θ_L(a, b) = 1 occurs for every
+ρ tested (3 to 7), as it must, since N(a<b) is not even in general. By Corollary 11 (a),
+**F\* for K = 2ρ is the statement ⟨σ, Ψ(a, τa)⟩ = 0 for τ-invariant σ and m ≥ 3; it is not
+proved.**
+
+**(13.2) (proved).** Call a set T *closed* if it is independent and equal to the zero set of
+R(T). The two sums of (13.1) do not change if they are restricted to closed sets J and I. The
+second sum vanishes if ρ is odd (K ≡ 2 (mod 4)).
+
+*Proof.* The term of J depends only on the 3-dimensional subcode R(J), and the term of I only
+on R(I). As in the proof of Lemma 12.2 (a), the number of independent sets of the given size
+with the same subcode R is odd exactly when the zero set of R is independent. For odd ρ
+there is no closed set of ρ − 2 elements, by Lemma 12.2 (b) with s = ρ. ∎
+
+**Lemma 13.3 (proved).** Let T be a closed set of ρ − 3 elements. The support of R(T) is
+divided into at most 7 classes Y_p, p ∈ F₂³ ∖ 0, on which the words of R(T) agree. Then
+|Y_p| ≡ ρ + 1 (mod 2) for every p; in particular all seven classes are nonempty if ρ is even.
+
+*Proof.* The words of R(T) are c_φ = ⋃_{φ(p)=1} Y_p for the linear forms φ on F₂³. For p ≠ p′
+there are two forms with φ(p) = φ(p′) = 1, and the corresponding words meet in Y_p ∪ Y_p′; so
+all |Y_p| have the same parity ε by (F3). The word 1 + c_φ is the union of T and three
+classes, so ρ − 3 + 3ε is even. ∎
+
+In the terms of the first sum, [J b u v][J a u v] = 1 means that the classes of b, u, v and
+those of a, u, v are bases of F₂³, and c_{Jbu}, c_{Jav} are the words c_φ of the forms
+vanishing on the classes of b, u and of a, v. No way was found to use the involution in
+this form.
+
+*Checked (not part of the proofs):* `even_graph_theta.py` verifies (13.1), (13.2) and
+Lemma 13.3 on random graphs with K = 6, 8, 10, 12, 14 (3,180 choices of u, v, a, b; output
+`even_graph_theta.txt`).
+
+## 14. State after the third part
+
+**Proved in this record (AI drafts, not checked by a person).** Let G be a simple graph with
+an automorphism τ of order 2 fixing u ≠ v.
+
+1. For m ≥ 2, Ham(u, v) ≡ 2Θ_M(a, τa) (mod 4) for every symmetric M over F₂ with off-diagonal
+   part A (Theorem H). No hypothesis on L.
+2. For m ≥ 2 and 2 · rank M < K − 1 for some such M: 4 | Ham(u, v) (Corollary 11 (b); it
+   contains Corollary 10).
+3. For L² ≡ 0 (mod 2), K ≡ 1 (mod 4) and m ≥ 2: 4 | Ham(u, v) (Theorem 12.3).
+4. For L² ≡ 0 (mod 2), K ≡ 7 (mod 8) and m = 3 or m ≥ 5: 4 | Ham(u, v) (Theorem 6 and
+   Proposition 8).
+
+**Open.**
+
+1. K = 2 · rank L (all hypercube quotient classes): ⟨σ, Ψ(a, τa)⟩ = 0 for τ-invariant σ and
+   m ≥ 3 (section 13), or equivalently statement (10.2) of section 10 or item 1 of section 9.
+2. Odd K = 2 · rank L + 1 with K ≡ 3 (mod 4): statement (12.6) for even s = (K + 1)/2 ≥ 6, a
+   statement about self-dual codes without any involution. By Lemma 12.4 it says that
+   #𝒜 + #ℬ is even. It would settle K ≡ 3 (mod 8) for all m ≥ 2 and K ≡ 7 (mod 8) for
+   m = 2 and m = 4. The earlier target for K ≡ 3 (mod 8), that the number z of Proposition 8
+   is even, is a different statement with the same consequence for m = 3 or m ≥ 5.
+3. Exactly 8 moved vertices (m = 4): settled when 2 · rank L < K − 1 and when K ≡ 1 (mod 4);
+   open for K = 2 · rank L and for K ≡ 3 (mod 4) with K = 2 · rank L + 1 (item 2).
+
+No class of the hypercube question is settled by this record: all open classes have
+K = 2 · rank L.
+
+**Routes tried for (12.6) without success** (third part; the programs for these were
+exploratory and were not kept).
+
+- Linear relations: five coordinates have 155 possible types under a 2-dimensional subcode.
+  A search for a linear relation that expresses the indicator of type P5 through functions
+  of the type whose sums over I vanish for a known reason (Cauchy–Binet, as in Lemma 12.4)
+  found none. The programs were exploratory and were not kept, so this is recorded only as
+  a route tried.
+- Generating functions: by (P1), Σ_{I independent} t^{|I|} ≡ W(1 + t, t) (mod 2) for the
+  weight enumerator W of D⁺ (proved, one line). A bound on the degree of the analogous
+  polynomial with five marked coordinates would give (12.6); the measured degrees showed no
+  uniform bound, and the invariant theory of weight enumerators with marked coordinates
+  was not worked out.
+- Local counts: for a closed set T of s − 3 or s − 4 elements, the number of extremal subcodes
+  of type P5 with P₀ ⊇ T need not be even, so a cancellation must involve different T.
+- A second moved pair: classifying paths by the order of two moved pairs gave no further
+  cancellation.
+
+**Formalization.** Nothing of sections 11 to 13 was formalized in Lean. Lemma H′, Lemma H
+and Theorem H are short and self-contained (bijections on path and cycle covers); they are
+the natural first candidates once the researcher has checked them.
+
+**Novelty.** Not assessed for sections 11 to 13. Lemma H′ is a variant of the argument
+behind Theorem II.3.2.2 of arXiv:1710.01783 (as quoted in PR 24) with two marked vertices;
+whether it, or the statements on self-dual codes in section 12, appear in the literature
+was not searched.

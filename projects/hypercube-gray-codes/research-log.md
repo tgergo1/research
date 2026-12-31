@@ -1039,3 +1039,28 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   visible in `betacheck.txt`). The proof gives n_Q ≡ 0 (mod 4) for s ≥ 2, which is all that
   the later steps use; the same overstatement in the proof of Proposition 8 was corrected.
   No conclusion of the record changes.
+- **Third part, same day (re-check, a shorter route, odd K):** the researcher asked to
+  continue all open cases and, before that, to rethink all of it. (i) The proofs of sections
+  1 to 10 of the record were re-derived line by line; no error was found, and one case not
+  mentioned in the proof of Proposition 8 and in the remark after it (it cannot occur) was
+  added. (ii) A shorter route that needs no integer lift: for an involution τ fixing u ≠ v and
+  a moved vertex a, Ham(u, v) is twice the number of Hamiltonian u–v paths with a before τa,
+  and the parity of the number of Hamiltonian u–v paths with a before b is a sum Θ of
+  products of two minors of any symmetric matrix over F₂ with the adjacency matrix off the
+  diagonal, plus a term that is even when τ moves at least 4 vertices. Hence
+  Ham(u, v) ≡ 2Θ (mod 4) for every graph with such an involution (Theorem H); the low-rank
+  case (Corollary 10) follows in two lines and does not need L² ≡ 0. (iii) For odd K with
+  K = 2 rank L + 1, Θ becomes a sum over a self-dual code of length K + 1 and counts, modulo
+  2, certain 2-dimensional subcodes, which do not exist when (K + 1)/2 is odd. **So F\* is
+  proved (draft) for K ≡ 1 (mod 4), also for involutions moving exactly 4 or 8 vertices.** For
+  K ≡ 3 (mod 4) the same reduction leaves a statement about self-dual codes of length 2s,
+  s even, s ≥ 6, with no involution in it (observation (12.6)): it held in all 12,500 random
+  samples with s = 6, 8, 10, 12 and is false for s = 4, which is the known failure of four
+  moved vertices at K = 7. It is not proved; the first cases of F\* that depend on it are
+  K = 15 with exactly 8 moved vertices and K = 19. (iv) For K = 2 rank L, Θ is a linear
+  function of the bilinear form that L induces on its row space (equation (13.1)); no proof
+  of F\* was found in this form, so **the case of the hypercube quotient graphs remains open
+  and no class of the hypercube question is settled.** All proofs are unreviewed drafts by
+  an AI system; all steps were asserted on random samples by six new programs in
+  `experiments/2026-12-31-f-star-mod4/`. Sections 11 to 14 of the record; no status or
+  metadata changed. AI involvement: [`ai-contributions.md#ai-24`](ai-contributions.md#ai-24).

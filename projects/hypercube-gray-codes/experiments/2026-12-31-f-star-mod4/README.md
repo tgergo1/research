@@ -8,6 +8,9 @@ which reduces Conjecture F\* (for involutions moving 6, or at least 10, vertices
 statement that the path form of the minor-product identity has a multiple of 4 nonzero terms.
 These checks are not part of the proofs, and they do not prove Conjecture F\*.
 
+The third part of the attempt (sections 11 to 13: paths counted by the order of a and τa, the
+case of odd K, the form of Θ for K = 2·rank L) has its own programs, listed separately below.
+
 ## Programs
 
 - `make_lists.sh OUTDIR`: compiles a copy of `../2026-12-08-top-tier-evenness/exhaust.c` with
@@ -43,6 +46,24 @@ These checks are not part of the proofs, and they do not prove Conjecture F\*.
 Python 3 standard library; `betacheck.py` and `quotient_involutions.py` also use numpy, and the random mode of
 `fstar_mod4.py` imports the generator of `../2026-12-08-top-tier-evenness/fixedpairs.py`.
 
+Programs for the third part of the record (sections 11 to 13; Python 3 standard library, and a
+C compiler for `theta_direct.c`):
+
+- `theta_order.py SEED`: Lemma H′ on random graphs with random diagonals (no hypothesis on the
+  Laplacian), Lemma H and Theorem H on random graphs with an involution.
+- `odd_graph_theta.py S SEED GRAPHS QUADS`: equation (12.1) and Lemma H′ on random graphs with
+  L² ≡ 0 and K = 2S − 1 vertices, built from a random self-dual code of length 2S.
+- `selfdual_theta.py S SEED CODES TUPLES [MIND]`: for random self-dual codes of length 2S and
+  random five coordinates, asserts Lemma 12.2 (a) and (b), the expansion after (CB) in the
+  proof of Lemma 12.4, and Lemma 12.4; reports how often Θ = 1 and how often #𝒜 is odd.
+- `theta_direct.c`, `theta_direct.py S SEED CODES TUPLES MIND`: direct evaluation of Θ for
+  larger samples (observation (12.6)). Build with `cc -O2 -o theta_direct theta_direct.c`;
+  the binary is not committed.
+- `extremal_types.py S SEED CODES TUPLES KMAX`: parities of the numbers of extremal subcodes of
+  each type of k coordinates (observation (12.7)).
+- `even_graph_theta.py RHO SEED GRAPHS QUADS`: equations (13.1), (13.2) and Lemma 13.3 on random
+  graphs with L² ≡ 0 and K = 2·RHO = 2·rank L.
+
 ## Runs and outputs
 
 | Command | Output | Pairs (u, v) checked |
@@ -63,6 +84,21 @@ Python 3 standard library; `betacheck.py` and `quotient_involutions.py` also use
 | `lift_k2r.py K f CODES SEED [d4] [MAXPAIRS]` for the 13 cases of the table in section 10 of the record (K, f, CODES, SEED and d4 in the first line of each output; MAXPAIRS 6 for K = 16, 3 for K = 18, none otherwise) | `lift_*.txt` | 1,619 per lift |
 | `lowrank.py g_7_3.txt 7 3`, `g_8_4.txt 8 4`, `g_10_2.txt 10 2 20`, `g_11_3.txt 11 3 300` | `lowrank_*.txt` | see files |
 | `quotient_involutions.py N` for N = 7, …, 11 | `quotient_involutions_n*.txt` | – |
+
+Runs for the third part (each output file is the concatenated output of the commands listed):
+
+| Commands | Output | Result |
+|---|---|---|
+| `theta_order.py 1` | `theta_order.txt` | 18,400 cases of Lemma H′ and 8,320 of Lemma H and Theorem H, all hold |
+| `odd_graph_theta.py 3 1 40 20`, `4 2 60 30`, `5 3 40 30`, `6 4 20 20` | `odd_graph_theta.txt` | 4,200 cases, all hold; Θ = 1 occurs only for K = 7 |
+| `selfdual_theta.py 3 1 20 30`, `4 2 20 40`, `4 3 10 40 4`, `5 4 20 40`, `6 5 20 40`, `6 6 10 40 4`, `7 7 12 30`, `8 8 12 30`, `8 9 8 30 4`, `10 10 3 20 4` | `selfdual_theta.txt` | 4,820 samples, all assertions hold; Θ = 1 and odd #𝒜 occur only for S = 4 |
+| `theta_direct.py 4 1 20 50 0`, `5 2 20 50 0`, `6 3 30 100 0`, `7 4 20 60 0`, `8 5 30 100 0`, `8 6 30 100 4`, `9 7 20 50 0`, `10 8 30 60 0`, `10 9 20 60 4`, `12 10 12 25 0`, `12 11 8 25 4` | `theta_direct.txt` | Θ = 1 in 158 of 1,000 samples for S = 4 and in none of the 15,700 samples for S = 5 to 12 |
+| `extremal_types.py 4 1 2 40 4`, `6 2 3 40 6`, `8 3 4 40 7`, `10 4 2 40 7` | `extremal_types.txt` | all types even for k ≤ S/2 when S = 6, 8, 10 |
+| `even_graph_theta.py 3 1 40 20`, `4 2 40 30`, `5 3 30 30`, `6 4 12 20`, `7 5 4 10` | `even_graph_theta.txt` | 3,180 cases, all hold; Θ = 1 occurs for every RHO (no involution imposed) |
+
+These runs took roughly 15 minutes together (not timed precisely). The samples are random and small compared with the
+number of codes; observation (12.6) is not proved by them. For S = 12 the 20 codes are random
+codes (with 0 to 14 words of weight 4), not extremal codes such as the Golay code.
 
 `FULL=1 fstar_mod4.py file g_8_2.txt 8 2 7` (every 7th graph, all integer determinants) was
 also run and passed; its output is not kept. Every run ended with "all assertions passed". No

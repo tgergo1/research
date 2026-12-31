@@ -1,0 +1,11 @@
+s = 4, code 0: 28 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 40/0, k=2: 40/0, k=3: 40/0, k=4: 40/30
+s = 4, code 1: 28 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 40/0, k=2: 40/0, k=3: 40/0, k=4: 40/29
+s = 6, code 0: 240 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 22/0, k=5: 33/8, k=6: 38/18
+s = 6, code 1: 240 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 16/0, k=5: 35/6, k=6: 39/26
+s = 6, code 2: 240 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 14/0, k=5: 33/8, k=6: 37/25
+s = 8, code 0: 1408 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 0/0, k=5: 14/0, k=6: 31/11, k=7: 34/16
+s = 8, code 1: 1408 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 0/0, k=5: 11/0, k=6: 28/6, k=7: 34/14
+s = 8, code 2: 1408 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 0/0, k=5: 16/0, k=6: 31/4, k=7: 36/18
+s = 8, code 3: 1408 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 0/0, k=5: 14/0, k=6: 26/4, k=7: 35/14
+s = 10, code 0: 8832 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 0/0, k=5: 0/0, k=6: 0/0, k=7: 7/0
+s = 10, code 1: 10720 extremal subcodes; tuples (of 40) with an odd type / with an odd type using two or three blocks: k=1: 0/0, k=2: 0/0, k=3: 0/0, k=4: 0/0, k=5: 0/0, k=6: 22/9, k=7: 35/9

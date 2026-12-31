@@ -1,0 +1,10 @@
+s = 3 (K = 5), min. distance any: 20 codes, (A2, A4, A6) profiles {(3, 3, 1): 20}, extremal subcodes per code min 0 max 0; 600 samples, checks (1)-(4) hold in all; Theta = 1 in 0
+s = 4 (K = 7), min. distance any: 20 codes, (A2, A4, A6) profiles {(4, 6, 4): 16, (0, 14, 0): 4}, extremal subcodes per code min 0 max 28; 800 samples, checks (1)-(4) hold in all; Theta = 1 in 128, #A odd in 63
+s = 4 (K = 7), min. distance >= 4: 10 codes, (A2, A4, A6) profiles {(0, 14, 0): 10}, extremal subcodes per code min 28 max 28; 400 samples, checks (1)-(4) hold in all; Theta = 1 in 323, #A odd in 177
+s = 5 (K = 9), min. distance any: 20 codes, (A2, A4, A6) profiles {(1, 14, 14): 16, (5, 10, 10): 4}, extremal subcodes per code min 0 max 0; 800 samples, checks (1)-(4) hold in all; Theta = 1 in 0
+s = 6 (K = 11), min. distance any: 20 codes, (A2, A4, A6) profiles {(2, 15, 28): 14, (0, 15, 32): 5, (6, 15, 20): 1}, extremal subcodes per code min 0 max 240; 800 samples, checks (1)-(4) hold in all; Theta = 1 in 0, #A odd in 0
+s = 6 (K = 11), min. distance >= 4: 10 codes, (A2, A4, A6) profiles {(0, 15, 32): 10}, extremal subcodes per code min 240 max 240; 400 samples, checks (1)-(4) hold in all; Theta = 1 in 0, #A odd in 0
+s = 7 (K = 13), min. distance any: 12 codes, (A2, A4, A6) profiles {(3, 17, 43): 2, (1, 15, 47): 8, (0, 14, 49): 2}, extremal subcodes per code min 0 max 0; 360 samples, checks (1)-(4) hold in all; Theta = 1 in 0
+s = 8 (K = 15), min. distance any: 12 codes, (A2, A4, A6) profiles {(0, 12, 64): 4, (2, 16, 62): 2, (4, 20, 60): 1, (1, 14, 63): 5}, extremal subcodes per code min 0 max 1408; 360 samples, checks (1)-(4) hold in all; Theta = 1 in 0, #A odd in 0
+s = 8 (K = 15), min. distance >= 4: 8 codes, (A2, A4, A6) profiles {(0, 12, 64): 7, (0, 28, 0): 1}, extremal subcodes per code min 0 max 1408; 240 samples, checks (1)-(4) hold in all; Theta = 1 in 0, #A odd in 0
+s = 10 (K = 19), min. distance >= 4: 3 codes, (A2, A4, A6) profiles {(0, 13, 64): 2, (0, 5, 80): 1}, extremal subcodes per code min 6976 max 10720; 60 samples, checks (1)-(4) hold in all; Theta = 1 in 0, #A odd in 0
