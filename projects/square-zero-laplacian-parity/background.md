@@ -51,7 +51,9 @@ the PDF; formulas should be checked against the originals before they are cited 
   the page reader; formulas partly garbled). For matrices over a field of characteristic 2:
   Theorem II.3.2.2, ham(A) = Σ_{I ⊆ {2,…,n}} det A[I] · det A[I^c]; Theorem II.3.2.3,
   ham(U) = det(U + I + C)² for U Uᵀ = I, with C the matrix unit at (1, 1), and ham(A) = 0 for
-  A² = I, n > 1. The first theorem, applied to M[V∖v, V∖u], reads
+  A² = I and n > 2. (The paper prints n > 1. That is an error: for n = 2 the matrix
+  [[0, 1], [1, 0]] is involutory and has ham = 1. For n > 2 the rank of A + I + C is at most
+  n/2 + 1 < n, so the determinant vanishes; the Wikipedia article also has n > 2.) The first theorem, applied to M[V∖v, V∖u], reads
 
     Ham(u, v) ≡ Σ_{I ⊆ V∖{u,v}} det M[I] · det M[Z∖v, Z∖u],  Z = V∖I  (mod 2),
 
