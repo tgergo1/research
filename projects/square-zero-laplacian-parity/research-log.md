@@ -44,12 +44,16 @@ by adding a new entry that references the earlier one, not by rewriting history.
   comparison ([`experiments/2026-12-31-determinant-identity/`](experiments/2026-12-31-determinant-identity/)).
 - **Results:** R2 is known; its novelty is recorded as `KNOWN`. No statement of R1 for graphs with
   even-degree vertices other than the ends was found; since the odd-degree case is classical,
-  R1 is recorded as `PARTIALLY_KNOWN`. The closest prior work is the theorem on
-  orthogonal and involutory matrices in arXiv:1710.01783, which does not give R1 directly.
-  Volume and pages of Berman 1986 are confirmed from the bibliography of Cameron–Edmonds.
-- **Problems and failed approaches:** no source was read directly in the original, only through an
-  automated page reader. zbMATH Open was not reachable from the session; MathSciNet was not consulted.
+  R1 is recorded as `PARTIALLY_KNOWN`. The closest prior work is arXiv:1710.01783. Its theorem on
+  orthogonal and involutory matrices does not give R1 directly, and its criterion for fixed ends
+  (Theorem II.3.3.2) reduces over F_2 to the classical condition; a short proof of this reduction is in
+  `background.md`. Volume and pages of Berman 1986 are confirmed from the bibliography of
+  Cameron–Edmonds.
+- **Problems and failed approaches:** MathSciNet was not consulted. zbMATH Open withholds the reviews of
+  several relevant records. Theorem II.3.2.3 of arXiv:1710.01783 is misprinted for n = 2 (noted by an
+  automated review of the pull request and recorded in `background.md`).
 - **Statement changes:** none. The description of R2 as possibly original is withdrawn.
 - **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
-- **Next steps:** search zbMATH Open and, if access is available, MathSciNet; read
-  arXiv:1710.01783 and Cameron–Edmonds in the original; ask a specialist whether R1 is known.
+- **Next steps:** a MathSciNet search if access is available; ask a specialist (for example in parity
+  theorems for Hamiltonian cycles) whether R1 is known; decide whether the shorter proof of R2 should
+  replace the present one.

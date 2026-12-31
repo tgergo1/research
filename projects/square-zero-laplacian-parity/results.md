@@ -28,7 +28,7 @@ record of 2026-12-08). Statement and proof by an AI system; the improved degree 
 argument for the case of rank 3 on 6 vertices are the researcher's
 ([`ai-contributions.md`](ai-contributions.md)). The case in which all vertices other than u and v
 have odd degree is classical; for other graphs no earlier statement was found, in a search that did not
-include zbMATH Open or MathSciNet ([`background.md`](background.md)).
+include MathSciNet ([`background.md`](background.md)).
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 

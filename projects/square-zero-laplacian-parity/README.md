@@ -44,7 +44,7 @@ As of 2026-12-31:
 - **Formally verified:** nothing. No Lean code has been written.
 - **Novelty:** R2 is known. For R1, classical parity theorems give the conclusion when all
   vertices other than the two ends have odd degree; for graphs with other vertices of even degree no
-  earlier statement was found, but zbMATH Open and MathSciNet have not been searched
+  earlier statement was found, but MathSciNet has not been consulted
   ([`background.md`](background.md)).
 - **Origin:** the results arose in the project
   [`hypercube-gray-codes`](../hypercube-gray-codes/), where R1 is used for

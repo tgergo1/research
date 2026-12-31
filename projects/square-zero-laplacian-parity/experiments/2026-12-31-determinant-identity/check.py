@@ -8,6 +8,7 @@
     "ham(A) = det(A + I + C)^2 for A A^T = I" at J, and P e = 0 for the indicator e of the
     even-degree vertices (Cameron-Edmonds, Theorem 0'). A positive dimension means that
     these conditions alone do not force P = 0.
+(3) B * diag(B^-1) = diag(B) for nonsingular symmetric B (used in background.md).
 """
 import itertools
 import random
@@ -132,3 +133,15 @@ for n in (6, 8):
     for r in range(1, n // 2 + 1):
         dims = Counter(free_dimension(square_zero(n, r)) for _ in range(12))
         print(f"(2) K = {n}, rank {r}: dimensions (count of samples) {dict(sorted(dims.items()))}")
+
+# (3) For B symmetric and nonsingular over F_2: B * diag(B^-1) = diag(B) (as vectors).
+bad = done = 0
+while done < 200:
+    B = symmetric(random.randint(2, 8))
+    n = len(B)
+    E, piv = echelon(np.hstack([B, np.eye(n, dtype=int)]))
+    if piv[:n] != list(range(n)):
+        continue
+    done += 1
+    bad += bool(((B @ E[:, n:].diagonal() + B.diagonal()) % 2).any())
+print(f"(3) 200 random nonsingular symmetric matrices, size 2..8: {bad} mismatches")

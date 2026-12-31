@@ -6,3 +6,4 @@
 (2) K = 8, rank 2: dimensions (count of samples) {8: 11, 9: 1}
 (2) K = 8, rank 3: dimensions (count of samples) {9: 11, 10: 1}
 (2) K = 8, rank 4: dimensions (count of samples) {9: 12}
+(3) 200 random nonsingular symmetric matrices, size 2..8: 0 mismatches

@@ -69,11 +69,11 @@ and refer to the original records in
 | Result(s) affected | R1, R2 (novelty records) |
 | System and provider | Claude, Anthropic |
 | Model identifier / version | claude-opus-5-6 (as reported to the system in its session) |
-| Interface | Claude Code (cloud session, project thread), with web search and an automated page reader |
+| Interface | Claude Code (cloud session, project thread), with web search, an automated page reader, and access to arXiv and the zbMATH Open interface |
 | Date(s) of use | 2026-12-31 |
 | Purpose | The researcher chose to finish Theorem T; this part is the search for prior results. |
-| Nature of contribution | literature lead (R2 is known; the theorem on orthogonal and involutory matrices as closest prior work to R1), short derivation of R2 from a published determinant identity, computation, exposition |
+| Nature of contribution | literature lead (R2 is known; the theorem on orthogonal and involutory matrices as closest prior work to R1), short derivation of R2 from a published determinant identity, reduction of Theorem II.3.3.2 of arXiv:1710.01783 over F_2 to the classical condition, computation, exposition |
 | Prompts or workflow | Searches by statement, by method and by citation from Cameron–Edmonds and arXiv:1710.01783; comparison of the hypotheses with those of R1 and R2; script `experiments/2026-12-31-determinant-identity/check.py`. |
-| Human modifications | None yet. |
+| Human modifications | None yet. An automated review (Codex) of the pull request pointed out the misprint for n = 2 in Theorem II.3.2.3. |
 | Verification performed | Determinant identity compared with direct counts on 200 random matrices; `scripts/verify --metadata-only`. |
-| Known limitations | Sources seen only through automated summaries. zbMATH Open and MathSciNet not searched. |
+| Known limitations | Most sources were seen only through automated summaries (levels of reading in `background.md`). MathSciNet not consulted. The arguments in `background.md` have not been checked by the researcher. |
