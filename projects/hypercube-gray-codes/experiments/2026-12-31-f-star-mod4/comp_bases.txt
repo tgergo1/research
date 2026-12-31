@@ -1,0 +1,35 @@
+all 4 matrices over F_2 of size 1 x 2
+   ('k', 1, 'cb mod 4', 0) 3
+   ('k', 1, 'cb mod 4', 2) 1
+   ('k', 1, 'cb mod 8', 0) 3
+   ('k', 1, 'cb mod 8', 2) 1
+all assertions passed
+all 256 matrices over F_2 of size 2 x 4
+   ('k', 2, 'cb mod 4', 0) 256
+   ('k', 2, 'cb mod 8', 0) 202
+   ('k', 2, 'cb mod 8', 4) 54
+all assertions passed
+all 262144 matrices over F_2 of size 3 x 6
+   ('k', 3, 'cb mod 4', 0) 262144
+   ('k', 3, 'cb mod 8', 0) 257104
+   ('k', 3, 'cb mod 8', 4) 5040
+all assertions passed
+300 random 0/1 matrices and 300 random integer matrices of size 4 x 8, seed 1
+   ('k', 4, 'cb mod 4', 0) 300
+   ('k', 4, 'cb mod 8', 0) 294
+   ('k', 4, 'cb mod 8', 4) 6
+all assertions passed
+100 random 0/1 matrices and 100 random integer matrices of size 5 x 10, seed 2
+   ('k', 5, 'cb mod 4', 0) 100
+   ('k', 5, 'cb mod 8', 0) 98
+   ('k', 5, 'cb mod 8', 4) 2
+all assertions passed
+30 random 0/1 matrices and 30 random integer matrices of size 6 x 12, seed 3
+   ('k', 6, 'cb mod 4', 0) 30
+   ('k', 6, 'cb mod 8', 0) 30
+all assertions passed
+6 random 0/1 matrices and 6 random integer matrices of size 7 x 14, seed 4
+   ('k', 7, 'cb mod 4', 0) 6
+   ('k', 7, 'cb mod 8', 0) 5
+   ('k', 7, 'cb mod 8', 4) 1
+all assertions passed

@@ -32,7 +32,9 @@ def rank2(rows):
     return len(basis)
 
 
-def run(nn):
+def classes(nn):
+    """yields, for every class: (cycle type, L as a 0/1 numpy matrix, A_odd, B_odd, and the list of
+    the involutions (as tuples) in the image of W that fix a pair (u, v), u in A_odd, v in B_odd)"""
     q.setup(nn)
     Lc = 1 << ((nn - 1).bit_length() - 1)
     for rt in q.partitions(nn - Lc, [l for l in (1, 2, 4, 8, 16) if l <= Lc]):
@@ -63,19 +65,28 @@ def run(nn):
             L = Mo.copy()
             for a in range(K):
                 L[a][a] = Mo[a].sum() % 2
-            sq0 = not ((L @ L) % 2).any()
-            rho = rank2(L)
-            twins = max(Counter(tuple(L[:, x]) for x in range(K)).values())
-            idx = tuple(range(K)); out = Counter()
-            for p in perms:
+            idx = tuple(range(K)); invs = []
+            for p in sorted(perms):
                 if p == idx or any(p[p[i]] != i for i in range(K)):
                     continue
-                F = [i for i in range(K) if p[i] == i]
                 if not any(u != v for u in Ao for v in Bo if p[u] == u and p[v] == v):
                     continue
-                out[(K - len(F), len(F), rank2(L[:, F].T))] += 1
-            print("n %d h %s K %d rho %d L2=0 %s twins %d |A_odd| %d |B_odd| %d involutions (moved, fixed, rank C|F): %s"
-                  % (nn, ctype, K, rho, sq0, twins, len(Ao), len(Bo), dict(sorted(out.items()))), flush=True)
+                invs.append(p)
+            yield ctype, L, Ao, Bo, invs
+
+
+def run(nn):
+    for ctype, L, Ao, Bo, invs in classes(nn):
+        K = len(L)
+        sq0 = not ((L @ L) % 2).any()
+        rho = rank2(L)
+        twins = max(Counter(tuple(L[:, x]) for x in range(K)).values())
+        out = Counter()
+        for p in invs:
+            F = [i for i in range(K) if p[i] == i]
+            out[(K - len(F), len(F), rank2(L[:, F].T))] += 1
+        print("n %d h %s K %d rho %d L2=0 %s twins %d |A_odd| %d |B_odd| %d involutions (moved, fixed, rank C|F): %s"
+              % (nn, ctype, K, rho, sq0, twins, len(Ao), len(Bo), dict(sorted(out.items()))), flush=True)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,8 @@ reduction (section 10, added later the same day) uses an integer factorisation o
 to τ; it extends the low-rank case to involutions moving 4 or 8 vertices and turns the case
 K = 2·rank L into a statement about the code of L alone, which holds in all samples but is not
 proved. The case K = 2·rank L, which is the case of the hypercube quotient graphs, therefore
-remains open; so does the case of exactly 8 moved vertices at higher rank.
+remains open; so does the case of exactly 8 moved vertices at higher rank. (The fourth part,
+below, settles K = 2·rank L for K ≡ 2 (mod 4) and 6 or at least 10 moved vertices.)
 
 A third part (sections 11 to 14, added later the same day after a re-check of sections 1 to
 10) gives a shorter route that does not use sections 1 to 10: for any graph with an
@@ -20,11 +21,24 @@ K ≡ 3 (mod 4) it is reduced to a statement about self-dual codes that involves
 gives a formula linear in the graph (section 13) and no proof. Section 14 lists what is
 proved and what is open after the third part.
 
+A fourth part (sections 15 and 16, added later the same day) takes up the case
+K = 2·rank L. It proves that the index sets invariant under τ contribute nothing to Θ when
+the number of moved pairs is odd, or when the pair matrix of section 2 has small rank
+(Theorem 15.4). And it proves F\* for K = 2·rank L with K ≡ 2 (mod 4) when τ moves 6 or at
+least 10 vertices (Corollary 15.9): for these K the number |X| of section 0 is divisible by 4
+for every pair u ≠ v, without any automorphism (Theorem 15.8), and Theorem 6 does the rest.
+For K ≡ 0 (mod 4), which contains every open class of the hypercube question, the same
+argument leaves a remainder (Proposition 15.10). The remainder vanished in all samples from
+K = 12 on (observation (15.11)); this is not proved. Section 16 lists what is proved and
+what is open after the fourth part. **No class of the hypercube question is settled.**
+
 **Status of everything below.** All proofs in this record were written by an AI system
-(`ai-contributions.md`, AI-23, and AI-24 for sections 11 to 14). No person has checked them.
+(`ai-contributions.md`, AI-23, AI-24 for sections 11 to 14, and AI-25 for sections 15 and
+16). No person has checked them.
 Every step was tested by the programs in
 [`../experiments/2026-12-31-f-star-mod4/`](../experiments/2026-12-31-f-star-mod4/) on all
-graphs of several exhaustive lists and on random samples (section 8). Those tests are not
+graphs of several exhaustive lists and on random samples (section 8, and the checks listed
+in sections 10 to 15). Those tests are not
 part of the proofs. Labels: *proved* (proof given here, unreviewed), *quoted* (from a
 source, with the level of checking), *observed* (computation only).
 
@@ -256,6 +270,12 @@ they need not agree (*observed*, `nosym_8.txt`: 30 random graphs with L² ≡ 0 
 pairs; |X| ≡ 2 for 32 pairs, Ham ≡ 2 for 48 pairs, the two differ modulo 4 for 20 pairs). So
 a proof of |X| ≡ 0 (mod 4) has to use τ again.
 
+(Added with the fourth part, 2026-12-31: the last sentence is too general. It rests on the
+example K = 8, and it is wrong for K = 2 · rank L with K ≡ 2 (mod 4), K ≥ 10: there
+|X| ≡ 0 (mod 4) for every pair u ≠ v without any automorphism (Theorem 15.8). In the samples
+the same held for K = 2 · rank L ≡ 0 (mod 4), K ≥ 12 (observation (15.11), not proved). The
+statement that Ham(u, v) need not be ≡ 0 (mod 4) without an involution is not affected.)
+
 ## 6. Cases settled (proved, given section 5)
 
 **Corollary 7 (low rank).** If m = 3 or m ≥ 5 and K − 1 > 2ρ, then 4 | Ham(u, v). For even
@@ -311,7 +331,9 @@ controlled: their number modulo 4 depends on the bilinear form σ restricted to 
 no argument was found. *Observed:* both parts are ≡ 0 (mod 4) in all sampled cases with
 m ≥ 3. (Added on 2026-12-31 after the re-check: here too the case Z = Y, |Z| = ρ + 1, cannot
 occur for ρ ≥ 2, because 1 ∈ C for even K and 1 + Z would be a nonzero word of C vanishing
-on Y.)
+on Y.) (Added with the fourth part, 2026-12-31: for odd ρ ≥ 5 the terms with |I| = ρ are now
+controlled, without the involution: their number is ≡ 0 (mod 4) by Theorem 15.8. For even ρ
+see Proposition 15.10.)
 
 ## 7. Why four moved vertices fail
 
@@ -368,6 +390,12 @@ for K = 16); this was checked for n ≤ 11 in section 10.
 (Added with the third part, 2026-12-31: section 14 replaces this list. Item 2 and the odd
 case of item 3 are now covered for K ≡ 1 (mod 4) by Theorem 12.3, and for K ≡ 3 (mod 4) they
 are reduced to observation (12.6).)
+
+(Added with the fourth part, 2026-12-31: section 16 replaces section 14. Item 1 is now
+proved for K ≡ 2 (mod 4) and m = 3 or m ≥ 5 (Corollary 15.9); the hypercube classes have
+K ≡ 0 (mod 4) and stay open. The statement above that the involutions fixing a relevant pair
+move K/2 vertices holds for n = 12 as well, but not for n = 13, where 46 of the 93
+involutions move 192 of the 256 vertices (`quotient_pair_rank.txt`).)
 
 ## 10. A factorised integer lift (second part, 2026-12-31)
 
@@ -786,7 +814,8 @@ invertible symmetric S gives a Laplacian BᵀSB modulo 2 with row space C), and 
 of F\* exactly the τ-invariant ones. Without an automorphism Θ_L(a, b) = 1 occurs for every
 ρ tested (3 to 7), as it must, since N(a<b) is not even in general. By Corollary 11 (a),
 **F\* for K = 2ρ is the statement ⟨σ, Ψ(a, τa)⟩ = 0 for τ-invariant σ and m ≥ 3; it is not
-proved.**
+proved.** (Added with the fourth part, 2026-12-31: for odd ρ ≥ 5 and m = 3 or m ≥ 5 it is
+now proved, by another route: Corollary 15.9.)
 
 **(13.2) (proved).** Call a set T *closed* if it is independent and equal to the zero set of
 R(T). The two sums of (13.1) do not change if they are restricted to closed sets J and I. The
@@ -880,3 +909,668 @@ the natural first candidates once the researcher has checked them.
 behind Theorem II.3.2.2 of arXiv:1710.01783 (as quoted in PR 24) with two marked vertices;
 whether it, or the statements on self-dual codes in section 12, appear in the literature
 was not searched.
+
+(Added with the fourth part, 2026-12-31: section 16 gives the state after section 15. Of
+the open items above, item 1 is settled for K ≡ 2 (mod 4) and m = 3 or m ≥ 5, and
+observation (13.4) is proved in part; see Corollary 15.5 and the table after Remark 15.6.)
+
+## 15. The four parts of observation (13.4), and a proof of F\* for K = 2 · rank L ≡ 2 (mod 4) (fourth part, 2026-12-31)
+
+This section and section 16 were added later the same day. The researcher's request of
+2026-12-31 to continue all open cases was taken up for the case K = 2 · rank L by trying to
+prove the four parts of observation (13.4) one at a time. The outcome is mixed.
+
+- The two parts over τ-invariant index sets vanish when the number m of moved pairs is odd
+  (m ≥ 3), and whenever the pair matrix Q of section 2 has rank less than (m − 1)/2
+  (Theorem 15.4, proved; it holds for every K). For even m and rank Q = m/2 they are not
+  proved.
+- The two other parts are not proved in this form. The reason is recorded below.
+- While testing, the set X of section 0 turned out to behave better than Θ. For K = 2ρ with ρ
+  odd and ρ ≥ 5, |X| ≡ 0 (mod 4) is proved for every pair u ≠ v, without any automorphism
+  (Theorem 15.8). With Theorem 6 this proves F\* for K = 2 · rank L, K ≡ 2 (mod 4), when τ
+  moves 6 or at least 10 vertices (Corollary 15.9).
+- For even ρ, which is the case of the hypercube quotient graphs, the same argument leaves a
+  remainder. It is stated exactly (Proposition 15.10); it vanished in all samples with
+  ρ ≥ 6 (observation (15.11)) and is not proved.
+
+Notation is that of sections 11 to 13. Throughout, G is a simple graph on V with an
+automorphism τ of order 2, u ≠ v are fixed vertices, a is a moved vertex, b = τa,
+W₀ = V ∖ {u, v, a, b}, and I′ = W₀ ∖ I for I ⊆ W₀. F is the set of fixed vertices,
+F₀ = F ∖ {u, v}, R is a set of representatives of the m moved pairs with a ∈ R, and
+R₀ = R ∖ {a}. For index sets S, T of equal size, M[S; T] is the submatrix with rows S and
+columns T, and S + x stands for S ∪ {x}. Determinants are over F₂ unless stated otherwise,
+so the order of rows and columns does not matter.
+
+### The split of Θ by τ
+
+**(T3) (three-term relation; proved).** Let M be a symmetric matrix over F₂, T a set of
+indices and p, q, r, s distinct indices outside T. Then
+
+  det M[T+p+r ; T+q+s] + det M[T+q+r ; T+p+s] = det M[T+r+s ; T+p+q].
+
+*Proof.* Let X be the generic symmetric matrix over ℤ (entries x_ij = x_ji, independent
+indeterminates), d = det X[T; T], and μ_ij = det X[T+i ; T+j] for i, j ∉ T; then
+μ_ij = μ_ji. By Sylvester's determinant identity,
+d · det X[T+i+j ; T+k+l] = ±(μ_ik μ_jl − μ_il μ_jk). Modulo 2, d times the three determinants
+of (T3) is μ_pq μ_rs + μ_ps μ_rq, then μ_qp μ_rs + μ_qs μ_rp, then μ_rp μ_sq + μ_rq μ_sp, and
+the sum of the three is 2(μ_pq μ_rs + μ_ps μ_qr + μ_qs μ_pr) ≡ 0. Since d is not zero modulo 2
+(it is 1 at the identity matrix) and F₂[x] is an integral domain, (T3) holds for the generic
+symmetric matrix modulo 2, hence for every M. ∎
+
+**Proposition 15.1 (proved).** Let M be a symmetric matrix over F₂ with M_xy = A_xy for
+x ≠ y and M_{τx,τx} = M_xx (for example M = L mod 2, or M = A). For I ⊆ W₀ put
+
+  t(I) = det M[I+a ; I+b] · det M[I′+b+u ; I′+a+v],
+  g(I) = det M[I+a ; I+b] · det M[I′+u+v ; I′+a+b],
+
+so that Θ_M(a, b) = Σ_I t(I). Then
+
+ (i) t(I) + t(τI) = g(I);  (ii) g(τI) = g(I);  (iii) g(I) = 0 if τI = I.
+
+Consequently the set 𝒢 = {I ⊆ W₀ : g(I) = 1} is a union of τ-orbits of size 2, and with
+Θ^inv = Σ_{τI = I} t(I),
+
+  Θ_M(a, b) = Θ^inv + |𝒢|/2 (mod 2),  and for m ≥ 2:  Ham(u, v) ≡ 2Θ^inv + |𝒢| (mod 4).
+
+Since τ preserves |I|, the first identity also holds for the terms with |I| = k alone, for
+every k.
+
+*Proof.* M_{τx,τy} = M_xy for all x, y, so det M[τS; τT] = det M[S; T] for all index sets.
+With (τI)′ = τ(I′) and the symmetry of M this gives
+det M[τI+a ; τI+b] = det M[I+b ; I+a] = det M[I+a ; I+b] and
+det M[τI′+b+u ; τI′+a+v] = det M[I′+a+u ; I′+b+v]. Hence
+t(I) + t(τI) = det M[I+a ; I+b] · (det M[I′+b+u ; I′+a+v] + det M[I′+a+u ; I′+b+v]), and the
+bracket is det M[I′+u+v ; I′+a+b] by (T3) with T = I′ and (p, q, r, s) = (b, a, u, v). This
+is (i). (ii) follows in the same way, since det M[τI′+u+v ; τI′+a+b] = det M[I′+u+v ; I′+b+a].
+(iii) Let τI = I. Then I′ is τ-invariant; let P′ be the set of the representatives of its
+p′ pairs. The columns of N = M[I′+u+v ; I′+a+b] contain the p′ + 1 pairs {s, τs} with
+s ∈ P′ + a. For each of them the sum of the two columns vanishes in every fixed row z
+(M_{z,τs} = M_{τz,s} = M_zs) and has equal entries in the rows r and τr for r ∈ P′
+(M_{τr,s} + M_{τr,τs} = M_{r,τs} + M_rs). So these p′ + 1 vectors lie in the span of the p′
+vectors e_r + e_τr (r ∈ P′), they are linearly dependent, and so are the columns of N. The
+consequences follow by collecting the terms of Θ_M in τ-orbits, and from Theorem H. ∎
+
+So F\* asks for Θ^inv + |𝒢|/2 = 0. The two summands are treated separately below.
+
+### The τ-invariant index sets: factorisation through the pair matrix
+
+Let M be as in Proposition 15.1 and let Q be the m × m matrix over F₂ with
+Q_rs = M_rs + M_{r,τs} for r, s ∈ R. It is symmetric (M_{s,τr} = M_{τs,r} = M_{r,τs}), it does
+not depend on the choice of the representatives, and for M = L it is the pair matrix of
+section 2. As there, M(e_s + e_τs) = Σ_r Q_rs (e_r + e_τr), so M² = 0 implies Q² = 0.
+
+For P ⊆ R₀ and x ∈ R put κ(P; x) = det Q[(P + a) − x ; P] if x ∈ P + a, and κ(P; x) = 0
+otherwise (κ(∅; a) = 1). For y ∈ R write y° = y if y ≠ a, and a° = b.
+
+**Lemma 15.2 (factorisation; proved).** Let I = I_F ∪ P ∪ τP be a τ-invariant subset of W₀,
+with I_F ⊆ F₀ and P ⊆ R₀, and let I′_F = F₀ ∖ I_F, P′ = R₀ ∖ P, so that
+I′ = I′_F ∪ P′ ∪ τP′. Then
+
+  det M[I+a ; I+b] = Σ_{x, y ∈ R} κ(P; x) κ(P; y) · det M[I_F+x ; I_F+y°],
+  det M[I′+b+u ; I′+a+v] = Σ_{x′, y′ ∈ R} κ(P′; x′) κ(P′; y′) · det M[I′_F+u+x′° ; I′_F+v+y′].
+
+Consequently
+
+  Θ^inv = Σ_{x, y, x′, y′ ∈ R} Φ(x, y, x′, y′) · Ξ(x, y, x′, y′),
+  Φ(x, y, x′, y′) = Σ_{P ⊆ R₀} κ(P; x) κ(P; y) κ(P′; x′) κ(P′; y′),
+  Ξ(x, y, x′, y′) = Σ_{I_F ⊆ F₀} det M[I_F+x ; I_F+y°] · det M[I′_F+u+x′° ; I′_F+v+y′].
+
+Φ depends only on Q (and on the choice of a); Ξ does not involve Q.
+
+*Proof.* In N₁ = M[I+a ; I+b] add row r to row τr for every r ∈ P, and then column s to
+column τs for every s ∈ P. Using M_{τx,τy} = M_xy: the new row τr vanishes in the columns
+I_F, has the entry Q_rs in the columns s and τs (s ∈ P), and Q_ra in column b. After the
+column operations the new column τs vanishes in the rows I_F and in the rows τP, has the
+entry Q_rs in row r ∈ P and Q_as in row a. The other entries are those of M. So the rows τP
+are supported in the columns P + b, where they form the matrix Q[P ; P+a] (column b in the
+place of a), and the columns τP are supported in the rows P + a, where they form
+Q[P+a ; P]. Expand the determinant along the rows τP (generalised Laplace expansion): a
+nonzero term takes the columns (P + b) − y° for some y ∈ P + a, with minor
+det Q[P ; (P+a) − y] = κ(P; y), and leaves the rows I_F ∪ P + a and the columns
+I_F + y° ∪ τP. Expand this complementary minor along its columns τP: a nonzero term takes
+the rows (P + a) − x for some x ∈ P + a, with minor κ(P; x), and leaves
+det M[I_F+x ; I_F+y°]. This is the first formula. For N₂ = M[I′+b+u ; I′+a+v] the same
+operations with P′ in place of P give rows τP′ supported in the columns P′ + a with matrix
+Q[P′ ; P′+a], and columns τP′ supported in the rows P′ + b with matrix Q[P′+a ; P′] (row b
+in the place of a); the two expansions give the second formula. The formula for Θ^inv
+follows by summing over I_F and P, since κ(P; x) = 0 for x ∉ P + a. ∎
+
+**Lemma 15.3 (proved).** Let Q be a symmetric m × m matrix over F₂ with rows and columns
+indexed by a set R ∋ a, let Φ be defined as above, and let Φ_k be the part of the sum with
+|P| = k.
+
+ (a) If 2 · rank Q < m − 1, every term of Φ vanishes.
+ (b) If Q² = 0 and m is odd, m ≥ 3, then Φ_k(x, y, x′, y′) = 0 for all k and all
+   x, y, x′, y′ ∈ R.
+
+*Proof.* (a) κ(P; x) is a minor of Q of size |P| and κ(P′; x′) one of size
+|P′| = m − 1 − |P|; one of the two sizes exceeds rank Q.
+
+(b) Since Q² = 0 and Q is symmetric, the row space E of Q is self-orthogonal, so
+k₀ = rank Q ≤ (m − 1)/2. If k₀ < (m − 1)/2 use (a). Let k₀ = (m − 1)/2. Then a nonzero term
+has |P| = |P′| = k₀, so it suffices to show Φ = 0. As in section 3, Q = NᵀSN with N a k₀ × m
+matrix whose rows are a basis of E and S symmetric and invertible, so for k₀-subsets A, B of
+R, det Q[A; B] = [A]_E [B]_E, where [A]_E = 1 exactly when A is an information set of E.
+
+All words of E have even weight, so 1 ∈ E^⊥, and 1 ∉ E because m is odd. On Ω = R ∪ {ω},
+with a new coordinate ω, let E⁺ = {(c, 0) : c ∈ E} ∪ {(1 + c, 1) : c ∈ E}. As for the code D⁺
+of section 12, E⁺ is self-dual of length 2s with s = k₀ + 1, and (F1) to (F3) hold for it.
+Write [T] for the bracket of E⁺ and, for a set T of s − 1 coordinates, c_T for the word of
+E⁺ with c_T(z) = [T + z] for z ∉ T and c_T = 0 on T; it is the nonzero word vanishing on T
+if T is independent, and 0 otherwise. For a k₀-subset A of R, [A]_E = [A + ω], because the
+words of E⁺ vanishing at ω are the words (c, 0).
+
+Let P ⊆ R₀ with |P| = k₀ and P′ = R₀ ∖ P; then Ω = P ∪ P′ ∪ {a, ω}. For x ∈ P + a, by (F1),
+κ(P; x) = [(P + a) − x]_E [P]_E = [((P + a) − x) + ω] [P + ω] = [P′ + x] [P + ω]
+= c_{P′}(x) c_P(ω), and both sides vanish for x ∈ P′. In the same way
+κ(P′; x′) = c_P(x′) c_{P′}(ω), and c_{P′}(ω) = [P′ + ω] = [P + a] = c_P(a). So
+
+  Φ(x, y, x′, y′) = Σ_P c_P(a) c_P(ω) · c_{P′}(x) c_{P′}(y) c_P(x′) c_P(y′).
+
+In a nonzero term c = c_P and c′ = c_{P′} are words of E⁺ with c(a) = c(ω) = 1 and
+c′(a) = c′(ω) = 1 (c′(a) = [P′ + a] = [P + ω]), and the term depends only on (c, c′). So it
+suffices to show that for every such pair of words the number n(c, c′) of sets P with
+c_P = c and c_{P′} = c′ is even. Let X = supp c ∖ {a, ω} and X′ = supp c′ ∖ {a, ω}. Since c
+vanishes on P and c′ on P′, n(c, c′) = 0 unless X ∩ X′ = ∅; then P = X′ ∪ Y and
+P′ = X ∪ (Z ∖ Y) with Z = R₀ ∖ (X ∪ X′) and Y ⊆ Z, and n(c, c′) is the number of Y ⊆ Z such
+that (X′ + a) ∪ Y and (X + a) ∪ (Z ∖ Y) are information sets of E⁺.
+
+If Z = ∅, then P = X′, and 1 + c ∈ E⁺ has support X′ = P, which is not empty because
+|P| = k₀ ≥ 1 (here m ≥ 3 is used). A nonzero word is supported inside P + a, so P + a is not
+an information set and n(c, c′) = 0.
+
+If Z ≠ ∅, we may assume that X′ + a and X + a are independent (otherwise n(c, c′) = 0). Let
+U and U′ be the subcodes of the words of E⁺ vanishing on X′ + a and on X + a, and let M_U and
+M_U′ be matrices whose rows are bases of U and U′ restricted to the coordinates Z. By (F2),
+(X′ + a) ∪ Y is an information set exactly when |Y| = dim U and the minor of M_U on the
+columns Y is 1, and similarly for U′ and Z ∖ Y. Since dim U + dim U′ = 2s − 2 − |X| − |X′|
+= |Z|, the generalised Laplace expansion gives n(c, c′) ≡ det [M_U ; M_U′] (mod 2), the
+determinant of the two matrices stacked. Now 1 + c′ ∈ U and 1 + c ∈ U′, and both restrict to
+the all-ones vector on Z, which is not zero. So the row spaces of M_U and M_U′ have a
+nonzero vector in common, the rows of the stacked matrix are dependent, and n(c, c′) is
+even. ∎
+
+**Theorem 15.4 (proved).** Let M be as in Proposition 15.1. Suppose that 2 · rank Q < m − 1,
+or that M² = 0 and m is odd, m ≥ 3. Then the τ-invariant index sets contribute nothing:
+Σ_{τI = I, |I| = k} t(I) = 0 for every k, and in particular Θ^inv = 0. Hence
+Θ_M(a, τa) = |𝒢|/2 (mod 2), and Ham(u, v) ≡ |𝒢| (mod 4) (for m ≥ 2).
+
+For M = L this applies to every graph with L² ≡ 0 (mod 2) and an involution with an odd
+number m ≥ 3 of moved pairs, whatever K and rank L are.
+
+*Proof.* By Lemma 15.2 the terms with |I_F| = j and |P| = k sum to Σ Φ_k · Ξ_j, where Ξ_j is
+the part of Ξ with |I_F| = j, and |I| = j + 2k. By Lemma 15.3 every Φ_k vanishes (Q² = 0 in
+the second case). The rest is Proposition 15.1. ∎
+
+### The four parts for K = 2ρ
+
+From here on L² ≡ 0 (mod 2), K = 2ρ, ρ = rank L, C is the row space of L (a self-dual code)
+and σ the form of section 13. Number the parts of observation (13.4) as follows: part 1 is
+the second sum of (13.2) over the τ-invariant closed sets I (|I| = ρ − 2), part 2 the first
+sum over the τ-invariant closed sets J (|J| = ρ − 3), part 3 the second sum over the other
+closed sets I, part 4 the first sum over the other closed sets J.
+
+**Corollary 15.5 (proved).**
+
+ (a) Part 1 equals Σ t(I) over all τ-invariant I with |I| = ρ − 2, and part 2 equals Σ t(I)
+   over all τ-invariant I with |I| = ρ − 1 (closed or not; J = I′). Part 3 equals |𝒢₂|/2
+   and part 4 equals |𝒢₁|/2 modulo 2, where 𝒢₂ and 𝒢₁ are the sets of the I ∈ 𝒢 with
+   |I| = ρ − 2 and with |I| = ρ − 1. Explicitly,
+   𝒢₂ = {I ⊆ W₀ : |I| = ρ − 2, [I a b][I u v] σ(c_{Ia}, c_{Ib}) = 1}, and I ↦ J = I′ maps 𝒢₁
+   onto {J ⊆ W₀ : |J| = ρ − 3, [J a u v][J b u v] σ(c_{Jab}, c_{Juv}) = 1}.
+ (b) Parts 1 and 2 vanish if m is odd and m ≥ 3, or if 2 · rank Q < m − 1.
+ (c) If ρ is odd, parts 1 and 3 vanish for every m, and |𝒢₂| ≡ 0 (mod 4).
+
+*Proof.* By the proof of (13.1), only |I| = ρ − 2 and |I| = ρ − 1 contribute to Θ_L; the
+second sum of (13.1) is Σ_{|I| = ρ−2} t(I) and the first is Σ_{|I| = ρ−1} t(I).
+(a) As in the proof of (13.2), the term of an index set T (T = I or T = J) depends only on
+the subcode R(T), and for a nonzero term the zero set of R(T) lies in W₀. Call the set of
+the independent sets T′ with |T′| = |T| and R(T′) = R(T) the *group* of T. τ permutes the
+groups, because C is τ-invariant. The group of a τ-invariant T is mapped to itself, so the
+number of its τ-invariant members has the parity of its size, and by Remark 15.6 below the
+size is odd only if T is closed (the group is then {T}). So the τ-invariant sets that are
+not closed contribute 0, which proves the statement on parts 1 and 2. By (13.2), part 1 +
+part 3 = Σ_{|I| = ρ−2} t(I), so part 3 = Σ t(I) over the I with |I| = ρ − 2 and τI ≠ I,
+which is |𝒢₂|/2 by Proposition 15.1; likewise for part 4. The explicit forms follow from
+(13.1), from det L[S; T] = [S][T] for sets of ρ elements, and from (F1):
+for |I| = ρ − 2, g(I) = σ(c_{Ia}, c_{Ib}) · [I′ u v][I′ a b] = σ(c_{Ia}, c_{Ib}) [I a b][I u v];
+for |I| = ρ − 1 and J = I′, g(I) = [I a][I b] · σ(c_{Juv}, c_{Jab})
+= [J b u v][J a u v] σ(c_{Juv}, c_{Jab}).
+(b) is Theorem 15.4 for M = L. (c) For odd ρ there is no closed set of ρ − 2 elements
+((13.2)), so parts 1 and 3 are empty sums, and |𝒢₂|/2 ≡ part 3 = 0. ∎
+
+**Remark 15.6 (groups of index sets; proved).** Let C be a self-dual code of length 2ρ on V,
+T an independent set, R(T) the subcode of the words vanishing on T, Z the zero set of R(T)
+(the set of the coordinates whose column lies in the span of the columns of T), and
+t = |Z| − |T| (a number; not the term t(I) above). The independent sets T′ with |T′| = |T|
+and R(T′) = R(T) are the independent |T|-subsets of Z, and T′ ↦ Z ∖ T′ maps them onto the
+information sets of the code C_Z of the words of C supported in Z, which is self-orthogonal
+of dimension t. So their number is 1 if t = 0 (T is closed), wt(c₀) if t = 1 and
+C_Z = {0, c₀}, and ≡ 0 (mod 4) if t ≥ 2. If |T| = ρ − 2, then |Z| is even and t ≡ ρ (mod 2).
+
+Consequently, for a family 𝒯 of independent sets of one size such that membership of T
+depends only on R(T) (as for 𝒢₂, for the image of 𝒢₁, and for the sets X(β) below):
+|𝒯| ≡ #{closed T ∈ 𝒯} + Σ wt(c₀) (mod 4), the sum over the groups in 𝒯 with t = 1. For sets
+of ρ − 2 elements this is #{closed T ∈ 𝒯} if ρ is even, and for odd ρ there are no closed
+sets and every group has even size. If 𝒯 is τ-invariant, then
+|𝒯| ≡ #{closed T ∈ 𝒯} + 2 · #{τ-invariant groups in 𝒯 with t = 1 and wt(c₀) ≡ 2 (mod 4)}
+(mod 4).
+
+*Proof.* If R(T′) = R(T) then T′ ⊆ Z. Conversely the words vanishing on Z are those of R(T),
+so an independent T′ ⊆ Z with |T′| = |T| has R(T′) ⊇ R(T) of the same dimension ρ − |T|.
+The restriction of C to Z has kernel R(T), hence dimension |T|, and its dual inside F₂^Z is
+C_Z, because C is self-dual; so dim C_Z = t, and T′ is a basis of the columns Z exactly
+when Z ∖ T′ is an information set of C_Z. The number of information sets of a
+self-orthogonal code of dimension t ≥ 2 is ≡ 0 (mod 4) by the Cauchy–Binet argument of
+Lemma 3a, which uses only BBᵀ = 0. If |T| = ρ − 2, every coordinate of the support of R(T)
+lies in exactly two of the three nonzero words, and the intersection of two words is even
+by (F3); so the support has even size, and so has Z. In the τ-invariant case, groups that
+are not τ-invariant come in pairs of equal size, which contribute 2 (two closed sets) if
+t = 0 and a multiple of 4 otherwise. ∎
+
+**What follows for the four parts.** With Corollary 15.9 below (F\* for odd ρ ≥ 5 and m = 3
+or m ≥ 5, hence Θ_L(a, τa) = 0 there by Theorem H):
+
+| ρ | m, Q | part 1 | part 2 | part 3 | part 4 |
+|---|---|---|---|---|---|
+| odd, ≥ 5 | m odd ≥ 3, or m ≥ 6 even with rank Q < m/2 | 0 | 0 | 0 | 0 |
+| odd, ≥ 5 | m ≥ 6 even, rank Q = m/2 | 0 | equal to part 4 | 0 | equal to part 2 |
+| odd | m = 4 | 0 | 0 if rank Q ≤ 1, otherwise open | 0 | open |
+| even | m odd ≥ 3, or rank Q < (m − 1)/2 | 0 | 0 | open | open |
+| even | m even, rank Q = m/2 | open | open | open | open |
+
+All entries "0" and "equal" are proved; in the first row, part 4 = 0 is obtained from
+Θ_L = 0 and not from a direct argument. So observation (13.4) is proved in the cases of
+the first row and is open in the others.
+
+**Even m and rank Q = m/2 (not proved).** Then E is a self-dual code of length m. A nonzero
+term of Φ has |P| = m/2 − 1 or |P′| = m/2 − 1, and Φ(x, y, x′, y′) = Φ₁(x, y; x′, y′) +
+Φ₁(x′, y′; x, y), where Φ₁(x, y; x′, y′) = Σ_B d_B(x) d_B(y) c_B(x′) c_B(y′) is a sum over
+the information sets B of E that contain a (B = P + a); here c_B is the word of E equal to
+e_a on B, and d_B = Q[B]⁻¹ e_a is the vector supported in B with Q d_B = c_B (*proved*:
+κ(P′; ·) = c_B by (F1) for E, and κ(P; ·) is the column a of the adjugate of Q[B]; both
+steps are asserted by `pair_phi.py`). For m ≥ 4 the number of B with a given word c_B is
+even (Remark 15.6 for E; 1 + c_B is a nonzero word supported in the zero set of c_B). But
+d_B is determined by c_B only modulo E, the kernel of Q, and the sum of d_B(x) d_B(y) over
+the sets B with the same word need not vanish: Φ ≠ 0 occurs, for 9 of the 12 matrices Q of
+rank 2 with m = 4 and for 120 of the 420 of rank 3 with m = 6 (`pair_phi.txt`). So for these
+involutions Θ^inv = 0 cannot follow from Q alone; it has to use the factor Ξ, that is, the
+way the fixed vertices are attached to the pairs. No argument was found. *Observed:*
+Θ^inv = 0 for all 1,953 pairs (u, v) of the samples with L² ≡ 0, rank Q = m/2 and
+m = 4, 6, 8 (1,312, 601 and 40 pairs; `inv_split.txt`), although Φ ≠ 0 for 1,120 of them.
+For m = 2 and rank Q = 1, Θ^inv = 1 occurs (744 of 4,032 pairs), in agreement with the
+failures of F\* for four moved vertices.
+
+**The pair matrices of the hypercube quotient graphs (computed).** `quotient_pair_rank.py`
+computes rank Q for every involution of the quotient graphs Γ_odd that fixes a relevant pair
+(u ∈ A_odd, v ∈ B_odd), in the enumeration of `quotient_involutions.py`:
+
+| n | K | ρ | involutions | m | rank Q | Theorem 15.4 |
+|---|---|---|---|---|---|---|
+| 8 | 16 | 8 | 5 | 4 | 2 | does not apply (rank Q = m/2) |
+| 8 | 16 | 6 | 1 | 4 | 1 | applies |
+| 11 | 64 | 32 | 5 | 16 | 6 | applies |
+| 12 | 128 | 64 | 14 | 32 | 16 | does not apply (rank Q = m/2) |
+| 13 | 256 | 128 | 47 | 64 | 32 | does not apply (rank Q = m/2) |
+| 13 | 256 | 128 | 46 | 96 | 44 | applies |
+
+So parts 1 and 2 vanish for the involutions of n = 11 and for those with 192 moved vertices
+of n = 13, and this is not known for n = 12 and for the involutions with 128 moved vertices
+of n = 13. For n = 8 (K = 16) the program also computes the quantities of Proposition 15.1
+directly: for each of the five involutions with ρ = 8 and all 28 pairs of fixed vertices,
+Θ^inv = 0, |𝒢| ≡ 0 (mod 4) and Ham ≡ 0 (mod 4), with Φ ≠ 0. All classes of the table with
+K = 2ρ have even ρ (ρ = 8, 32, 64, 128), so parts 3 and 4 are open for every one of them.
+The class with ρ = 6 has 2ρ < K − 1 and is covered by Corollary 11 (b).
+
+### The set X without an automorphism
+
+For a self-dual code C of length 2ρ on V, a symmetric bilinear form σ on C (degenerate forms
+are allowed) and coordinates u ≠ v, with W = V ∖ {u, v}, put
+
+  X_ρ(σ) = {J ⊆ W : |J| = ρ − 2, [J u v] = 1, σ(c_{Ju}, c_{Jv}) = 1},
+  X_{ρ−1}(σ) = {I ⊆ W : |I| = ρ − 1, I independent, c_I(u) = c_I(v) = 1, σ(c_I, c_I) = 1}.
+
+For a graph with L² ≡ 0 and K = 2ρ, with C and σ as in section 13, the set X of section 0
+is the disjoint union of the terms with |I| = ρ and with |I| = ρ − 1 (the two minors have
+sizes |I| and K − 1 − |I|, both at most ρ), and by (13.1) and (F1) these are X_ρ(σ), under
+I ↦ J = W ∖ I, and X_{ρ−1}(σ): for |I| = ρ, det L[I] = [I] = [J u v] and
+det L[J+u ; J+v] = σ(c_{Ju}, c_{Jv}); for |I| = ρ − 1, det L[I] = σ(c_I, c_I) and
+det L[I′+u ; I′+v] = [I′ u][I′ v] = [I v][I u] = c_I(v) c_I(u). So |X| = |X_ρ(σ)| + |X_{ρ−1}(σ)|.
+
+Two classical facts are used. **(P3)** (three-term Grassmann–Plücker relation over F₂) For a
+set J of ρ − 2 coordinates and coordinates u, v, x, y outside J,
+
+  [J u v][J x y] + [J u x][J v y] + [J u y][J v x] = 0.
+
+(If J is dependent all terms vanish. Otherwise the columns of u, v, x, y have images
+ū, v̄, x̄, ȳ in the 2-dimensional quotient of the column space by the span of the columns of
+J, [J p q] = det(p̄, q̄), and the relation is the identity
+det(ū, v̄) det(x̄, ȳ) − det(ū, x̄) det(v̄, ȳ) + det(ū, ȳ) det(v̄, x̄) = 0 for four vectors of a
+plane.) The second fact is the generalised Laplace expansion of a determinant along a set of
+rows.
+
+**Lemma 15.7 (complementary bases; proved).**
+
+ (a) Let N be a k × 2k integer matrix with columns indexed by E = {1, …, 2k}, and for a
+   k-subset J of E let p_J be the minor of N on the columns J. Then, with Even and Odd the
+   sets of the even and of the odd indices,
+   Σ_J p_J · p_{E∖J} = ± 2^k · p_Even · p_Odd  (sum over all k-subsets J of E).
+ (b) For a k × 2k matrix over F₂ with k ≥ 2, the number of k-subsets J of the columns such
+   that J and E ∖ J are both information sets of the row space is divisible by 4.
+ (c) Let C be a self-dual code of length 2ρ on V, and A, P disjoint subsets of V with
+   |A| = |P| = j and ρ − j ≥ 2. Then the number of sets J ⊆ V ∖ (A ∪ P) with |J| = ρ − j and
+   [J ∪ A] = [J ∪ P] = 1 is divisible by 4.
+
+*Proof.* (a) Let D be the diagonal matrix with entries (−1)^i, i ∈ E, and let H be the
+2k × 2k matrix with the rows of ND above the rows of N. The minor of ND on the columns J is
+(−1)^{Σ_{i∈J} i} p_J, and the Laplace expansion of det H along its first k rows has the sign
+(−1)^{Σ_{i∈J} i + k(k+1)/2} at J; so det H = (−1)^{k(k+1)/2} Σ_J p_J p_{E∖J}. On the other
+hand, adding the lower block to the upper one gives N(D + 1) = 2N_Even above N, where N_Even
+is N with the columns of odd index replaced by 0; subtracting half of the upper block from
+the lower one leaves N_Odd below. So det H = 2^k det [N_Even ; N_Odd] = ± 2^k p_Even p_Odd,
+because in the last matrix the upper rows are supported in the even columns and the lower
+rows in the odd ones.
+(b) Let N be the 0/1 lift. The map J ↦ E ∖ J has no fixed point and preserves p_J p_{E∖J}, so
+the sum of p_J p_{E∖J} over the unordered pairs {J, E ∖ J} is ± 2^{k−1} p_Even p_Odd, which is
+even for k ≥ 2. A term is odd exactly when J and E ∖ J are both information sets. So the
+number of such unordered pairs is even, and the number of such J is divisible by 4.
+(c) If A is dependent the number is 0. Otherwise let N be a matrix whose ρ − j rows are a
+basis of the subcode R(A) of the words vanishing on A, restricted to the columns
+E = V ∖ (A ∪ P), a set of 2(ρ − j) coordinates. For J ⊆ E with |J| = ρ − j, [J ∪ A] = 1 exactly
+when no nonzero word of R(A) vanishes on J, that is, when the minor of N on J is 1 (F2). By
+(F1), [J ∪ P] = [(E ∖ J) ∪ A]. So the number is that of (b) for N, with k = ρ − j. ∎
+
+For k = 1 the number in (b) can be 2. The identity (a) was not looked up in the literature;
+it may well be classical. (b) is sharp: residues 4 modulo 8 occur (`comp_bases.txt`).
+
+**Four points (proved).** Let ρ ≥ 4 and u, v, x, y distinct. By (c) with j = 2, each of the
+three numbers #{J : [J u v][J x y] = 1}, #{J : [J u x][J v y] = 1}, #{J : [J u y][J v x] = 1}
+(J ⊆ V ∖ {u, v, x, y}, |J| = ρ − 2) is divisible by 4. By (P3), for every J either none or
+exactly two of the three products are 1. If n₁₂, n₁₃, n₂₃ denote the numbers of J for which
+the first and second, the first and third, the second and third product are 1, then
+n₁₂ + n₁₃ ≡ n₁₂ + n₂₃ ≡ n₁₃ + n₂₃ ≡ 0 (mod 4), hence 2n₁₂ ≡ 0 (mod 4): **each of n₁₂, n₁₃,
+n₂₃ is even.** For example n₁₂ = #{J : [J u v][J v y][J y x][J x u] = 1}, the sum over a
+4-cycle on the four points.
+
+**Theorem 15.8 (proved).** Let C be a self-dual binary code of length 2ρ with ρ odd and
+ρ ≥ 5, σ a symmetric bilinear form on C, and u ≠ v. Then
+
+  |X_ρ(σ)| ≡ 0 (mod 4)  and  |X_{ρ−1}(σ)| ≡ 0 (mod 4).
+
+No automorphism of C or of σ is assumed.
+
+*Proof.* *The set X_{ρ−1}(σ)* (this is the remark of section 6 in the present notation, for
+every ρ ≥ 2). Group the independent sets I of ρ − 1 coordinates by the word c = c_I; the
+conditions c(u) = c(v) = 1 and σ(c, c) = 1 depend only on c. By Remark 15.6 the group of c
+consists of the independent (ρ − 1)-subsets of the zero set of c, and its size is the number
+of information sets of the code of the words supported in that zero set, of dimension
+t = ρ + 1 − wt(c). This code contains 1 + c ≠ 0, so t ≥ 1; the size is ρ if t = 1, that is
+wt(c) = ρ, and ≡ 0 (mod 4) otherwise. The words c that occur are the minimal words. Hence
+
+  |X_{ρ−1}(σ)| ≡ ρ · #{c ∈ C minimal : wt(c) = ρ, c(u) = c(v) = 1, σ(c, c) = 1}  (mod 4),
+
+and for odd ρ there is no word of weight ρ.
+
+*The set X_ρ(σ).* For any bilinear form β on C let
+X(β) = {J ⊆ W : |J| = ρ − 2, [J u v] = 1, β(c_{Ju}, c_{Jv}) = 1}, so that X_ρ(σ) = X(σ). Since
+β ↦ β(c_{Ju}, c_{Jv}) is additive, X(β + β′) is the symmetric difference of X(β) and X(β′), and
+
+  |X(β + β′)| = |X(β)| + |X(β′)| − 2 |X(β) ∩ X(β′)|.
+
+Step 0. If e_u + e_v ∈ C, then [J u v] = 0 for all J and X(β) = ∅. Otherwise no nonzero word
+of C is supported in {u, v}, so the columns of W have rank ρ; fix an information set Y ⊆ W.
+
+Step 1. The evaluations c ↦ c(x), x ∈ Y, are a basis of the dual space of C. So every
+symmetric bilinear form on C is a sum of forms σ_x (x ∈ Y) and σ_xy (x ≠ y in Y), where
+
+  σ_x(c, c′) = c(x) c′(x),  σ_xy(c, c′) = c(x) c′(y) + c(y) c′(x).
+
+Step 2 (additivity for odd ρ). Let [J u v] = 1. Then J is independent, R(J) has dimension 2,
+no nonzero word of R(J) vanishes at both u and v, and c_{Ju}, c_{Jv} are the nonzero words of
+R(J) vanishing at u and at v. So membership of J in X(β) depends only on R(J), and the zero
+set of R(J) lies in W. By Remark 15.6, X(β) is a union of groups, and for odd ρ every group
+has even size. The intersection of two unions of groups is a union of groups. Hence
+|X(β) ∩ X(β′)| is even and |X(β + β′)| ≡ |X(β)| + |X(β′)| (mod 4); by induction, for odd ρ,
+|X(β₁ + … + β_n)| ≡ |X(β₁)| + … + |X(β_n)| (mod 4).
+
+Step 3 (the forms σ_x, every ρ ≥ 2). Let x ∈ W. Since c_{Ju}(x) = [J u x] for x ∉ J and
+c_{Ju} vanishes on J, X(σ_x) = {J ⊆ V ∖ {u, v, x} : |J| = ρ − 2, [J u v][J u x][J v x] = 1}.
+For a set J of ρ − 2 elements of V ∖ {u, v, x} let J′ be its complement in V ∖ {u, v, x}, a
+set of ρ − 1 coordinates. By (F1), [J u v] = [J′ x], [J u x] = [J′ v], [J v x] = [J′ u]. So
+|X(σ_x)| is the number of independent sets J′ of ρ − 1 coordinates with
+c_{J′}(u) = c_{J′}(v) = c_{J′}(x) = 1, and grouping by the word c_{J′} as for X_{ρ−1},
+
+  |X(σ_x)| ≡ ρ · N₃(x)  (mod 4),
+
+where N₃(x) is the number of minimal words of C of weight ρ through u, v and x. For odd ρ
+this is 0.
+
+Step 4 (the forms σ_xy, ρ ≥ 4). Let x ≠ y in W. If J contains x or y, then
+σ_xy(c_{Ju}, c_{Jv}) = 0. Otherwise σ_xy(c_{Ju}, c_{Jv}) = [J u x][J v y] + [J u y][J v x]
+= [J u v][J x y] by (P3). So
+
+  X(σ_xy) = {J ⊆ V ∖ {u, v, x, y} : |J| = ρ − 2, [J u v][J x y] = 1},
+
+and |X(σ_xy)| ≡ 0 (mod 4) by Lemma 15.7 (c) with A = {u, v}, P = {x, y}, since ρ − 2 ≥ 2.
+
+Step 5. For odd ρ ≥ 5, by Steps 1 to 4, |X(σ)| is modulo 4 a sum of numbers |X(σ_x)| and
+|X(σ_xy)|, which are all ≡ 0 (mod 4). ∎
+
+The hypothesis ρ ≥ 5 is used in Step 4 only (k = ρ − 2 ≥ 2 in Lemma 15.7). The statement is
+false for ρ = 3: |X_ρ| ≡ 2 (mod 4) occurs (268 of 600 sampled pairs, `x_nosym.txt`).
+
+**Corollary 15.9 (a new case of F\*; proved, given Theorem 6).** Let G be a simple graph
+with L² ≡ 0 (mod 2) and K = 2 · rank L, K ≡ 2 (mod 4), K ≥ 10. Then |X| ≡ 0 (mod 4) for every
+pair of vertices u ≠ v. If moreover τ is an automorphism of order 2 that fixes u and v and
+has m = 3 or m ≥ 5 moved pairs (6, or at least 10, moved vertices), then 4 | Ham(u, v).
+
+*Proof.* ρ = K/2 is odd and at least 5, and |X| = |X_ρ(σ)| + |X_{ρ−1}(σ)| ≡ 0 (mod 4) by
+Theorem 15.8. By Theorem 6, Ham(u, v) ≡ |X| (mod 4) for m = 3 or m ≥ 5. ∎
+
+Remarks. (1) The corollary rests on Theorem 6, that is, on sections 1 to 5, and like them it
+is an unchecked draft. (2) Without an automorphism Ham(u, v) need not be divisible by 4 even
+though |X| is: for K = 10, |X| ≡ 0 (mod 4) for all 1,800 pairs of 40 random graphs with
+L² ≡ 0, and Ham ≡ 2 (mod 4) for 56 of them (`nosym_10.txt`; 14 of the 40 graphs have rank 5,
+for the others X is empty by Corollary 7). (3) For m = 4 (8 moved vertices)
+Theorem 6 leaves the term 2 Σ_{I_F} δ Σ_P c′(P), so F\* stays open there; the smallest such
+case not covered by the exhaustive search is K = 14. (4) For K = 6 there is nothing to prove:
+with two fixed vertices m ≤ 2. (5) By Theorem H the corollary gives Θ_L(a, τa) = 0, which is
+how the table above was filled in for odd ρ.
+
+**Proposition 15.10 (even ρ: the remainder; proved).** Let C be self-dual of length 2ρ,
+ρ ≥ 4, u ≠ v with e_u + e_v ∉ C, Y ⊆ W an information set, and σ = g₁ + … + g_n a sum of n
+distinct forms among the σ_x (x ∈ Y) and σ_xy (x ≠ y in Y). For i < j let ν_ij be the number
+of closed sets J in X(g_i) ∩ X(g_j), and let S be the sum of N₃(x) over the x for which σ_x
+occurs among the g_i.
+
+ (a) If ρ is even, |X_ρ(σ)| ≡ ρ · S − 2 Σ_{i<j} ν_ij (mod 4).
+ (b) If ρ is even, |X_{ρ−1}(σ)| ≡ ρ · S (mod 4). Hence
+   |X_ρ(σ)| + |X_{ρ−1}(σ)| ≡ 2 Σ_{i<j} ν_ij (mod 4).
+ (c) For x ≠ y in W (and every ρ ≥ 4),
+   |X(σ_x) ∩ X(σ_y)| ≡ #{J ⊆ V ∖ {u, v, x, y} : |J| = ρ − 2, [J x u][J u v][J v y] = 1} (mod 2).
+
+(If e_u + e_v ∈ C, the case excluded here, then X_ρ(σ) = ∅, and C is the sum of {0, e_u + e_v}
+and a code on V ∖ {u, v}, so the only minimal word through u and v is e_u + e_v. By the count
+in the proof of Theorem 15.8, |X_{ρ−1}(σ)| ≡ 0 (mod 4) for ρ ≥ 3. So |X| ≡ 0 (mod 4) for such
+pairs, for every ρ ≥ 3.)
+
+*Proof.* (a) X_ρ(σ) is the symmetric difference of the sets X(g_i). For a set J let s_J be
+the number of i with J ∈ X(g_i). Then |X_ρ(σ)| = #{J : s_J odd}
+≡ Σ_J s_J − 2 · #{J : s_J ≡ 2, 3 (mod 4)} (mod 4), Σ_J s_J = Σ_i |X(g_i)|, and
+#{J : s_J ≡ 2, 3 (mod 4)} ≡ Σ_J s_J(s_J − 1)/2 = Σ_{i<j} |X(g_i) ∩ X(g_j)| (mod 2). By Steps 3
+and 4, Σ_i |X(g_i)| ≡ ρ S (mod 4). Each intersection is a union of groups, and for even ρ a
+group is a single closed set or has a size divisible by 4 (Remark 15.6: t is even); so
+|X(g_i) ∩ X(g_j)| ≡ ν_ij (mod 4).
+(b) By the count for X_{ρ−1} in the proof of Theorem 15.8, |X_{ρ−1}(σ)| is ≡ ρ times the
+number of minimal words c of weight ρ through u and v with σ(c, c) = 1. Here
+σ(c, c) = Σ c(x) over the x for which σ_x occurs (σ_xy(c, c) = 0), so that number has the
+parity of S, and ρ is even.
+(c) By Step 3, X(σ_x) ∩ X(σ_y) is the set of the J ⊆ V ∖ {u, v, x, y} with
+[J u v][J u x][J v x][J u y][J v y] = 1. It is contained in the set 𝒫 of the J with
+[J x u][J u v][J v y] = 1. For J ∈ 𝒫, (P3) gives [J x y] = 1 + [J u y][J v x]; so the J ∈ 𝒫
+outside the intersection are those with [J x y] = 1, that is, the J with
+[J x u][J u v][J v y][J y x] = 1. Their number is even by the statement on four points. ∎
+
+For even ρ ≥ 4, Remark 15.6 turns Steps 3 and 4 into statements on the closed sets J of
+ρ − 2 elements, that is, on the extremal subcodes R(J) of dimension 2 (section 12), whose
+support is divided into three blocks; for p, q outside J, [J p q] = 1 means that p and q
+lie in different blocks. *Proved:* the number of extremal subcodes in which u and v lie in
+different blocks and x and y lie in different blocks is divisible by 4, and the number of
+those with u, v, x in three different blocks is ≡ ρ N₃(x) (mod 4), so it is divisible by 4
+if ρ ≡ 0 (mod 4). These are statements of the kind of observation (12.7).
+
+**Observation (15.11) (computation only).** For even ρ = 6, 8, 10, all sampled codes and
+pairs (u, v), and the information set Y chosen by the program: every intersection
+X(g_i) ∩ X(g_j) of two of the generating forms had even size (65,160 intersections: 37,170 for ρ = 6, 22,050 for ρ = 8,
+5,940 for ρ = 10), and N₃(x) was even (2,332 values) (`x_forms.txt`). Accordingly
+|X_ρ(σ)| ≡ |X_{ρ−1}(σ)| ≡ 0 (mod 4) in every sample with even ρ from 6 to 12, without any
+automorphism: 5,483 samples (a code, a symmetric form and a pair u ≠ v) in `x_nosym.txt`,
+for random self-dual codes, with and without words of weight 2, and for the codes d₁₂,
+i₂ ⊕ i₂ ⊕ e₈, d₁₆, e₈ ⊕ e₈, i₂ ⊕ e₇e₇, d₂₀, e₈ ⊕ d₁₂, d₂₄, e₈ ⊕ e₈ ⊕ e₈, d₁₂ ⊕ d₁₂ and the
+extended Golay code, with nondegenerate and with arbitrary symmetric forms (for ρ ≤ 8 and
+the named codes, all pairs u < v). For ρ = 4 the statement fails: odd intersections occur for
+pairs of forms (σ_x, σ_y), (σ_xy, σ_zw) and (σ_xy, σ_xz), never for pairs (σ_x, σ_yz) or
+(σ_x, σ_xy) (1,560 odd among 16,110), N₃ is odd in 720 of 2,148 cases, and |X_ρ| ≡ 2 (mod 4)
+occurs (`x_forms.txt`, `x_nosym.txt`).
+
+If the evenness of all ν_ij were proved for even ρ ≥ 6, Proposition 15.10 (b) would give
+|X| ≡ 0 (mod 4) for K = 2ρ ≡ 0 (mod 4), K ≥ 12, and Theorem 6 would give F\* there for m = 3
+and m ≥ 5. This would include the involutions of the hypercube quotient graphs for n = 11,
+12 and 13 (m = 16, 32, 64, 96), but not n = 8, where m = 4. **It is not proved.**
+
+### What resists, and why
+
+*Even ρ.* The proof of Theorem 15.8 controls |X(β)| modulo 4 for the generating forms,
+because there the count is a sum over J of a product of two brackets with complementary
+index sets, [J ∪ A][J ∪ P] = [J ∪ A][(E ∖ J) ∪ A], and such a sum is a determinant over ℤ
+(Lemma 15.7). The interaction of two generating forms is the parity of a sum over J of a
+product of three to five brackets:
+
+- for (σ_x, σ_y): [J x u][J u v][J v y], by Proposition 15.10 (c);
+- for (σ_xy, σ_zw) and (σ_xy, σ_xz): [J u v][J x y][J z w] and [J u v][J x y][J x z];
+- for (σ_x, σ_yz) and (σ_x, σ_xy): [J u v][J u x][J v x][J y z] and [J u v][J u x][J v x][J x y].
+
+For odd ρ these parities vanish for a trivial reason (no closed sets). For even ρ they are
+statements of the same kind as observation (12.6), whose sum is [I a w][I b w][I a v][I b u]:
+true in all samples from some ρ on, false for ρ = 4, and without a known determinantal
+form. The following routes were considered for them without success. Apart from the first,
+nothing was computed for them and no program was kept, so they are recorded only as routes
+tried.
+
+- A refinement of Lemma 15.7 modulo 8: the number of complementary pairs of bases is not
+  divisible by 8 in general (`comp_bases.txt`).
+- Passing from C to C ⊕ i₂ (i₂ = {00, 11}), which changes the parity of ρ: for u, v in V the
+  set X_{ρ+1} of the sum is two copies of X_ρ(σ), so Theorem 15.8 for the sum gives only
+  that |X_ρ(σ)| is even.
+- A fixed-point-free involution on the closed sets of an intersection: none was found.
+- Degree counts of Ax–Katz type for the brackets as polynomials in the indicator of J: no
+  bound of the required strength was obtained.
+- Linear relations between the numbers of extremal subcodes of the different types on five
+  or six points: not completed.
+
+*Parts 3 and 4.* They are |𝒢₂|/2 and |𝒢₁|/2 modulo 2, and for even ρ the parities of the
+numbers of τ-orbits of closed sets in 𝒢₂ and in the image of 𝒢₁ (Remark 15.6). Unlike |X|,
+the numbers |𝒢₂| and |𝒢₁| are not divisible by 4 without the automorphism: for random
+self-dual codes with random nondegenerate forms and random a, b, u, v, the residue 2 occurs
+for every ρ from 4 to 8 (`g_nosym.txt`; for example |𝒢₂| + |𝒢₁| ≡ 2 for 91 of 800 quadruples
+with ρ = 5 and for 34 of 192 with ρ = 8). With an involution and m = 2, |𝒢₁| ≡ 2 occurs as
+well (28 of 600 pairs for K = 10; `closed_count.txt`), so the hypothesis m ≥ 3 has to enter.
+But 𝒢 contains no τ-invariant set (Proposition 15.1 (iii)), and the pair matrix, through
+which m entered in sections 3 and 15, acts only on τ-invariant index sets. No way was found
+to use m ≥ 3 for the orbits of the other sets. For odd ρ the set X avoids this difficulty,
+because |X| ≡ 0 (mod 4) needs no automorphism at all (Theorem 15.8), and the involution is
+used only in Theorem 6.
+
+### Checks (not part of the proofs)
+
+All programs are in
+[`../experiments/2026-12-31-f-star-mod4/`](../experiments/2026-12-31-f-star-mod4/); every
+recorded run ends with "all assertions passed".
+
+- `inv_split.py` asserts Proposition 15.1 (i) to (iii), Ham ≡ 2Θ^inv + |𝒢| (mod 4), both
+  formulas of Lemma 15.2 for every τ-invariant I, Q² = 0, and for odd m ≥ 3 that Φ = 0 and
+  Θ^inv = 0. Recorded in `inv_split.txt`: 83,931 pairs (u, v) on graphs with L² ≡ 0 (all
+  graphs of the lists (K, f) = (7, 3), (8, 2), (8, 4), (9, 3), every 20th to 400th graph of
+  the lists (10, 2), (10, 4), (11, 3), (11, 5), and random graphs with K = 12 to 18; m = 2
+  to 8) and 2,800 pairs on random τ-invariant graphs with a random diagonal and no condition
+  on the Laplacian. With L² ≡ 0 and m ≥ 3, Θ^inv = 0, |𝒢| ≡ 0 and Ham ≡ 0 (mod 4) for all
+  61,707 pairs; with m = 2 all four combinations of Θ^inv and |𝒢| mod 4 occur. Without the
+  condition on L they occur for m = 2, 3 and 4.
+- `pair_phi.py` asserts Lemma 15.3 and the two steps of its proof, and the formula for even
+  m: all symmetric Q with Q² = 0 for m ≤ 6, random ones for m = 7 to 11 (`pair_phi.txt`).
+  Φ ≠ 0 occurs for even m only.
+- `closed_count.py` asserts Remark 15.6 and Corollary 15.5 for random τ-invariant self-dual
+  codes with τ-invariant forms (`closed_count.txt`): all four parts vanished for all 976
+  pairs with m ≥ 3 (K = 10 to 18, m = 3 to 6); for m = 2 single parts are nonzero for 6 of
+  240 pairs with K = 8 and 28 of 600 with K = 10, and for none of 168 with K = 12.
+- `quotient_pair_rank.py` gives the table of pair-matrix ranks (`quotient_pair_rank.txt`).
+  For it `quotient_involutions.py` was reorganised so that its enumeration can be imported;
+  its outputs for n = 7 to 11 were reproduced unchanged.
+- `comp_bases.py` checks Lemma 15.7 (a) with exact integer determinants and (b): all binary
+  matrices of size 1 × 2, 2 × 4 and 3 × 6 (262,144), and random matrices up to 7 × 14, also
+  with integer entries for (a) (`comp_bases.txt`).
+- `x_forms.py` asserts every step of the proofs of Theorem 15.8 and Proposition 15.10 on
+  random self-dual codes with random symmetric forms, ρ = 3 to 10 (`x_forms.txt`): the rank
+  of W, the description of X(σ_x) and X(σ_xy), |X(σ_x)| ≡ ρ N₃(x) and (for ρ ≥ 4)
+  |X(σ_xy)| ≡ 0 (mod 4), the decomposition of σ over an information set, the formula with
+  the numbers s_J, the parity of the intersections, Proposition 15.10 (c), and the count for
+  X_{ρ−1}.
+- `x_nosym.py` computes |X_ρ| and |X_{ρ−1}| without an automorphism and asserts Remark 15.6
+  for them; for ρ ≤ 6 it compares |X| with the direct count from the minors of L
+  (`x_nosym.txt`, 44 runs). For ρ = 5 to 12 both numbers were ≡ 0 (mod 4) in all 11,457
+  samples (5,974 with odd ρ, where this is Theorem 15.8, and 5,483 with even ρ, where it is
+  observation (15.11)); for ρ = 3 and ρ = 4 the residue 2 occurs.
+- `fstar_mod4.py nosym` (the program of section 8) gives `nosym_10.txt` and `nosym_12.txt`:
+  |X| ≡ 0 (mod 4) for all 1,800 pairs of 40 random graphs with K = 10 and all 660 pairs of
+  10 random graphs with K = 12 (L² ≡ 0, no automorphism imposed; 14 and 3 of these graphs
+  have K = 2 · rank L, for the others X is empty).
+- `g_nosym.py` computes |𝒢₂| and |𝒢₁| without an automorphism (`g_nosym.txt`; no assertion).
+
+## 16. State after the fourth part
+
+**Proved in this record (AI drafts, not checked by a person).** Let G be a simple graph
+with an automorphism τ of order 2 fixing u ≠ v, with m moved pairs.
+
+- Items 1 to 4 of section 14 (Theorem H; the low-rank case; K ≡ 1 (mod 4); K ≡ 7 (mod 8) for
+  m = 3 or m ≥ 5).
+- New: for L² ≡ 0 (mod 2), K = 2 · rank L, K ≡ 2 (mod 4) and m = 3 or m ≥ 5: 4 | Ham(u, v)
+  (Corollary 15.9; it uses Theorem 6). For these graphs |X| ≡ 0 (mod 4) for every pair
+  u ≠ v, with or without an automorphism (Theorem 15.8).
+- New: for L² ≡ 0 (mod 2) and m odd, m ≥ 3, or for 2 · rank Q < m − 1: the τ-invariant index
+  sets contribute nothing to Θ_L, and Ham(u, v) ≡ |𝒢| (mod 4) (Theorem 15.4). For every
+  graph with an involution, Θ_M = Θ^inv + |𝒢|/2 (Proposition 15.1).
+
+So, for graphs with L² ≡ 0 (mod 2) and ρ = rank L, F\* (m ≥ 3) stands as follows.
+
+| K and ρ | state of F\* |
+|---|---|
+| K − 1 > 2ρ | proved (also for m = 2) |
+| K = 2ρ + 1, K ≡ 1 (mod 4) | proved (also for m = 2) |
+| K = 2ρ + 1, K ≡ 7 (mod 8) | proved for m = 3 and m ≥ 5; open for m = 4 |
+| K = 2ρ + 1, K ≡ 3 (mod 8) | open (statement (12.6), or z even in Proposition 8) |
+| K = 2ρ, K ≡ 2 (mod 4) | proved for m = 3 and m ≥ 5 (new); open for m = 4 |
+| K = 2ρ, K ≡ 0 (mod 4) | open |
+
+**Open.**
+
+1. K = 2 · rank L with K ≡ 0 (mod 4). This contains every open class of the hypercube
+   question (K = 16, 64, 128, 256 with ρ = 8, 32, 64, 128). By Proposition 15.10 it would
+   follow, for m = 3 and m ≥ 5, from the evenness of the numbers ν_ij for even ρ ≥ 6
+   (observation (15.11)); in the form of section 13 it is the vanishing of parts 3 and 4,
+   and of parts 1 and 2 when m is even and rank Q = m/2.
+2. Exactly 8 moved vertices (m = 4) for K = 2 · rank L (both residues of K modulo 4) and for
+   K = 2 · rank L + 1 with K ≡ 3 (mod 4). The hypercube classes with n = 8 have m = 4.
+3. K = 2 · rank L + 1 with K ≡ 3 (mod 8): unchanged from section 14, item 2.
+
+**No class of the hypercube question is settled by this record.** What the fourth part adds
+for those classes is partial: parts 1 and 2 vanish for the involutions of n = 11 and for
+half of those of n = 13 (table in section 15).
+
+**Formalization.** Nothing of section 15 was formalized in Lean. Lemma 15.7 (a) and (b) are
+short statements about integer matrices and would be natural first candidates, after the
+researcher has checked them.
+
+**Novelty.** Not assessed for section 15, and no literature search was made for it. The
+identity of Lemma 15.7 (a) and the divisibility (b) are elementary and may be known; (T3)
+is a standard consequence of Sylvester's identity. Whether Theorem 15.8 or the statements
+on extremal subcodes appear in the literature on self-dual codes was not searched.

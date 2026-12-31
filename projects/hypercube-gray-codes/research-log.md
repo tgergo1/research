@@ -1067,3 +1067,37 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   Added the same day: for K = 2 rank L the sum splits into four parts (two sums, each over
   τ-invariant and over other index sets), and all four vanished separately in every sample
   with at least 6 moved vertices (observation (13.4), 1,113 pairs, K = 8 to 18); not proved.
+- **Fourth part, same day (K = 2 rank L, the four parts one at a time):** the researcher's
+  request to continue all open cases was taken up for K = 2 rank L by trying to prove the
+  four parts of observation (13.4) separately. (i) For every graph with an involution,
+  Θ = Θ^inv + |𝒢|/2, where Θ^inv is the sum over the τ-invariant index sets and 𝒢 is a set of
+  index sets on which τ acts without fixed points (Proposition 15.1). (ii) The terms of
+  Θ^inv factor through the pair matrix Q of section 2 of the record (Lemma 15.2), and the
+  factor that depends on Q vanishes when the number m of moved pairs is odd (m ≥ 3) or
+  rank Q < (m − 1)/2 (Lemma 15.3, Theorem 15.4). So the two parts over τ-invariant index
+  sets vanish in these cases, for every K. For even m with rank Q = m/2 that factor does
+  not vanish and no proof was found. In the hypercube quotient graphs rank Q is below the
+  bound for n = 11 and for 46 of the 93 involutions of n = 13, and equals m/2 for n = 8,
+  n = 12 and the other 47 of n = 13. (iii) The two other parts were not proved in this
+  form; without the automorphism the corresponding counts are not divisible by 4. (iv) A
+  different route succeeded for one residue class: for K = 2 rank L with K/2 odd and
+  K ≥ 10, the number |X| of nonzero terms of the minor-product identity is divisible by 4
+  for every pair u ≠ v, without any automorphism (Theorem 15.8). The proof writes the form
+  that L induces on its row space as a sum of coordinate forms, shows that |X| is additive
+  modulo 4 in the form when K/2 is odd, and evaluates the generators with a determinant
+  identity for complementary bases (Lemma 15.7: for an integer k × 2k matrix, the sum of
+  the products of complementary maximal minors is ± 2^k times one such product). **With
+  Theorem 6 this proves (draft) F\* for K = 2 rank L, K ≡ 2 (mod 4), when τ moves 6 or at
+  least 10 vertices** (Corollary 15.9); exactly 8 moved vertices stay open there. (v) For
+  K ≡ 0 (mod 4), **which contains every open class of the hypercube question, the same
+  argument leaves a remainder** (Proposition 15.10): twice a sum of numbers of
+  2-dimensional subcodes common to two generators. These numbers were even in all 65,160
+  cases computed for K = 12, 16, 20, and |X| ≡ 0 (mod 4) held without any automorphism in
+  all 5,483 samples with K = 12 to 24, for random codes and for named ones (observation
+  (15.11)); for K = 8 both fail. This is not proved, and **no class of the hypercube
+  question is settled.** A sentence of section 5 of the record ("a proof of |X| ≡ 0 (mod 4)
+  has to use τ again") was marked as too general, with date and reason. All proofs are
+  unreviewed drafts by an AI system; every step was asserted by eight new programs in
+  `experiments/2026-12-31-f-star-mod4/` (all assertions passed). Sections 15 and 16 of the
+  record; no status or metadata changed. AI involvement:
+  [`ai-contributions.md#ai-25`](ai-contributions.md#ai-25).
