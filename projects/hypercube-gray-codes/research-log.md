@@ -1101,3 +1101,33 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   `experiments/2026-12-31-f-star-mod4/` (all assertions passed). Sections 15 and 16 of the
   record; no status or metadata changed. AI involvement:
   [`ai-contributions.md#ai-25`](ai-contributions.md#ai-25).
+
+## 2027-01-01 — Researcher's review of pull request 26 (attempt on Conjecture F\*)
+
+- **Goal:** record the researcher's review of pull request 26. The pull request contains the
+  attempt record
+  [`attempts/2026-12-31-conjecture-f-star-mod4.md`](attempts/2026-12-31-conjecture-f-star-mod4.md)
+  (sections 0 to 16), the programs and outputs in `experiments/2026-12-31-f-star-mod4/`, the
+  entry of 2026-12-31 above and the records AI-23 to AI-25.
+- **Work done:** the researcher, asked on 2027-01-01 to look at pull request 26 and to merge
+  it, wrote the same day that they were reviewing it ("… I was talking about 26 which I am
+  reviewing rn") and later: "Okay since then did PR 26 as well, great, I'm satisfied. Proceed".
+  No notes on single sections were given and no change was requested.
+- **Results:** no status and no metadata changes. The attempt record has no result in
+  `metadata.yaml`, and Conjecture F\* is not proved. Together the two messages state that the
+  researcher reviewed the pull request and is satisfied with it. They do not state which
+  proofs were checked or how closely. The proofs of the record therefore remain drafts written by an AI
+  system, and a line-by-line check of them by a person is not recorded. Dated notes say this
+  in the status paragraph and in section 16 of the attempt record, in the index of
+  `attempts/`, and in AI-23, AI-24 and AI-25, where the earlier wording was "No person has
+  checked the proofs" and "unreviewed drafts". This is not an independent review
+  (`METHODOLOGY.md`, section 8).
+- **Problems and failed approaches:** none.
+- **Statement changes:** none.
+- **AI involvement:** this entry and the dated notes were written by an AI system (Claude,
+  Anthropic; model claude-fable-5-2 as reported to the system in its session) from the
+  researcher's messages. They contain no new mathematical content.
+- **Next steps:** the open cases listed in section 16 of the attempt record. A check of the
+  written proofs in detail, by a person or by formalization, is needed before a statement of
+  the record is given a status of its own or is used in a manuscript. The review does not
+  cover later work that builds on the record.

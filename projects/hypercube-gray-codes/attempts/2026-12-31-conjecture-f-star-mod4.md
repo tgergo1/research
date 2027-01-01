@@ -42,6 +42,15 @@ in sections 10 to 15). Those tests are not
 part of the proofs. Labels: *proved* (proof given here, unreviewed), *quoted* (from a
 source, with the level of checking), *observed* (computation only).
 
+(Added on 2027-01-01: the researcher wrote on 2027-01-01 that they were reviewing pull
+request 26, which contains this record, and later the same day: "Okay since then did PR 26
+as well, great, I'm satisfied. Proceed". The messages do not say which proofs were checked
+or how closely, and they give no notes on single sections. The sentence "No person has checked them" above and the words
+"unreviewed", "unchecked" and "not checked by a person" in this record describe the state
+of 2026-12-31. Since the review they are to be read as: the researcher has reviewed the
+pull request, and a line-by-line check of the proofs by a person is not recorded. No label
+of a statement and no status changes. See the research log, entry of 2027-01-01.)
+
 The starting point was the researcher's choice (2026-12-31) to look for a modulo 4 form of
 the identity behind the new proof of Theorem T: Theorem II.3.2.2 of Knezevic, Cohen and
 Domanskaya, arXiv:1710.01783, in the path form derived in pull request 24 (branch
@@ -1527,6 +1536,9 @@ recorded run ends with "all assertions passed".
 - `g_nosym.py` computes |𝒢₂| and |𝒢₁| without an automorphism (`g_nosym.txt`; no assertion).
 
 ## 16. State after the fourth part
+
+(Added on 2027-01-01: for the researcher's review of pull request 26 and what it does and
+does not establish, see the dated note in the status paragraph at the head of this record.)
 
 **Proved in this record (AI drafts, not checked by a person).** Let G be a simple graph
 with an automorphism τ of order 2 fixing u ≠ v, with m moved pairs.
