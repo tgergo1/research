@@ -31,14 +31,55 @@ results:
   - id: R1
     title: "If L^2 = 0 (mod 2) for the Laplacian L of a simple graph on K >= 5 vertices, any two distinct vertices are joined by an even number of Hamiltonian paths"
     kind: theorem
-    status: EXPLORATORY
+    status: FORMALLY_VERIFIED
     statement_ref: results.md#r1
     proof_ref: proof.md#proof-of-r1
     assumptions: []
     formalization:
-      state: NOT_STARTED
-      declarations: []
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.SquareZeroLaplacianParity.even_card_hamiltonian_paths
+          role: main
+          statement_fingerprint: sha256:4504e6652e27d397dde0ee71527f377618e2e356e68f460ffe2b9291a57550d5
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R1. G is a Mathlib SimpleGraph on a finite vertex type V with at least 5 elements; hL says that every entry of the square of the integer Laplacian G.lapMatrix is even; u and v are distinct; the conclusion is that the number of walks from u to v that visit every vertex exactly once (Walk.IsHamiltonian) is even. Since u and v are distinct, this is the number of undirected Hamiltonian paths with ends u and v. No definition of this repository occurs in the statement. No differences from the informal statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher reported having reviewed PR 25, which contained it, without objections and without notes per item (verification.md, 'Verification report: R1')."
+        - name: Research.Projects.SquareZeroLaplacianParity.finite_hamiltonian_paths
+          role: auxiliary
+          statement_fingerprint: sha256:8478d13c7ef30754871e9272f76f47d02956f93a7e895b5362b842750016b208
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "The set counted in even_card_hamiltonian_paths is finite, so the convention that Nat.card of an infinite type is 0 plays no role. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher reported having reviewed PR 25, which contained it, without objections and without notes per item (verification.md, 'Verification report: R1')."
+        - name: Research.Projects.SquareZeroLaplacianParity.lapMatrix_top_six
+          role: auxiliary
+          statement_fingerprint: sha256:5a0639ed27a22f909c96fab694e054eb01748564849f430ef72ec3dabe224dd1
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "Non-vacuity: the complete graph on 6 vertices satisfies the hypothesis that every entry of the square of the integer Laplacian is even. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher reported having reviewed PR 25, which contained it, without objections and without notes per item (verification.md, 'Verification report: R1')."
+        - name: Research.Projects.SquareZeroLaplacianParity.lapMatrix_cycle_four
+          role: auxiliary
+          statement_fingerprint: sha256:2fd1e7a4d8485394627e4cfa13f636f2d601a8b46d1660ffbd28d19d6abcfeb2
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "The 4-cycle satisfies the hypothesis that every entry of the square of the integer Laplacian is even. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher reported having reviewed PR 25, which contained it, without objections and without notes per item (verification.md, 'Verification report: R1')."
+        - name: Research.Projects.SquareZeroLaplacianParity.card_hamiltonian_cycle_four
+          role: auxiliary
+          statement_fingerprint: sha256:40df7a36af01e564ad1c74e8806efb6cb89bba092ecc76cbff216c10cf612031
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "The 4-cycle has exactly one Hamiltonian path from 0 to 3, two adjacent vertices; with lapMatrix_cycle_four this shows that the bound of 5 vertices cannot be lowered to 4. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher reported having reviewed PR 25, which contained it, without objections and without notes per item (verification.md, 'Verification report: R1')."
       additional_axioms: []
+      notes: "The formal proof differs from the written proof in steps (i) to (iii) and in the case (K, rho) = (6, 3); see proof.md, 'The formal proof of R1'. The researcher's check of the written proof as a whole is not recorded."
     novelty:
       assessment: UNASSESSED
     review:
@@ -50,6 +91,7 @@ results:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
       - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-5
   - id: R2
     title: "If a simple graph on K vertices is the off-diagonal part of a symmetric matrix over F_2 of rank rho with K - 2 >= 2 rho, any two distinct vertices are joined by an even number of Hamiltonian paths"
     kind: proposition
@@ -77,6 +119,6 @@ open_questions:
   - "Is there a combinatorial (exchange-graph) proof of R1?"
   - "A refinement modulo 4 for graphs with an involution fixing both ends (Conjecture F* of the hypercube-gray-codes attempt record of 2026-12-08, verified exhaustively up to 12 vertices) is open and is not part of this project."
 known_limitations:
-  - "The proofs of R1 and R2 were written by an AI system and have not been checked in full by the researcher; R1 and R2 are proof drafts."
+  - "The written proofs of R1 and R2 were written by an AI system and have not been checked in full by the researcher. R1 is established by its Lean proof, which does not check steps (i) to (iii) of the written proof as written; R2 is a proof draft."
   - "No systematic literature search has been made (zbMATH Open and MathSciNet were not consulted)."
-  - "Nothing is formalized."
+  - "R2 is not formalized."

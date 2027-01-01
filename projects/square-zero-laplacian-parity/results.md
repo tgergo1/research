@@ -11,8 +11,9 @@ way that could drift. Distinguish explicitly between:
 - statements quoted from the literature (with citation),
 - statements that are formally verified (with Lean declaration, see `verification.md`).
 
-Both results below have written proofs that the researcher has not yet checked in full.
-They are proof drafts, not established theorems.
+Both results below have written proofs that the researcher has not yet checked in full. R1 is
+formally verified in Lean, by a proof that differs from the written one in some steps
+([`proof.md`](proof.md)). R2 is a proof draft, not an established theorem.
 
 <a id="r1"></a>
 ## Theorem R1: Hamiltonian paths in graphs with L² ≡ 0 (mod 2)
@@ -21,7 +22,8 @@ They are proof drafts, not established theorems.
 L² ≡ 0 (mod 2). Then for any two distinct vertices u, v the number of Hamiltonian paths of G
 from u to v is even.
 
-**Assumptions.** None beyond the hypotheses. (Proof draft; not checked by the researcher.)
+**Assumptions.** None beyond the hypotheses. (The written proof has not been checked in full by the
+researcher.)
 
 **Attribution.** Original to the project `hypercube-gray-codes` ("Theorem T" of its attempt
 record of 2026-12-08). Statement and proof by an AI system; the improved degree bound and the
@@ -31,9 +33,12 @@ assessed ([`background.md`](background.md)).
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** Not formalized.
+**Formal verification.** Formally verified in Lean as
+`Research.Projects.SquareZeroLaplacianParity.even_card_hamiltonian_paths`; the researcher
+reviewed the statement on 2027-01-01 ([`verification.md`](verification.md)).
 
-**Correspondence of the formal statement.** Not applicable yet.
+**Correspondence of the formal statement.** See the verification report in
+[`verification.md`](verification.md). No differences from the statement above.
 
 **Dependencies.** The matrix-tree theorem over F_2. No other result.
 

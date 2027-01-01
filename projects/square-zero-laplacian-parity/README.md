@@ -33,15 +33,18 @@ formalized, and is it new? The full, original problem statement is kept verbatim
 
 ## Summary of current state
 
-As of 2026-12-08:
+As of 2027-01-01:
 
-- **Proof drafts, not checked by the researcher:** Theorem R1 (the statement above) and
+- **Written proofs, not checked in full by the researcher:** Theorem R1 (the statement above) and
   Proposition R2 (the same conclusion for graphs given by a symmetric matrix over F_2 of rank
   at most (K − 2)/2, without the condition on the square). The proofs are in
   [`proof.md`](proof.md); the proof of R1 has no computational case. Each step of R1 that
   has a finite check was tested numerically
   ([`../hypercube-gray-codes/experiments/2026-12-08-top-tier-evenness/`](../hypercube-gray-codes/experiments/2026-12-08-top-tier-evenness/)).
-- **Formally verified:** nothing. No Lean code has been written.
+- **Formally verified:** R1, with no additional axioms
+  (`Research/Projects/SquareZeroLaplacianParity.lean` and its submodules, 2026-12-31; statement
+  reviewed by the researcher on 2027-01-01, [`verification.md`](verification.md)). The Lean proof
+  differs from the written one in some steps ([`proof.md`](proof.md)). R2 is not formalized.
 - **Novelty:** unassessed. Classical parity theorems already give the conclusion of R1 when
   all vertices other than the two ends have odd degree, so R1 can be new only for graphs with
   vertices of even degree ([`background.md`](background.md)).

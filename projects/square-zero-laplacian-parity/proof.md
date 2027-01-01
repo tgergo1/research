@@ -6,8 +6,10 @@ Human-readable proofs of the results in `results.md`. Each proof begins with an 
 **Status of these proofs.** Both proofs were written by an AI system
 ([`ai-contributions.md`](ai-contributions.md)); two arguments in the proof of R1 are the
 researcher's. Neither proof has been checked in full by the researcher, and neither has been
-reviewed independently. No gap is known. The results stay at `EXPLORATORY` until the
-researcher's check is recorded.
+reviewed independently. The statement of R1 also has a complete Lean proof, which differs from the
+written one in some steps (section "The formal proof of R1"); R1 is `FORMALLY_VERIFIED` on the
+strength of that proof and of the researcher's review of its statement. No gap is known in the
+written proofs. R2 stays at `EXPLORATORY` until the researcher's check is recorded.
 
 <a id="proof-of-r1"></a>
 ## Proof of R1
@@ -121,6 +123,36 @@ bounds of (v) and of the remark hold on all 411 sampled matrices with 1 ∈ im L
 The cases (K, ρ) = (6, 3) and (8, 4), which an earlier form of the proof settled by
 enumeration, show no odd count among all 420 and 60480 matrices. These checks are not part of
 the proof.
+
+### The formal proof of R1
+
+The Lean proof (2026-12-31, `Research/Projects/SquareZeroLaplacianParity/`) proves the same
+statement and follows the argument above, with these differences.
+
+- *Steps (i) to (iii)* are replaced by a variant that uses the sets S with v ∈ S, u ∉ S and needs
+  neither the count of spanning trees by their leaves nor the passage to the complement. A
+  Hamiltonian path from u to v is the same as a map p : V → V with p(v) = v and w ~ p(w) for
+  w ≠ v under which every vertex reaches v and p(V∖{v}) = V∖{u}. For S ⊆ V∖{u} let N_S be the
+  matrix over F_2 with row Σ_{b∈S} L_wb (e_w + e_b) for w ≠ v and row e_v for v. Expanding by
+  rows, det N_S is the number, modulo 2, of maps p with p(v) = v, values in S off v, L_{w,p(w)} = 1
+  for w ≠ v, and every vertex reaching v: the determinant of a single map is 1 if every vertex
+  reaches v, and otherwise 0, because the indicator of the vertices that do not reach v is in the
+  kernel. Summing over S ⊆ V∖{u} gives Ham(u, v) ≡ Σ_S det N_S, since the number of S that
+  contain p(V∖{v}) is even unless p(V∖{v}) = V∖{u}.
+- If v ∉ S, the vector 1 + e_v is in the kernel of N_S. If v ∈ S and det N_S ≠ 0, put s = L 1_S.
+  For w ∉ S the column w of N_S is s_w e_w, so s_w = 1; then L² = 0 gives N_S (s + s_v 1) = 0,
+  so s is constant, and s_u = 1 gives L 1_S = 1. In that case det N_S = det(I + L D_{S∖v}). So
+  Ham(u, v) ≡ Σ det(I + L D_{S∖v}) over the S with L 1_S = 1, v ∈ S, u ∉ S. This is the sum of
+  (iv) with the condition Z_u = Z_v = 1 replaced by S_v = 1, S_u = 0.
+- *Steps (v) and (vi)* are as above. The basis of im L is chosen to contain 1, so that the common
+  kernel vector q is a coordinate vector from the start. The case of odd K is not treated
+  separately: the inequality ⌊(ρ−1)/2⌋ < K − ρ − 2 holds for all K ≥ 5 with ρ ≤ K/2 except
+  (K, ρ) = (6, 3).
+- *The case (6, 3)* is proved as in the remark on rank K/2 (the function P is constant on 𝒜), not
+  with twin pairs.
+
+So the Lean proof confirms the statement of R1, steps (v) and (vi), and the remark for
+(6, 3). It does not check steps (i) to (iii) or the twin-pair argument in the form written above.
 
 <a id="proof-of-r2"></a>
 ## Proof of R2
