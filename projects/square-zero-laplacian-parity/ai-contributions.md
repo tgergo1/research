@@ -76,6 +76,6 @@ and refer to the original records in
 | Purpose | The researcher chose to finish Theorem T; this part is the Lean proof. |
 | Nature of contribution | formalization; variant of steps (i) to (iii) of the proof (sets containing v and not u, "next vertex" maps instead of spanning trees); exposition |
 | Prompts or workflow | The system read the written proof, chose a variant that avoids the general matrix-tree theorem, wrote the Lean files and compiled them until they were accepted. |
-| Human modifications | None yet. |
+| Human modifications | None. The researcher reviewed the formal statement on 2027-01-01 and accepted it (`verification.md`). |
 | Verification performed | `scripts/verify` (see `verification.md`). |
-| Known limitations | The correspondence of the formal statement has not been reviewed by the researcher. Steps (i) to (iii) and the twin-pair argument of the written proof are not checked in their written form. |
+| Known limitations | Steps (i) to (iii) and the twin-pair argument of the written proof are not checked in their written form. |

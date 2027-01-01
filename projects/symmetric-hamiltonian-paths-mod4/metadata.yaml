@@ -163,6 +163,6 @@ open_questions:
   - "Conjecture F* for K = 2 rank L + 1 with K = 3 (mod 8)."
   - "Conjecture F* for exactly eight moved vertices when K = 2 rank L with K = 2 (mod 4), and when K = 2 rank L + 1 with K = 7 (mod 8)."
 known_limitations:
-  - "The statements and the written proofs are the work of AI systems. The Lean proofs are complete, but the researcher has not reviewed the formal statements or checked the written proofs."
+  - "The statements and the written proofs are the work of AI systems. The Lean proofs are complete, but the researcher's review of the formal statements is pending, and a line-by-line check of the written proofs by a person is not recorded."
   - "No literature search has been made for these results."
   - "No class of the hypercube question is settled by these results."

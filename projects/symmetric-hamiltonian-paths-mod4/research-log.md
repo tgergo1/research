@@ -28,3 +28,15 @@ by adding a new entry that references the earlier one, not by rewriting history.
   [`#ai-2`](ai-contributions.md#ai-2).
 - **Next steps:** the researcher's review of the formal statements; a literature search. The open
   cases are listed in [`conjectures.md`](conjectures.md).
+
+## 2027-01-01 — Wording after the researcher's review of the attempt record
+
+- **Work done:** the researcher reviewed pull request 26, which contains the attempt record (see the
+  entry of the same date in the
+  [research log of `hypercube-gray-codes`](../hypercube-gray-codes/research-log.md)). `proof.md` and
+  `metadata.yaml` said that the researcher had not checked the written proofs; they now say that a
+  line-by-line check by a person is not recorded. That review does not cover the Lean proofs or the
+  formal statements of this project.
+- **Results:** no statement, proof or status changed.
+- **AI involvement:** wording only, by the system recorded in
+  [`ai-contributions.md#ai-2`](ai-contributions.md#ai-2).

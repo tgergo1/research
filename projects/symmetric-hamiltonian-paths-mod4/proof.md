@@ -15,9 +15,10 @@ The proofs below are outlines. The steps are proved in full in the [attempt reco
 2026-12-31](../hypercube-gray-codes/attempts/2026-12-31-conjecture-f-star-mod4.md) ("the
 record") and in the Lean files named in each step (directory
 `Research/Projects/SymmetricHamiltonianPathsMod4/`). Where the Lean proof differs from the
-record, this is stated. The researcher has not checked the written proofs. "Word" means an
-element of a linear code over F_2; an information set of a code of dimension s is a set of s
-coordinates on which only the zero word vanishes.
+record, this is stated. The researcher reviewed the pull request that contains the record
+(2027-01-01), but a line-by-line check of the written proofs by a person is not recorded. "Word"
+means an element of a linear code over F_2; an information set of a code of dimension s is a set
+of s coordinates on which only the zero word vanishes.
 
 <a id="proof-of-r1"></a>
 ## Proof of R1

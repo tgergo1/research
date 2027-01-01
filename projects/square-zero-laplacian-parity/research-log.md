@@ -58,3 +58,20 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
 - **Next steps:** the researcher's review of the formal statement; the researcher's check of the
   written proof. R2 is not formalized.
+
+## 2027-01-01 — Statement review of R1; R1 formally verified
+
+- **Goal:** record the researcher's review of the formal statement of R1.
+- **Work done:** the researcher, asked to review the Lean statement in pull request 25 and to merge
+  it, answered on 2027-01-01: "Reviewed or 25, it's great, continue". The review is recorded for the
+  five declarations of R1 in `metadata.yaml`, with fingerprints, and in the report in
+  [`verification.md`](verification.md).
+- **Results:** `formalization.state` of R1 is `VERIFIED` and its status is `FORMALLY_VERIFIED`
+  (before: `IN_PROGRESS`, `EXPLORATORY`). The evidence is the Lean proof and the statement review,
+  not a check of the written proof, which is not recorded.
+- **Problems and failed approaches:** none.
+- **Statement changes:** none.
+- **AI involvement:** the correspondence reviewed was prepared by an AI system
+  ([`ai-contributions.md#ai-5`](ai-contributions.md#ai-5)).
+- **Next steps:** the researcher's check of the written proof, needed before a manuscript relies on
+  it; R2 is not formalized.
