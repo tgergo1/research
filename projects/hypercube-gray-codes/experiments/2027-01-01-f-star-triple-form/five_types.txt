@@ -1,0 +1,36 @@
+five_types rho=4 seed=1 codes=8 tuples/code=30 mind=0
+  codes: e8(d=4,|M|=14) i2x4(d=2,|M|=0) random0(d=4,|M|=14) random1(d=2,|M|=0) random2(d=2,|M|=0) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0)
+  tuples 240, N_A odd 45, N_B odd 28, N_C odd 25, N_D odd 0, N_E odd 0, Theta odd 45, T1 odd 13, T2 odd 4, T3 odd 4
+  all assertions passed (reductions only; rho = 4)
+five_types rho=4 seed=5 codes=4 tuples/code=40 mind=4
+  codes: random0(d=4,|M|=14) random1(d=4,|M|=14) random2(d=4,|M|=14) random3(d=4,|M|=14)
+  tuples 160, N_A odd 137, N_B odd 93, N_C odd 68, N_D odd 0, N_E odd 0, Theta odd 137, T1 odd 24, T2 odd 0, T3 odd 0
+  all assertions passed (reductions only; rho = 4)
+five_types rho=6 seed=2 codes=9 tuples/code=20 mind=0
+  codes: d12(d=4,|M|=32) i2+i2+e8(d=2,|M|=0) i2x6(d=2,|M|=0) random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=2,|M|=0) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0)
+  tuples 180, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 6, T3 odd 6
+  all assertions passed (including the evenness of the five numbers and of Theta)
+five_types rho=6 seed=6 codes=6 tuples/code=30 mind=4
+  codes: random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=4,|M|=32) random3(d=4,|M|=32) random4(d=4,|M|=32) random5(d=4,|M|=32)
+  tuples 180, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 25, T3 odd 25
+  all assertions passed (including the evenness of the five numbers and of Theta)
+five_types rho=8 seed=3 codes=11 tuples/code=10 mind=4
+  codes: d16(d=4,|M|=128) e8+e8(d=4,|M|=0) i2+e7e7(d=2,|M|=0) i2+i2+d12(d=2,|M|=0) i2x4+e8(d=2,|M|=0) random0(d=4,|M|=64) random1(d=4,|M|=64) random2(d=4,|M|=64) random3(d=4,|M|=64) random4(d=4,|M|=64) random5(d=4,|M|=64)
+  tuples 110, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 4, T3 odd 4
+  all assertions passed (including the evenness of the five numbers and of Theta)
+five_types rho=8 seed=7 codes=8 tuples/code=10 mind=0
+  codes: random0(d=2,|M|=0) random1(d=2,|M|=0) random2(d=4,|M|=64) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0) random6(d=4,|M|=64) random7(d=4,|M|=64)
+  tuples 80, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 0, T3 odd 0
+  all assertions passed (including the evenness of the five numbers and of Theta)
+five_types rho=10 seed=4 codes=8 tuples/code=4 mind=4
+  codes: d20(d=4,|M|=512) e8+d12(d=4,|M|=0) i2x3+e7e7(d=2,|M|=0) i2+i2+d16(d=2,|M|=0) random0(d=4,|M|=128) random1(d=4,|M|=192) random2(d=4,|M|=192) random3(d=4,|M|=128)
+  tuples 32, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 0, T3 odd 0
+  all assertions passed (including the evenness of the five numbers and of Theta)
+five_types rho=10 seed=8 codes=4 tuples/code=4 mind=0
+  codes: random0(d=4,|M|=128) random1(d=4,|M|=128) random2(d=4,|M|=128) random3(d=4,|M|=128)
+  tuples 16, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 0, T3 odd 0
+  all assertions passed (including the evenness of the five numbers and of Theta)
+five_types rho=12 seed=5 codes=6 tuples/code=3 mind=4
+  codes: golay(d=8,|M|=2576) d24(d=4,|M|=2048) e8+e8+e8(d=4,|M|=0) d12+d12(d=4,|M|=0) random0(d=4,|M|=384) random1(d=4,|M|=448)
+  tuples 18, N_A odd 0, N_B odd 0, N_C odd 0, N_D odd 0, N_E odd 0, Theta odd 0, T1 odd 0, T2 odd 0, T3 odd 0
+  all assertions passed (including the evenness of the five numbers and of Theta)

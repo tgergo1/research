@@ -1,0 +1,1 @@
+sdcode self-test passed: minimal words of e8, d12, golay, i2x4 (14, 32, 2576, 0); jsum against the definition

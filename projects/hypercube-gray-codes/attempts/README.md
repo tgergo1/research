@@ -20,4 +20,12 @@ approach failed; a documented obstruction is a result in its own right.
   reduction to a count of nonzero terms modulo 4; settled for low rank, for odd K ≢ 3 (mod 8),
   and for K = 2 rank L with K ≡ 2 (mod 4), in the last two cases with restrictions on the
   number of moved vertices; the case K = 2 rank L with K ≡ 0 (mod 4), which contains the open
-  classes of the hypercube question, remains open).
+  classes of the hypercube question, remained open in that record; see the next entry).
+- [`2027-01-01-conjecture-f-star-triple-form.md`](2027-01-01-conjecture-f-star-triple-form.md):
+  Conjecture F\* for K = 2 rank L with K ≡ 0 (mod 4), through the triple intersection form of
+  the code of L (partially successful; drafts by an AI system, not checked by a person: five
+  counts of sets of coordinates of a binary self-dual code are even from length 12 on, which
+  gives F\* for K = 2 rank L ≡ 0 (mod 4), K ≥ 12, with 6 or at least 10 moved vertices, and
+  for K = 2 rank L + 1 ≡ 3 (mod 4); verified by a complete enumeration for length 12; the
+  case of exactly 8 moved vertices with K = 2 rank L remains open, and the consequence for
+  the hypercube question is stated conditionally only).

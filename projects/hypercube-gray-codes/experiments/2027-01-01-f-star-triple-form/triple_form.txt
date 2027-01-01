@@ -1,0 +1,32 @@
+triple_form rho=4 seed=1 codes=6 mind=0
+  codes: e8(d=4,|M|=14) i2x4(d=2,|M|=0) random0(d=4,|M|=14) random1(d=2,|M|=0) random2(d=2,|M|=0) random3(d=2,|M|=0)
+  (4) brackets: 208, degree of the indicator of M: -1: 4, degree of the indicator of M: 3: 2, words: 96
+  all assertions passed
+triple_form rho=6 seed=2 codes=9 mind=0
+  codes: d12(d=4,|M|=32) i2+i2+e8(d=2,|M|=0) i2x6(d=2,|M|=0) random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=2,|M|=0) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0)
+  (4) brackets: 992, (9e) counts with k <= rho/2+1: 2160, (9e) k = rho/2+2: odd: 52, (9e) k = rho/2+2: samples: 540, degree of the indicator of M: -1: 6, degree of the indicator of M: 1: 3, words: 576
+  all assertions passed
+triple_form rho=6 seed=6 codes=6 mind=4
+  codes: random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=4,|M|=32) random3(d=4,|M|=32) random4(d=4,|M|=32) random5(d=4,|M|=32)
+  (4) brackets: 768, (9e) counts with k <= rho/2+1: 1440, (9e) k = rho/2+2: odd: 87, (9e) k = rho/2+2: samples: 360, degree of the indicator of M: 1: 6, words: 384
+  all assertions passed
+triple_form rho=8 seed=3 codes=10 mind=4
+  codes: d16(d=4,|M|=128) e8+e8(d=4,|M|=0) i2+e7e7(d=2,|M|=0) i2+i2+d12(d=2,|M|=0) random0(d=4,|M|=64) random1(d=4,|M|=64) random2(d=4,|M|=64) random3(d=4,|M|=64) random4(d=4,|M|=64) random5(d=4,|M|=64)
+  (4) brackets: 4800, (9e) counts with k <= rho/2+1: 3000, (9e) k = rho/2+2: odd: 44, (9e) k = rho/2+2: samples: 600, degree of the indicator of M: -1: 3, degree of the indicator of M: 1: 1, degree of the indicator of M: 2: 6, words: 2560
+  all assertions passed
+triple_form rho=8 seed=7 codes=8 mind=0
+  codes: random0(d=2,|M|=0) random1(d=2,|M|=0) random2(d=4,|M|=64) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0) random6(d=4,|M|=64) random7(d=4,|M|=64)
+  (4) brackets: 3168, (9e) counts with k <= rho/2+1: 2400, (9e) k = rho/2+2: odd: 24, (9e) k = rho/2+2: samples: 480, degree of the indicator of M: -1: 5, degree of the indicator of M: 2: 3, words: 2048
+  all assertions passed
+triple_form rho=10 seed=4 codes=8 mind=4
+  codes: d20(d=4,|M|=512) e8+d12(d=4,|M|=0) i2x3+e7e7(d=2,|M|=0) i2+i2+d16(d=2,|M|=0) random0(d=4,|M|=128) random1(d=4,|M|=192) random2(d=4,|M|=192) random3(d=4,|M|=128)
+  (4) brackets: 12472, (9e) counts with k <= rho/2+1: 2880, (9e) k = rho/2+2: odd: 36, (9e) k = rho/2+2: samples: 480, degree of the indicator of M: -1: 3, degree of the indicator of M: 1: 1, degree of the indicator of M: 3: 4, words: 8192
+  all assertions passed
+triple_form rho=10 seed=8 codes=4 mind=0
+  codes: random0(d=4,|M|=128) random1(d=4,|M|=128) random2(d=4,|M|=128) random3(d=4,|M|=128)
+  (4) brackets: 5888, (9e) counts with k <= rho/2+1: 1440, (9e) k = rho/2+2: odd: 24, (9e) k = rho/2+2: samples: 240, degree of the indicator of M: 3: 4, words: 4096
+  all assertions passed
+triple_form rho=12 seed=5 codes=6 mind=4
+  codes: golay(d=8,|M|=2576) d24(d=4,|M|=2048) e8+e8+e8(d=4,|M|=0) d12+d12(d=4,|M|=0) random0(d=4,|M|=384) random1(d=4,|M|=448)
+  (4) brackets: 50016, (9e) counts with k <= rho/2+1: 2520, (9e) k = rho/2+2: odd: 14, (9e) k = rho/2+2: samples: 360, degree of the indicator of M: -1: 2, degree of the indicator of M: 1: 1, degree of the indicator of M: 3: 1, degree of the indicator of M: 4: 2, words: 24576
+  all assertions passed
