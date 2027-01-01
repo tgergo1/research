@@ -1,0 +1,7 @@
+list g_7_3.txt K 7 f 3 step 1
+('rho', 0, 'K-1>2rho', True, 'Ham%4', 0) 3
+('rho', 1, 'K-1>2rho', True, 'Ham%4', 0) 45
+('rho', 2, 'K-1>2rho', True, 'Ham%4', 0) 276
+('rho', 3, 'K-1>2rho', False, 'Ham%4', 0) 348
+('rho', 3, 'K-1>2rho', False, 'Ham%4', 2) 48
+Corollary 10 holds on this list

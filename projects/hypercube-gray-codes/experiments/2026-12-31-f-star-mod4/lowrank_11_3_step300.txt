@@ -1,0 +1,8 @@
+list g_11_3.txt K 11 f 3 step 300
+('rho', 0, 'K-1>2rho', True, 'Ham%4', 0) 3
+('rho', 1, 'K-1>2rho', True, 'Ham%4', 0) 3
+('rho', 2, 'K-1>2rho', True, 'Ham%4', 0) 45
+('rho', 3, 'K-1>2rho', True, 'Ham%4', 0) 186
+('rho', 4, 'K-1>2rho', True, 'Ham%4', 0) 969
+('rho', 5, 'K-1>2rho', False, 'Ham%4', 0) 1038
+Corollary 10 holds on this list

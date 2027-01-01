@@ -996,3 +996,108 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
 - **Scope here:** the target (evenness of the number of top-tier orbits for all n) and
   Conjecture F\* stay in this project.
 - **AI involvement:** the new project's `ai-contributions.md` (AI-3).
+
+## 2026-12-31 — Conjecture F\*: a modulo 4 form of the minor-product identity
+
+- **Request (researcher):** after the literature search for Theorem T found the
+  minor-product identity of arXiv:1710.01783 (Theorem II.3.2.2; path form and derivation of
+  Theorem T in pull request 24, not merged), the researcher chose to attempt a proof of
+  Conjecture F\* starting from a modulo 4 version of that identity.
+- **Result (proof drafts by an AI system, unreviewed):** an integer form of the identity and
+  the involution give, for τ moving 2m vertices, Σ_I det N[I] det N[I′u; I′v] ≡
+  (−1)^K Ham(u, v) (mod 4) when m ≥ 2. Splitting the sum into τ-orbits and factorising the
+  τ-invariant terms through a self-dual "pair code" reduces F\*, for m = 3 or m ≥ 5, to the
+  statement that the identity has a multiple of 4 nonzero terms modulo 2:
+  (−1)^K Ham(u, v) ≡ |X| (mod 4). Consequences: F\* holds (for these m) when
+  K − 1 > 2 rank L, and for odd K unless K ≡ 3 (mod 8). The hypothesis of at least 6 moved
+  vertices enters through the number of information sets of a self-dual code of length at
+  least 4, which is divisible by 4; for 4 moved vertices this number is 2, which accounts for
+  the known counterexamples.
+- **Open:** K = 2 rank L (the case of the hypercube quotient graphs; no class of the
+  hypercube question is settled); K ≡ 3 (mod 8) (reduced to a parity statement on minimal
+  codewords, observed without τ); exactly 8 moved vertices (one term left).
+- **Checks:** all steps asserted by `experiments/2026-12-31-f-star-mod4/` on all graphs of
+  five exhaustive lists, samples of three more, and random graphs up to K = 14
+  (65,283 pairs, all assertions passed). Not formalized in Lean. Novelty not assessed.
+- **Record:** [`attempts/2026-12-31-conjecture-f-star-mod4.md`](attempts/2026-12-31-conjecture-f-star-mod4.md).
+  No status or metadata changed.
+- **AI involvement:** [`ai-contributions.md#ai-23`](ai-contributions.md#ai-23).
+- **Second part, same day (continuation of open item 1, K = 2 rank L):** a τ-adapted integer
+  factorisation N = B̃ᵀS̃B̃ of L gives (−1)^K Ham(u, v) ≡ Σ_I det N[I] det N[I′u; I′v]
+  (mod 4) whenever τ moves at least 4 vertices (Lemma 9; the correction from the entries
+  ≡ 2 (mod 4) is a count on which τ acts freely). Consequence: 4 | Ham(u, v) whenever
+  K − 1 > 2 rank L and τ moves at least 4 vertices (Corollary 10), which adds the cases of 4
+  and 8 moved vertices at low rank. For K = 2 rank L, F\* becomes a statement about the code
+  of L, the involution and the lift (statement (10.2)); it holds in every sample with at
+  least 6 moved vertices, including codes without words of weight 2 up to K = 18, and fails
+  with 4 moved vertices, but it is not proved. In the hypercube quotient graphs (n ≤ 11) the
+  relevant involutions move exactly K/2 vertices, so 8 moved vertices occur only for n = 8.
+  Section 10 of the record; no status changed.
+- **Correction, same day:** Lemma 3a of the record first stated n_Q ≡ 0 (mod 2^s) for the
+  number of information sets of a self-dual code of length 2s; this is false (56 information
+  sets for a code of length 8, found by an automated review of pull request 26 and already
+  visible in `betacheck.txt`). The proof gives n_Q ≡ 0 (mod 4) for s ≥ 2, which is all that
+  the later steps use; the same overstatement in the proof of Proposition 8 was corrected.
+  No conclusion of the record changes.
+- **Third part, same day (re-check, a shorter route, odd K):** the researcher asked to
+  continue all open cases and, before that, to rethink all of it. (i) The proofs of sections
+  1 to 10 of the record were re-derived line by line; no error was found, and one case not
+  mentioned in the proof of Proposition 8 and in the remark after it (it cannot occur) was
+  added. (ii) A shorter route that needs no integer lift: for an involution τ fixing u ≠ v and
+  a moved vertex a, Ham(u, v) is twice the number of Hamiltonian u–v paths with a before τa,
+  and the parity of the number of Hamiltonian u–v paths with a before b is a sum Θ of
+  products of two minors of any symmetric matrix over F₂ with the adjacency matrix off the
+  diagonal, plus a term that is even when τ moves at least 4 vertices. Hence
+  Ham(u, v) ≡ 2Θ (mod 4) for every graph with such an involution (Theorem H); the low-rank
+  case (Corollary 10) follows in two lines and does not need L² ≡ 0. (iii) For odd K with
+  K = 2 rank L + 1, Θ becomes a sum over a self-dual code of length K + 1 and counts, modulo
+  2, certain 2-dimensional subcodes, which do not exist when (K + 1)/2 is odd. **So F\* is
+  proved (draft) for K ≡ 1 (mod 4), also for involutions moving exactly 4 or 8 vertices.** For
+  K ≡ 3 (mod 4) the same reduction leaves a statement about self-dual codes of length 2s,
+  s even, s ≥ 6, with no involution in it (observation (12.6)): it held in all 12,500 random
+  samples with s = 6, 8, 10, 12 and is false for s = 4, which is the known failure of four
+  moved vertices at K = 7. It is not proved; the first cases of F\* that depend on it are
+  K = 15 with exactly 8 moved vertices and K = 19. (iv) For K = 2 rank L, Θ is a linear
+  function of the bilinear form that L induces on its row space (equation (13.1)); no proof
+  of F\* was found in this form, so **the case of the hypercube quotient graphs remains open
+  and no class of the hypercube question is settled.** All proofs are unreviewed drafts by
+  an AI system; all steps were asserted on random samples by six new programs in
+  `experiments/2026-12-31-f-star-mod4/`. Sections 11 to 14 of the record; no status or
+  metadata changed. AI involvement: [`ai-contributions.md#ai-24`](ai-contributions.md#ai-24).
+  Added the same day: for K = 2 rank L the sum splits into four parts (two sums, each over
+  τ-invariant and over other index sets), and all four vanished separately in every sample
+  with at least 6 moved vertices (observation (13.4), 1,113 pairs, K = 8 to 18); not proved.
+- **Fourth part, same day (K = 2 rank L, the four parts one at a time):** the researcher's
+  request to continue all open cases was taken up for K = 2 rank L by trying to prove the
+  four parts of observation (13.4) separately. (i) For every graph with an involution,
+  Θ = Θ^inv + |𝒢|/2, where Θ^inv is the sum over the τ-invariant index sets and 𝒢 is a set of
+  index sets on which τ acts without fixed points (Proposition 15.1). (ii) The terms of
+  Θ^inv factor through the pair matrix Q of section 2 of the record (Lemma 15.2), and the
+  factor that depends on Q vanishes when the number m of moved pairs is odd (m ≥ 3) or
+  rank Q < (m − 1)/2 (Lemma 15.3, Theorem 15.4). So the two parts over τ-invariant index
+  sets vanish in these cases, for every K. For even m with rank Q = m/2 that factor does
+  not vanish and no proof was found. In the hypercube quotient graphs rank Q is below the
+  bound for n = 11 and for 46 of the 93 involutions of n = 13, and equals m/2 for n = 8,
+  n = 12 and the other 47 of n = 13. (iii) The two other parts were not proved in this
+  form; without the automorphism the corresponding counts are not divisible by 4. (iv) A
+  different route succeeded for one residue class: for K = 2 rank L with K/2 odd and
+  K ≥ 10, the number |X| of nonzero terms of the minor-product identity is divisible by 4
+  for every pair u ≠ v, without any automorphism (Theorem 15.8). The proof writes the form
+  that L induces on its row space as a sum of coordinate forms, shows that |X| is additive
+  modulo 4 in the form when K/2 is odd, and evaluates the generators with a determinant
+  identity for complementary bases (Lemma 15.7: for an integer k × 2k matrix, the sum of
+  the products of complementary maximal minors is ± 2^k times one such product). **With
+  Theorem 6 this proves (draft) F\* for K = 2 rank L, K ≡ 2 (mod 4), when τ moves 6 or at
+  least 10 vertices** (Corollary 15.9); exactly 8 moved vertices stay open there. (v) For
+  K ≡ 0 (mod 4), **which contains every open class of the hypercube question, the same
+  argument leaves a remainder** (Proposition 15.10): twice a sum of numbers of
+  2-dimensional subcodes common to two generators. These numbers were even in all 65,160
+  cases computed for K = 12, 16, 20, and |X| ≡ 0 (mod 4) held without any automorphism in
+  all 5,483 samples with K = 12 to 24, for random codes and for named ones (observation
+  (15.11)); for K = 8 both fail. This is not proved, and **no class of the hypercube
+  question is settled.** A sentence of section 5 of the record ("a proof of |X| ≡ 0 (mod 4)
+  has to use τ again") was marked as too general, with date and reason. All proofs are
+  unreviewed drafts by an AI system; every step was asserted by eight new programs in
+  `experiments/2026-12-31-f-star-mod4/` (all assertions passed). Sections 15 and 16 of the
+  record; no status or metadata changed. AI involvement:
+  [`ai-contributions.md#ai-25`](ai-contributions.md#ai-25).

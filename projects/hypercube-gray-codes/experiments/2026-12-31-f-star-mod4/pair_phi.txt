@@ -1,0 +1,43 @@
+all symmetric matrices with Q^2 = 0, m = 2
+('m', 2, 'rank Q', 0, 'Phi = 0', True) 1
+('m', 2, 'rank Q', 1, 'Phi = 0', False) 1
+all assertions passed
+all symmetric matrices with Q^2 = 0, m = 3
+('m', 3, 'rank Q', 0, 'Phi = 0', True) 1
+('m', 3, 'rank Q', 1, 'Phi = 0', True) 3
+all assertions passed
+all symmetric matrices with Q^2 = 0, m = 4
+('m', 4, 'rank Q', 0, 'Phi = 0', True) 1
+('m', 4, 'rank Q', 1, 'Phi = 0', True) 7
+('m', 4, 'rank Q', 2, 'Phi = 0', False) 9
+('m', 4, 'rank Q', 2, 'Phi = 0', True) 3
+all assertions passed
+all symmetric matrices with Q^2 = 0, m = 5
+('m', 5, 'rank Q', 0, 'Phi = 0', True) 1
+('m', 5, 'rank Q', 1, 'Phi = 0', True) 15
+('m', 5, 'rank Q', 2, 'Phi = 0', True) 60
+all assertions passed
+all symmetric matrices with Q^2 = 0, m = 6
+('m', 6, 'rank Q', 0, 'Phi = 0', True) 1
+('m', 6, 'rank Q', 1, 'Phi = 0', True) 31
+('m', 6, 'rank Q', 2, 'Phi = 0', True) 300
+('m', 6, 'rank Q', 3, 'Phi = 0', False) 120
+('m', 6, 'rank Q', 3, 'Phi = 0', True) 300
+all assertions passed
+random Q = N^T S N of rank 3 m = 7 codes 200 seed 1
+('m', 7, 'rank Q', 3, 'Phi = 0', True) 200
+all assertions passed
+random Q = N^T S N of rank 4 m = 8 codes 60 seed 2
+('m', 8, 'rank Q', 4, 'Phi = 0', False) 12
+('m', 8, 'rank Q', 4, 'Phi = 0', True) 48
+all assertions passed
+random Q = N^T S N of rank 4 m = 9 codes 60 seed 3
+('m', 9, 'rank Q', 4, 'Phi = 0', True) 60
+all assertions passed
+random Q = N^T S N of rank 5 m = 10 codes 20 seed 4
+('m', 10, 'rank Q', 5, 'Phi = 0', False) 8
+('m', 10, 'rank Q', 5, 'Phi = 0', True) 12
+all assertions passed
+random Q = N^T S N of rank 5 m = 11 codes 12 seed 5
+('m', 11, 'rank Q', 5, 'Phi = 0', True) 12
+all assertions passed

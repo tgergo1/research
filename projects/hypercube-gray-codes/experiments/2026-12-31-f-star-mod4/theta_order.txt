@@ -1,0 +1,13 @@
+Lemma H': K = 5: 6000 cases (random graph, random diagonal, random u, v, a, b), all hold
+Lemma H': K = 6: 6000 cases (random graph, random diagonal, random u, v, a, b), all hold
+Lemma H': K = 7: 4000 cases (random graph, random diagonal, random u, v, a, b), all hold
+Lemma H': K = 8: 2000 cases (random graph, random diagonal, random u, v, a, b), all hold
+Lemma H': K = 9: 400 cases (random graph, random diagonal, random u, v, a, b), all hold
+Lemma H, Theorem H: 2 fixed vertices, 1 moved pairs: 200 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 72, 2: 28}
+Lemma H, Theorem H: 3 fixed vertices, 1 moved pairs: 600 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 218, 2: 82}
+Lemma H, Theorem H: 2 fixed vertices, 2 moved pairs: 800 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 184, 2: 16}
+Lemma H, Theorem H: 3 fixed vertices, 2 moved pairs: 2400 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 541, 2: 59}
+Lemma H, Theorem H: 2 fixed vertices, 3 moved pairs: 600 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 89, 2: 11}
+Lemma H, Theorem H: 3 fixed vertices, 3 moved pairs: 1080 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 162, 2: 18}
+Lemma H, Theorem H: 4 fixed vertices, 2 moved pairs: 2400 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 537, 2: 63}
+Lemma H, Theorem H: 2 fixed vertices, 4 moved pairs: 240 cases, all hold; Ham(u,v) mod 4 over pairs u, v: {0: 24, 2: 6}

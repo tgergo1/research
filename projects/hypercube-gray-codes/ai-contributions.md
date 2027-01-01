@@ -379,3 +379,54 @@ researcher's request. The researcher chose the direction ("Yes do 1", quoted in
 | Human modifications | The searches of point 20, the literature list and the division into two lines of work are the researcher's. The researcher's program is not in the repository (the text received was incomplete). |
 | Verification performed | Agreement of `exhaust.c` with the researcher's reported counts in the four cases (graphs with L² = 0, pairs, nonzero counts); agreement of the modes `rows` and `brute`; the partial runs for (10, 8) and (10, 6) in 4 and 3 parts sum to the single-run numbers; every enumerated graph is re-tested for symmetry, invariance and L² = 0. `scripts/verify --metadata-only`. |
 | Known limitations | The cases added here (K = 11, 12; 2 and 4 moved vertices for K ≤ 10; brute-force mode only for K ≤ 9) rest on one program. Literature: Berman (1986) and Cameron–Edmonds (1999) are quoted from slides through an automated summary, and the papers were not read; the bibliographic data of Berman's paper are incomplete. Conjecture F\* is not proved. |
+
+<a id="ai-23"></a>
+## AI-23: modulo 4 form of the minor-product identity for Conjecture F\*; partial reduction
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record `attempts/2026-12-31-conjecture-f-star-mod4.md`. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-5 (as reported to the system in its session). For the second part (section 10 of the record) the session reported both claude-opus-5-5 and a switch to claude-opus-5-6; which one produced that part is not known. |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-22 (first exploration, interrupted), 2026-12-31 |
+| Purpose | The researcher asked to try to prove Conjecture F\* in general and, on 2026-12-31, chose to start from a modulo 4 version of the minor-product identity found by the literature search for Theorem T. |
+| Nature of contribution | proof ideas and proofs (Lemma 1 and its corollary, Lemmas 2–5, Theorem 6, Corollary 7, Proposition 8; in a second part the same day Lemma 9, Corollary 10 and the reformulation (10.2) of the case K = 2 rank L); computation; exposition |
+| Prompts or workflow | The system derived the integer form of the identity, tested candidate decompositions numerically, proved the pieces that held, reused the counting lemma and the Plücker/Cauchy–Binet steps of the derivation in pull request 24 (restated with proofs), and wrote programs that assert each step on exhaustive lists and random samples. |
+| Human modifications | None. The choice of route is the researcher's. |
+| Verification performed | `fstar_mod4.py`, `oddk.py`, `betacheck.py`, `zcount.py`: all assertions passed on the inputs listed in the experiment README (65,283 pairs (u, v)); second part: `lift_k2r.py`, `lowrank.py`, `quotient_involutions.py`, all assertions passed (README). No person has checked the proofs. `scripts/verify --metadata-only`. |
+| Known limitations | Conjecture F\* is not proved: the case K = 2 rank L, the case K ≡ 3 (mod 8) and the case of 8 moved vertices (except at low rank, Corollary 10) remain open; statement (10.2) is only observed. The proofs are unreviewed drafts and depend on two steps of the unreviewed derivation in pull request 24, restated here. Novelty is not assessed. Nothing is formalized. |
+
+<a id="ai-24"></a>
+## AI-24: re-check of the modulo 4 reduction; order-of-vertices identity; Conjecture F\* for K ≡ 1 (mod 4)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record `attempts/2026-12-31-conjecture-f-star-mod4.md`, sections 11 to 14 and two added notes in section 6. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-31 |
+| Purpose | The researcher asked to continue all open cases of the attempt on Conjecture F\* and, before that, to rethink all of it. |
+| Nature of contribution | re-check of the proofs of sections 1 to 10 (one unmentioned case found and noted); proof ideas and proofs (Lemma H′, Lemma H, Theorem H, Corollary 11, equation (12.1), Lemma 12.2, Theorem 12.3, Lemma 12.4, Remark 12.5, equations (13.1), (13.2), Lemma 13.3); observations (12.6), (12.7), (13.4); computation; exposition |
+| Prompts or workflow | The system re-derived each proof of the record, then looked for a route that avoids integer lifts: counting Hamiltonian paths by the order of a moved vertex and its image, and a parity identity for that count with two minors. It translated the resulting sum into statements about self-dual codes, tested each step numerically before and after proving it, and wrote programs that assert each step on random samples. Several routes to the remaining statement (12.6) were tried and abandoned (section 14 of the record). A full transcript is not retained in the repository. |
+| Human modifications | None. |
+| Verification performed | `theta_order.py`, `odd_graph_theta.py`, `selfdual_theta.py`, `even_graph_theta.py`: all assertions passed on the inputs listed in the experiment README; `theta_direct.py`, `extremal_types.py` and `even_tau_split.py` only report counts (observations (12.6), (12.7), (13.4)). No person has checked the proofs. `scripts/verify --metadata-only`. |
+| Known limitations | Conjecture F\* is not proved: K = 2 rank L (all hypercube quotient classes) and odd K ≡ 3 (mod 4) with K = 2 rank L + 1 remain open; (12.6), (12.7) and (13.4) are observations on random samples only. Two programs written during the work had errors that were found by failing assertions or by implausible output and corrected before the recorded runs (an enumeration that counted subcodes more than once; a sampling error in `extremal_types.py`). The exploratory programs behind the routes listed as tried were not kept. The proofs are unreviewed drafts. Novelty is not assessed. Nothing is formalized. |
+
+<a id="ai-25"></a>
+## AI-25: Conjecture F\* for K = 2 rank L: the split by the involution, and a proof for K ≡ 2 (mod 4)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | None in `metadata.yaml`. Attempt record `attempts/2026-12-31-conjecture-f-star-mod4.md`: sections 15 and 16, the fourth outcome paragraph, and dated notes in sections 5, 6, 9, 13 and 14. |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-fable-5-2 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-31 |
+| Purpose | The researcher's request to continue all open cases of the attempt on Conjecture F\* was taken up for the case K = 2 rank L. The choice to try the four parts of observation (13.4) one at a time was made within the AI workflow; it was not a specific instruction of the researcher. |
+| Nature of contribution | proof ideas and proofs (relation (T3), Proposition 15.1, Lemma 15.2, Lemma 15.3, Theorem 15.4, Corollary 15.5, Remark 15.6, Lemma 15.7, Theorem 15.8, Corollary 15.9, Proposition 15.10); observation (15.11); computation; exposition |
+| Prompts or workflow | The system split the sum Θ of the third part by the involution, found the factorisation of the invariant terms through the pair matrix by row and column operations, and proved that the factor depending on the pair matrix vanishes for an odd number of moved pairs by extending the row space of the pair matrix to a self-dual code. While testing the remaining parts it computed the related count \|X\| without any automorphism, found it divisible by 4 from K = 10 on in all samples, and then looked for a proof: additivity of the count in the bilinear form, reduction to coordinate forms, and a determinant identity for complementary bases, first observed on small matrices and then proved by a Laplace expansion. Each step was tested numerically before and after proving it, and programs asserting each step were written. Routes for even K/2 were considered and abandoned (section 15 of the record). A full transcript is not retained in the repository. |
+| Human modifications | None. |
+| Verification performed | `inv_split.py`, `pair_phi.py`, `closed_count.py`, `quotient_pair_rank.py`, `comp_bases.py`, `x_forms.py`, `x_nosym.py`: all assertions passed on the inputs listed in the experiment README; `g_nosym.py` and the mode `nosym` of `fstar_mod4.py` only report counts. The numbers quoted in the record were recomputed by script from the recorded outputs, and a sample of the commands listed in the README was rerun and reproduced the recorded output. The outputs of `quotient_involutions.py` for n = 7 to 11 were reproduced unchanged after its reorganisation. No person has checked the proofs. `scripts/verify --metadata-only`. |
+| Known limitations | Conjecture F\* is not proved. K = 2 rank L with K ≡ 0 (mod 4), which contains every open class of the hypercube question, remains open; so do exactly 8 moved vertices for K = 2 rank L, and the cases left open in AI-24 for odd K. Corollary 15.9 depends on Theorem 6 of the same record (AI-23), which is also unreviewed. Observation (15.11) rests on random samples and a few named codes. For an even number of moved pairs with a pair matrix of rank m/2, and for the two parts over index sets that are not invariant, no proof was found. Two errors in the first version of `x_forms.py` were found by failing assertions and corrected before the recorded runs (an assertion stated for a rank where the lemma does not apply; a wrong lookup of the coefficient vector of a codeword). Background runs were lost twice when the container was restored and were repeated. The exploratory programs behind the routes listed as tried were not kept. The identity of Lemma 15.7 may be known; no literature search was made for section 15. The proofs are unreviewed drafts. Nothing is formalized. |

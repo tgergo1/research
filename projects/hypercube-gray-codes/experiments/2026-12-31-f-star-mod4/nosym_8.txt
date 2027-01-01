@@ -1,0 +1,6 @@
+random graphs without involution 30 K 8 seed 1
+('no involution', 'Ham mod 4', 0, 'X mod 4', 0) 790
+('no involution', 'Ham mod 4', 0, 'X mod 4', 2) 2
+('no involution', 'Ham mod 4', 2, 'X mod 4', 0) 18
+('no involution', 'Ham mod 4', 2, 'X mod 4', 2) 30
+all assertions passed

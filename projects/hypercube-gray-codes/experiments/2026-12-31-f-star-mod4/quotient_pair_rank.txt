@@ -1,0 +1,142 @@
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 rho 8: no involution fixing a relevant pair
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 rho 8: no involution fixing a relevant pair
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 rho 8 m 4 fixed 8 rank Q 2 (m/2 = 2.0) 2 rank Q < m - 1: False relevant pairs 56
+   ('m', 4, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 28
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 rho 8 m 4 fixed 8 rank Q 2 (m/2 = 2.0) 2 rank Q < m - 1: False relevant pairs 56
+   ('m', 4, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 28
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 rho 8 m 4 fixed 8 rank Q 2 (m/2 = 2.0) 2 rank Q < m - 1: False relevant pairs 56
+   ('m', 4, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 28
+n 8 h [(4, 1), (1, 0), (1, 1), (1, 1), (1, 1)] K 16 rho 8: no involution fixing a relevant pair
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 rho 8: no involution fixing a relevant pair
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 rho 8: no involution fixing a relevant pair
+n 8 h [(4, 1), (1, 1), (1, 1), (2, 1)] K 16 rho 8: no involution fixing a relevant pair
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 rho 8 m 4 fixed 8 rank Q 2 (m/2 = 2.0) 2 rank Q < m - 1: False relevant pairs 56
+   ('m', 4, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 28
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 rho 8 m 4 fixed 8 rank Q 2 (m/2 = 2.0) 2 rank Q < m - 1: False relevant pairs 56
+   ('m', 4, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 28
+n 8 h [(4, 1), (4, 1)] K 16 rho 6 m 4 fixed 8 rank Q 1 (m/2 = 2.0) 2 rank Q < m - 1: True relevant pairs 12
+   ('m', 4, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 28
+all assertions passed
+n 11 h [(8, 1), (1, 0), (1, 0), (1, 1)] K 64 rho 32 m 16 fixed 32 rank Q 6 (m/2 = 8.0) 2 rank Q < m - 1: True relevant pairs 256
+n 11 h [(8, 1), (1, 0), (1, 0), (1, 1)] K 64 rho 32 m 16 fixed 32 rank Q 6 (m/2 = 8.0) 2 rank Q < m - 1: True relevant pairs 256
+n 11 h [(8, 1), (1, 0), (1, 0), (1, 1)] K 64 rho 32 m 16 fixed 32 rank Q 6 (m/2 = 8.0) 2 rank Q < m - 1: True relevant pairs 256
+n 11 h [(8, 1), (1, 0), (2, 1)] K 64 rho 32: no involution fixing a relevant pair
+n 11 h [(8, 1), (1, 1), (1, 1), (1, 1)] K 64 rho 32: no involution fixing a relevant pair
+n 11 h [(8, 1), (1, 1), (2, 0)] K 64 rho 32 m 16 fixed 32 rank Q 6 (m/2 = 8.0) 2 rank Q < m - 1: True relevant pairs 256
+n 11 h [(8, 1), (1, 1), (2, 0)] K 64 rho 32 m 16 fixed 32 rank Q 6 (m/2 = 8.0) 2 rank Q < m - 1: True relevant pairs 256
+all assertions passed
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 0), (2, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1008
+n 12 h [(8, 1), (1, 0), (1, 0), (2, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1008
+n 12 h [(8, 1), (1, 0), (1, 0), (2, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1008
+n 12 h [(8, 1), (1, 0), (1, 1), (1, 1), (1, 1)] K 128 rho 64: no involution fixing a relevant pair
+n 12 h [(8, 1), (1, 0), (1, 1), (2, 0)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 0), (1, 1), (2, 0)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 12 h [(8, 1), (1, 1), (1, 1), (2, 1)] K 128 rho 64: no involution fixing a relevant pair
+n 12 h [(8, 1), (2, 0), (2, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1008
+n 12 h [(8, 1), (2, 0), (2, 1)] K 128 rho 64 m 32 fixed 64 rank Q 16 (m/2 = 16.0) 2 rank Q < m - 1: False relevant pairs 1008
+n 12 h [(8, 1), (4, 1)] K 128 rho 64: no involution fixing a relevant pair
+all assertions passed
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4096
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 0), (1, 0), (1, 1), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 0), (1, 1), (1, 1), (2, 1)] K 256 rho 128: no involution fixing a relevant pair
+n 13 h [(8, 1), (1, 0), (2, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (2, 0), (2, 1)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 4064
+n 13 h [(8, 1), (1, 0), (4, 1)] K 256 rho 128: no involution fixing a relevant pair
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 1), (1, 1), (1, 1), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 1024
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 64 fixed 128 rank Q 32 (m/2 = 32.0) 2 rank Q < m - 1: False relevant pairs 2048
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 1024
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 1), (2, 0), (2, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 256
+n 13 h [(8, 1), (1, 1), (2, 1), (2, 1)] K 256 rho 128: no involution fixing a relevant pair
+n 13 h [(8, 1), (1, 1), (4, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+n 13 h [(8, 1), (1, 1), (4, 0)] K 256 rho 128 m 96 fixed 64 rank Q 44 (m/2 = 48.0) 2 rank Q < m - 1: True relevant pairs 512
+all assertions passed

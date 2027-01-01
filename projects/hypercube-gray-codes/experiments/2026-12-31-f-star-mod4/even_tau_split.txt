@@ -1,0 +1,15 @@
+K = 8, 4 fixed, m = 2, any code: 40 codes, 240 pairs (u, v); parts: {(0, 0, 0, 0): 234, (0, 0, 0, 1): 1, (0, 0, 1, 0): 1, (0, 0, 1, 1): 1, (1, 0, 0, 0): 1, (1, 0, 1, 0): 1, (1, 1, 0, 1): 1}
+K = 8, 2 fixed, m = 3, any code: 40 codes, 40 pairs (u, v); parts: {(0, 0, 0, 0): 40}
+K = 10, 4 fixed, m = 3, any code: 30 codes, 180 pairs (u, v); parts: {(0, 0, 0, 0): 180}
+K = 10, 2 fixed, m = 4, any code: 30 codes, 30 pairs (u, v); parts: {(0, 0, 0, 0): 30}
+K = 12, 6 fixed, m = 3, any code: 15 codes, 225 pairs (u, v); parts: {(0, 0, 0, 0): 225}
+K = 12, 4 fixed, m = 4, any code: 12 codes, 72 pairs (u, v); parts: {(0, 0, 0, 0): 72}
+K = 12, 2 fixed, m = 5, any code: 12 codes, 12 pairs (u, v); parts: {(0, 0, 0, 0): 12}
+K = 12, 8 fixed, m = 2, no words of weight 2: 12 codes, 336 pairs (u, v); parts: {(0, 0, 0, 0): 208, (0, 1, 0, 0): 128}
+K = 14, 10 fixed, m = 2, no words of weight 2: 10 codes, 450 pairs (u, v); parts: {(0, 0, 0, 0): 450}
+K = 16, 12 fixed, m = 2, no words of weight 2: 8 codes, 528 pairs (u, v); parts: {(0, 0, 0, 0): 528}
+K = 12, 4 fixed, m = 4, no words of weight 2: 12 codes, 72 pairs (u, v); parts: {(0, 0, 0, 0): 72}
+K = 14, 6 fixed, m = 4, no words of weight 2: 10 codes, 150 pairs (u, v); parts: {(0, 0, 0, 0): 150}
+K = 16, 4 fixed, m = 6, no words of weight 2: 8 codes, 48 pairs (u, v); parts: {(0, 0, 0, 0): 48}
+K = 16, 8 fixed, m = 4, no words of weight 2: 8 codes, 224 pairs (u, v); parts: {(0, 0, 0, 0): 224}
+K = 18, 6 fixed, m = 6, no words of weight 2: 4 codes, 60 pairs (u, v); parts: {(0, 0, 0, 0): 60}
