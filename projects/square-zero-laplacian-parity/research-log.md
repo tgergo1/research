@@ -35,6 +35,29 @@ by adding a new entry that references the earlier one, not by rewriting history.
   theorems for Hamiltonian paths and spanning trees with prescribed degrees; a plan for the
   formalization (matrix-tree theorem over F_2, Hamiltonian path counts, the degree argument).
 
+## 2026-12-31 — Literature search for R1 and R2
+
+- **Goal:** find prior statements of R1 (Theorem T) and R2 (Lemma A), as decided by the researcher
+  on 2026-12-31.
+- **Work done:** web and arXiv searches and comparison with the closest sources, recorded in
+  [`background.md`](background.md); a numerical check of the determinant identity used in the
+  comparison ([`experiments/2026-12-31-determinant-identity/`](experiments/2026-12-31-determinant-identity/)).
+- **Results:** R2 is known; its novelty is recorded as `KNOWN`. No statement of R1 for graphs with
+  even-degree vertices other than the ends was found; since the odd-degree case is classical,
+  R1 is recorded as `PARTIALLY_KNOWN`. The closest prior work is arXiv:1710.01783. Its theorem on
+  orthogonal and involutory matrices does not give R1 directly, and its criterion for fixed ends
+  (Theorem II.3.3.2) reduces over F_2 to the classical condition; a short proof of this reduction is in
+  `background.md`. Volume and pages of Berman 1986 are confirmed from the bibliography of
+  Cameron–Edmonds.
+- **Problems and failed approaches:** MathSciNet was not consulted. zbMATH Open withholds the reviews of
+  several relevant records. Theorem II.3.2.3 of arXiv:1710.01783 is misprinted for n = 2 (noted by an
+  automated review of the pull request and recorded in `background.md`).
+- **Statement changes:** none. The description of R2 as possibly original is withdrawn.
+- **AI involvement:** [`ai-contributions.md#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** a MathSciNet search if access is available; ask a specialist (for example in parity
+  theorems for Hamiltonian cycles) whether R1 is known; decide whether the shorter proof of R2 should
+  replace the present one.
+
 ## 2026-12-31 — R1 proved in Lean
 
 - **Goal:** formalize R1 (Theorem T), as decided by the researcher on 2026-12-31.
@@ -58,6 +81,22 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **AI involvement:** [`ai-contributions.md#ai-5`](ai-contributions.md#ai-5).
 - **Next steps:** the researcher's review of the formal statement; the researcher's check of the
   written proof. R2 is not formalized.
+
+## 2026-12-31 — Deep search: R1 follows from a published identity
+
+- **Goal:** the researcher asked for a deeper search on whether R1 is known.
+- **Work done:** four search strands and a synthesis, summarized in [`background.md`](background.md);
+  an attempt to derive R1 from published theorems.
+- **Results:** no statement of R1 was found. R1 follows from Theorem II.3.2.2 of arXiv:1710.01783 by a
+  proof of about one page ([`proof.md`](proof.md#alternative-proof-of-r1); AI-written, not checked by a
+  person). R1 was already implied by published results for hypercubes and for Cayley graphs of Z_2^k,
+  k ≥ 3. The analogue over GF(4) is false (explicit counterexample, computed). The novelty of R1 stays
+  `PARTIALLY_KNOWN`; the record no longer suggests that R1 is far from known tools.
+- **Problems and failed approaches:** Bondy–Halberstam 1986 and Shank 1979 were not obtained; MathSciNet
+  is not accessible without a subscription.
+- **Statement changes:** none.
+- **AI involvement:** [`ai-contributions.md#ai-6`](ai-contributions.md#ai-6).
+- **Next steps:** the researcher's check of the alternative proof; reading of Bondy–Halberstam 1986.
 
 ## 2027-01-01 — Statement review of R1; R1 formally verified
 

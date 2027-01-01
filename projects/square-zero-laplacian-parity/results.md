@@ -28,10 +28,13 @@ researcher.)
 **Attribution.** Original to the project `hypercube-gray-codes` ("Theorem T" of its attempt
 record of 2026-12-08). Statement and proof by an AI system; the improved degree bound and the
 argument for the case of rank 3 on 6 vertices are the researcher's
-([`ai-contributions.md`](ai-contributions.md)). Whether the statement is known has not been
-assessed ([`background.md`](background.md)).
+([`ai-contributions.md`](ai-contributions.md)). The case in which all vertices other than u and v
+have odd degree is classical; for other graphs no earlier statement was found, in a search that did not
+include MathSciNet, but the statement can be derived from a published identity by about one page of
+linear algebra ([`background.md`](background.md)).
 
-**Proof.** See [proof.md](proof.md#proof-of-r1).
+**Proof.** See [proof.md](proof.md#proof-of-r1); a second, shorter proof from a published identity is in
+[proof.md](proof.md#alternative-proof-of-r1).
 
 **Formal verification.** Formally verified in Lean as
 `Research.Projects.SquareZeroLaplacianParity.even_card_hamiltonian_paths`; the researcher
@@ -55,7 +58,10 @@ reviewed the statement on 2027-01-01 ([`verification.md`](verification.md)).
   x ≠ y the walks x, x + s, y of length 2 come in pairs (s, t), (t, s) with s + t = x + y.
   The odd parts of the quotients of the hypercube by freely acting subgroups of its
   automorphism group also satisfy the hypothesis (point 10 of the attempt record cited in
-  `problem.md`).
+  `problem.md`). For hypercubes and for Cayley graphs of Z_2^k, k ≥ 3, the conclusion already follows
+  from published results ([`background.md`](background.md)).
+- The statement is specific to F_2: its analogue for symmetric matrices of square zero over GF(4) is
+  false ([`background.md`](background.md)).
 
 <a id="r2"></a>
 ## Proposition R2: low rank over F_2
@@ -67,9 +73,11 @@ distinct vertices u, v the number of Hamiltonian paths of G from u to v is even.
 **Assumptions.** None beyond the hypotheses. The proof quotes the Amitsur–Levitzki theorem.
 (Proof draft; not checked by the researcher.)
 
-**Attribution.** Original to the project `hypercube-gray-codes` ("Lemma A" of the same
-attempt record); statement and proof by an AI system. Novelty not assessed; the argument is
-a direct application of the Amitsur–Levitzki theorem and may well be known.
+**Attribution.** Known. Found in the project `hypercube-gray-codes` ("Lemma A" of the same
+attempt record; statement and proof by an AI system) and later located in the literature: the
+corresponding statement for Hamiltonian cycles is in the encyclopedia article "Hamiltonian cycle
+polynomial", and it follows from a determinant identity in arXiv:1710.01783
+([`background.md`](background.md)).
 
 **Proof.** See [proof.md](proof.md#proof-of-r2).
 

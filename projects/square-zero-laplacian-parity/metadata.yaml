@@ -81,7 +81,20 @@ results:
       additional_axioms: []
       notes: "The formal proof differs from the written proof in steps (i) to (iii) and in the case (K, rho) = (6, 3); see proof.md, 'The formal proof of R1'. The researcher's check of the written proof as a whole is not recorded."
     novelty:
-      assessment: UNASSESSED
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: "2026-12-31"
+        sources:
+          - "Web and arXiv searches of 2026-12-08 and 2026-12-31 listed in background.md"
+          - "zbMATH Open, 44 queries of 2026-12-31 through its programming interface, summarized in background.md"
+          - "Cameron and Edmonds, Ann. Inst. Fourier 49 (1999) 815-827; Cameron, Discrete Appl. Math. 305 (2021) 48-55 (the first read from the PDF, the second through an automated summary)"
+          - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Sections II.3.2 and II.3.3"
+        notes: "The case in which all vertices other than the two ends have odd degree is classical. No statement of R1 for graphs with other vertices of even degree was found. MathSciNet was not consulted, zbMATH Open withholds the reviews of several relevant records, and no specialist was asked, so no claim of novelty is made. R1 can be derived from arXiv:1710.01783, Theorem II.3.2.2, by about one page of standard linear algebra (proof.md, alternative proof of R1). Bondy and Halberstam, J. Graph Theory 10 (1986) 107-115, was not obtained."
+      prior_work:
+        - "Thomason, Ann. Discrete Math. 3 (1978) 259-268; Berman, Discrete Math. 59 (1986) 1-8; Cameron and Edmonds, Ann. Inst. Fourier 49 (1999) 815-827, Theorem 6: the case in which all vertices other than u and v have odd degree, without a condition on L (the first two as cited in the third)"
+        - "Kliem, arXiv:2110.07286, Theorem 1.1: implies R1 for hypercubes"
+        - "Cameron and Edmonds, Theorems 2 and 3 (attributed there to Bondy and Halberstam): imply R1 for Cayley graphs of Z_2^k, k >= 3, by a short involution argument"
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2: gives R1 at once if the rank of L is less than floor(K/2), and with further linear algebra in general; the paper does not state R1 in the sections read"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -91,7 +104,9 @@ results:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
       - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-4
       - ai-contributions.md#ai-5
+      - ai-contributions.md#ai-6
   - id: R2
     title: "If a simple graph on K vertices is the off-diagonal part of a symmetric matrix over F_2 of rank rho with K - 2 >= 2 rho, any two distinct vertices are joined by an even number of Hamiltonian paths"
     kind: proposition
@@ -105,7 +120,16 @@ results:
       declarations: []
       additional_axioms: []
     novelty:
-      assessment: UNASSESSED
+      assessment: KNOWN
+      literature_search:
+        date: "2026-12-31"
+        sources:
+          - "Wikipedia, Hamiltonian cycle polynomial (read 2026-12-31); HandWiki copy last edited 2024-02-06"
+          - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Sections II.3.2 and II.3.3"
+        notes: "The encyclopedia articles state the result for Hamiltonian cycles of arbitrary matrices without proof or citation; the form for paths with fixed ends is the same statement for a submatrix. See background.md."
+      prior_work:
+        - "Wikipedia and HandWiki, Hamiltonian cycle polynomial: in characteristic 2 the polynomial of an n x n matrix vanishes if n > 2 rank"
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2, from which the statement follows by comparing the sizes of the minors with the rank"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -114,11 +138,12 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-4
 open_questions:
-  - "Is R1 known? Classical theorems (Thomason; Berman; Cameron-Edmonds) give the conclusion when all vertices other than the two ends have odd degree; no statement under the hypothesis L^2 = 0 (mod 2) was found in a preliminary search."
+  - "Is R1 known for graphs with even-degree vertices other than the two ends? None of the searches up to 2026-12-31 found it; MathSciNet has not been consulted. Is the derivation of R1 from arXiv:1710.01783, Theorem II.3.2.2 (proof.md) written down anywhere?"
   - "Is there a combinatorial (exchange-graph) proof of R1?"
   - "A refinement modulo 4 for graphs with an involution fixing both ends (Conjecture F* of the hypercube-gray-codes attempt record of 2026-12-08, verified exhaustively up to 12 vertices) is open and is not part of this project."
 known_limitations:
   - "The written proofs of R1 and R2 were written by an AI system and have not been checked in full by the researcher. R1 is established by its Lean proof, which does not check steps (i) to (iii) of the written proof as written; R2 is a proof draft."
-  - "No systematic literature search has been made (zbMATH Open and MathSciNet were not consulted)."
+  - "The literature search of 2026-12-31 did not include MathSciNet, and most sources other than Cameron-Edmonds 1999 and arXiv:1710.01783 were seen only through automated summaries."
   - "R2 is not formalized."

@@ -45,9 +45,11 @@ As of 2027-01-01:
   (`Research/Projects/SquareZeroLaplacianParity.lean` and its submodules, 2026-12-31; statement
   reviewed by the researcher on 2027-01-01, [`verification.md`](verification.md)). The Lean proof
   differs from the written one in some steps ([`proof.md`](proof.md)). R2 is not formalized.
-- **Novelty:** unassessed. Classical parity theorems already give the conclusion of R1 when
-  all vertices other than the two ends have odd degree, so R1 can be new only for graphs with
-  vertices of even degree ([`background.md`](background.md)).
+- **Novelty:** R2 is known. For R1, classical parity theorems give the conclusion when all
+  vertices other than the two ends have odd degree; for graphs with other vertices of even degree no
+  earlier statement was found, but MathSciNet has not been consulted, and R1 can be derived from a
+  published identity by about one page of linear algebra
+  ([`background.md`](background.md)).
 - **Origin:** the results arose in the project
   [`hypercube-gray-codes`](../hypercube-gray-codes/), where R1 is used for
   quotients of the hypercube. A conjectured refinement modulo 4 is recorded there, not here.

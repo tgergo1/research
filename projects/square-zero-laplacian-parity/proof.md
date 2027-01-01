@@ -180,3 +180,77 @@ The diagonal of E plays no role in the definition of G, so it may be chosen to m
 small. No condition E² = 0 is needed. In samples with ρ = 2, 3, 4 odd counts occur for
 K − 2 = 2ρ − 1 (`parity.py al`, same directory), so the threshold cannot be lowered in
 general.
+
+<a id="alternative-proof-of-r1"></a>
+## Alternative proof of R1 from a published identity
+
+**Status.** Found by an AI system on 2026-12-31 during the literature search
+([`ai-contributions.md#ai-6`](ai-contributions.md#ai-6)), checked by two further AI passes and by
+programs, and not checked by the researcher or any other person. The Lean proof
+of R1 does not check this argument. It does not depend on the proof above. It starts from Theorem II.3.2.2 of Knezevic, Cohen and Domanskaya [@KnezevicEtAl2017], proved
+in Step 0, and uses otherwise only standard linear algebra (the Cauchy–Binet formula, Cramer's rule,
+Laplace expansion, the three-term Plücker relation). Case 1 is R2 for Laplacians.
+
+**Notation.** W = V∖{u, v}, and r is the rank of L over F₂.
+
+All arithmetic is over F₂. The determinant of the empty matrix is 1. Subsets of V are identified with their indicator vectors, and **1** = V. For a matrix M, M[I;J] is the submatrix with rows I and columns J, and M[I] = M[I;I].
+
+**Step 0. The identity.** For an n×n matrix M with n ≥ 2, let ham(M) be the sum of ∏ m_{i,π(i)} over all n-cycles π. Theorem II.3.2.2 states
+
+(0) ham(M) = Σ_{I ⊆ {2,…,n}} det M[I] · det M[Iᶜ].
+
+*Proof.* In characteristic 2, det is the sum over permutations without signs. A permutation π with t cycles appears on the right once for each union I of cycles avoiding the element 1, that is, 2ᵗ⁻¹ times. This is odd only for t = 1. ∎
+
+**Step 1. Application to paths.** Let N be L with row v and column u deleted, where row u and column v receive one common index m. An n-cycle on W ∪ {m}, n = K−1, read from m, is an order y₁,…,y_{K−2} of W with weight L_{u y₁} L_{y₁y₂} ⋯ L_{y_{K−2} v}. Only off-diagonal entries of L occur, so ham(N) ≡ Ham(u,v). With distinguished index m and I′ = W∖I, identity (0) gives
+
+(1) Ham(u,v) = Σ_{I ⊆ W} det L[I] · det L[I′∪u ; I′∪v].
+
+The two minors in each term have sizes |I| and |I′| + 1, with sum K − 1.
+
+**Step 2. Factorization.** If L = 0 there are no paths, so let r ≥ 1. Let C be the row space of L and B an r×K matrix whose rows form a basis of C. Choose F with BF = I. The rows of L lie in C, so L = XB with X = LF. By symmetry L = BᵀXᵀ, hence X = BᵀS with S = XᵀF = FᵀLF, and
+
+L = BᵀSB, with S symmetric of size r, and invertible because rank L = r.
+
+From L² = 0 we get BᵀS(BBᵀ)SB = 0. Multiplying by Fᵀ on the left and F on the right gives **BBᵀ = 0**. From L**1** = 0 we get B**1** = 0. Hence C ⊆ C^⊥ = ker B and **1** ∈ C^⊥; all words of C have even weight; and r ≤ K − r, so r ≤ ⌊K/2⌋.
+
+Write b_x for column x of B. For a list X of r indices put [X] = det(b_x : x ∈ X), which is 0 if an index repeats. The order is irrelevant over F₂, and [X]² = [X]. A word of C^⊥ supported in X is the same as a linear relation among the columns b_x, x ∈ X. Since det S = 1,
+
+(2) det L[I;J] = [I][J] for |I| = |J| = r, and det L[I;J] = 0 for |I| = |J| > r.
+
+**Step 3. Case 1: r < ⌊K/2⌋.** Then K − 1 > 2r, so in every term of (1) one minor has size greater than r and vanishes. Ham(u,v) = 0.
+
+**Step 4. Counting lemma.** *Let Z ⊆ V be nonempty with Z ∈ C^⊥ and **1** + Z ∈ C∖{0}. Then the number of sets X ⊇ Z with |X| = r + 1 and rank B_X = r is even.*
+
+*Proof.* Let U be the span of the b_z, z ∈ Z, and q = r − dim U. For X as counted, the relations among the columns of X form a one-dimensional space, which contains Z and so equals {0, Z}. Hence dim U = |Z| − 1; if this equality fails, no such X exists. If it holds, then |X∖Z| = q, and X is counted iff the images of the b_y, y ∈ X∖Z, form a basis of F₂ʳ/U. Let P be a q×r matrix of rank q with kernel U, and let B̄ consist of the columns P b_y, y ∉ Z. The number of X is Σ_Y (det B̄_Y)² over the q-subsets Y of V∖Z, because each determinant is 0 or 1. By Cauchy–Binet this is det(B̄B̄ᵀ). Since P b_z = 0 for z ∈ Z, B̄B̄ᵀ = P BBᵀ Pᵀ = 0. It remains to see that q ≥ 1. The word **1** + Z is λᵀB for some λ ≠ 0 and vanishes on Z, so λ is orthogonal to U and U ≠ F₂ʳ. ∎
+
+**Step 5. A remark used repeatedly.** Let |X| = r + 1 and let x₁,…,x_s ∈ X. All of [X∖x₁],…,[X∖x_s] equal 1 iff rank B_X = r and the unique nonzero relation Z ⊆ X contains x₁,…,x_s.
+
+**Step 6. Case 2: K = 2r + 1.** The sizes in (1) sum to 2r, so only |I| = r contributes. By (2) the term is [I][I′∪u][I′∪v]. Put X = I′ ∪ {u,v} = V∖I, so |X| = r + 1. By Step 5, [I′∪u] = [I′∪v] = 1 iff rank B_X = r and its relation Z contains u and v.
+
+*Claim: in that case [I] = 1 iff |Z| is odd.* We have [I] = 1 iff no nonzero word of C^⊥ is supported in I, that is, iff the restriction C^⊥ → F₂^X is injective. As dim C^⊥ = r + 1 = |X|, this holds iff the restriction is onto. The restriction of C to X is the row space of B_X; it has dimension r and is orthogonal to Z, so it is Z^⊥ in F₂^X. Since K is odd, **1** ∉ C, so C^⊥ = C ∪ (**1** + C). The restriction of C^⊥ is therefore all of F₂^X iff **1**|_X ∉ Z^⊥, that is, iff |Z| is odd. ∎
+
+Words of C are even and words of **1** + C are odd, so |Z| is odd iff **1** + Z ∈ C. Hence Ham(u,v) is the sum, over all Z ∈ C^⊥ with u,v ∈ Z, |Z| ≤ r + 1 and **1** + Z ∈ C, of the number of X ⊇ Z with |X| = r + 1 and rank B_X = r. Here Z ≠ V because r + 1 < K. The lemma makes every summand even, so Ham(u,v) = 0.
+
+**Step 7. Case 3: K = 2r, so r ≥ 3.** Now C = C^⊥, by dimension, and **1** ∈ C. For an r-set Y, [Y] = 1 iff no nonzero word of C is supported in Y, iff the restriction of C to V∖Y is injective, iff [V∖Y] = 1. So
+
+(3) [Y] = [V∖Y], and if [Y] = 1 then every vector on Y extends to a unique word of C.
+
+Define σ(Lx, Ly) = xᵀLy on C. This is well defined and symmetric because L is symmetric. If x = Bᵀλ and y = Bᵀμ, then σ(x,y) = λᵀS⁻¹μ = xᵀMy with M = F S⁻¹Fᵀ, a fixed symmetric K×K matrix. The sizes in (1) sum to 2r − 1, so only |I| = r − 1 and |I| = r contribute.
+
+*(7a) Terms with |I| = r − 1.* By (2) the second factor is [I′∪u][I′∪v]. By Step 5 it equals 1 iff X = I′ ∪ {u,v} has rank r and its relation Z contains u and v; here Z ∈ C^⊥ = C. Then J = I ∪ v is the complement of I′u, so [J] = 1 by (3) and det L[J] = 1. Let s be supported on J with L[J]s_J = e_v. The word Ls ∈ C is 0 on I and 1 at v. So is Z, because Z ⊆ X = V∖I. By (3), Ls = Z. By Cramer's rule det L[I] = (L[J]⁻¹)_{vv} = s_v = sᵀLs = σ(Z,Z), which depends only on Z. The terms with |I| = r − 1 therefore sum to Σ_Z σ(Z,Z) · #{X ⊇ Z : |X| = r + 1, rank B_X = r}, over Z ∈ C with u,v ∈ Z and |Z| ≤ r + 1. Here **1** + Z ∈ C, and Z ≠ V because r + 1 < 2r. By the lemma the sum is 0.
+
+*(7b) Terms with |I| = r.* Put T = I′, |T| = r − 2, and Y = T ∪ {u,v} = V∖I. By (2) and (3), det L[I] = [I] = [Y] = [Tuv]. Suppose [Y] = 1. Let c_u, c_v ∈ C be the words that restrict on Y to e_u and e_v. As in (7a), c_u = Ls and c_v = Lt with s, t supported on Y, and by Cramer's rule det L[Tu;Tv] = (L[Y]⁻¹)_{uv} = σ(c_u, c_v). Expanding b_i in the basis (b_y : y ∈ Y) gives, again by Cramer, c_u(i) = [Tvi] and c_v(i) = [Tui] for all i ∈ V. So the sum of these terms is Σ_i M_ii P_i + Σ_{i<j} M_ij P_ij, where T runs over the (r−2)-subsets of W and
+
+P_i = Σ_T [Tuv][Tui][Tvi],  P_ij = Σ_T [Tuv]([Tvi][Tuj] + [Tvj][Tui]).
+
+*P_i = 0.* If i ∈ {u,v}, a factor has a repeated index. Otherwise only T not containing i matters. By Step 5 the product is 1 iff X = T ∪ {u,v,i}, of size r + 1, has rank r and its relation Z ∈ C contains u, v and i. For each such Z the number of X is even by the lemma, where Z ≠ V as in (7a).
+
+*P_ij = 0.* The three-term Plücker relation is [Tuv][Tij] + [Tui][Tvj] + [Tuj][Tvi] = 0. (If the b_t, t ∈ T, are dependent, all terms are 0; otherwise pass to the two-dimensional quotient by their span.) With [Tuv]² = [Tuv] it gives P_ij = Σ_T [Tuv][Tij]. Here T may run over all (r−2)-subsets of V, since [Tuv] = 0 when T meets {u,v}. Expand both determinants by Laplace along the columns of T. For (r−2)-sets R, R′ of rows this gives
+
+P_ij = Σ_{R,R′} g_R h_{R′} Σ_T det B[R;T] det B[R′;T] = Σ_{R,R′} g_R h_{R′} det (BBᵀ)[R;R′],
+
+where g_R and h_{R′} are the complementary 2×2 minors of (b_u,b_v) and (b_i,b_j), and the last equality is Cauchy–Binet. Since r − 2 ≥ 1 and BBᵀ = 0, every term vanishes.
+
+So Ham(u,v) = 0 in all cases with K ≥ 5. ∎
+
+**Where K ≥ 5 is used.** For K = 4 and r = 2, the last minor has size 0 and equals 1, so P_ij can be odd. This agrees with the 4-cycle, where adjacent vertices are joined by exactly one Hamiltonian path. For odd K the argument works from K = 3.
