@@ -49,7 +49,15 @@ results:
       additional_axioms: []
       notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
     novelty:
-      assessment: UNASSESSED
+      assessment: PARTIALLY_KNOWN
+      literature_search:
+        date: 2027-01-01
+        sources:
+          - "Web searches, zbMATH Open queries and arXiv texts listed in background.md"
+          - "The search of 2026-12-31 for the project square-zero-laplacian-parity (pull request 24)"
+        notes: "No statement of R1 was found. For a diagonal that the involution preserves, in particular for M = L, R1 follows from a published vanishing statement by a short argument (background.md). MathSciNet and Google Scholar were not consulted and no specialist was asked, so no claim of novelty is made."
+      prior_work:
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2: gives the vanishing of the Hamiltonian cycle polynomial in characteristic 2 for matrices of size greater than twice the rank"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -58,6 +66,7 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
+      - ai-contributions.md#ai-3
   - id: R2
     title: "If L^2 = 0 (mod 2), K = 1 (mod 4), and an involution fixes u and v and moves at least four vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
     kind: theorem
@@ -79,7 +88,15 @@ results:
       additional_axioms: []
       notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
     novelty:
-      assessment: UNASSESSED
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2027-01-01
+        sources:
+          - "Web searches, zbMATH Open queries and arXiv texts listed in background.md"
+          - "The search of 2026-12-31 for the project square-zero-laplacian-parity (pull request 24)"
+        notes: "No statement of R2 was found. The proof combines a minor-product sum of a published type with a short argument on self-dual codes. MathSciNet and Google Scholar were not consulted and no specialist was asked, so no claim of novelty is made."
+      prior_work:
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2: an identity of the same type as the one used in the proof; it does not state or imply R2 directly"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -88,6 +105,7 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
+      - ai-contributions.md#ai-3
   - id: R3
     title: "If L^2 = 0 (mod 2), K = 2 (mod 4), and an involution fixes u and v and moves 6 or at least 10 vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
     kind: theorem
@@ -141,7 +159,15 @@ results:
       additional_axioms: []
       notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
     novelty:
-      assessment: UNASSESSED
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2027-01-01
+        sources:
+          - "Web searches, zbMATH Open queries and arXiv texts listed in background.md"
+          - "The search of 2026-12-31 for the project square-zero-laplacian-parity (pull request 24)"
+        notes: "No statement of R3, or of the count of index sets modulo 4 on which it rests, was found. MathSciNet and Google Scholar were not consulted and no specialist was asked, so no claim of novelty is made."
+      prior_work:
+        - "Fulmek and Kleber, Electron. J. Combin. 8(1) (2001), Remark 6: the identity of Lemma 15.7 (a) of the attempt record, from which one step of the proof follows"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -150,6 +176,7 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
+      - ai-contributions.md#ai-3
   - id: R4
     title: "If L^2 = 0 (mod 2), K = 7 (mod 8), and an involution fixes u and v and moves 6 or at least 10 vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
     kind: theorem
@@ -179,7 +206,13 @@ results:
       additional_axioms: []
       notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
     novelty:
-      assessment: UNASSESSED
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2027-01-01
+        sources:
+          - "Web searches, zbMATH Open queries and arXiv texts listed in background.md"
+          - "The search of 2026-12-31 for the project square-zero-laplacian-parity (pull request 24)"
+        notes: "No statement of R4 was found. MathSciNet and Google Scholar were not consulted and no specialist was asked, so no claim of novelty is made."
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -188,6 +221,7 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
+      - ai-contributions.md#ai-3
   - id: R5
     title: "If L^2 = 0 (mod 2) and an involution fixes u and v and moves 6 or at least 10 vertices, then modulo 4 and up to sign the number of Hamiltonian paths from u to v is the number of pairs of complementary nonzero minors of L over F_2"
     kind: theorem
@@ -209,7 +243,15 @@ results:
       additional_axioms: []
       notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
     novelty:
-      assessment: UNASSESSED
+      assessment: NO_PRIOR_RESULT_FOUND
+      literature_search:
+        date: 2027-01-01
+        sources:
+          - "Web searches, zbMATH Open queries and arXiv texts listed in background.md"
+          - "The search of 2026-12-31 for the project square-zero-laplacian-parity (pull request 24)"
+        notes: "No statement of R5 was found. Its first step is the form over the integers of a published identity. MathSciNet and Google Scholar were not consulted and no specialist was asked, so no claim of novelty is made."
+      prior_work:
+        - "Knezevic, Cohen and Domanskaya, arXiv:1710.01783, Theorem II.3.2.2: the identity in characteristic 2; the form over the integers has the same proof"
     review:
       state: NOT_REVIEWED
       reviews: []
@@ -218,6 +260,7 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
+      - ai-contributions.md#ai-3
 open_questions:
   - "Conjecture F* for K = 2 rank L with K = 0 (mod 4). Every open class of the hypercube question of hypercube-gray-codes is in this case."
   - "Conjecture F* for K = 2 rank L + 1 with K = 3 (mod 8)."
@@ -225,5 +268,5 @@ open_questions:
 known_limitations:
   - "The statements and the written proofs are the work of AI systems. The results are established by the Lean proofs and the researcher's review of the formal statements; a line-by-line check of the written proofs by a person is not recorded."
   - "No example that satisfies the hypotheses of R2 or R4 was prepared in Lean."
-  - "No literature search has been made for these results."
+  - "The literature search of 2027-01-01 was made by an AI system without MathSciNet, Google Scholar or a specialist (background.md)."
   - "No class of the hypercube question is settled by these results."

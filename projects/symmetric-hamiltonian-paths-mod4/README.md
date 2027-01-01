@@ -49,6 +49,8 @@ As of 2027-01-01, with K the number of vertices of G and ρ the rank of L over F
   and for exactly eight moved vertices when K = 2ρ with K ≡ 2 (mod 4) or K = 2ρ + 1 with
   K ≡ 7 (mod 8). Every open class of the hypercube question is in the first case, so **no class
   of the hypercube question is settled by this project.**
-- **Novelty:** unassessed.
+- **Novelty:** a literature search of 2027-01-01 found no statement of R1 to R5. R1 for the Laplacian
+  follows from a published identity by a short argument ([`background.md`](background.md)). No claim
+  of novelty is made.
 - **Origin:** the proofs follow drafts by AI systems in the
   [attempt record of 2026-12-31](../hypercube-gray-codes/attempts/2026-12-31-conjecture-f-star-mod4.md) of `hypercube-gray-codes`.
