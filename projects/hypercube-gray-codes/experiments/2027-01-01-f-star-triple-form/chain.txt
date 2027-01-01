@@ -1,0 +1,28 @@
+chain rho=6 seed=2 codes=9 tuples/code=20 mind=0
+  codes: d12(d=4,|M|=32) i2+i2+e8(d=2,|M|=0) i2x6(d=2,|M|=0) random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=2,|M|=0) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0)
+  Gamma(zw;uv;xy out) odd 8, Omega odd 15, T2 odd 6, m2 odd 18, m2+m3 odd 15, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 24, tuples 180
+  all assertions passed
+chain rho=6 seed=6 codes=6 tuples/code=30 mind=4
+  codes: random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=4,|M|=32) random3(d=4,|M|=32) random4(d=4,|M|=32) random5(d=4,|M|=32)
+  Gamma(zw;uv;xy out) odd 31, Omega odd 53, T2 odd 25, m2 odd 45, m2+m3 odd 53, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 70, tuples 180
+  all assertions passed
+chain rho=8 seed=3 codes=10 tuples/code=8 mind=4
+  codes: d16(d=4,|M|=128) e8+e8(d=4,|M|=0) i2+e7e7(d=2,|M|=0) i2+i2+d12(d=2,|M|=0) random0(d=4,|M|=64) random1(d=4,|M|=64) random2(d=4,|M|=64) random3(d=4,|M|=64) random4(d=4,|M|=64) random5(d=4,|M|=64)
+  Gamma(zw;uv;xy out) odd 1, Omega odd 0, T2 odd 1, m2 odd 4, m2+m3 odd 0, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 3, tuples 80
+  all assertions passed
+chain rho=8 seed=7 codes=8 tuples/code=8 mind=0
+  codes: random0(d=2,|M|=0) random1(d=2,|M|=0) random2(d=4,|M|=64) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0) random6(d=4,|M|=64) random7(d=4,|M|=64)
+  Gamma(zw;uv;xy out) odd 2, Omega odd 0, T2 odd 2, m2 odd 5, m2+m3 odd 0, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 3, tuples 64
+  all assertions passed
+chain rho=10 seed=4 codes=6 tuples/code=4 mind=4
+  codes: d20(d=4,|M|=512) e8+d12(d=4,|M|=0) i2x3+e7e7(d=2,|M|=0) random0(d=4,|M|=128) random1(d=4,|M|=192) random2(d=4,|M|=192)
+  Gamma(zw;uv;xy out) odd 0, Omega odd 0, T2 odd 0, m2 odd 0, m2+m3 odd 0, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 0, tuples 24
+  all assertions passed
+chain rho=10 seed=8 codes=3 tuples/code=4 mind=0
+  codes: random0(d=4,|M|=128) random1(d=4,|M|=128) random2(d=4,|M|=128)
+  Gamma(zw;uv;xy out) odd 0, Omega odd 0, T2 odd 0, m2 odd 0, m2+m3 odd 0, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 0, tuples 12
+  all assertions passed
+chain rho=12 seed=5 codes=4 tuples/code=2 mind=4
+  codes: golay(d=8,|M|=2576) d24(d=4,|M|=2048) d12+d12(d=4,|M|=0) random0(d=4,|M|=384)
+  Gamma(zw;uv;xy out) odd 0, Omega odd 0, T2 odd 0, m2 odd 0, m2+m3 odd 0, sum over R(S) of mu_{vx,vy} mu_{vz,vw} odd 0, tuples 8
+  all assertions passed

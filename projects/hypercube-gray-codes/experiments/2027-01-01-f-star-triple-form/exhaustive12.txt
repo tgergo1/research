@@ -1,0 +1,24 @@
+exhaustive12: 75735 self-dual codes of length 12 (closed under neighbours; 2000 random chain codes all in the list)
+  Gamma(01; 23 | 4) = 2 mod 4: 5040
+  Gamma(01; 23 | 4) nonzero: 5880
+  Gamma(01; 23 | not 4) = 2 mod 4: 5040
+  Gamma(01; 23 | not 4) nonzero: 5880
+  N_A = 2 mod 4: 10080
+  N_A nonzero: 28905
+  N_B = 2 mod 4: 4320
+  N_B nonzero: 16080
+  N_C = 2 mod 4: 7560
+  N_C nonzero: 25200
+  N_D = 2 mod 4: 0
+  N_D nonzero: 15120
+  N_E = 2 mod 4: 0
+  N_E nonzero: 25200
+  Theta = 2 mod 4: 10080
+  Theta nonzero: 24570
+  minimum weight 2: 54945
+  minimum weight 4: 20790
+  number of minimal words of weight 6 is 0: 54945
+  number of minimal words of weight 6 is 32: 20790
+  N_A, N_B, N_C, N_D, N_E, Theta and the two numbers Gamma are even for every code,
+  and the indicator of the minimal words of weight 6 has degree at most 1 for every code;
+  all assertions passed

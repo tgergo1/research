@@ -32,6 +32,14 @@ argument leaves a remainder (Proposition 15.10). The remainder vanished in all s
 K = 12 on (observation (15.11)); this is not proved. Section 16 lists what is proved and
 what is open after the fourth part. **No class of the hypercube question is settled.**
 
+(Added on 2027-01-01: observations (12.6) and (15.11) are proved, as drafts that no person
+has checked, in the attempt record
+[`2027-01-01-conjecture-f-star-triple-form.md`](2027-01-01-conjecture-f-star-triple-form.md). With them F\* holds
+for K = 2·rank L + 1 with K ≡ 3 (mod 4), and for K = 2·rank L with K ≡ 0 (mod 4) and K ≥ 12
+when τ moves 6 or at least 10 vertices. The case of exactly 8 moved vertices with
+K = 2·rank L remains open. That record also states, as a conditional statement only, what
+this would imply for the classes of the hypercube question with n = 11, 12 and 13.)
+
 **Status of everything below.** All proofs in this record were written by an AI system
 (`ai-contributions.md`, AI-23, AI-24 for sections 11 to 14, and AI-25 for sections 15 and
 16). No person has checked them.
@@ -776,6 +784,12 @@ smallest case, s = 6 (K = 11), is covered for F\* itself by the exhaustive searc
 2026-12-08; the first cases of F\* that depend on (12.6) are K = 15 with exactly 8 moved
 vertices and K = 19.
 
+(Added on 2027-01-01: observation (12.6) is proved for even s ≥ 6 in the attempt record
+[`2027-01-01-conjecture-f-star-triple-form.md`](2027-01-01-conjecture-f-star-triple-form.md), Corollary 3,
+through the evenness of #𝒜 and of #ℬ. The proof is a draft that no person has checked; for
+s = 6 the statement is also verified by a complete enumeration of the self-dual codes of
+length 12.)
+
 **Observation (12.7) (computation only).** For codes without words of weight 2 and k ≤ s/2
 points, every type of the k points occurred in an even number of extremal subcodes (the type
 records, for each point, whether it lies in P₀ and otherwise which points share its block):
@@ -1447,6 +1461,12 @@ If the evenness of all ν_ij were proved for even ρ ≥ 6, Proposition 15.10 (b
 and m ≥ 5. This would include the involutions of the hypercube quotient graphs for n = 11,
 12 and 13 (m = 16, 32, 64, 96), but not n = 8, where m = 4. **It is not proved.**
 
+(Added on 2027-01-01: it is proved, as a draft that no person has checked, in the attempt
+record [`2027-01-01-conjecture-f-star-triple-form.md`](2027-01-01-conjecture-f-star-triple-form.md): for even
+ρ ≥ 6 every intersection X(g_i) ∩ X(g_j) is even and N₃(x) is even (Theorem 1 there), hence
+|X_ρ(σ)| ≡ |X_{ρ−1}(σ)| ≡ 0 (mod 4) (Corollary 2 there). For ρ = 6 the statement is also
+verified by a complete enumeration of the self-dual codes of length 12.)
+
 ### What resists, and why
 
 *Even ρ.* The proof of Theorem 15.8 controls |X(β)| modulo 4 for the generating forms,
@@ -1577,6 +1597,14 @@ So, for graphs with L² ≡ 0 (mod 2) and ρ = rank L, F\* (m ≥ 3) stands as f
 **No class of the hypercube question is settled by this record.** What the fourth part adds
 for those classes is partial: parts 1 and 2 vanish for the involutions of n = 11 and for
 half of those of n = 13 (table in section 15).
+
+(Added on 2027-01-01: the table and the list of open cases above are superseded by section 0
+of the attempt record
+[`2027-01-01-conjecture-f-star-triple-form.md`](2027-01-01-conjecture-f-star-triple-form.md). By the drafts of
+that record, item 1 is settled for K ≥ 12 and m = 3 or m ≥ 5, item 3 is settled, and so is
+item 2 for K = 2·rank L + 1. What remains open of F\* is m = 4 for K = 2·rank L with K ≥ 14;
+for K = 8 there is the exhaustive search only. For the hypercube question see the
+conditional statement in that record.)
 
 **Formalization.** Nothing of section 15 was formalized in Lean. Lemma 15.7 (a) and (b) are
 short statements about integer matrices and would be natural first candidates, after the

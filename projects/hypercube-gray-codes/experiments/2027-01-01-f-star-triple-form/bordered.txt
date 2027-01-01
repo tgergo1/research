@@ -1,0 +1,125 @@
+bordered rho=6 seed=2 codes=9 pairs/code=10 points/word=3 mind=0
+  codes: d12(d=4,|M|=32) i2+i2+e8(d=2,|M|=0) i2x6(d=2,|M|=0) random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=2,|M|=0) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0)
+  (10) words d: 4212
+  (10d) disjoint pairs: constant 0: 71
+  (10d) disjoint pairs: constant 1: 19
+  (10d) pairs with a common point: constant 0: 69
+  (10d) pairs with a common point: constant 1: 21
+  (10d) random even sets: constant 0: 63
+  (10d) random even sets: constant 1: 27
+  (11a): 576
+  (11b): 1674
+  (11b) value 1: 268
+  (11c): 1326
+  (11c) one side: 2772
+  (11c) value 1: 145
+  (11d): 3228
+  all assertions passed
+bordered rho=6 seed=6 codes=6 pairs/code=10 points/word=3 mind=4
+  codes: random0(d=4,|M|=32) random1(d=4,|M|=32) random2(d=4,|M|=32) random3(d=4,|M|=32) random4(d=4,|M|=32) random5(d=4,|M|=32)
+  (10) words d: 2632
+  (10d) disjoint pairs: constant 0: 43
+  (10d) disjoint pairs: constant 1: 17
+  (10d) pairs with a common point: constant 0: 22
+  (10d) pairs with a common point: constant 1: 38
+  (10d) random even sets: constant 0: 28
+  (10d) random even sets: constant 1: 32
+  (11a): 1152
+  (11b): 1116
+  (11b) value 1: 300
+  (11c): 540
+  (11c) one side: 1080
+  (11c) value 1: 152
+  (11d): 2232
+  all assertions passed
+bordered rho=8 seed=3 codes=10 pairs/code=6 points/word=2 mind=4
+  codes: d16(d=4,|M|=128) e8+e8(d=4,|M|=0) i2+e7e7(d=2,|M|=0) i2+i2+d12(d=2,|M|=0) random0(d=4,|M|=64) random1(d=4,|M|=64) random2(d=4,|M|=64) random3(d=4,|M|=64) random4(d=4,|M|=64) random5(d=4,|M|=64)
+  (10) words d: 11416
+  (10d) disjoint pairs: degree -1: 41
+  (10d) disjoint pairs: degree 1: 19
+  (10d) pairs with a common point: degree -1: 25
+  (10d) pairs with a common point: degree 1: 35
+  (10d) random even sets: degree -1: 28
+  (10d) random even sets: degree 1: 32
+  (11a): 2048
+  (11b): 5080
+  (11b) value 1: 835
+  (11c): 4050
+  (11c) one side: 8112
+  (11c) value 1: 391
+  (11d): 10148
+  all assertions passed
+bordered rho=8 seed=7 codes=8 pairs/code=6 points/word=2 mind=0
+  codes: random0(d=2,|M|=0) random1(d=2,|M|=0) random2(d=4,|M|=64) random3(d=2,|M|=0) random4(d=2,|M|=0) random5(d=2,|M|=0) random6(d=4,|M|=64) random7(d=4,|M|=64)
+  (10) words d: 8992
+  (10d) disjoint pairs: degree -1: 35
+  (10d) disjoint pairs: degree 1: 13
+  (10d) pairs with a common point: degree -1: 31
+  (10d) pairs with a common point: degree 1: 17
+  (10d) random even sets: degree -1: 19
+  (10d) random even sets: degree 1: 29
+  (11a): 768
+  (11b): 4064
+  (11b) value 1: 476
+  (11c): 3668
+  (11c) one side: 7360
+  (11c) value 1: 286
+  (11d): 8104
+  all assertions passed
+bordered rho=10 seed=4 codes=6 pairs/code=4 points/word=1 mind=4
+  codes: d20(d=4,|M|=512) e8+d12(d=4,|M|=0) i2x3+e7e7(d=2,|M|=0) random0(d=4,|M|=128) random1(d=4,|M|=192) random2(d=4,|M|=192)
+  (10) words d: 18544
+  (10d) disjoint pairs: degree -1: 16
+  (10d) disjoint pairs: degree 1: 1
+  (10d) disjoint pairs: degree 2: 7
+  (10d) pairs with a common point: degree -1: 12
+  (10d) pairs with a common point: degree 1: 3
+  (10d) pairs with a common point: degree 2: 9
+  (10d) random even sets: degree -1: 8
+  (10d) random even sets: degree 1: 3
+  (10d) random even sets: degree 2: 13
+  (11a): 2048
+  (11b): 6132
+  (11b) value 1: 685
+  (11c): 5105
+  (11c) one side: 10216
+  (11c) value 1: 294
+  (11d): 12258
+  all assertions passed
+bordered rho=10 seed=8 codes=3 pairs/code=4 points/word=1 mind=0
+  codes: random0(d=4,|M|=128) random1(d=4,|M|=128) random2(d=4,|M|=128)
+  (10) words d: 9144
+  (10d) disjoint pairs: degree -1: 7
+  (10d) disjoint pairs: degree 2: 5
+  (10d) pairs with a common point: degree -1: 2
+  (10d) pairs with a common point: degree 2: 10
+  (10d) random even sets: degree -1: 1
+  (10d) random even sets: degree 1: 1
+  (10d) random even sets: degree 2: 10
+  (11a): 768
+  (11b): 3066
+  (11b) value 1: 340
+  (11c): 2682
+  (11c) one side: 5364
+  (11c) value 1: 258
+  (11d): 6132
+  all assertions passed
+bordered rho=12 seed=5 codes=4 pairs/code=2 points/word=1 mind=4
+  codes: golay(d=8,|M|=2576) d24(d=4,|M|=2048) d12+d12(d=4,|M|=0) random0(d=4,|M|=384)
+  (10) words d: 24528
+  (10d) disjoint pairs: degree -1: 4
+  (10d) disjoint pairs: degree 3: 4
+  (10d) pairs with a common point: degree -1: 2
+  (10d) pairs with a common point: degree 1: 2
+  (10d) pairs with a common point: degree 3: 4
+  (10d) random even sets: degree -1: 2
+  (10d) random even sets: degree 1: 1
+  (10d) random even sets: degree 3: 5
+  (11a): 10016
+  (11b): 16376
+  (11b) value 1: 2699
+  (11c): 11368
+  (11c) one side: 22736
+  (11c) value 1: 285
+  (11d): 32752
+  all assertions passed

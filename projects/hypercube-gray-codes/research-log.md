@@ -1140,3 +1140,71 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   written proofs in detail, by a person or by formalization, is needed before a statement of
   the record is given a status of its own or is used in a manuscript. The review does not
   cover later work that builds on the record.
+
+## 2027-01-01 — Conjecture F\* for K = 2 rank L divisible by 4: the triple intersection form
+
+- **Goal:** another attempt at the case of Conjecture F\* left open by the attempt record of
+  2026-12-31: L² ≡ 0 (mod 2), K = 2 · rank L, K ≡ 0 (mod 4), which contains the open classes of
+  the hypercube question. Requested by the researcher on 2027-01-01 ("Yes do it", in reply to
+  the offer of another attempt at the open hypercube case). By Proposition 15.10 of that
+  record the target was its observation (15.11): for a self-dual code of length 2ρ with ρ
+  even and ρ ≥ 6, the intersections X(g_i) ∩ X(g_j) have even size.
+- **Work done:** attempt record
+  [`attempts/2027-01-01-conjecture-f-star-triple-form.md`](attempts/2027-01-01-conjecture-f-star-triple-form.md);
+  programs and recorded outputs in
+  [`experiments/2027-01-01-f-star-triple-form/`](experiments/2027-01-01-f-star-triple-form/);
+  dated notes in the record of 2026-12-31 (head, after observations (12.6) and (15.11),
+  section 16), in the index of `attempts/`, and in `conjectures.md` of the project
+  `symmetric-hamiltonian-paths-mod4`.
+- **Results:** everything proved here is a draft written by an AI system; no person has
+  checked it and nothing is formalized.
+  - *Proved (draft).* Theorem 1 of the record: for a binary self-dual code C of length 2ρ
+    with ρ even and ρ ≥ 6, without any automorphism, the five numbers N_A, …, N_E of sets J
+    (the sizes modulo 2 of the five kinds of intersections of observation (15.11)) are
+    even; so are the numbers Γ of minimal words of weight ρ with four or five point
+    conditions and one bracket condition; and the number of minimal words of weight ρ in
+    any affine subspace of C of dimension at least ρ/2 − 1 is even. The tools are the forms
+    B_c(a, b) = |a ∩ b ∩ c| mod 2 on C: the minimal words of weight ρ are the words c with
+    rank B_c = ρ − 2, their indicator function is a polynomial of degree at most ρ/2 − 2
+    (Pfaffians of a matrix of odd size in characteristic 2), and the brackets that occur
+    are values of forms bordered by two functionals, of degree at most ρ/2 − 3.
+  - *Proved (draft), given Proposition 15.10 and Theorem 6 of the record of 2026-12-31.*
+    Corollary 2: |X_ρ(σ)| ≡ |X_{ρ−1}(σ)| ≡ 0 (mod 4) for even ρ ≥ 6, which is observation
+    (15.11); hence F\* for K = 2 · rank L, K ≡ 0 (mod 4), K ≥ 12, when the involution moves 6
+    or at least 10 vertices.
+  - *Proved (draft), given Lemma 12.4, equation (12.1) and Theorem H of that record.*
+    Corollary 3: observation (12.6) for even s ≥ 6; hence 4 | Ham(u, v) for K = 2 · rank L + 1
+    with K ≡ 3 (mod 4) and K ≥ 11, also for involutions moving exactly 4 or 8 vertices. This
+    contains F\* for K = 2 · rank L + 1 with K ≡ 3 (mod 4).
+  - *Computational evidence.* Every step is asserted by programs on random and named
+    self-dual codes with ρ = 6, 8, 10, 12, the extended Golay code included. For ρ = 6,
+    Theorem 1 and the statement on Θ of Corollary 3 are verified by a complete enumeration
+    of the 75,735 self-dual codes of length 12, independently of the written proof.
+  - *Open.* Conjecture F\* is not proved in general: the case of exactly 8 moved vertices
+    with K = 2 · rank L and K ≥ 14 remains open, and for K = 8 there is the exhaustive search
+    of 2026-12-08 only (Theorem 1 fails for ρ = 4).
+  - *Hypercube question.* No result is recorded. The record states a conditional
+    consequence: if the drafts of 2026-12-08, 2026-12-31 and of this record are correct,
+    then the class counts O_D are even in every class of n = 11 and n = 12, so O_max(11)
+    and O_max(12) would be even; likewise in 11 of the 22 open classes of n = 13. The other
+    11 need the statement for 2-groups, and the question for all n needs the structural
+    facts for general n.
+  - No status and no metadata of this project changed.
+- **Problems and failed approaches:** a first version of the argument for three disjoint
+  pairs (type B) used a wrong value of the bordered form for two pairs with a common point
+  and concluded that two partial sums are even separately; the computed parities
+  contradicted this (odd in 35 of 616 sampled tuples), and the corrected argument uses the
+  symmetry of the remaining terms and the three-term Plücker relation (section 5 of the
+  record). The statement cannot be extended to ρ = 4, and the bounds on the number of point
+  conditions are attained (same section). A lead from the literature search of 2027-01-01
+  (invariance of the count modulo 4 under a principal pivot) was not pursued.
+- **Statement changes:** none to `problem.md` and none to a result. Observations (12.6) and
+  (15.11) of the record of 2026-12-31 keep their wording there; dated notes point to the
+  draft proofs.
+- **AI involvement:** [`ai-contributions.md#ai-26`](ai-contributions.md#ai-26).
+- **Next steps:** a check of the record by the researcher, and a formalization (Lemmas 7
+  to 9 of the record are linear algebra over F₂ and a polynomial ring and would come first;
+  Proposition 15.10 and Lemma 12.4 of the record of 2026-12-31, on which the corollaries
+  depend, are not formalized either); the case of exactly 8 moved vertices; the form for
+  2-groups, needed for n = 13; a literature search for Theorem 1 before any statement on
+  novelty.
