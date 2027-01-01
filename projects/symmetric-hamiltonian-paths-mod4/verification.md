@@ -14,12 +14,9 @@ Formal verification record for this project, following
 
 ## Reports
 
-### Draft for the review of R1 to R5 — 2027-01-01
+### Verification report: R1 to R5 — 2027-01-01
 
-This is not a verification report. The Lean proofs are complete and the automated checks pass, but
-the review of the statement correspondence (`VERIFICATION.md`, section 3) is the researcher's and
-is not recorded. The text below was prepared by an AI system ([AI-2](ai-contributions.md#ai-2)) for
-that review.
+**Results.** R1 to R5 as stated in [`results.md`](results.md).
 
 **Formal statements** (namespace `Research.Projects.SymmetricHamiltonianPathsMod4`). R1:
 
@@ -57,7 +54,8 @@ conclusion, in `ZMod 4`,
         v ∉ I ∧ (blk (twist (lap2 G) u v v v) I).det ≠ 0).card : ZMod 4)
 ```
 
-**Declarations** (fingerprints printed by `scripts/audit`; Lean files as in commit 9e03f58).
+**Declarations** (fingerprints printed by `scripts/audit`). The definitions fingerprints are in
+`metadata.yaml`.
 
 | Declaration | Result and role | Statement fingerprint |
 |---|---|---|
@@ -72,12 +70,16 @@ conclusion, in `ZMod 4`,
 | `exGraph_rank` | R3, auxiliary | `sha256:589ded1940d3303bcdd1c9a173115dfe56ac7aa4fccea4cf79d5bebcff10c6b4` |
 | `exGraph_card` | R3, auxiliary | `sha256:7628fc351d8e52c9e548aed3b9e2d8d3af6837c505b489899df4366914b4612a` |
 
-**Automated checks.** `scripts/verify` with the Lean files of commit 9e03f58 (Lean 4.36.0, Mathlib
-v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842): "errors: 0, warnings: 0, skipped: none",
-"all checks passed". Axioms of every declaration above: `propext`, `Classical.choice`,
-`Quot.sound`.
+**Environment.** Lean 4.36.0; Mathlib v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Lean
+sources of commit 9e03f58.
 
-**Correspondence (draft).**
+**Automated checks.** `scripts/verify`, run on 2027-01-01 with these sources and the metadata of this
+report: "errors: 0, warnings: 0, skipped: none", "all checks passed" (build, source scan, axiom
+audit, kernel replay, metadata, citation).
+
+**Axioms.** `propext`, `Classical.choice`, `Quot.sound` for every declaration above.
+
+**Statement correspondence.**
 
 - *Definitions, R1 to R4.* The statements use only definitions of Mathlib. `G ≃g G` is the type of
   automorphisms of G. `G.lapMatrix ℤ` is the integer matrix D − A. A walk `q : G.Walk u v` is
@@ -96,8 +98,8 @@ v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842): "errors: 0, warnings: 0, s
   product of the minors of N on I and on the complement. If u ∈ I the second minor has a zero row
   v, so these sets do not count. If u ∉ I, expansion along row v gives the minor of L with rows
   V ∖ (I ∪ {v}) and columns V ∖ (I ∪ {u}), up to sign. This is the set X of `results.md`. `blk`,
-  `twist` and `lap2` are definitions of this repository and need to be read for the review of R5.
-  They do not occur in the statements of R1 to R4.
+  `twist` and `lap2` are definitions of this repository and
+  do not occur in the statements of R1 to R4.
 - *Non-vacuity.* `exGraph` is a graph on ten vertices that satisfies the hypotheses of R3
   (`exGraph_lapMatrix_sq`, `exAut_spec`: six moved vertices). Its Laplacian has rank at least 5
   over F_2 (`exGraph_rank`), so R1 with M = L does not apply. It has a Hamiltonian path between
@@ -106,3 +108,14 @@ v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842): "errors: 0, warnings: 0, s
 - *Lean conventions.* No subtraction of natural numbers, division or partial function occurs in the
   statements; `%` is the remainder of natural numbers. The divisibility in `hL` is in ℤ.
 - *Differences from the informal statements.* None found.
+
+**Reviewer.** Gergely Várhelyi-Tóth, 2027-01-01. The correspondence above was prepared by an AI
+system ([AI-2](ai-contributions.md#ai-2)) and was part of pull request 27 as a draft. The researcher
+was told on 2027-01-01 that pull request 27 "still needs your review of its statements", and
+answered: "Okay review done, still great work, finish it". No notes per item were given.
+
+**Limitations.** The review concerns the formal statements. A line-by-line check of the written
+proofs by a person is not recorded, and the three steps marked "Difference from the record" in
+`proof.md` are not checked by Lean in the form written in the record. The open cases of
+Conjecture F\* ([`conjectures.md`](conjectures.md)) are not covered. This is not an independent
+review.

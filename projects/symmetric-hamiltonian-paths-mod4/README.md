@@ -37,13 +37,14 @@ a known proof. The full, original problem statement is kept verbatim in
 
 As of 2027-01-01, with K the number of vertices of G and ρ the rank of L over F_2:
 
-- **Proved in Lean, without additional axioms:** the number of Hamiltonian paths is divisible by
+- **Formally verified, without additional axioms:** the number of Hamiltonian paths is divisible by
   4 if K > 2ρ + 1 (R1; four moved vertices suffice, and L² ≡ 0 is not needed); if K ≡ 1 (mod 4)
   (R2; four moved vertices suffice); if K ≡ 2 (mod 4) and τ moves 6 or at least 10 vertices (R3);
   if K ≡ 7 (mod 8) and τ moves 6 or at least 10 vertices (R4). R5 expresses the number modulo 4
   by minors of L, for every K.
-- **Not yet recorded as formally verified:** that requires the researcher's review of the formal
-  statements; a draft is in [`verification.md`](verification.md).
+- **Basis:** the Lean proofs and the researcher's review of the formal statements on 2027-01-01
+  ([`verification.md`](verification.md)). A line-by-line check of the written proofs by a person is
+  not recorded.
 - **Open:** Conjecture F\* for K = 2ρ with K ≡ 0 (mod 4); for K = 2ρ + 1 with K ≡ 3 (mod 8);
   and for exactly eight moved vertices when K = 2ρ with K ≡ 2 (mod 4) or K = 2ρ + 1 with
   K ≡ 7 (mod 8). Every open class of the hypercube question is in the first case, so **no class

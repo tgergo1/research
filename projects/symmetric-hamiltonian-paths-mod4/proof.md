@@ -16,7 +16,9 @@ The proofs below are outlines. The steps are proved in full in the [attempt reco
 record") and in the Lean files named in each step (directory
 `Research/Projects/SymmetricHamiltonianPathsMod4/`). Where the Lean proof differs from the
 record, this is stated. The researcher reviewed the pull request that contains the record
-(2027-01-01), but a line-by-line check of the written proofs by a person is not recorded. "Word"
+(2027-01-01), but a line-by-line check of the written proofs by a person is not recorded. The results are
+`FORMALLY_VERIFIED` on the strength of the Lean proofs and of the researcher's review of the formal
+statements. "Word"
 means an element of a linear code over F_2; an information set of a code of dimension s is a set
 of s coordinates on which only the zero word vanishes.
 

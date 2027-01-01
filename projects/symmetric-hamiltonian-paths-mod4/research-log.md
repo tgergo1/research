@@ -40,3 +40,20 @@ by adding a new entry that references the earlier one, not by rewriting history.
 - **Results:** no statement, proof or status changed.
 - **AI involvement:** wording only, by the system recorded in
   [`ai-contributions.md#ai-2`](ai-contributions.md#ai-2).
+
+## 2027-01-01 — Statement review of R1 to R5; formally verified
+
+- **Goal:** record the researcher's review of the formal statements.
+- **Work done:** the researcher, told that pull request 27 "still needs your review of its
+  statements", answered on 2027-01-01: "Okay review done, still great work, finish it". The review is
+  recorded for the ten declarations in `metadata.yaml`, with fingerprints, and in the report in
+  [`verification.md`](verification.md).
+- **Results:** `formalization.state` of R1 to R5 is `VERIFIED` and their status is
+  `FORMALLY_VERIFIED` (before: `IN_PROGRESS`, `EXPLORATORY`). The evidence is the Lean proofs and the
+  statement review, not a check of the written proofs, which is not recorded.
+- **Problems and failed approaches:** none.
+- **Statement changes:** none.
+- **AI involvement:** the correspondence reviewed was prepared by an AI system
+  ([`ai-contributions.md#ai-2`](ai-contributions.md#ai-2)), which also wrote this entry.
+- **Next steps:** a literature search before any claim of novelty. The open cases are listed in
+  [`conjectures.md`](conjectures.md).

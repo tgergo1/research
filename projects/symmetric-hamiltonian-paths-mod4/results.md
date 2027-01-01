@@ -15,8 +15,9 @@ Notation: G is a simple graph on K vertices with Laplacian L; τ is an automorph
 τ² = 1; u and v are vertices fixed by τ; ρ is the rank of L over F_2; Ham(u, v) is the number of
 Hamiltonian paths from u to v.
 
-All five results have complete Lean proofs. The researcher has not yet reviewed the formal
-statements or checked the written proofs.
+All five results are formally verified: they have complete Lean proofs, and the researcher reviewed
+the formal statements on 2027-01-01 ([`verification.md`](verification.md)). A line-by-line check of
+the written proofs by a person is not recorded.
 
 <a id="r1"></a>
 ## Theorem R1: low rank
@@ -32,11 +33,10 @@ record of 2026-12-31). Statement and proof by an AI system ([`ai-contributions.m
 
 **Proof.** See [proof.md](proof.md#proof-of-r1).
 
-**Formal verification.** Proved in Lean as
-`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_card_hamiltonian_of_rank`; the review of
-the statement by the researcher is pending, so the result is not recorded as formally verified.
+**Formal verification.** Formally verified in Lean as
+`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_card_hamiltonian_of_rank`.
 
-**Correspondence of the formal statement.** Draft in [`verification.md`](verification.md).
+**Correspondence of the formal statement.** See the report in [`verification.md`](verification.md).
 
 **Dependencies.** None.
 
@@ -54,10 +54,10 @@ Then 4 | Ham(u, v).
 
 **Proof.** See [proof.md](proof.md#proof-of-r2).
 
-**Formal verification.** Proved in Lean as
-`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_one`; review pending.
+**Formal verification.** Formally verified in Lean as
+`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_one`.
 
-**Correspondence of the formal statement.** Draft in [`verification.md`](verification.md).
+**Correspondence of the formal statement.** See the report in [`verification.md`](verification.md).
 
 **Dependencies.** R1 for K > 2ρ + 1.
 
@@ -73,10 +73,10 @@ vertices. Then 4 | Ham(u, v).
 
 **Proof.** See [proof.md](proof.md#proof-of-r3).
 
-**Formal verification.** Proved in Lean as
-`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_two`; review pending.
+**Formal verification.** Formally verified in Lean as
+`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_two`.
 
-**Correspondence of the formal statement.** Draft in [`verification.md`](verification.md).
+**Correspondence of the formal statement.** See the report in [`verification.md`](verification.md).
 
 **Dependencies.** R1 for K > 2ρ; R5 for K = 2ρ.
 
@@ -100,11 +100,11 @@ vertices. Then 4 | Ham(u, v).
 
 **Proof.** See [proof.md](proof.md#proof-of-r4).
 
-**Formal verification.** Proved in Lean as
-`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_eight_eq_seven`; review
-pending. R2, R3 and R4 are stated together as `four_dvd_card_hamiltonian_paths`.
+**Formal verification.** Formally verified in Lean as
+`Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_eight_eq_seven`.
+R2, R3 and R4 are stated together as `four_dvd_card_hamiltonian_paths`.
 
-**Correspondence of the formal statement.** Draft in [`verification.md`](verification.md).
+**Correspondence of the formal statement.** See the report in [`verification.md`](verification.md).
 
 **Dependencies.** R1 for K > 2ρ + 1; R5 for K = 2ρ + 1.
 
@@ -122,10 +122,10 @@ nonzero. Then Ham(u, v) ≡ ±|X| (mod 4), where the sign depends only on K.
 
 **Proof.** See [proof.md](proof.md#proof-of-r5).
 
-**Formal verification.** Proved in Lean as
-`Research.Projects.SymmetricHamiltonianPathsMod4.card_hamiltonian_eq_card_minors`; review pending.
+**Formal verification.** Formally verified in Lean as
+`Research.Projects.SymmetricHamiltonianPathsMod4.card_hamiltonian_eq_card_minors`.
 
-**Correspondence of the formal statement.** Draft in [`verification.md`](verification.md).
+**Correspondence of the formal statement.** See the report in [`verification.md`](verification.md).
 
 **Dependencies.** None.
 
