@@ -78,6 +78,25 @@ and refer to the original records in
 | Verification performed | Determinant identity compared with direct counts on 200 random matrices; `scripts/verify --metadata-only`. |
 | Known limitations | Most sources were seen only through automated summaries (levels of reading in `background.md`). MathSciNet not consulted. The arguments in `background.md` have not been checked by the researcher. |
 
+<a id="ai-5"></a>
+## AI-5: Lean proof of R1
+
+(AI-4 is the literature search of the same day, recorded above.)
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1 |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-6 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2026-12-31 |
+| Purpose | The researcher chose to finish Theorem T; this part is the Lean proof. |
+| Nature of contribution | formalization; variant of steps (i) to (iii) of the proof (sets containing v and not u, "next vertex" maps instead of spanning trees); exposition |
+| Prompts or workflow | The system read the written proof, chose a variant that avoids the general matrix-tree theorem, wrote the Lean files and compiled them until they were accepted. |
+| Human modifications | None. The researcher reviewed the formal statement on 2027-01-01 and accepted it (`verification.md`). |
+| Verification performed | `scripts/verify` (see `verification.md`). |
+| Known limitations | Steps (i) to (iii) and the twin-pair argument of the written proof are not checked in their written form. |
+
 <a id="ai-6"></a>
 ## AI-6: deep literature search and alternative proof of R1
 
