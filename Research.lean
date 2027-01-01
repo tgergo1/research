@@ -10,6 +10,7 @@ public import Research.Projects.HamiltonianCyclesMod4
 public import Research.Projects.HamiltonianCycleCount
 public import Research.Projects.HypercubeGrayCodes
 public import Research.Projects.SquareZeroLaplacianParity
+public import Research.Projects.SymmetricHamiltonianPathsMod4
 
 /-!
 # The verified library

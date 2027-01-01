@@ -1,0 +1,229 @@
+# Authoritative metadata for this project. Validated by scripts/verify against
+# schemas/project-metadata.schema.json. Status values and the evidence they require
+# are defined in METHODOLOGY.md and VERIFICATION.md. Never record a status that the
+# evidence does not support.
+schema_version: 1
+id: symmetric-hamiltonian-paths-mod4
+title: "Divisibility by 4 of the number of Hamiltonian paths fixed by an involution"
+lean_namespace: Research.Projects.SymmetricHamiltonianPathsMod4
+created: 2027-01-01
+researchers:
+  - name: "Gergely Várhelyi-Tóth"
+    orcid: 0009-0008-5899-6484
+    affiliation: "Independent Researcher, Budapest, Hungary"
+    role: "principal investigator"
+field: "graph theory"
+msc2020:                        # Mathematics Subject Classification 2020 codes
+  primary: ["05C45"]
+  secondary: ["05C50", "05C30", "94B05"]
+keywords:
+  - "Hamiltonian path"
+  - "graph automorphism"
+  - "graph Laplacian over F_2"
+  - "self-dual code"
+  - "complementary minors"
+research_question: "If the Laplacian L of a simple graph satisfies L^2 = 0 (mod 2) and an automorphism of order 2 fixes two distinct vertices and moves at least six vertices, is the number of Hamiltonian paths between the two vertices divisible by 4 (Conjecture F* of hypercube-gray-codes), and in which cases can this be proved in Lean?"
+origin: original-question       # original-question | established-open-problem |
+                                # formalization-of-known-result | other
+status: ACTIVE                  # PROPOSED | ACTIVE | PAUSED | CONCLUDED | ABANDONED
+ai_involvement: material        # none | minor | material (details in ai-contributions.md)
+results:
+  - id: R1
+    title: "If an involution of a graph on K vertices fixes u and v and moves at least four vertices, and a matrix over F_2 with the off-diagonal part of the adjacency matrix has rank less than (K - 1)/2, then the number of Hamiltonian paths from u to v is divisible by 4"
+    kind: theorem
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r1
+    proof_ref: proof.md#proof-of-r1
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_card_hamiltonian_of_rank
+          role: main
+          statement_fingerprint: sha256:a6b18ef18c3bbb86294af2916bd761ed99fe158d11b73da779b2f18a9865a221
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R1. G is a Mathlib SimpleGraph on a finite vertex type V, K is Fintype.card V, τ is an automorphism of G (G ≃g G) with τ(τ x) = x for all x and with τ u = u and τ v = v, and the conclusion is that 4 divides the number of walks from u to v that visit every vertex exactly once (Walk.IsHamiltonian); for u ≠ v this is the number of undirected Hamiltonian paths with ends u and v. At least 4 vertices are moved, which excludes the identity. M is a matrix over F_2 whose entries off the diagonal are those of the adjacency matrix; its diagonal is arbitrary. hr is 2 · rank M + 1 < K. The case u = v is not excluded; there the count is 0. No definition of this repository occurs in the statement. No differences from the informal statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+      additional_axioms: []
+      notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-2
+  - id: R2
+    title: "If L^2 = 0 (mod 2), K = 1 (mod 4), and an involution fixes u and v and moves at least four vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
+    kind: theorem
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r2
+    proof_ref: proof.md#proof-of-r2
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_one
+          role: main
+          statement_fingerprint: sha256:bbc0ea4f3f8c266a926eccc2f88bcc0618af10c1649d25e7217ed118d6c13047
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R2. G is a Mathlib SimpleGraph on a finite vertex type V, K is Fintype.card V, τ is an automorphism of G (G ≃g G) with τ(τ x) = x for all x and with τ u = u and τ v = v, and the conclusion is that 4 divides the number of walks from u to v that visit every vertex exactly once (Walk.IsHamiltonian); for u ≠ v this is the number of undirected Hamiltonian paths with ends u and v. hL says that every entry of the square of the integer Laplacian is even. At least 4 vertices are moved, and K % 4 = 1. The case u = v is not excluded; there the count is 0. No definition of this repository occurs in the statement. No differences from the informal statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+      additional_axioms: []
+      notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-2
+  - id: R3
+    title: "If L^2 = 0 (mod 2), K = 2 (mod 4), and an involution fixes u and v and moves 6 or at least 10 vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
+    kind: theorem
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r3
+    proof_ref: proof.md#proof-of-r3
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_two
+          role: main
+          statement_fingerprint: sha256:e4b3f0b9641d51944a24fcdd77428bbe09964e19d1f981192171d89aaa7d60ed
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R3. G is a Mathlib SimpleGraph on a finite vertex type V, K is Fintype.card V, τ is an automorphism of G (G ≃g G) with τ(τ x) = x for all x and with τ u = u and τ v = v, and the conclusion is that 4 divides the number of walks from u to v that visit every vertex exactly once (Walk.IsHamiltonian); for u ≠ v this is the number of undirected Hamiltonian paths with ends u and v. hL says that every entry of the square of the integer Laplacian is even. The number of moved vertices is even, so 'at least 6 and not 8' is '6 or at least 10'. u ≠ v, and K % 4 = 2. No definition of this repository occurs in the statement. No differences from the informal statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph_lapMatrix_sq
+          role: auxiliary
+          statement_fingerprint: sha256:66d0307efb7aa198397255390ecb2bc52f8cd59b88e1d890f698f5bdab5b95df
+          definitions_fingerprint: sha256:a9dee456978d60346dd93f4f787e569da211c98994325e4bfae7488b2e71af40
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "Non-vacuity of R3: for exGraph, a graph on ten vertices defined in this repository, every entry of the square of the integer Laplacian is even. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exAut_spec
+          role: auxiliary
+          statement_fingerprint: sha256:a59f5f20df67e40cba7a313045ec35dcd7347004963f70e55a36b3b5de472e80
+          definitions_fingerprint: sha256:9ef9ba58565d688f5733568786851287a213819582a2c769461f0cc741adcc31
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "Non-vacuity of R3: exAut is an automorphism of exGraph with exAut(exAut x) = x that satisfies the hypotheses of R3 on the fixed vertices and on the number of moved vertices (six). Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph_rank
+          role: auxiliary
+          statement_fingerprint: sha256:589ded1940d3303bcdd1c9a173115dfe56ac7aa4fccea4cf79d5bebcff10c6b4
+          definitions_fingerprint: sha256:7c2f60506dd1fb1531c3a0cc9f8ea058410627adf17881899057e0776c6fc4b5
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "The Laplacian of exGraph over F_2 has rank at least 5, so R1 with M = L does not apply to this example. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph_card
+          role: auxiliary
+          statement_fingerprint: sha256:7628fc351d8e52c9e548aed3b9e2d8d3af6837c505b489899df4366914b4612a
+          definitions_fingerprint: sha256:da1eb35f16ebd85539d70bc10404536cda56adbb765460331158f9c8836d9f4a
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "In exGraph the number of Hamiltonian paths between the two fixed vertices is a positive multiple of 4, so the conclusion of R3 does not hold there for the reason that the count is 0. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+      additional_axioms: []
+      notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-2
+  - id: R4
+    title: "If L^2 = 0 (mod 2), K = 7 (mod 8), and an involution fixes u and v and moves 6 or at least 10 vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
+    kind: theorem
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r4
+    proof_ref: proof.md#proof-of-r4
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_eight_eq_seven
+          role: main
+          statement_fingerprint: sha256:07203be5071d25609714a4124733420926c1d7457e6d0abe847c8c85efef44be
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R4. G is a Mathlib SimpleGraph on a finite vertex type V, K is Fintype.card V, τ is an automorphism of G (G ≃g G) with τ(τ x) = x for all x and with τ u = u and τ v = v, and the conclusion is that 4 divides the number of walks from u to v that visit every vertex exactly once (Walk.IsHamiltonian); for u ≠ v this is the number of undirected Hamiltonian paths with ends u and v. hL says that every entry of the square of the integer Laplacian is even. The number of moved vertices is even, so 'at least 6 and not 8' is '6 or at least 10'. u ≠ v, and K % 8 = 7. No definition of this repository occurs in the statement. No differences from the informal statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_card_hamiltonian_paths
+          role: auxiliary
+          statement_fingerprint: sha256:df4afafc0e55a4390c5680b1602e2307eff8d01fcd2253f1fb552f987ffe26f9
+          definitions_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R3, R4 and the part of R2 with 6 or at least 10 moved vertices in one theorem. G is a Mathlib SimpleGraph on a finite vertex type V, K is Fintype.card V, τ is an automorphism of G (G ≃g G) with τ(τ x) = x for all x and with τ u = u and τ v = v, and the conclusion is that 4 divides the number of walks from u to v that visit every vertex exactly once (Walk.IsHamiltonian); for u ≠ v this is the number of undirected Hamiltonian paths with ends u and v. hL says that every entry of the square of the integer Laplacian is even. The number of moved vertices is even, so 'at least 6 and not 8' is '6 or at least 10'. u ≠ v, and K % 4 = 1, K % 4 = 2 or K % 8 = 7. No definition of this repository occurs in the statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+      additional_axioms: []
+      notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-2
+  - id: R5
+    title: "If L^2 = 0 (mod 2) and an involution fixes u and v and moves 6 or at least 10 vertices, then modulo 4 and up to sign the number of Hamiltonian paths from u to v is the number of pairs of complementary nonzero minors of L over F_2"
+    kind: theorem
+    status: FORMALLY_VERIFIED
+    statement_ref: results.md#r5
+    proof_ref: proof.md#proof-of-r5
+    assumptions: []
+    formalization:
+      state: VERIFIED
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.card_hamiltonian_eq_card_minors
+          role: main
+          statement_fingerprint: sha256:8d7fc3ed3546347088c56a2dfd1e7d317753ad747966ce017fccde0df322083f
+          definitions_fingerprint: sha256:4b4247819c691159457f8d6e89702851c3c8123d35f5d1230ff16d18e587ff98
+          statement_review:
+            reviewer: "Gergely Várhelyi-Tóth"
+            date: 2027-01-01
+            correspondence: "States R5. The hypotheses are those of R3 without the condition on K. The conclusion is, in ZMod 4, -(-1)^K · Ham(u, v) = |X|. X is written as the set of the I with v not in I and det (blk (twist (lap2 G) u v v v) I) ≠ 0 over F_2, where lap2 G is the Laplacian over F_2, twist replaces its row v by the unit vector at u, and blk N I replaces by 0 the entries of N between I and its complement. This determinant is the product of the minor of L on I and, up to sign, the minor with rows V minus I and v and columns V minus I and u; it is 0 if u is in I. Hence X is the set of results.md. blk, twist and lap2 are definitions of this repository. No differences from the informal statement. Basis of the review: the correspondence was prepared by an AI system (verification.md); on 2027-01-01 the researcher, told that PR 27 still needed their review of its statements, reported the review done, without objections and without notes per item (verification.md, 'Verification report: R1 to R5')."
+      additional_axioms: []
+      notes: "Differences between the formal and the written proof are marked in proof.md ('Difference from the record'). A line-by-line check of the written proof by a person is not recorded."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-1
+      - ai-contributions.md#ai-2
+open_questions:
+  - "Conjecture F* for K = 2 rank L with K = 0 (mod 4). Every open class of the hypercube question of hypercube-gray-codes is in this case."
+  - "Conjecture F* for K = 2 rank L + 1 with K = 3 (mod 8)."
+  - "Conjecture F* for exactly eight moved vertices when K = 2 rank L with K = 2 (mod 4), and when K = 2 rank L + 1 with K = 7 (mod 8)."
+known_limitations:
+  - "The statements and the written proofs are the work of AI systems. The results are established by the Lean proofs and the researcher's review of the formal statements; a line-by-line check of the written proofs by a person is not recorded."
+  - "No example that satisfies the hypotheses of R2 or R4 was prepared in Lean."
+  - "No literature search has been made for these results."
+  - "No class of the hypercube question is settled by these results."
