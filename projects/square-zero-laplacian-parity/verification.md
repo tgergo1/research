@@ -14,12 +14,7 @@ Formal verification record for this project, following
 
 ## Reports
 
-### Draft for the review of R1 — 2026-12-31
-
-This is not a verification report. The Lean proof is complete and the automated checks pass, but
-the review of the statement correspondence (`VERIFICATION.md`, section 3) is the researcher's and
-is not recorded. The text below was prepared by an AI system ([AI-5](ai-contributions.md#ai-5)) for
-that review.
+### Verification report: R1 — 2027-01-01
 
 **Result.** R1: if G is a simple graph on K ≥ 5 vertices with L² ≡ 0 (mod 2), then for any two
 distinct vertices u, v the number of Hamiltonian paths from u to v is even.
@@ -36,7 +31,9 @@ theorem even_card_hamiltonian_paths {V : Type*} [Fintype V] [DecidableEq V]
 ```
 
 **Declarations** (namespace `Research.Projects.SquareZeroLaplacianParity`; fingerprints printed by
-`scripts/audit` at commit c32a919).
+`scripts/audit`). The definitions fingerprint of each is
+`sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, the value for a
+statement that uses no definition of this repository.
 
 | Declaration | Role | Statement fingerprint |
 |---|---|---|
@@ -46,12 +43,16 @@ theorem even_card_hamiltonian_paths {V : Type*} [Fintype V] [DecidableEq V]
 | `lapMatrix_cycle_four` | auxiliary | `sha256:2fd1e7a4d8485394627e4cfa13f636f2d601a8b46d1660ffbd28d19d6abcfeb2` |
 | `card_hamiltonian_cycle_four` | auxiliary | `sha256:40df7a36af01e564ad1c74e8806efb6cb89bba092ecc76cbff216c10cf612031` |
 
-**Automated checks.** `scripts/verify` at commit c32a919 (Lean 4.36.0, Mathlib v4.36.0 at
-fc4f59e577feb1a4956671bc04ac18aaaf8cd842), with the changes to the project files of this
-project not yet committed: "errors: 0, warnings: 0, skipped: none", "all checks passed". Axioms
-of every declaration above: `propext`, `Classical.choice`, `Quot.sound`.
+**Environment.** Lean 4.36.0; Mathlib v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Lean
+sources of commit c32a919.
 
-**Correspondence (draft).**
+**Automated checks.** `scripts/verify`, run on 2027-01-01 with these sources and the records of
+this report: "errors: 0, warnings: 0, skipped: none", "all checks passed" (build, source scan,
+axiom audit, kernel replay, metadata, citation).
+
+**Axioms.** `propext`, `Classical.choice`, `Quot.sound` for every declaration above.
+
+**Statement correspondence.**
 
 - *Definitions.* The statement uses only definitions of Mathlib. `SimpleGraph` is an undirected
   graph without loops and multiple edges. `G.lapMatrix ℤ` is the integer matrix D − A. A walk
@@ -70,3 +71,14 @@ of every declaration above: `propext`, `Classical.choice`, `Quot.sound`.
 - *Lean conventions.* No natural-number subtraction, division or partial function occurs in the
   statement. The divisibility is in ℤ.
 - *Differences from the informal statement.* None found.
+
+**Reviewer.** Gergely Várhelyi-Tóth, 2027-01-01. The correspondence above was prepared by an AI
+system ([AI-5](ai-contributions.md#ai-5)) and was part of pull request 25 as a draft. The researcher
+was asked to review the Lean statement in that pull request and to merge it, and answered:
+"Reviewed or 25, it's great, continue", and later the same day "pr25 is good". No notes per item
+were given.
+
+**Limitations.** The review concerns the formal statement. The researcher's check of the written
+proof in `proof.md` as a whole is not recorded, and steps (i) to (iii) and the twin-pair argument
+of that proof are not checked by Lean in the form written there. R2 is not formalized. This is not
+an independent review.

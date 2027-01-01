@@ -7,8 +7,9 @@ Human-readable proofs of the results in `results.md`. Each proof begins with an 
 ([`ai-contributions.md`](ai-contributions.md)); two arguments in the proof of R1 are the
 researcher's. Neither proof has been checked in full by the researcher, and neither has been
 reviewed independently. The statement of R1 also has a complete Lean proof, which differs from the
-written one in some steps (section "The formal proof of R1"). No gap is known. The results stay at `EXPLORATORY` until the
-researcher's check is recorded.
+written one in some steps (section "The formal proof of R1"); R1 is `FORMALLY_VERIFIED` on the
+strength of that proof and of the researcher's review of its statement. No gap is known in the
+written proofs. R2 stays at `EXPLORATORY` until the researcher's check is recorded.
 
 <a id="proof-of-r1"></a>
 ## Proof of R1
