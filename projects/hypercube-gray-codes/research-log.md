@@ -1101,3 +1101,12 @@ the researcher's computer) that continues from the local branch `hypercube-roadm
   `experiments/2026-12-31-f-star-mod4/` (all assertions passed). Sections 15 and 16 of the
   record; no status or metadata changed. AI involvement:
   [`ai-contributions.md#ai-25`](ai-contributions.md#ai-25).
+
+## 2027-01-01 — The proved cases of Conjecture F\* in Lean
+
+- The cases of Conjecture F\* proved in
+  [`attempts/2026-12-31-conjecture-f-star-mod4.md`](attempts/2026-12-31-conjecture-f-star-mod4.md)
+  were formalized, in the new project
+  [`symmetric-hamiltonian-paths-mod4`](../symmetric-hamiltonian-paths-mod4/) (see its research log).
+  A dated note was added to section 16 of the attempt record. The open cases, among them every open
+  class of the hypercube question, are unchanged. No status or metadata of this project changed.

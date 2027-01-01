@@ -25,5 +25,6 @@ project's `verification.md` links its documentation to those modules.
 | [`hamiltonian-cycles-mod4`](hamiltonian-cycles-mod4/) | The number of Hamiltonian cycles of a cubic bipartite graph modulo 4 | see [`metadata.yaml`](hamiltonian-cycles-mod4/metadata.yaml) |
 | [`hypercube-gray-codes`](hypercube-gray-codes/) | Symmetric Hamiltonian cycles of the hypercube and the number of 7-bit Gray codes | see [`metadata.yaml`](hypercube-gray-codes/metadata.yaml) |
 | [`square-zero-laplacian-parity`](square-zero-laplacian-parity/) | Parity of Hamiltonian paths in graphs whose Laplacian squares to zero over F_2 | see [`metadata.yaml`](square-zero-laplacian-parity/metadata.yaml) |
+| [`symmetric-hamiltonian-paths-mod4`](symmetric-hamiltonian-paths-mod4/) | Divisibility by 4 of the number of Hamiltonian paths fixed by an involution | see [`metadata.yaml`](symmetric-hamiltonian-paths-mod4/metadata.yaml) |
 <!-- project-index:end -->
 

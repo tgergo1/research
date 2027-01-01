@@ -1570,6 +1570,12 @@ half of those of n = 13 (table in section 15).
 short statements about integer matrices and would be natural first candidates, after the
 researcher has checked them.
 
+(Added on 2027-01-01: Theorem H, Corollary 11 (b), Theorem 6, Theorem 12.3, Theorem 15.8,
+Corollary 15.9 and the case K ≡ 7 (mod 8) of F\* now have complete Lean proofs, in the project
+[`symmetric-hamiltonian-paths-mod4`](../../symmetric-hamiltonian-paths-mod4/). No error was found in
+these statements. Some steps are proved differently there, and Lemma 15.7 (a) and (b) were not
+formalized. The table above is unchanged: no open case is settled.)
+
 **Novelty.** Not assessed for section 15, and no literature search was made for it. The
 identity of Lemma 15.7 (a) and the divisibility (b) are elementary and may be known; (T3)
 is a standard consequence of Sylvester's identity. Whether Theorem 15.8 or the statements
