@@ -42,3 +42,20 @@ project was created. AI-1 summarizes them and refers to the original records in
 | Human modifications | None. The researcher reviewed the formal statements on 2027-01-01 and accepted them (`verification.md`). |
 | Verification performed | `scripts/verify` (see `verification.md`). The search program also counted the Hamiltonian paths between two fixed vertices in 1,620 random graphs that satisfy the hypotheses of R2, R3 or R4 (K = 9, 10, 13, 14, 15). All counts were divisible by 4, but 1,452 of them were 0 and most of the graphs have low rank, so this is weak evidence and only a check of the statements. |
 | Known limitations | Lemma 15.7 (a), (b), Proposition 8 for K ≡ 3 (mod 8), and sections 10, 13 and 15 up to Theorem 15.4 of the attempt record are not formalized. |
+
+<a id="ai-3"></a>
+## AI-3: literature search for R1 to R5
+
+| Field | Value |
+|---|---|
+| Result(s) affected | R1, R2, R3, R4, R5 (novelty entries only) |
+| System and provider | Claude, Anthropic |
+| Model identifier / version | claude-opus-5-6 (as reported to the system in its session) |
+| Interface | Claude Code (cloud session, project thread) |
+| Date(s) of use | 2027-01-01 |
+| Purpose | The researcher chose a literature search to find out whether the proved cases of Conjecture F\* are known. |
+| Nature of contribution | literature search; the short derivation of R1 for τ-invariant diagonals in `background.md`; test programs; wording of the novelty entries |
+| Prompts or workflow | Web searches, queries to zbMATH Open, and reading of passages of the papers listed in `background.md`. The derivation was found while testing whether R1 follows from published statements. |
+| Human modifications | None recorded. |
+| Verification performed | `experiments/2027-01-01-literature-checks`. The derivation has not been checked by a person. |
+| Known limitations | See the limits stated in `background.md`. |

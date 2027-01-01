@@ -57,3 +57,19 @@ by adding a new entry that references the earlier one, not by rewriting history.
   ([`ai-contributions.md#ai-2`](ai-contributions.md#ai-2)), which also wrote this entry.
 - **Next steps:** a literature search before any claim of novelty. The open cases are listed in
   [`conjectures.md`](conjectures.md).
+
+## 2027-01-01 — Literature search for R1 to R5
+
+- **Goal:** find out whether R1 to R5, Lemma 15.7 and Theorem 15.8 of the attempt record are known,
+  or follow easily from published results.
+- **Work done:** the search recorded in [`background.md`](background.md), and tests in
+  [`experiments/2027-01-01-literature-checks`](experiments/2027-01-01-literature-checks/README.md).
+- **Results:** no source states R1 to R5 or Theorem 15.8. R1 for a τ-invariant diagonal follows
+  from Theorem II.3.2.2 of arXiv:1710.01783 by a short argument. The identity of Lemma 15.7 (a) is
+  published in substance (Fulmek and Kleber 2001, Remark 6). The novelty entry of R1 is now
+  `PARTIALLY_KNOWN`, those of R2 to R5 are `NO_PRIOR_RESULT_FOUND` (before: `UNASSESSED`).
+- **Problems and failed approaches:** no derivation of R2 to R5 from published statements was found.
+- **Statement changes:** none. No status and no proof changed.
+- **AI involvement:** [`ai-contributions.md#ai-3`](ai-contributions.md#ai-3).
+- **Next steps:** the researcher's check of the short derivation of R1; Bondy and Halberstam (1986)
+  and the MathSciNet reviews, by someone with access.

@@ -1290,7 +1290,10 @@ when no nonzero word of R(A) vanishes on J, that is, when the minor of N on J is
 (F1), [J ∪ P] = [(E ∖ J) ∪ A]. So the number is that of (b) for N, with k = ρ − j. ∎
 
 For k = 1 the number in (b) can be 2. The identity (a) was not looked up in the literature;
-it may well be classical. (b) is sharp: residues 4 modulo 8 occur (`comp_bases.txt`).
+it may well be classical. (Added on 2027-01-01: it is published in substance, in Fulmek and Kleber,
+Electron. J. Combin. 8(1) (2001), Remark 6; see the
+[`background.md`](../../symmetric-hamiltonian-paths-mod4/background.md) of
+`symmetric-hamiltonian-paths-mod4`.) (b) is sharp: residues 4 modulo 8 occur (`comp_bases.txt`).
 
 **Four points (proved).** Let ρ ≥ 4 and u, v, x, y distinct. By (c) with j = 2, each of the
 three numbers #{J : [J u v][J x y] = 1}, #{J : [J u x][J v y] = 1}, #{J : [J u y][J v x] = 1}
@@ -1592,3 +1595,8 @@ formalized. The table above is unchanged: no open case is settled.)
 identity of Lemma 15.7 (a) and the divisibility (b) are elementary and may be known; (T3)
 is a standard consequence of Sylvester's identity. Whether Theorem 15.8 or the statements
 on extremal subcodes appear in the literature on self-dual codes was not searched.
+
+(Added on 2027-01-01: a search was made; see
+[`background.md`](../../symmetric-hamiltonian-paths-mod4/background.md) of
+`symmetric-hamiltonian-paths-mod4`. Lemma 15.7 (a) is published in substance. No statement of
+Theorem 15.8 was found.)
