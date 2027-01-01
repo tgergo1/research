@@ -1,0 +1,96 @@
+rho = 3, K = 6, 40 codes, 480 pairs (u, v) with unequal columns, 4 forms per pair, seed 1, any code
+   ('pairs (u, v) with equal columns', True) 120
+   ('|X_rho(sigma)| mod 4', 0) 967
+   ('|X_rho(sigma)| mod 4', 2) 953
+   ('|X_{rho-1}(sigma)| mod 4', 0) 1920
+all assertions passed
+rho = 4, K = 8, 40 codes, 358 pairs (u, v) with unequal columns, 4 forms per pair, seed 2, any code
+   ('N3 is odd', False) 1428
+   ('N3 is odd', True) 720
+   ('odd intersection', 'x,x', False) 1548
+   ('odd intersection', 'x,x', True) 600
+   ('odd intersection', 'x,xy sharing a coordinate', False) 4296
+   ('odd intersection', 'x,xy', False) 4296
+   ('odd intersection', 'xy,xy sharing a coordinate', False) 3576
+   ('odd intersection', 'xy,xy sharing a coordinate', True) 720
+   ('odd intersection', 'xy,xy', False) 834
+   ('odd intersection', 'xy,xy', True) 240
+   ('pairs (u, v) with equal columns', True) 42
+   ('|X_rho(sigma)| mod 4', 0) 1205
+   ('|X_rho(sigma)| mod 4', 2) 227
+   ('|X_{rho-1}(sigma)| mod 4', 0) 1432
+all assertions passed
+rho = 5, K = 10, 30 codes, 229 pairs (u, v) with unequal columns, 4 forms per pair, seed 3, any code
+   ('pairs (u, v) with equal columns', True) 11
+   ('|X_rho(sigma)| mod 4', 0) 916
+   ('|X_{rho-1}(sigma)| mod 4', 0) 916
+all assertions passed
+rho = 6, K = 12, 20 codes, 117 pairs (u, v) with unequal columns, 3 forms per pair, seed 5, any code
+   ('N3 is odd', False) 1170
+   ('odd intersection', 'x,x', False) 1755
+   ('odd intersection', 'x,xy sharing a coordinate', False) 3510
+   ('odd intersection', 'x,xy', False) 7020
+   ('odd intersection', 'xy,xy sharing a coordinate', False) 7020
+   ('odd intersection', 'xy,xy', False) 5265
+   ('pairs (u, v) with equal columns', True) 3
+   ('|X_rho(sigma)| mod 4', 0) 351
+   ('|X_{rho-1}(sigma)| mod 4', 0) 351
+all assertions passed
+rho = 6, K = 12, 10 codes, 60 pairs (u, v) with unequal columns, 3 forms per pair, seed 6, no words of weight < 4
+   ('N3 is odd', False) 600
+   ('odd intersection', 'x,x', False) 900
+   ('odd intersection', 'x,xy sharing a coordinate', False) 1800
+   ('odd intersection', 'x,xy', False) 3600
+   ('odd intersection', 'xy,xy sharing a coordinate', False) 3600
+   ('odd intersection', 'xy,xy', False) 2700
+   ('|X_rho(sigma)| mod 4', 0) 180
+   ('|X_{rho-1}(sigma)| mod 4', 0) 180
+all assertions passed
+rho = 7, K = 14, 8 codes, 40 pairs (u, v) with unequal columns, 3 forms per pair, seed 7, any code
+   ('|X_rho(sigma)| mod 4', 0) 120
+   ('|X_{rho-1}(sigma)| mod 4', 0) 120
+all assertions passed
+rho = 7, K = 14, 6 codes, 30 pairs (u, v) with unequal columns, 3 forms per pair, seed 8, no words of weight < 4
+   ('|X_rho(sigma)| mod 4', 0) 90
+   ('|X_{rho-1}(sigma)| mod 4', 0) 90
+all assertions passed
+rho = 8, K = 16, 5 codes, 19 pairs (u, v) with unequal columns, 2 forms per pair, seed 9, any code
+   ('N3 is odd', False) 266
+   ('odd intersection', 'x,x', False) 532
+   ('odd intersection', 'x,xy sharing a coordinate', False) 1064
+   ('odd intersection', 'x,xy', False) 3192
+   ('odd intersection', 'xy,xy sharing a coordinate', False) 3192
+   ('odd intersection', 'xy,xy', False) 3990
+   ('pairs (u, v) with equal columns', True) 1
+   ('|X_rho(sigma)| mod 4', 0) 38
+   ('|X_{rho-1}(sigma)| mod 4', 0) 38
+all assertions passed
+rho = 8, K = 16, 4 codes, 16 pairs (u, v) with unequal columns, 2 forms per pair, seed 10, no words of weight < 4
+   ('N3 is odd', False) 224
+   ('odd intersection', 'x,x', False) 448
+   ('odd intersection', 'x,xy sharing a coordinate', False) 896
+   ('odd intersection', 'x,xy', False) 2688
+   ('odd intersection', 'xy,xy sharing a coordinate', False) 2688
+   ('odd intersection', 'xy,xy', False) 3360
+   ('|X_rho(sigma)| mod 4', 0) 32
+   ('|X_{rho-1}(sigma)| mod 4', 0) 32
+all assertions passed
+rho = 9, K = 18, 3 codes, 8 pairs (u, v) with unequal columns, 2 forms per pair, seed 11, any code
+   ('pairs (u, v) with equal columns', True) 1
+   ('|X_rho(sigma)| mod 4', 0) 16
+   ('|X_{rho-1}(sigma)| mod 4', 0) 16
+all assertions passed
+rho = 9, K = 18, 2 codes, 6 pairs (u, v) with unequal columns, 2 forms per pair, seed 12, no words of weight < 4
+   ('|X_rho(sigma)| mod 4', 0) 12
+   ('|X_{rho-1}(sigma)| mod 4', 0) 12
+all assertions passed
+rho = 10, K = 20, 2 codes, 4 pairs (u, v) with unequal columns, 1 forms per pair, seed 13, no words of weight < 4
+   ('N3 is odd', False) 72
+   ('odd intersection', 'x,x', False) 180
+   ('odd intersection', 'x,xy sharing a coordinate', False) 360
+   ('odd intersection', 'x,xy', False) 1440
+   ('odd intersection', 'xy,xy sharing a coordinate', False) 1440
+   ('odd intersection', 'xy,xy', False) 2520
+   ('|X_rho(sigma)| mod 4', 0) 4
+   ('|X_{rho-1}(sigma)| mod 4', 0) 4
+all assertions passed

@@ -1,0 +1,2 @@
+n 10 h [(8, 1), (1, 0), (1, 1)] K 32 rho 16 L2=0 True twins 1 |A_odd| 16 |B_odd| 16 involutions (moved, fixed, rank C|F): {}
+n 10 h [(8, 1), (2, 1)] K 32 rho 16 L2=0 True twins 1 |A_odd| 16 |B_odd| 16 involutions (moved, fixed, rank C|F): {}

@@ -1,0 +1,4 @@
+s = 3, K = 5, rank L = 2: 40 graphs, 800 cases, (12.1) and Lemma H' hold in all; Theta = 1 in 0
+s = 4, K = 7, rank L = 3: 60 graphs, 1800 cases, (12.1) and Lemma H' hold in all; Theta = 1 in 292
+s = 5, K = 9, rank L = 4: 40 graphs, 1200 cases, (12.1) and Lemma H' hold in all; Theta = 1 in 0
+s = 6, K = 11, rank L = 5: 20 graphs, 400 cases, (12.1) and Lemma H' hold in all; Theta = 1 in 0

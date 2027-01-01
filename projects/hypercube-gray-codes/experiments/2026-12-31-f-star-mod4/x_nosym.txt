@@ -1,0 +1,317 @@
+rho = 3, K = 6, 40 codes, 15 pairs per code, seed 1, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 600
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 332
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', True) 268
+   ('|X_rho| mod 4', 0) 332
+   ('|X_rho| mod 4', 2) 268
+   ('|X_{rho-1}| mod 4', 0) 600
+   ('|X| mod 4', 0) 332
+   ('|X| mod 4', 2) 268
+all assertions passed
+rho = 4, K = 8, 40 codes, 20 pairs per code, seed 2, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 704
+   ('closed sets in X_rho mod 4', 2) 96
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 800
+   ('|X_rho| mod 4', 0) 704
+   ('|X_rho| mod 4', 2) 96
+   ('|X_{rho-1}| mod 4', 0) 800
+   ('|X| mod 4', 0) 704
+   ('|X| mod 4', 2) 96
+all assertions passed
+rho = 5, K = 10, 40 codes, 20 pairs per code, seed 3, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 800
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 800
+   ('|X_rho| mod 4', 0) 800
+   ('|X_{rho-1}| mod 4', 0) 800
+   ('|X| mod 4', 0) 800
+all assertions passed
+rho = 6, K = 12, 40 codes, 20 pairs per code, seed 4, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 800
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 800
+   ('|X_rho| mod 4', 0) 800
+   ('|X_{rho-1}| mod 4', 0) 800
+   ('|X| mod 4', 0) 800
+all assertions passed
+rho = 6, K = 12, 20 codes, 20 pairs per code, seed 5, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 400
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 400
+   ('|X_rho| mod 4', 0) 400
+   ('|X_{rho-1}| mod 4', 0) 400
+   ('|X| mod 4', 0) 400
+all assertions passed
+rho = 7, K = 14, 20 codes, 20 pairs per code, seed 6, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 400
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 400
+   ('|X_rho| mod 4', 0) 400
+   ('|X_{rho-1}| mod 4', 0) 400
+   ('|X| mod 4', 0) 400
+all assertions passed
+rho = 7, K = 14, 10 codes, 20 pairs per code, seed 7, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 200
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 200
+   ('|X_rho| mod 4', 0) 200
+   ('|X_{rho-1}| mod 4', 0) 200
+   ('|X| mod 4', 0) 200
+all assertions passed
+rho = 8, K = 16, 12 codes, 12 pairs per code, seed 8, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 144
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 144
+   ('|X_rho| mod 4', 0) 144
+   ('|X_{rho-1}| mod 4', 0) 144
+   ('|X| mod 4', 0) 144
+all assertions passed
+rho = 8, K = 16, 12 codes, 12 pairs per code, seed 9, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 144
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 144
+   ('|X_rho| mod 4', 0) 144
+   ('|X_{rho-1}| mod 4', 0) 144
+   ('|X| mod 4', 0) 144
+all assertions passed
+rho = 9, K = 18, 12 codes, 10 pairs per code, seed 10, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 120
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 120
+   ('|X_rho| mod 4', 0) 120
+   ('|X_{rho-1}| mod 4', 0) 120
+   ('|X| mod 4', 0) 120
+all assertions passed
+rho = 9, K = 18, 12 codes, 10 pairs per code, seed 11, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 120
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 120
+   ('|X_rho| mod 4', 0) 120
+   ('|X_{rho-1}| mod 4', 0) 120
+   ('|X| mod 4', 0) 120
+all assertions passed
+rho = 10, K = 20, 8 codes, 6 pairs per code, seed 12, any code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 48
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 48
+   ('|X_rho| mod 4', 0) 48
+   ('|X_{rho-1}| mod 4', 0) 48
+   ('|X| mod 4', 0) 48
+all assertions passed
+rho = 10, K = 20, 8 codes, 6 pairs per code, seed 13, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 48
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 48
+   ('|X_rho| mod 4', 0) 48
+   ('|X_{rho-1}| mod 4', 0) 48
+   ('|X| mod 4', 0) 48
+all assertions passed
+rho = 11, K = 22, 5 codes, 4 pairs per code, seed 14, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 20
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 20
+   ('|X_rho| mod 4', 0) 20
+   ('|X_{rho-1}| mod 4', 0) 20
+   ('|X| mod 4', 0) 20
+all assertions passed
+rho = 12, K = 24, 3 codes, 3 pairs per code, seed 15, no words of weight < 4, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 9
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 9
+   ('|X_rho| mod 4', 0) 9
+   ('|X_{rho-1}| mod 4', 0) 9
+   ('|X| mod 4', 0) 9
+all assertions passed
+rho = 5, K = 10, 40 codes, 20 pairs per code, seed 16, any code, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 800
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 800
+   ('|X_rho| mod 4', 0) 800
+   ('|X_{rho-1}| mod 4', 0) 800
+   ('|X| mod 4', 0) 800
+all assertions passed
+rho = 6, K = 12, 20 codes, 20 pairs per code, seed 17, any code, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 400
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 400
+   ('|X_rho| mod 4', 0) 400
+   ('|X_{rho-1}| mod 4', 0) 400
+   ('|X| mod 4', 0) 400
+all assertions passed
+rho = 7, K = 14, 10 codes, 20 pairs per code, seed 18, any code, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 200
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 200
+   ('|X_rho| mod 4', 0) 200
+   ('|X_{rho-1}| mod 4', 0) 200
+   ('|X| mod 4', 0) 200
+all assertions passed
+rho = 8, K = 16, 8 codes, 12 pairs per code, seed 19, no words of weight < 4, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 96
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 96
+   ('|X_rho| mod 4', 0) 96
+   ('|X_{rho-1}| mod 4', 0) 96
+   ('|X| mod 4', 0) 96
+all assertions passed
+rho = 12, K = 24, 6 codes, 2 pairs per code, seed 20, extended Golay code, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 12
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 12
+   ('|X_rho| mod 4', 0) 12
+   ('|X_{rho-1}| mod 4', 0) 12
+   ('|X| mod 4', 0) 12
+all assertions passed
+rho = 12, K = 24, 2 codes, 2 pairs per code, seed 21, extended Golay code, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 4
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 4
+   ('|X_rho| mod 4', 0) 4
+   ('|X_{rho-1}| mod 4', 0) 4
+   ('|X| mod 4', 0) 4
+all assertions passed
+rho = 4, K = 8, 40 codes, 20 pairs per code, seed 22, any code, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 650
+   ('closed sets in X_rho mod 4', 2) 150
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 800
+   ('|X_rho| mod 4', 0) 650
+   ('|X_rho| mod 4', 2) 150
+   ('|X_{rho-1}| mod 4', 0) 800
+   ('|X| mod 4', 0) 650
+   ('|X| mod 4', 2) 150
+all assertions passed
+rho = 10, K = 20, 4 codes, 6 pairs per code, seed 23, no words of weight < 4, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 24
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 24
+   ('|X_rho| mod 4', 0) 24
+   ('|X_{rho-1}| mod 4', 0) 24
+   ('|X| mod 4', 0) 24
+all assertions passed
+rho = 5, K = 10, 20 codes, 45 pairs per code, seed 24, code i2+e8, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 900
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 900
+   ('|X_rho| mod 4', 0) 900
+   ('|X_{rho-1}| mod 4', 0) 900
+   ('|X| mod 4', 0) 900
+all assertions passed
+rho = 5, K = 10, 20 codes, 45 pairs per code, seed 25, code i2+e8, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 900
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 900
+   ('|X_rho| mod 4', 0) 900
+   ('|X_{rho-1}| mod 4', 0) 900
+   ('|X| mod 4', 0) 900
+all assertions passed
+rho = 6, K = 12, 10 codes, 66 pairs per code, seed 26, code d12, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 660
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 660
+   ('|X_rho| mod 4', 0) 660
+   ('|X_{rho-1}| mod 4', 0) 660
+   ('|X| mod 4', 0) 660
+all assertions passed
+rho = 6, K = 12, 10 codes, 66 pairs per code, seed 27, code d12, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 660
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 660
+   ('|X_rho| mod 4', 0) 660
+   ('|X_{rho-1}| mod 4', 0) 660
+   ('|X| mod 4', 0) 660
+all assertions passed
+rho = 6, K = 12, 6 codes, 66 pairs per code, seed 28, code i2+i2+e8, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 396
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 396
+   ('|X_rho| mod 4', 0) 396
+   ('|X_{rho-1}| mod 4', 0) 396
+   ('|X| mod 4', 0) 396
+all assertions passed
+rho = 7, K = 14, 6 codes, 91 pairs per code, seed 29, code e7e7, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 546
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 546
+   ('|X_rho| mod 4', 0) 546
+   ('|X_{rho-1}| mod 4', 0) 546
+   ('|X| mod 4', 0) 546
+all assertions passed
+rho = 7, K = 14, 4 codes, 91 pairs per code, seed 30, code e7e7, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 364
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 364
+   ('|X_rho| mod 4', 0) 364
+   ('|X_{rho-1}| mod 4', 0) 364
+   ('|X| mod 4', 0) 364
+all assertions passed
+rho = 7, K = 14, 4 codes, 91 pairs per code, seed 31, code i2+d12, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 364
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 364
+   ('|X_rho| mod 4', 0) 364
+   ('|X_{rho-1}| mod 4', 0) 364
+   ('|X| mod 4', 0) 364
+all assertions passed
+rho = 8, K = 16, 3 codes, 120 pairs per code, seed 32, code d16, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 360
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 360
+   ('|X_rho| mod 4', 0) 360
+   ('|X_{rho-1}| mod 4', 0) 360
+   ('|X| mod 4', 0) 360
+all assertions passed
+rho = 8, K = 16, 3 codes, 120 pairs per code, seed 33, code e8+e8, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 360
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 360
+   ('|X_rho| mod 4', 0) 360
+   ('|X_{rho-1}| mod 4', 0) 360
+   ('|X| mod 4', 0) 360
+all assertions passed
+rho = 8, K = 16, 2 codes, 120 pairs per code, seed 34, code d16, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 240
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 240
+   ('|X_rho| mod 4', 0) 240
+   ('|X_{rho-1}| mod 4', 0) 240
+   ('|X| mod 4', 0) 240
+all assertions passed
+rho = 8, K = 16, 2 codes, 120 pairs per code, seed 35, code e8+e8, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 240
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 240
+   ('|X_rho| mod 4', 0) 240
+   ('|X_{rho-1}| mod 4', 0) 240
+   ('|X| mod 4', 0) 240
+all assertions passed
+rho = 8, K = 16, 2 codes, 120 pairs per code, seed 36, code i2+e7e7, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 240
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 240
+   ('|X_rho| mod 4', 0) 240
+   ('|X_{rho-1}| mod 4', 0) 240
+   ('|X| mod 4', 0) 240
+all assertions passed
+rho = 9, K = 18, 2 codes, 60 pairs per code, seed 37, code i2+d16, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 120
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 120
+   ('|X_rho| mod 4', 0) 120
+   ('|X_{rho-1}| mod 4', 0) 120
+   ('|X| mod 4', 0) 120
+all assertions passed
+rho = 9, K = 18, 2 codes, 60 pairs per code, seed 38, code i2+e8+e8, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 120
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 120
+   ('|X_rho| mod 4', 0) 120
+   ('|X_{rho-1}| mod 4', 0) 120
+   ('|X| mod 4', 0) 120
+all assertions passed
+rho = 10, K = 20, 2 codes, 30 pairs per code, seed 39, code d20, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 60
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 60
+   ('|X_rho| mod 4', 0) 60
+   ('|X_{rho-1}| mod 4', 0) 60
+   ('|X| mod 4', 0) 60
+all assertions passed
+rho = 10, K = 20, 2 codes, 30 pairs per code, seed 40, code e8+d12, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 60
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 60
+   ('|X_rho| mod 4', 0) 60
+   ('|X_{rho-1}| mod 4', 0) 60
+   ('|X| mod 4', 0) 60
+all assertions passed
+rho = 10, K = 20, 2 codes, 30 pairs per code, seed 41, code d20, any symmetric form
+   ('closed sets in X_rho mod 4', 0) 60
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 60
+   ('|X_rho| mod 4', 0) 60
+   ('|X_{rho-1}| mod 4', 0) 60
+   ('|X| mod 4', 0) 60
+all assertions passed
+rho = 12, K = 24, 1 codes, 6 pairs per code, seed 42, code d24, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 6
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 6
+   ('|X_rho| mod 4', 0) 6
+   ('|X_{rho-1}| mod 4', 0) 6
+   ('|X| mod 4', 0) 6
+all assertions passed
+rho = 12, K = 24, 1 codes, 6 pairs per code, seed 43, code e8+e8+e8, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 6
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 6
+   ('|X_rho| mod 4', 0) 6
+   ('|X_{rho-1}| mod 4', 0) 6
+   ('|X| mod 4', 0) 6
+all assertions passed
+rho = 12, K = 24, 1 codes, 6 pairs per code, seed 44, code d12+d12, nondegenerate form (a graph)
+   ('closed sets in X_rho mod 4', 0) 6
+   ('groups of X_rho with t = 1 and weight 2 mod 4: odd number', False) 6
+   ('|X_rho| mod 4', 0) 6
+   ('|X_{rho-1}| mod 4', 0) 6
+   ('|X| mod 4', 0) 6
+all assertions passed

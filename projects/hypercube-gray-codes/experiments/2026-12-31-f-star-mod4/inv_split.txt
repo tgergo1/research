@@ -1,0 +1,350 @@
+graphs analysed 240 from g_7_3.txt step 1
+('m', 2, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 2, 'rank', 1, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 45
+('m', 2, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 228
+('m', 2, 'rank', 2, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 48
+('m', 2, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 252
+('m', 2, 'rank', 3, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 72
+('m', 2, 'rank', 3, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 48
+('m', 2, 'rank', 3, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 24
+all assertions passed
+graphs analysed 1408 from g_8_2.txt step 1
+('m', 3, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 1, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 3, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 140
+('m', 3, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 48
+('m', 3, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 420
+('m', 3, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 144
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 448
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 192
+all assertions passed
+graphs analysed 3584 from g_8_4.txt step 1
+('m', 2, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 2, 'rank', 1, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 186
+('m', 2, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2184
+('m', 2, 'rank', 2, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 192
+('m', 2, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7224
+('m', 2, 'rank', 3, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1344
+('m', 2, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 8064
+('m', 2, 'rank', 4, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1440
+('m', 2, 'rank', 4, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 192
+('m', 2, 'rank', 4, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 480
+('m', 2, 'rank', 4, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 192
+all assertions passed
+graphs analysed 4864 from g_9_3.txt step 1
+('m', 3, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 3, 'rank', 1, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 93
+('m', 3, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1092
+('m', 3, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 288
+('m', 3, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3612
+('m', 3, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2016
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 4032
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3456
+all assertions passed
+graphs analysed 2663 from g_10_2.txt step 20
+('m', 4, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 56
+('m', 4, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 33
+('m', 4, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 187
+('m', 4, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 65
+('m', 4, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 762
+('m', 4, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 411
+('m', 4, 'rank', 4, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 109
+('m', 4, 'rank', 4, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 29
+('m', 4, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 616
+('m', 4, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 246
+('m', 4, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 104
+('m', 4, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 44
+all assertions passed
+graphs analysed 3252 from g_10_4.txt step 40
+('m', 3, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 1, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 576
+('m', 3, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 42
+('m', 3, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1584
+('m', 3, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 384
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7050
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2478
+('m', 3, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 5160
+('m', 3, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2226
+all assertions passed
+graphs analysed 748 from g_11_3.txt step 300
+('m', 4, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 4, 'rank', 1, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 4, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 4, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 4, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 132
+('m', 4, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 54
+('m', 4, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 423
+('m', 4, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 423
+('m', 4, 'rank', 4, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 90
+('m', 4, 'rank', 4, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 33
+('m', 4, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 372
+('m', 4, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 315
+('m', 4, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 258
+('m', 4, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 93
+all assertions passed
+graphs analysed 1877 from g_11_5.txt step 400
+('m', 3, 'rank', 0, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 10
+('m', 3, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 500
+('m', 3, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 10
+('m', 3, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1080
+('m', 3, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 210
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6280
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3750
+('m', 3, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3420
+('m', 3, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3510
+all assertions passed
+random graphs with L^2 = 0: 60 K 12 f 2 seed 1
+('m', 5, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 5, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 5, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 9
+('m', 5, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7
+('m', 5, 'rank', 4, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 5, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 10
+('m', 5, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7
+('m', 5, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 5, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7
+('m', 5, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7
+('m', 5, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+all assertions passed
+random graphs with L^2 = 0: 40 K 12 f 6 seed 2
+('m', 3, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 3, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 150
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 3, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 180
+('m', 3, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 90
+('m', 3, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 75
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 45
+all assertions passed
+random graphs with L^2 = 0: 60 K 13 f 3 seed 3
+('m', 5, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 5, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 9
+('m', 5, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 36
+('m', 5, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 9
+('m', 5, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 27
+('m', 5, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 27
+('m', 5, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 5, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 5, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 5, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+all assertions passed
+random graphs with L^2 = 0: 30 K 14 f 2 seed 4
+('m', 6, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 6, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 6, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 4
+('m', 6, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 6, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 6, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 5
+('m', 6, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 4
+('m', 6, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 6, 'rank', 6, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 6, 'rank', 7, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 6, 'rank', 7, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 6, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 4
+all assertions passed
+random graphs with K = 2 rank L: 30 K 12 f 2 seed 1 
+('m', 5, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 9
+('m', 5, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 5, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+all assertions passed
+random graphs with K = 2 rank L: 20 K 12 f 6 seed 2 
+('m', 3, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 120
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 180
+all assertions passed
+random graphs with K = 2 rank L: 20 K 12 f 4 seed 4 d4
+('m', 4, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 48
+('m', 4, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 4, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 42
+all assertions passed
+random graphs with K = 2 rank L: 12 K 14 f 4 seed 3 
+('m', 5, 'rank', 7, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 36
+('m', 5, 'rank', 7, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 24
+('m', 5, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 12
+all assertions passed
+random graphs with K = 2 rank L: 8 K 14 f 6 seed 5 d4
+('m', 4, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 105
+('m', 4, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+all assertions passed
+random graphs with K = 2 rank L: 6 K 16 f 2 seed 6 
+('m', 7, 'rank', 8, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 7, 'rank', 8, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+all assertions passed
+random tau-invariant graphs, random diagonal: 300 K 8 f 2 seed 1
+('m', 3, 'rank', 2, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 2, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 4, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 4, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 17
+('m', 3, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 4
+('m', 3, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 5
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 15
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 16
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 5
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 1
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 37
+('m', 3, 'rank', 6, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 6, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 2
+('m', 3, 'rank', 6, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 6, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 11
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 2
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 5
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 5
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 35
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 10
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 4
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 4
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 1
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 18
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 24
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 6
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 4
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 5
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 32
+all assertions passed
+random tau-invariant graphs, random diagonal: 300 K 8 f 4 seed 4
+('m', 2, 'rank', 3, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 24
+('m', 2, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 2, 'rank', 4, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 12
+('m', 2, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 24
+('m', 2, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 102
+('m', 2, 'rank', 5, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 19
+('m', 2, 'rank', 5, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 1
+('m', 2, 'rank', 5, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 4
+('m', 2, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 96
+('m', 2, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 20
+('m', 2, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 2
+('m', 2, 'rank', 5, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 2
+('m', 2, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 2, 'rank', 6, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 72
+('m', 2, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 60
+('m', 2, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 4
+('m', 2, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 19
+('m', 2, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 7
+('m', 2, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 198
+('m', 2, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 89
+('m', 2, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 6
+('m', 2, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 21
+('m', 2, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 10
+('m', 2, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 2, 'rank', 7, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 65
+('m', 2, 'rank', 7, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 9
+('m', 2, 'rank', 7, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 12
+('m', 2, 'rank', 7, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 10
+('m', 2, 'rank', 7, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 150
+('m', 2, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 204
+('m', 2, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 17
+('m', 2, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 52
+('m', 2, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 27
+('m', 2, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 78
+('m', 2, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 133
+('m', 2, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 20
+('m', 2, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 52
+('m', 2, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 35
+('m', 2, 'rank', 8, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 78
+all assertions passed
+random tau-invariant graphs, random diagonal: 200 K 9 f 3 seed 2
+('m', 3, 'rank', 3, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 3, 'rank', 4, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 4, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 5, 'rank Q', 0, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 18
+('m', 3, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 2
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 1
+('m', 3, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 27
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 16
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 2
+('m', 3, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 3, 'rank', 7, 'rank Q', 1, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 3
+('m', 3, 'rank', 7, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 31
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 3
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 5
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 6
+('m', 3, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 75
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 21
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 1
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 3
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 7, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 3, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 12
+('m', 3, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 9
+('m', 3, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 4
+('m', 3, 'rank', 8, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 2
+('m', 3, 'rank', 8, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 57
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 35
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 6
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 9
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 4
+('m', 3, 'rank', 8, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 60
+('m', 3, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 21
+('m', 3, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 5
+('m', 3, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 11
+('m', 3, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 11
+('m', 3, 'rank', 9, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 48
+all assertions passed
+random tau-invariant graphs, random diagonal: 100 K 10 f 2 seed 3
+('m', 4, 'rank', 10, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 4, 'rank', 10, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 2
+('m', 4, 'rank', 10, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 2
+('m', 4, 'rank', 10, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 4
+('m', 4, 'rank', 10, 'rank Q', 4, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 5
+('m', 4, 'rank', 5, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 2
+('m', 4, 'rank', 5, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 6, 'rank Q', 1, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 4, 'rank', 6, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 7, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 1
+('m', 4, 'rank', 7, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 5
+('m', 4, 'rank', 7, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 7, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 1
+('m', 4, 'rank', 8, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 4
+('m', 4, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 5
+('m', 4, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 1
+('m', 4, 'rank', 8, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 10
+('m', 4, 'rank', 8, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 8, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 1
+('m', 4, 'rank', 8, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 8, 'rank Q', 4, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 1
+('m', 4, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 7
+('m', 4, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 1
+('m', 4, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 1
+('m', 4, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 2
+('m', 4, 'rank', 9, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 12
+('m', 4, 'rank', 9, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 3
+('m', 4, 'rank', 9, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 2, 'Ham mod 4', 2) 4
+('m', 4, 'rank', 9, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 0, 'Ham mod 4', 2) 2
+('m', 4, 'rank', 9, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 1, 'G mod 4', 2, 'Ham mod 4', 0) 2
+('m', 4, 'rank', 9, 'rank Q', 4, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 11
+all assertions passed
+random graphs with K = 2 rank L: 60 K 12 f 4 seed 33  only pair matrices of rank m/2; candidates rejected: 340
+('m', 4, 'rank', 6, 'rank Q', 2, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 270
+('m', 4, 'rank', 6, 'rank Q', 2, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 90
+all assertions passed
+random graphs with K = 2 rank L: 300 K 14 f 2 seed 31  only pair matrices of rank m/2; candidates rejected: 26295
+('m', 6, 'rank', 7, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 74
+('m', 6, 'rank', 7, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 226
+all assertions passed
+random graphs with K = 2 rank L: 40 K 16 f 4 seed 32  only pair matrices of rank m/2; candidates rejected: 1690
+('m', 6, 'rank', 8, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 42
+('m', 6, 'rank', 8, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 198
+all assertions passed
+random graphs with K = 2 rank L: 4 K 18 f 6 seed 35  only pair matrices of rank m/2; candidates rejected: 118
+('m', 6, 'rank', 9, 'rank Q', 3, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+('m', 6, 'rank', 9, 'rank Q', 3, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 30
+all assertions passed
+random graphs with K = 2 rank L: 40 K 18 f 2 seed 34  only pair matrices of rank m/2; candidates rejected: 57912
+('m', 8, 'rank', 9, 'rank Q', 4, 'Phi = 0', False, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 8
+('m', 8, 'rank', 9, 'rank Q', 4, 'Phi = 0', True, 'Theta_inv', 0, 'G mod 4', 0, 'Ham mod 4', 0) 32
+all assertions passed

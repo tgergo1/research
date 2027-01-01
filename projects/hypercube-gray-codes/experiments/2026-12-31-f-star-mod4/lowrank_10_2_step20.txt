@@ -1,0 +1,7 @@
+list g_10_2.txt K 10 f 2 step 20
+('rho', 0, 'K-1>2rho', True, 'Ham%4', 0) 1
+('rho', 2, 'K-1>2rho', True, 'Ham%4', 0) 89
+('rho', 3, 'K-1>2rho', True, 'Ham%4', 0) 252
+('rho', 4, 'K-1>2rho', True, 'Ham%4', 0) 1311
+('rho', 5, 'K-1>2rho', False, 'Ham%4', 0) 1010
+Corollary 10 holds on this list

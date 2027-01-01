@@ -1,0 +1,45 @@
+rho = 4, K = 8, 40 codes, 20 quadruples per code, seed 1, any code
+   ('|G1| mod 4', 0) 728
+   ('|G1| mod 4', 1) 46
+   ('|G1| mod 4', 2) 26
+   ('|G2| mod 4', 0) 712
+   ('|G2| mod 4', 1) 10
+   ('|G2| mod 4', 2) 42
+   ('|G2| mod 4', 3) 36
+   ('|G| mod 4', 0) 774
+   ('|G| mod 4', 2) 26
+rho = 5, K = 10, 40 codes, 20 quadruples per code, seed 2, any code
+   ('|G1| mod 4', 0) 642
+   ('|G1| mod 4', 2) 158
+   ('|G2| mod 4', 0) 733
+   ('|G2| mod 4', 2) 67
+   ('|G| mod 4', 0) 709
+   ('|G| mod 4', 2) 91
+rho = 6, K = 12, 20 codes, 20 quadruples per code, seed 3, any code
+   ('|G1| mod 4', 0) 319
+   ('|G1| mod 4', 2) 81
+   ('|G2| mod 4', 0) 330
+   ('|G2| mod 4', 2) 70
+   ('|G| mod 4', 0) 329
+   ('|G| mod 4', 2) 71
+rho = 7, K = 14, 10 codes, 20 quadruples per code, seed 4, any code
+   ('|G1| mod 4', 0) 184
+   ('|G1| mod 4', 2) 16
+   ('|G2| mod 4', 0) 185
+   ('|G2| mod 4', 2) 15
+   ('|G| mod 4', 0) 193
+   ('|G| mod 4', 2) 7
+rho = 8, K = 16, 8 codes, 12 quadruples per code, seed 5, any code
+   ('|G1| mod 4', 0) 90
+   ('|G1| mod 4', 2) 6
+   ('|G2| mod 4', 0) 82
+   ('|G2| mod 4', 2) 14
+   ('|G| mod 4', 0) 86
+   ('|G| mod 4', 2) 10
+rho = 8, K = 16, 8 codes, 12 quadruples per code, seed 6, no words of weight < 4
+   ('|G1| mod 4', 0) 73
+   ('|G1| mod 4', 2) 23
+   ('|G2| mod 4', 0) 65
+   ('|G2| mod 4', 2) 31
+   ('|G| mod 4', 0) 72
+   ('|G| mod 4', 2) 24

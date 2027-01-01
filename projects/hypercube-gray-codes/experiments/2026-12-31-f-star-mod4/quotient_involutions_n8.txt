@@ -1,0 +1,11 @@
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 0 |B_odd| 16 involutions (moved, fixed, rank C|F): {}
+n 8 h [(4, 1), (1, 0), (1, 0), (1, 0), (1, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 0 |B_odd| 8 involutions (moved, fixed, rank C|F): {}
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 16 |B_odd| 16 involutions (moved, fixed, rank C|F): {(8, 8, 6): 2}
+n 8 h [(4, 1), (1, 0), (1, 0), (2, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 8 |B_odd| 8 involutions (moved, fixed, rank C|F): {(8, 8, 6): 1}
+n 8 h [(4, 1), (1, 0), (1, 1), (1, 1), (1, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 0 |B_odd| 8 involutions (moved, fixed, rank C|F): {}
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 rho 8 L2=0 True twins 1 |A_odd| 0 |B_odd| 8 involutions (moved, fixed, rank C|F): {}
+n 8 h [(4, 1), (1, 0), (1, 1), (2, 0)] K 16 rho 8 L2=0 True twins 1 |A_odd| 0 |B_odd| 16 involutions (moved, fixed, rank C|F): {}
+n 8 h [(4, 1), (1, 1), (1, 1), (2, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 8 |B_odd| 8 involutions (moved, fixed, rank C|F): {}
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 16 |B_odd| 8 involutions (moved, fixed, rank C|F): {(8, 8, 6): 1}
+n 8 h [(4, 1), (2, 0), (2, 1)] K 16 rho 8 L2=0 True twins 1 |A_odd| 8 |B_odd| 16 involutions (moved, fixed, rank C|F): {(8, 8, 6): 1}
+n 8 h [(4, 1), (4, 1)] K 16 rho 6 L2=0 True twins 2 |A_odd| 8 |B_odd| 8 involutions (moved, fixed, rank C|F): {(8, 8, 3): 1}

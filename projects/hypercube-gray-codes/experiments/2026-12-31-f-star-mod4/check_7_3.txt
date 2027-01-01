@@ -1,0 +1,11 @@
+graphs analysed 240 from /tmp/fstar/g_7_3.txt step 1
+('K odd, r mod 4', 3, 'X mod 4', 0) 396
+('m', 2, 'Ham mod 4', 0, 'X mod 4', 0, 'I_F sums nonzero mod 4', 0) 672
+('m', 2, 'Ham mod 4', 2, 'X mod 4', 0, 'I_F sums nonzero mod 4', 1) 48
+('m', 2, 'rank', 0, 'rankQ', 0, 'nQ mod 4', 0) 1
+('m', 2, 'rank', 1, 'rankQ', 0, 'nQ mod 4', 0) 15
+('m', 2, 'rank', 2, 'rankQ', 0, 'nQ mod 4', 0) 76
+('m', 2, 'rank', 2, 'rankQ', 1, 'nQ mod 4', 2) 16
+('m', 2, 'rank', 3, 'rankQ', 0, 'nQ mod 4', 0) 84
+('m', 2, 'rank', 3, 'rankQ', 1, 'nQ mod 4', 2) 48
+all assertions passed

@@ -1,0 +1,5 @@
+rho = 3, K = 6: 40 graphs, 800 cases, (13.1), (13.2) and Lemma 13.3 hold in all; Theta = 1 in 59, second sum = 1 in 0 (no automorphism imposed)
+rho = 4, K = 8: 40 graphs, 1200 cases, (13.1), (13.2) and Lemma 13.3 hold in all; Theta = 1 in 172, second sum = 1 in 163 (no automorphism imposed)
+rho = 5, K = 10: 30 graphs, 900 cases, (13.1), (13.2) and Lemma 13.3 hold in all; Theta = 1 in 62, second sum = 1 in 0 (no automorphism imposed)
+rho = 6, K = 12: 12 graphs, 240 cases, (13.1), (13.2) and Lemma 13.3 hold in all; Theta = 1 in 6, second sum = 1 in 7 (no automorphism imposed)
+rho = 7, K = 14: 4 graphs, 40 cases, (13.1), (13.2) and Lemma 13.3 hold in all; Theta = 1 in 3, second sum = 1 in 0 (no automorphism imposed)

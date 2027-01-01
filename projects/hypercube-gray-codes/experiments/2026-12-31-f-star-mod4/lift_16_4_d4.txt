@@ -1,0 +1,6 @@
+K 16 f 4 m 6 codes 10 seed 9 d4
+('A2', 0, 'A4', 12, 'Ham%4', 0, 'lift', 'free', 'P%4', 0, 'psi=0', True, 'psi=0 on fixed index pairs', True) 54
+('A2', 0, 'A4', 12, 'Ham%4', 0, 'lift', 'tau', 'P%4', 0, 'psi=0', True, 'psi=0 on fixed index pairs', True) 54
+('A2', 0, 'A4', 28, 'Ham%4', 0, 'lift', 'free', 'P%4', 0, 'psi=0', True, 'psi=0 on fixed index pairs', True) 6
+('A2', 0, 'A4', 28, 'Ham%4', 0, 'lift', 'tau', 'P%4', 0, 'psi=0', True, 'psi=0 on fixed index pairs', True) 6
+all assertions passed

@@ -1,0 +1,4 @@
+K 8 f 2 m 3 codes 40 seed 1 
+('A2', 4, 'A4', 6, 'Ham%4', 0, 'lift', 'free', 'P%4', 0, 'psi=0', True, 'psi=0 on fixed index pairs', True) 40
+('A2', 4, 'A4', 6, 'Ham%4', 0, 'lift', 'tau', 'P%4', 0, 'psi=0', True, 'psi=0 on fixed index pairs', True) 40
+all assertions passed

@@ -1,0 +1,1 @@
+n 9 h [(8, 1), (1, 1)] K 16 rho 6 L2=0 True twins 2 |A_odd| 8 |B_odd| 8 involutions (moved, fixed, rank C|F): {}
