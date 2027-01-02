@@ -218,12 +218,78 @@ results:
     ai_contribution_refs:
       - ai-contributions.md#ai-1
       - ai-contributions.md#ai-2
+  - id: R6
+    title: "If L^2 = 0 (mod 2), K = 0 (mod 4), K >= 12, and an involution fixes u and v and moves 6 or at least 10 vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r6
+    proof_ref: proof.md#proof-of-r6
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_zero
+          role: main
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_card_hamiltonian_paths_of_ne_eight
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph12_lapMatrix_sq
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exAut12_spec
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph12_rank
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph12_card
+          role: auxiliary
+      additional_axioms: []
+      notes: "The Lean proof of the full statement is complete (no sorry, no additional axiom). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the correspondence between the formal and the informal statement is not recorded; a draft for that review is in verification.md. The status stays EXPLORATORY because the researcher's check of the written proof is not recorded either."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-4
+  - id: R7
+    title: "If L^2 = 0 (mod 2), K = 3 (mod 4), K >= 11, and an involution fixes u and v and moves at least four vertices, then the number of Hamiltonian paths from u to v is divisible by 4"
+    kind: theorem
+    status: EXPLORATORY
+    statement_ref: results.md#r7
+    proof_ref: proof.md#proof-of-r7
+    assumptions: []
+    formalization:
+      state: IN_PROGRESS
+      declarations:
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_three
+          role: main
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph11_lapMatrix_sq
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exAut11_spec
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph11_rank
+          role: auxiliary
+        - name: Research.Projects.SymmetricHamiltonianPathsMod4.exGraph11_card
+          role: auxiliary
+      additional_axioms: []
+      notes: "The Lean proof of the full statement is complete (no sorry, no additional axiom). The state is IN_PROGRESS, not VERIFIED, because the researcher's review of the correspondence between the formal and the informal statement is not recorded; a draft for that review is in verification.md. The status stays EXPLORATORY because the researcher's check of the written proof is not recorded either."
+    novelty:
+      assessment: UNASSESSED
+    review:
+      state: NOT_REVIEWED
+      reviews: []
+    publication:
+      state: UNPUBLISHED
+    ai_contribution_refs:
+      - ai-contributions.md#ai-3
+      - ai-contributions.md#ai-4
 open_questions:
-  - "Conjecture F* for K = 2 rank L with K = 0 (mod 4). Every open class of the hypercube question of hypercube-gray-codes is in this case."
-  - "Conjecture F* for K = 2 rank L + 1 with K = 3 (mod 8)."
-  - "Conjecture F* for exactly eight moved vertices when K = 2 rank L with K = 2 (mod 4), and when K = 2 rank L + 1 with K = 7 (mod 8)."
+  - "Conjecture F* for exactly eight moved vertices when K = 2 rank L and K >= 14."
+  - "A proof of Conjecture F* for K = 2 rank L = 8, where it is known only by exhaustive computation."
 known_limitations:
-  - "The statements and the written proofs are the work of AI systems. The results are established by the Lean proofs and the researcher's review of the formal statements; a line-by-line check of the written proofs by a person is not recorded."
+  - "The statements and the written proofs are the work of AI systems. R1 to R5 are established by the Lean proofs and the researcher's review of the formal statements; a line-by-line check of the written proofs by a person is not recorded."
+  - "R6 and R7 have complete Lean proofs, but the researcher's review of their formal statements is not recorded."
   - "No example that satisfies the hypotheses of R2 or R4 was prepared in Lean."
-  - "No literature search has been made for these results."
+  - "No literature search has been made for R6 and R7, and none is recorded in this project for R1 to R5."
   - "No class of the hypercube question is settled by these results."

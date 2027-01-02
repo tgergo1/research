@@ -9,12 +9,12 @@ proved statement as a new result and link the two. When it is disproved, keep th
 entry, set its status to `DISPROVED`, and reference the counterexample.
 
 No conjecture is recorded as a result of this project. Conjecture F\* ([`problem.md`](problem.md))
-is recorded in the project `hypercube-gray-codes`. With R1 to R4 the following cases remain open
-(ρ is the rank of L over F_2; τ moves at least 6 vertices).
+is recorded in the project `hypercube-gray-codes`. With R1 to R7 the following cases remain without a
+proof in this project (ρ is the rank of L over F_2; τ moves at least 6 vertices).
 
-| K and ρ | Open for |
+| K and ρ | No proof for |
 |---|---|
-| K = 2ρ, K ≡ 0 (mod 4) | every number of moved vertices |
-| K = 2ρ, K ≡ 2 (mod 4) | exactly 8 moved vertices |
-| K = 2ρ + 1, K ≡ 3 (mod 8) | every number of moved vertices |
-| K = 2ρ + 1, K ≡ 7 (mod 8) | exactly 8 moved vertices |
+| K = 2ρ = 8 | 6 moved vertices, the only case; it holds by exhaustive computation ([`background.md`](background.md)) |
+| K = 2ρ ≥ 10 | exactly 8 moved vertices; for K = 10 and 12 it holds by exhaustive computation, for K ≥ 14 it is open |
+
+For odd K and for K > 2ρ nothing remains open.

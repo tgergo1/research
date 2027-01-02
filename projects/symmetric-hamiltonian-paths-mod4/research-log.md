@@ -57,3 +57,28 @@ by adding a new entry that references the earlier one, not by rewriting history.
   ([`ai-contributions.md#ai-2`](ai-contributions.md#ai-2)), which also wrote this entry.
 - **Next steps:** a literature search before any claim of novelty. The open cases are listed in
   [`conjectures.md`](conjectures.md).
+
+## 2027-01-02 — The cases K ≡ 0 (mod 4) and K ≡ 3 (mod 4) in Lean
+
+- **Goal:** formalize the draft proof of Conjecture F\* for K = 2ρ with K ≡ 0 (mod 4), K ≥ 12, and for
+  K = 2ρ + 1 with K ≡ 3 (mod 4), K ≥ 11, in the attempt record of 2027-01-01 of `hypercube-gray-codes`
+  ([pull request 29](https://github.com/tgergo1/research/pull/29), not merged at this time). The
+  researcher was asked "Should I prove the new hypercube case of F* in Lean next?" and chose "Prove it
+  in Lean now".
+- **Work done:** statements R6 and R7; Lean modules `TripleSum`, `PathSum` and `EvenOrder`; theorems in
+  `Main`; two examples in `Examples`; proofs in [`proof.md`](proof.md); draft of the statement
+  correspondence in [`verification.md`](verification.md). Parts of the proofs in `OddOrder` and `Count`
+  were moved into separate lemmas; the statements of R1 to R5 and their fingerprints are unchanged.
+- **Results:** complete Lean proofs of R6 and R7. With R2 and R3 they give the conclusion for every
+  K ≠ 8 if u ≠ v and τ moves 6 or at least 10 vertices. R4 is now a special case of R7. The proof is
+  not the one of the attempt record: it replaces the words of minimal support and the sub-Pfaffians by
+  a lemma on products of three brackets (Lemma B1). So Lean confirms Corollaries 2 and 3 of the record
+  and part (i) of its Theorem 1, and does not check its written proofs or parts (ii) and (iii) of that
+  theorem. No error was found in the record.
+- **Problems and failed approaches:** none of scientific interest.
+- **Statement changes:** none to R1 to R5. R6 and R7 have the hypotheses of Corollaries 2 and 3 of the
+  record, without the condition on the rank of L, which R1 makes unnecessary.
+- **AI involvement:** [`ai-contributions.md#ai-3`](ai-contributions.md#ai-3),
+  [`#ai-4`](ai-contributions.md#ai-4).
+- **Next steps:** the researcher's review of the formal statements of R6 and R7; a literature search.
+  Open: exactly eight moved vertices with K = 2ρ ≥ 14.
