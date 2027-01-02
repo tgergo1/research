@@ -15,9 +15,10 @@ Notation: G is a simple graph on K vertices with Laplacian L; τ is an automorph
 τ² = 1; u and v are vertices fixed by τ; ρ is the rank of L over F_2; Ham(u, v) is the number of
 Hamiltonian paths from u to v.
 
-All five results are formally verified: they have complete Lean proofs, and the researcher reviewed
-the formal statements on 2027-01-01 ([`verification.md`](verification.md)). A line-by-line check of
-the written proofs by a person is not recorded.
+R1 to R5 are formally verified: they have complete Lean proofs, and the researcher reviewed
+the formal statements on 2027-01-01 ([`verification.md`](verification.md)). R6 and R7 have complete
+Lean proofs, but the researcher's review of their formal statements is not recorded. A line-by-line
+check of the written proofs by a person is not recorded for any result.
 
 <a id="r1"></a>
 ## Theorem R1: low rank
@@ -108,6 +109,8 @@ R2, R3 and R4 are stated together as `four_dvd_card_hamiltonian_paths`.
 
 **Dependencies.** R1 for K > 2ρ + 1; R5 for K = 2ρ + 1.
 
+**Remarks.** R4 is a special case of R7, because six moved and two fixed vertices need K ≥ 8.
+
 <a id="r5"></a>
 ## Theorem R5: reduction to minors modulo 2
 
@@ -129,5 +132,61 @@ nonzero. Then Ham(u, v) ≡ ±|X| (mod 4), where the sign depends only on K.
 
 **Dependencies.** None.
 
-**Remarks.** For the open case K ≡ 0 (mod 4), K = 2ρ, with 6 or at least 10 moved vertices,
-Conjecture F\* is by R5 equivalent to 4 | |X|.
+**Remarks.** R5 reduces the case K ≡ 0 (mod 4), K = 2ρ, with 6 or at least 10 moved vertices, to
+4 | |X|. For K ≥ 12 this is used in the proof of R6.
+
+<a id="r6"></a>
+## Theorem R6: K ≡ 0 (mod 4)
+
+**Statement.** Suppose that L² ≡ 0 (mod 2), K ≡ 0 (mod 4), K ≥ 12, u ≠ v, and τ moves 6 or at least
+10 vertices. Then 4 | Ham(u, v).
+
+**Assumptions.** None beyond the hypotheses.
+
+**Attribution.** Original to the project `hypercube-gray-codes`: Corollary 2 of the attempt record of
+2027-01-01 ([pull request 29](https://github.com/tgergo1/research/pull/29), not merged when this
+was written). Statement and first proof draft by an AI system. The proof given here is a different
+one, also by an AI system ([`ai-contributions.md`](ai-contributions.md)).
+
+**Proof.** See [proof.md](proof.md#proof-of-r6).
+
+**Formal statement.** `Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_zero`
+(complete Lean proof; statement review not recorded). R2, R3, R6 and R7 give the conclusion for every
+K ≠ 8 when u ≠ v and τ moves 6 or at least 10 vertices; this is stated as
+`four_dvd_card_hamiltonian_paths_of_ne_eight`.
+
+**Correspondence of the formal statement.** See the draft in [`verification.md`](verification.md).
+
+**Dependencies.** R1 for K > 2ρ; R5 for K = 2ρ.
+
+**Remarks.**
+- K = 8 is excluded. There τ moves exactly six vertices. The conclusion for K = 8 is known only from
+  the exhaustive search recorded in [`background.md`](background.md). The proof does not extend to
+  K = 8: by the attempt records the underlying statement on codes is false for ρ = 4.
+- Whether the conclusion holds for exactly eight moved vertices is open for K = 2ρ.
+- The Lean file `Examples` has a graph with K = 12, ρ ≥ 6 and six moved vertices that satisfies the
+  hypotheses and has a Hamiltonian path between the two fixed vertices. R1 does not cover it.
+- R6 does not by itself settle any class of the hypercube question.
+
+<a id="r7"></a>
+## Theorem R7: K ≡ 3 (mod 4)
+
+**Statement.** Suppose that L² ≡ 0 (mod 2), K ≡ 3 (mod 4), K ≥ 11, and τ moves at least four
+vertices. Then 4 | Ham(u, v).
+
+**Assumptions.** None beyond the hypotheses.
+
+**Attribution.** As for R6 (Corollary 3 of the attempt record of 2027-01-01, with Theorem H).
+
+**Proof.** See [proof.md](proof.md#proof-of-r7).
+
+**Formal statement.** `Research.Projects.SymmetricHamiltonianPathsMod4.four_dvd_of_card_mod_four_eq_three`
+(complete Lean proof; statement review not recorded).
+
+**Correspondence of the formal statement.** See the draft in [`verification.md`](verification.md).
+
+**Dependencies.** R1 for K > 2ρ + 1.
+
+**Remarks.** The Lean file `Examples` has a graph with K = 11, ρ ≥ 5 and four moved vertices that
+satisfies the hypotheses and has a Hamiltonian path between the two fixed vertices. R1 does not
+cover it.

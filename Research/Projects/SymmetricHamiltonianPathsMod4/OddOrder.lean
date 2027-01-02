@@ -117,18 +117,18 @@ lemma theta_term_iff (hM : Mᵀ = M) (h2 : M * M = 0) {ρ : ℕ} (hr : M.rank = 
       rw [Finset.card_insert_of_notMem ha]; omega
     exact (hcard hc).2 ⟨k4, (hcond hJ).1 h⟩
 
-/-- **Theorem 12.3**: `Θ_M(a, b) = 0` if `M² = 0`, the order of `M` is `2 · rank M + 1`, and
-`rank M` is even. -/
-theorem theta_eq_zero_of_odd (hM : Mᵀ = M) (h2 : M * M = 0) {ρ : ℕ} (hr : M.rank = ρ)
-    (hK : Fintype.card V = 2 * ρ + 1) (hρ : Even ρ) {u v a b : V} (hua : u ≠ a) (hub : u ≠ b)
-    (hva : v ≠ a) (hab : a ≠ b) : theta M u v a b = 0 := by
-  classical
-  have hD : SelfDual (extC (rowC M)) (ρ + 1) := selfDual_extC (orth_rowC hM h2) hr hK
+open Classical in
+/-- `Θ_M(a, b) = 0` if `M² = 0`, the order of `M` is `2 · rank M + 1`, and the number of the sets
+that correspond to the terms of `Θ_M` is even. -/
+lemma theta_eq_zero_of_even_card (hM : Mᵀ = M) (h2 : M * M = 0) {ρ : ℕ} (hr : M.rank = ρ)
+    (hK : Fintype.card V = 2 * ρ + 1) {u v a b : V} (hua : u ≠ a) (hub : u ≠ b)
+    (hva : v ≠ a) (hab : a ≠ b)
+    (hev : Even ((pairSets (extC (rowC M)) (ρ + 1) (some a) none).filter fun J =>
+      thetaCond u v b (cw (extC (rowC M)) (insert (some a) J))
+        (cw (extC (rowC M)) (insert none J))).card) : theta M u v a b = 0 := by
   have h01 : ∀ x : ZMod 2, x = if x ≠ 0 then 1 else 0 := by decide
   rw [theta, Finset.sum_congr rfl fun S _ => h01 _, Finset.sum_boole, ZMod.natCast_eq_zero_iff,
     ← even_iff_two_dvd]
-  have hev := even_card_pairSets_filter hD hρ.add_one (by simp : (some a : Option V) ≠ none)
-    (thetaCond u v b)
   convert hev using 1
   refine Finset.card_nbij' (fun S => up (S.erase a)) (fun J => insert a (Finset.eraseNone J))
     ?_ ?_ ?_ ?_
@@ -180,5 +180,15 @@ theorem theta_eq_zero_of_odd (hM : Mᵀ = M) (h2 : M * M = 0) {ρ : ℕ} (hr : M
     cases o with
     | none => simp [up, jn]
     | some x => simp [some_mem_up]
+
+/-- **Theorem 12.3**: `Θ_M(a, b) = 0` if `M² = 0`, the order of `M` is `2 · rank M + 1`, and
+`rank M` is even. -/
+theorem theta_eq_zero_of_odd (hM : Mᵀ = M) (h2 : M * M = 0) {ρ : ℕ} (hr : M.rank = ρ)
+    (hK : Fintype.card V = 2 * ρ + 1) (hρ : Even ρ) {u v a b : V} (hua : u ≠ a) (hub : u ≠ b)
+    (hva : v ≠ a) (hab : a ≠ b) : theta M u v a b = 0 := by
+  classical
+  refine theta_eq_zero_of_even_card hM h2 hr hK hua hub hva hab ?_
+  convert even_card_pairSets_filter (selfDual_extC (orth_rowC hM h2) hr hK) hρ.add_one
+    (by simp : (some a : Option V) ≠ none) (thetaCond u v b)
 
 end Research.Projects.SymmetricHamiltonianPathsMod4

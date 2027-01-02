@@ -14,6 +14,9 @@ Formal verification record for this project, following
 
 ## Reports
 
+Reports are in chronological order. R6 and R7 are not formally verified in the sense of
+`VERIFICATION.md`: the last entry is a draft for the researcher's review.
+
 ### Verification report: R1 to R5 — 2027-01-01
 
 **Results.** R1 to R5 as stated in [`results.md`](results.md).
@@ -119,3 +122,81 @@ proofs by a person is not recorded, and the three steps marked "Difference from 
 `proof.md` are not checked by Lean in the form written in the record. The open cases of
 Conjecture F\* ([`conjectures.md`](conjectures.md)) are not covered. This is not an independent
 review.
+
+### Draft for the statement review: R6 and R7 — 2027-01-02
+
+The Lean proofs are complete. **The review of the statement correspondence (`VERIFICATION.md`,
+section 3) is the researcher's and is not recorded**, so R6 and R7 are not `FORMALLY_VERIFIED`. The
+text below was prepared by an AI system ([AI-4](ai-contributions.md#ai-4)) for that review.
+
+**Formal statements** (namespace `Research.Projects.SymmetricHamiltonianPathsMod4`). R6:
+
+```lean
+theorem four_dvd_of_card_mod_four_eq_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hL : ∀ x y, (2 : ℤ) ∣ (G.lapMatrix ℤ * G.lapMatrix ℤ) x y) (τ : G ≃g G)
+    (hτ : ∀ x, τ (τ x) = x) {u v : V} (huv : u ≠ v) (hu : τ u = u) (hv : τ v = v)
+    (hm : 6 ≤ (univ.filter fun x => τ x ≠ x).card)
+    (hm8 : (univ.filter fun x => τ x ≠ x).card ≠ 8)
+    (hK : Fintype.card V % 4 = 0) (hK12 : 12 ≤ Fintype.card V) :
+    4 ∣ Nat.card {q : G.Walk u v // q.IsHamiltonian}
+```
+
+R7:
+
+```lean
+theorem four_dvd_of_card_mod_four_eq_three {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hL : ∀ x y, (2 : ℤ) ∣ (G.lapMatrix ℤ * G.lapMatrix ℤ) x y) (τ : G ≃g G)
+    (hτ : ∀ x, τ (τ x) = x) {u v : V} (hu : τ u = u) (hv : τ v = v)
+    (hm : 4 ≤ (univ.filter fun x => τ x ≠ x).card) (hK : Fintype.card V % 4 = 3)
+    (hK11 : 11 ≤ Fintype.card V) :
+    4 ∣ Nat.card {q : G.Walk u v // q.IsHamiltonian}
+```
+
+`four_dvd_card_hamiltonian_paths_of_ne_eight` has the hypotheses of R6 with `hK` and `hK12` replaced by
+`Fintype.card V ≠ 8`.
+
+**Declarations** (fingerprints printed by `scripts/audit`; they are not recorded in `metadata.yaml`
+before the review).
+
+| Declaration | Result and role | Statement fingerprint |
+|---|---|---|
+| `four_dvd_of_card_mod_four_eq_zero` | R6, main | `sha256:750dc419547813c1dc48892452f4074144f1ad5895fc7ef99980469771567899` |
+| `four_dvd_card_hamiltonian_paths_of_ne_eight` | R2, R3, R6, R7 together, auxiliary | `sha256:2bef48f495ef66b85d598e6236a8d3cc548133ba16e7b98aec9bdd06fd074a67` |
+| `exGraph12_lapMatrix_sq` | R6, auxiliary | `sha256:6fdd39506d9cc4a1fe2d83400a4508466c70e52ee3ecda6bc8cc55a7fbba01d9` |
+| `exAut12_spec` | R6, auxiliary | `sha256:4c7de6673a04756277ba3c02ec5ae731b0896dcecd11017bed23c9d1c235d9b5` |
+| `exGraph12_rank` | R6, auxiliary | `sha256:4c9ee2dd444caded7f40fb5248829c2fdf7c629bc3e3746b65d241de7e7b4894` |
+| `exGraph12_card` | R6, auxiliary | `sha256:ad6085a1beaac42cd293cd884357dfe972d4fd1922b235c52a7313abf840c07b` |
+| `four_dvd_of_card_mod_four_eq_three` | R7, main | `sha256:04d42319dc018443f6cff6cf56bfd4d7cbe46612405f439b578b5112dc09d1bd` |
+| `exGraph11_lapMatrix_sq` | R7, auxiliary | `sha256:6326c439cda7fed13fd3569fcb75b7335fde3a91f46443817bf51a60c17419a8` |
+| `exAut11_spec` | R7, auxiliary | `sha256:e0e39afdd3582dcaafa46b1a5d8c2f1c59084bc15d1358eec2494c74350ce1e5` |
+| `exGraph11_rank` | R7, auxiliary | `sha256:7c3031180df7bb2ab112e764f7c35504a6ee4727809d3b91c051702a9c1884b1` |
+| `exGraph11_card` | R7, auxiliary | `sha256:23cfc8e40d2fefbb2ffd1460296015d265a8d0374ac3c4df400fdc0968737a51` |
+
+**Environment.** Lean 4.36.0; Mathlib v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+
+**Automated checks.** `scripts/verify`, run on 2027-01-02 with these Lean sources and the metadata of
+this change: "errors: 0, warnings: 0, skipped: none", "all checks passed" (build, source scan, axiom
+audit, kernel replay, metadata, citation).
+
+**Axioms.** `propext`, `Classical.choice`, `Quot.sound` for every declaration above.
+
+**Correspondence (draft).**
+
+- *Definitions, counting, order of τ, number of moved vertices, Lean conventions.* As in the report on
+  R1 to R5. The three theorems use only definitions of Mathlib.
+- *K.* `Fintype.card V` is K. `hK12` and `hK11` are the hypotheses K ≥ 12 and K ≥ 11 of `results.md`.
+- *Hypothesis u ≠ v.* It is absent in R7. For u = v a Hamiltonian walk exists only if K = 1, which
+  `hK11` excludes.
+- *K ≠ 8 in the combined theorem.* Two fixed and at least six moved vertices need K ≥ 8, so the theorem
+  covers every K for which its other hypotheses can hold, except 8.
+- *Non-vacuity.* `exGraph12` satisfies the hypotheses of R6 (`exGraph12_lapMatrix_sq`, `exAut12_spec`: six
+  moved vertices), and `exGraph11` those of R7 (`exGraph11_lapMatrix_sq`, `exAut11_spec`: four moved
+  vertices). Their Laplacians have rank at least 6 and at least 5 over F_2 (`exGraph12_rank`,
+  `exGraph11_rank`), so R1 with M = L does not apply. Both have a Hamiltonian path between the two fixed
+  vertices (`exGraph12_card`, `exGraph11_card`), so the divisibility is not true for a trivial reason.
+- *Differences from the informal statements.* None found.
+
+**Limitations.** Exactly eight moved vertices with K = 2ρ, and K = 8, are not covered. The Lean proofs
+follow `proof.md`, not the proofs in the attempt record of 2027-01-01.

@@ -54,3 +54,4 @@ each change. A change that weakens the statement must be recorded here and in
 | Date | Change | Reason |
 |---|---|---|
 | 2027-01-01 | None to the conjecture. R1 to R4 are special cases of it or extend it in one respect (fewer moved vertices, no condition on L²); none of them is the full conjecture. | The attempt record proves only these cases. |
+| 2027-01-02 | None to the conjecture. R6 and R7 are further special cases, with the additional hypothesis K ≥ 12 or K ≥ 11 (R7 also allows four moved vertices). | The method needs codes of length at least 12. |
